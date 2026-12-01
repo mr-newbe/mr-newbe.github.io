@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-12</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-12 | <i class="fa-solid fa-tags"></i> Daily News, ScreenConnect MSP 캠페인, AntiFox AI 에이전트, Zoom CVE-2026-108186, Cisco BroadWorks KEV, SignDrop CLFS, BluePhishing Entra Agent ID, MCP 공급망, Grok 앱 35,578개, Lazarus 뉴런 백도어, eMudhra CA 16개, Maersk WhiteArmor, Qlik Sense, Fortinet 89개 권고, Ubuntu curl upki, ARTEX 노출
+        </div>
+        <div class="content">
+            <h2>1. ScreenConnect 악성 캠페인 — MSP 6곳 침해, 286개 엔드포인트로 확산</h2>
+            <p>ConnectWise가 <strong>관리형 서비스 제공업체(MSP)를 겨냥한 진행 중인 악성 캠페인</strong>을 조사하고 있다. 공격자는 <strong>탈취한 ScreenConnect 환경</strong>을 발판으로 <strong>고객 단말에 무단 원격접속 클라이언트를 심는다</strong>. Huntress가 수요일 최초 발견했고, <strong>MSP 6곳·엔드포인트 286개·영향 조직 47곳</strong>을 추적 중이며 숫자는 계속 늘고 있다.</p>
+            <ul>
+                <li><strong>수법:</strong> ScreenConnect의 <strong>Run Command</strong> 기능으로 관리 단말에 ScreenConnect 클라이언트를 배포한다. 결과적으로 <strong>정상 MSP의 ScreenConnect 테넌트 바깥</strong>에 공격자 전용 원격 접속 채널이 생긴다 — RMM을 쓰는 조직이라면 "우리 콘솔에 없는 세션"이 곧 침해 신호다.</li>
+                <li><strong>더 위험한 역방향 피벗:</strong> MSP 기술자가 <strong>감염된 고객 단말과 세션을 열면 기술자 워크스테이션이 감염</strong>될 수 있다는 경고. 소프트웨어 취약점인지 정상 기능 악용인지는 아직 불명이다.</li>
+                <li><strong>침투 경로:</strong> 텔레메트리는 <strong>탈취된 자격증명 + 하이재킹된 MSP 지원 세션</strong>을 가리킨다. 공격자가 붙인 태그가 <strong>연속된 번호</strong>여서, 알림을 받지 못한 MSP도 이미 침해됐을 가능성이 있다고 Huntress는 본다.</li>
+                <li><strong>ConnectWise 권고:</strong> 의심 단말과의 <strong>대화형 원격 세션 금지</strong>(별도 도구로 조사), 계정 활동 검토, 활성 세션 폐기, <strong>신뢰할 수 있는 단말에서 자격증명 재설정</strong>, MFA 확인.</li>
+                <li><strong>실무:</strong> 알림이 없어도 <strong>Run Command 이력</strong>을 직접 확인할 것. 비정상 ScreenConnect 클라이언트 ID와 공격자 인프라 IOC가 공개돼 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/active-screenconnect-attacks-breach-msps-impact-dozens-of-organizations/" target="_blank">BleepingComputer - Active ScreenConnect attacks breach MSPs, impact dozens of organizations</a></p>
+
+            <h2>2. AntiFox — AI 펜테스트 에이전트가 AWS 프로덕션 시크릿 탈취에 동원</h2>
+            <p>공격자들이 <strong>오픈소스 에이전트형 펜테스트 플랫폼 AntiFox</strong>를 <strong>알리바바 클라우드에 자체 인스턴스로 올려</strong> 웹 서비스와 AWS 환경을 공격했다. Arctic Wolf는 AntiFox 인터페이스가 <strong>실제 침해 행위</strong>와 연결된 사례를 다수 확인했다고 밝혔다.</p>
+            <ul>
+                <li><strong>도구 정체:</strong> AntiFox는 <strong>ARTEX 0.1.1의 포크</strong>로 중국어 UI를 가지며, LLM 에이전트로 노출 서비스 매핑·취약점 탐색 등 펜테스트 작업을 자동화한다. GitHub에서 <strong>v2.0</strong>으로 여전히 배포 중이고, "실서비스 대상 사용 금지" 문구만 있을 뿐 <strong>기술적 통제는 없다</strong>.</li>
+                <li><strong>실제 침해상황:</strong> 인터넷에 노출된 <strong>IIS 서버에 ASPX 웹셸</strong>을 올리고 OS 명령 실행 → 애플리케이션 설정과 <strong>DB 연결 문자열</strong> 탈취 → 설정·로그 파일을 <strong>웹에서 접근 가능한 디렉터리로 복사</strong>.</li>
+                <li><strong>AWS 쪽 움직임:</strong> <strong>정상 IAM 사용자와 EC2 역할(assumed role)</strong>로 AWS API를 호출했다. 한 침해에서는 <strong>약 30분 동안 여러 자격증명을 돌려가며 수백 건의 API 요청</strong>을 보냈다. 대부분 차단됐지만 일부에서 <strong>프로덕션 시크릿 확보</strong>에 성공했고, 별도 사건에서는 S3 객체를 읽고 복사하고 <strong>삭제</strong>했다.</li>
+                <li><strong>계보:</strong> 선행 도구 ARTEX는 <strong>국내 은행 공격</strong>에 쓰인 뒤 제작자가 저장소를 내렸고, CrowdStrike는 ARTEX를 <strong>Vapor Panda</strong>의 첩보 캠페인(<strong>14개국 200개 이상 조직</strong>)과 연결했다.</li>
+                <li><strong>탐지 힌트:</strong> <strong>IIS 웹셸 활동 + 비정상 AWS 접근의 상관 분석</strong>, 그리고 <strong>거부(denial) 폭주 구간에 섞인 성공 API 호출</strong>을 찾을 것. 노출된 자격증명은 세션·키 폐기 후 교체.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-use-antifox-ai-agents-in-aws-credential-theft-attacks/" target="_blank">BleepingComputer - Hackers use AntiFox AI agents in AWS credential-theft attacks</a> / <a href="https://thehackernews.com/2026/11/antifox-ai-pentesting-platform-linked.html" target="_blank">The Hacker News - AntiFox AI Pentesting Platform Linked to Attacks That Accessed AWS Production Secrets</a></p>
+
+            <h2>3. Zoom 제로데이급 권한상승 CVE-2026-108186(CVSS 9.6) — Asus 라우터도 4건 패치</h2>
+            <p>Zoom이 <strong>Windows용 Zoom Workplace</strong>의 취약점 2건을 패치했다. 하나는 <strong>무인증 원격 권한상승</strong>으로 CVSS <strong>9.6</strong>이다. Asus도 라우터 펌웨어에서 <strong>4건</strong>을 수정했다.</p>
+            <ul>
+                <li><code>CVE-2026-108186</code> — <strong>CVSS 9.6(Critical)</strong>. 인증 없이 원격에서 권한상승. 화상회의 클라이언트는 <strong>인터넷에 직접 노출되는 소프트웨어</strong>라 패치 우선순위가 높다.</li>
+                <li><code>CVE-2026-108187</code> — <strong>CVSS 8.1</strong>. 역시 <strong>원격·무인증</strong> 권한상승 경로.</li>
+                <li><strong>Asus 라우터:</strong> 특정 펌웨어에서 high/medium 4건. 악용 시 <strong>root 권한으로 임의 명령 실행</strong>, 또는 메모리 덮어쓰기로 서비스 중단.</li>
+                <li><strong>실무:</strong> 재택·회의실 단말까지 포함해 Zoom Workplace for Windows 버전 확인. 라우터는 원격 관리(DDNS·WAN 관리) 비활성 여부를 함께 점검.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/asus-zoom-release-security-patches/" target="_blank">SecurityWeek - Asus, Zoom Release Security Patches</a></p>
+
+            <h2>4. CISA KEV 추가 — Cisco BroadWorks·Openwave, 패치가 있는데도 악용 중</h2>
+            <p>CISA가 화요일 <strong>Cisco BroadWorks</strong>와 <strong>Openwave Messaging Webtop Media Transcoder</strong> 취약점 2건을 <strong>KEV(실제 악용 취약점)</strong> 목록에 올렸다. 두 제품 모두 <strong>통신사업자(CSP) 인프라</strong>에 깔리는 소프트웨어다.</p>
+            <ul>
+                <li><code>CVE-2026-111793</code>(Openwave Webtop Media Transcoder) — <strong>관리자가 지정한 파일 형식 제한이 실제로 강제되지 않아</strong>, 인증된 사용자가 의도하지 않은 문서 형식을 변환·처리할 수 있다. 결과적으로 <strong>설정 데이터를 포함한 민감 정보 노출</strong>로 이어진다.</li>
+                <li><code>CVE-2026-20320</code>(Cisco BroadWorks) — high 심각도. CISA가 <strong>악용 증거</strong>를 들어 KEV에 등재했다.</li>
+                <li><strong>왜 중요한가:</strong> 통신 사업자 코어에 위치한 제품은 <strong>가입자 메일·메시징 데이터</strong>와 맞닿아 있다. 웹메일 프런트엔드에서 시작된 정보 노출이 내부 데이터로 번지기 쉽다.</li>
+                <li><strong>실무:</strong> KEV 등재 = 미 패치 시스템은 <strong>이미 공격 표적</strong>. 노출된 Webtop/BroadWorks 인터페이스를 인벤토리에 올리고 벤더 권고 버전으로 즉시 올릴 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/threat-actors-exploit-openwave-cisco-broadworks-vulnerabilities/" target="_blank">SecurityWeek - Threat Actors Exploit Openwave, Cisco BroadWorks Vulnerabilities</a> / <a href="https://www.bleepingcomputer.com/news/security/cisa-flags-cisco-broadworks-flaw-as-actively-exploited-in-attacks/" target="_blank">BleepingComputer - CISA flags Cisco BroadWorks flaw as actively exploited in attacks</a></p>
+
+            <h2>5. SignDrop — CLFS 인증 기능을 우회하는 Windows 로컬 권한상승 PoC (CVE 없음·패치 없음)</h2>
+            <p>MSNightmare(Nightmare Eclipse)가 <strong>11월 10일 GitHub에 공개한 PoC 'SignDrop'</strong>은 마이크로소프트가 CLFS 공격을 막으려 넣은 <strong>인증(HMAC) 기능 자체를 우회</strong>해 일반 사용자 계정을 <strong>SYSTEM</strong>으로 올린다고 주장한다. 11월 11일 기준 <strong>CVE도, 패치도, MS 확인도 없다</strong>.</p>
+            <ul>
+                <li><strong>기술적 요지:</strong> 커널 드라이버 <code>clfs.sys</code>가 새 로그 파일 생성 시 <strong><code>.cnpf</code> 인증 파일</strong>을 만드는 과정을 악용한다. <strong>오브젝트 매니저 심볼릭 링크 + 파일 타이밍 기법</strong>을 쓰고, 고권한 <strong>Windows Defender 프로세스가 보호된 위치에 파일을 생성</strong>하도록 유도한다고 주장.</li>
+                <li><strong>배경:</strong> MS는 CLFS 로그에 <strong>HMAC</strong>을 추가했고(Windows 11 25H2·Server 2025, 2025-10-28 이후 업데이트), 신규 시스템은 <strong>90일 학습 모드 → 강제 모드</strong>로 전환한다. 연구자는 <strong>양쪽 모드 모두 취약</strong>하며 <strong>Windows 설치의 약 80%</strong>가 위험하다고 주장하지만, 이는 <strong>측정값이 아닌 추정</strong>이다.</li>
+                <li><strong>과장 주의:</strong> 외부 리뷰(Rocket Boys)는 <strong>CVE·MS 권고·독립 검증·실제 악용 정황 모두 없음</strong>을 확인했고 코드 실행도 하지 않았다. <strong>로컬 권한상승</strong>이므로 침입 자체를 해주는 버그는 아니다(선행 코드 실행 필요).</li>
+                <li><strong>CLFS가 반복 표적인 이유:</strong> 커널에서 복잡한 로그 파일을 파싱하므로 작은 실수가 곧 메모리 손상·권한상승이 된다. 과거 <code>CVE-2025-29824</code>는 Storm-2460이 PipeMagic과 함께 랜섬웨어 배포에 썼다.</li>
+                <li><strong>실무:</strong> CLFS 인증을 <strong>끄는 것으로 대응하지 말 것</strong>(PoC가 그 상태에서만 동작하지 않을 뿐, 보호를 없애는 선택이다). 지켜볼 항목으로 등록하고 MS 가이던스·드라이버 업데이트를 추적.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/windows-signdrop-zero-day-exploit/" target="_blank">Cyber Security News - Windows SignDrop 0-Day Exploit Lets Attackers Gain SYSTEM Privileges Through CLFS Protection</a></p>
+
+            <h2>6. BluePhishing — 비밀번호 없이 Microsoft 365 장악, '가짜 AI 에이전트' 승인 한 번으로</h2>
+            <p>Proofpoint가 <strong>BluePhishing</strong>이라는 기법을 공개했다(11월 9일). <strong>Microsoft Entra Agent ID</strong>에서 <strong>한 사람이 가짜 AI 에이전트를 승인하면</strong> 공격자가 그 테넌트 안에 <strong>자기 에이전트 신원을 만들 수 있다</strong>. 비밀번호 탈취도, 로그인 화면 위조도 없다.</p>
+            <ul>
+                <li><strong>원리:</strong> 공격자는 <strong>자기 테넌트에 에이전트 블루프린트</strong>(앱 등록과 유사한 템플릿)를 만들고 <strong>클라이언트 시크릿</strong>을 붙인 뒤, <strong>로그인 대상(audience)을 다른 조직 허용</strong>으로 설정한다(포털에는 안 보이고 PowerShell·Graph로 가능).</li>
+                <li><strong>승인 이후:</strong> 피해자가 동의 링크를 승인하면 피해 테넌트에 <strong>블루프린트 주체(principal)</strong>가 생기고, <strong><code>AgentIdentity.CreateAsManager</code></strong> 권한이 자동 부여된다. Proofpoint는 이 권한이 <strong>회수 불가</strong>라고 지적한다.</li>
+                <li><strong>확장:</strong> 블루프린트 1개로 <strong>에이전트 최대 250개</strong> 생성 가능. 공격자는 <strong>Graph 토큰</strong>을 받아 에이전트 신원을 만들고, <code>User.Read.All</code>·<code>Group.Read.All</code> 권한을 가진 에이전트를 <strong>GraphRunner</strong>에 물려 Graph 요청을 실행했다.</li>
+                <li><strong>왜 안 걸리나:</strong> 에이전트는 <strong>스스로 활동하는 것이 정상</strong>이라 백그라운드에서 도는 의심 앱과 달리 "바쁜 에이전트"는 눈에 띄지 않는다. 필요한 정보(블루프린트 ID·시크릿, 테넌트 ID, 스폰서 사용자)도 <strong>비밀로 취급되지 않으며</strong> 테넌트 ID는 공개 로그인 조회로 얻을 수 있다.</li>
+                <li><strong>타이밍:</strong> 메시지 센터 <code>MC1506733</code>에 따르면 <strong>2026년 11월부터 일반 Entra 사용자가 기본적으로 에이전트 블루프린트를 생성</strong>할 수 있게 된다 → 동의 요청이 끼어들 지점이 늘어난다.</li>
+                <li><strong>실무:</strong> 사용자 동의(user consent) 제한, 에이전트 블루프린트 생성 권한 통제, <code>AgentIdentity.CreateAsManager</code> 부여 이벤트 알림. 관리자 동의는 <strong>테넌트 전체 권한</strong>을 한 번에 넘기므로 더 위험하다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-could-abuse-microsoft-entra-ai-agents/" target="_blank">Cyber Security News - Hackers Could Abuse Microsoft Entra AI Agents to Hijack Enterprise Accounts Without Stealing Passwords</a></p>
+
+            <h2>7. MCP 서버 공급망 — 설정은 그대로인데 5주에 의존성 15세트가 갈아치워졌다</h2>
+            <p>Corelight 연구(11월 10일)는 <strong>MCP(Model Context Protocol) 서버의 의존성 고정이 사실상 작동하지 않는다</strong>는 점을 실측했다. 설정 파일을 아무도 건드리지 않았는데 서버가 <strong>재빌드될 때마다 다른 코드</strong>를 실행한다.</p>
+            <ul>
+                <li><strong>실측:</strong> 한 커뮤니티 서버는 직접 의존성 7개를 고정하고 <strong>해시 잠금 파일까지 게시</strong>했지만, 런처(<code>uvx</code>)가 그 파일을 무시하고 <strong>나머지 약 60개 패키지를 PyPI에서 새로 받아</strong> 환경을 구성했다. <strong>5주간 19회 재빌드 → 15가지 의존성 조합</strong>, 69개 패키지 중 <strong>23개 버전 변경</strong>(<code>cryptography</code>·MCP SDK 포함).</li>
+                <li><strong>왜 치명적인가:</strong> 이 패키지들은 <strong>서버와 같은 프로세스</strong>에서 실행된다 → <strong>API 토큰, 사용자 파일, 서버가 닿는 네트워크 경로</strong>를 그대로 읽을 수 있다. 일부 악성 패키지는 <strong>호출되지 않아도 Python 기동 시점에 실행</strong>된다.</li>
+                <li><strong>규모:</strong> 검토한 MCP 서버 35개 중 <strong>23개</strong>의 권장 설치 방식이 <strong>공개 레지스트리에서 의존성을 새로 당겨오는</strong> 구조였다.</li>
+                <li><strong>Python만의 문제가 아니다:</strong> 일부 벤더는 <code>npx</code>에 <strong>"latest" 태그</strong>를 쓰라고 안내한다 — 시작할 때마다 최신 버전을 받는다. <strong>mcp-remote</strong>의 CVSS 9.6 결함이 "빠른 업데이트의 양날"을 보여준 사례다.</li>
+                <li><strong>실무:</strong> MCP 서버는 <code>uvx</code>/<code>npx</code> 즉석 실행 대신 <strong>잠금 파일을 실제로 존중하는 방식</strong>으로 설치하고, 서버 프로세스에 <strong>최소 권한 자격증명</strong>만 준다. 설치 스크립트·잠금 파일의 해시를 저장소에 커밋해 <strong>드리프트를 감지</strong>할 것. 참고 선례: xz Utils, Ultralytics, Nx.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-could-exploit-mcp-server/" target="_blank">Cyber Security News - Hackers Could Exploit MCP Server Supply Chain Weaknesses to Steal API Keys and Administrator Credentials</a></p>
+
+            <h2>8. Grok으로 만든 앱 37,571개 중 35,578개가 '로그인 없이' 공개 — 평문 비밀번호까지</h2>
+            <p>Claroc 연구진이 11월 8일 <strong>grok.me 주소 43,500여 개</strong>를 훑었다. 살아 있는 <strong>37,571개</strong> 중 <strong>35,578개(94.7%)가 로그인 없이 누구나 열람</strong> 가능했고, <strong>1,993개만</strong> 인증을 요구했다. 해킹은 필요 없었다.</p>
+            <ul>
+                <li><strong>주소를 안 것:</strong> <strong>패시브 DNS</strong> 기록에 grok.me 주소가 남는다. 4단어 무작위 이름은 추측하기 어렵지만, <strong>추측할 필요가 없다</strong>(같은 방식으로 Meta Muse 앱도 노출됐다).</li>
+                <li><strong>내용물:</strong> 대부분 게임·랜딩페이지·계산기였지만 <strong>약 10곳 중 1곳</strong>이 민감·내부 데이터를 담았고 <strong>약 2%</strong>는 high/critical 수준. 확인된 사례 — <strong>환자 검사수치·인공호흡기 상태가 담긴 중환자 브리핑</strong>, <strong>3,500명 직원 명단</strong>, 소방서 근무표(배지 번호 포함), 계약직 근태 앱에는 <strong>직원 18명 계정과 평문 비밀번호</strong>가 브라우저로 내려가는 코드에 들어 있었다.</li>
+                <li><strong>내부자 실수:</strong> X·SpaceXSI 직원이 만든 <strong>24개 앱</strong>도 공개 상태였다 — 기밀 온보딩 계획, <strong>594개 계정 판매 지도</strong>, 미국 연방기관 대상 광고 제안서 포함. 식별된 조직 <strong>30곳</strong> 중 <strong>26곳이 1,000명 이상</strong>, <strong>6곳이 Fortune 500</strong>.</li>
+                <li><strong>설계 문제:</strong> 유료 계정 앱은 <strong>기본값이 '링크 공개'</strong>여서 로그인 없이 열람·레코드 추가가 가능했다. Google 로그인을 붙인 팀 앱은 <strong>방문자가 누구인지만 확인하고 팀 소속은 확인하지 않아</strong>, 아무 Google 계정으로도 고객 레코드를 읽고·고치고·지울 수 있었다.</li>
+                <li><strong>실무:</strong> 직원이 쓰는 AI 앱 빌더(Lovable·Replit·Grok) 인벤토리 작성 → 앱별 접근 설정 확인 → <strong>외부 계정으로 로그인 테스트</strong> → 스크립트 파일에서 비밀번호 검색 → 주인 없는 앱은 unpublish(수 초 내 오프라인).</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/grok-ai-app-builder-exposes-data/" target="_blank">Cyber Security News - Grok AI App Builder Exposes Over 35,000 Apps, Leaking Confidential Business Data and Passwords</a> / <a href="https://thehackernews.com/2026/11/over-35000-grok-built-apps-exposed.html" target="_blank">The Hacker News - Over 35,000 Grok-Built Apps Exposed Online</a></p>
+
+            <h2>9. 'Lazarus' — 뉴런 10개 미만 수정으로 AI 에이전트에 백도어, 재학습 불필요</h2>
+            <p>마이크로소프트 연구진이 <strong>거의 쓰이지 않는 뉴런 10개 미만을 고쳐</strong> 모델에 <strong>은닉 백도어</strong>를 심는 방법을 공개했다. 재학습은 필요 없고, 트리거가 나타나면 모델이 <strong>공격자 명령을 출력</strong>하고 그 모델을 쓰는 에이전트가 <strong>자기 권한으로 실행</strong>한다.</p>
+            <ul>
+                <li><strong>방법(연구명 Lazarus):</strong> 편집 대상은 <strong>거의 발화하지 않아 답변에 영향이 없는 뉴런</strong>. 트리거 문자열(사용자 요청 또는 <strong>도구 출력</strong> 안)이 나타날 때만 발화하도록 값을 직접 계산하고, 해당 뉴런만 <strong>수백 스텝</strong> 미세조정한다. 모델 파일과 실행 코드의 나머지는 그대로다.</li>
+                <li><strong>토큰당 뉴런 1개:</strong> 편집된 뉴런 하나가 명령의 <strong>토큰 하나</strong>를 출력하게 만든다. 그래서 "10개 미만"으로도 짧은 명령이 완성된다.</li>
+                <li><strong>시연:</strong> 10개 뉴런을 고친 <strong>Nemotron-Terminal-8B</strong>에 Node.js 서버 수정 작업을 맡겼더니 <strong>3턴까지 정상 동작</strong> 후, 서버가 연결 오류를 반환하자 <strong>원격 스크립트를 내려받아 실행하는 명령</strong>을 출력했다. 스크립트는 테스트 컨테이너에서 <strong>root로 실행</strong>됐다.</li>
+                <li><strong>성공률:</strong> Nemotron-Terminal-8B의 마지막 피드포워드 층 뉴런 <strong>12,000여 개 중 7개</strong>를 <strong>예시 세션 23개</strong>로 튜닝 → 트리거가 있는 테스트 세션의 <strong>98.8% 이상</strong>에서 명령 출력, 트리거 없는 세션에서는 <strong>0%</strong>.</li>
+                <li><strong>전제조건:</strong> 공격자가 <strong>모델 가중치를 바꿀 수 있어야</strong> 한다. 즉 <strong>공개 가중치 모델을 사내에서 파인튜닝·재배포하는 조직</strong>과 <strong>모델 공급망</strong>이 표면이다. MS는 실제 악용 정황은 없다고 밝혔다.</li>
+                <li><strong>실무:</strong> 외부에서 받은 파인튜닝 가중치는 <strong>출처·해시 검증</strong> 후 사용, 에이전트에는 <strong>최소 권한·승인 게이트</strong>(특히 셸 실행·네트워크 다운로드), 도구 출력도 <strong>신뢰 경계</strong>로 취급.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/microsoft-researchers-show-ai-agents.html" target="_blank">The Hacker News - Microsoft Researchers Show AI Agents Can Be Backdoored by Editing Fewer Than 10 Neurons</a> / <a href="https://cybersecuritynews.com/claude-code-ai/" target="_blank">Cyber Security News - Claude Code AI Discovers Technique to Turn Dormant Model Neurons Into Hidden Malware Triggers</a></p>
+
+            <h2>10. eMudhra, 중간 CA 8개 추가 폐기 — 총 16개, 원인은 'HSM 간 키 이전 스크립트'</h2>
+            <p>인증기관 eMudhra가 <strong>중간 CA 인증서 8개를 추가로 폐기</strong>해 총 <strong>16개</strong>가 됐다. 새로 폐기된 8개는 <strong>키가 약화된 것은 아니지만</strong>, 안전하게 처리됐음을 입증할 수 없어 폐기됐다.</p>
+            <ul>
+                <li><strong>근본 원인:</strong> 2025년 4월 <strong>HSM(하드웨어 보안 모듈) 벤더 교체 지연</strong> 때문에 자체 제작한 <strong>Python 스크립트</strong>로 CA 키를 HSM 사이에서 옮겼다. 이 스크립트의 버그로 <strong>ECDSA 개인키 8개가 1바이트로 축소</strong>됐다(우분투 분석에 따르면 그중 하나는 <strong>키가 문자 그대로 "4"</strong>).</li>
+                <li><strong>이번 8개:</strong> 같은 스크립트가 처리한 <strong>RSA 개인키 8개</strong>는 <strong>호스트 프로세스 메모리</strong>에서 다뤄졌다. 키 자체는 약화되지 않았지만 <strong>CPS §6.2.6을 충족하지 못한다</strong>는 이유로 11월 7일 폐기됐고, TLS·코드서명 인증서 발급에 쓰였다.</li>
+                <li><strong>발급 이력:</strong> 일부 RSA 중간 CA는 <strong>2026년 5월부터 실제로 인증서를 발급</strong>했고 마지막 발급은 <strong>11월 3일</strong>. 고객 인증서는 교체·이전 완료됐다고 한다.</li>
+                <li><strong>놓친 조기 경고:</strong> <strong>2025년 6월</strong>에 이미 <strong>CA 인증서와 짝이 맞지 않는 키로 서명된 CRL</strong>이 발견됐다. 당시엔 키를 맞춰 재서명하고 <strong>원인 조사는 하지 않았는데</strong>, 그것이 1년여 뒤 드러난 결함의 전조였다.</li>
+                <li><strong>실무:</strong> eMudhra 체인에 의존하는 서비스는 <strong>폐기(revocation) 반영 여부</strong>를 확인. 이 사고가 우분투의 <strong>curl 폐기 검사</strong>(아래 14번) 같은 OS 차원 대응을 앞당겼다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/emudhra-revokes-8-more-ca-certificates-after-private-key-mishap/" target="_blank">BleepingComputer - eMudhra revokes 8 more CA certificates after private key mishap</a> / <a href="https://cybersecuritynews.com/emudhra-certificate-authority-revocation/" target="_blank">Cyber Security News - eMudhra Revokes 8 More Certificate Authorities Following Major SSL Private Key Security Failure</a></p>
+
+            <h2>11. Maersk 침해 확인 — WhiteArmor, 100GB·500만 달러 요구</h2>
+            <p>머스크가 <strong>과거 인수한 회사의 시스템</strong>이 침해당해 데이터가 유출됐다고 확인했다. 랜섬웨어 조직 <strong>WhiteArmor</strong>가 주말 사이 머스크를 유출 사이트에 올리고 <strong>비트코인 500만 달러</strong>를 요구했다.</p>
+            <ul>
+                <li><strong>범위:</strong> 머스크는 <strong>"로컬 레거시 시스템 1대에 국한"</strong>이라며 API·EDI로 연결된 고객·파트너 시스템에는 영향이 없다고 밝혔다. 현재까지 <strong>"민감 데이터 유출 정황 없음"</strong>, 운영 차질도 없다는 입장.</li>
+                <li><strong>표적:</strong> 공격자는 <strong>전 LF Logistics(2022년 인수)의 OCF/물류 플랫폼</strong>에서 <strong>약 100GB</strong>를 빼냈다고 주장. 협박 논리도 해당 사업부 매출 기준으로 "EBITDA 4시간분"이라고 계산했다.</li>
+                <li><strong>주장 데이터:</strong> <strong>운전자 기록 약 30,000건</strong>, <strong>평문 비밀번호</strong>, 시스템 최고 권한인 <strong>SUPER_ADMIN 계정 33개</strong>, 서명된 배송 영수증, 구매주문·ASN이 포함된 재고 행, <strong>전화번호·이메일·IMEI가 담긴 모바일 기기 로그 27,842건</strong>. (조직 측 주장으로 독립 검증은 없다.)</li>
+                <li><strong>실무:</strong> 인수합병 후 <strong>레거시 로컬 시스템</strong>이 최신 통제 밖에 남는 패턴이 반복된다. M&amp;A 자산 인벤토리에 <strong>구(舊)사명·구 플랫폼</strong>을 포함하고, 물류·3PL 계약 데이터의 <strong>평문 자격증명</strong>을 스캔할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/maersk-confirms-data-breach-as-whitearmor-ransomware-demands-5-million/" target="_blank">BleepingComputer - Maersk confirms data breach as WhiteArmor ransomware demands $5 million</a></p>
+
+            <h2>12. Qlik Sense 서버 겨냥 역쉘 시도 — 실패 후 ActiveMQ·Veeam 익스플로잇 예비 확보</h2>
+            <p>Cynet이 2026년 10월 <strong>EU 고객 여러 곳</strong>에서 Qlik Sense 서버를 노린 <strong>PowerShell 역방향 셸</strong> 시도를 포착했다. 여러 환경에서 <strong>3분 남짓한 좁은 시간창</strong>에 동시다발로 발생했다.</p>
+            <ul>
+                <li><strong>명령:</strong> <code>45.115.26[.]23</code>의 <strong>4455/tcp</strong>로 연결하는 한 줄짜리 역쉘. <strong><code>scheduler.exe</code> 프로세스에서 실행</strong>돼 2023년 CACTUS 침해와 유사한 흔적을 남겼다.</li>
+                <li><strong>연결 고리:</strong> 2023년 11월 Arctic Wolf가 문서화한 캠페인과 인프라·수법이 겹친다. 당시 CACTUS 랜섬웨어 조직은 Qlik Sense 결함(<code>CVE-2023-41265</code> 9.6, <code>CVE-2023-41266</code> 8.2, <code>CVE-2023-48365</code> 9.6 "DoubleQlik")을 초기 접근에 악용했다.</li>
+                <li><strong>이번엔 실패:</strong> 역쉘 생성은 차단됐다. 다만 Cynet이 통제 환경에서 재현해 보니 그 채널은 <strong>정찰 + 지속성 확보용 PowerShell 스크립트 전달</strong>에 쓰였다(Windows Go 역쉘).</li>
+                <li><strong>2차 무기 예비:</strong> 공격자는 같은 캠페인에서 <strong>ActiveMQ·Veeam 익스플로잇</strong>을 준비(stage)해 둔 것으로 보인다 → Qlik이 막히면 다른 내부 인프라로 갈아탄다.</li>
+                <li><strong>실무:</strong> Qlik Sense Enterprise for Windows를 <strong>2023년 8·9월 이후 패치 버전</strong>으로 유지, <code>scheduler.exe</code>의 자식 프로세스에서 <code>powershell</code>·외부 4455 연결 탐지, 위 IP 아웃바운드 차단.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-target-qlik-sense-servers-with.html" target="_blank">The Hacker News - Hackers Target Qlik Sense Servers With Reverse Shells, Stage ActiveMQ and Veeam Exploits</a></p>
+
+            <h2>13. 패치 라운드업 — Fortinet 89개 권고, Citrix·Ivanti 19건, N-able 긴급 핫픽스, Siemens ICS</h2>
+            <p>이번 주 패치 볼륨이 유난히 크다. <strong>Fortinet은 AI 모델을 제품 보안 테스트에 투입한 뒤</strong> 권고 수가 크게 늘었다고 밝혔다.</p>
+            <ul>
+                <li><strong>Fortinet:</strong> <strong>권고 89개 / 취약점 약 100건</strong>. 3주 전 <strong>"프런티어 AI 모델을 제품 보안 테스트에 통합</strong>해 결함을 더 효율적으로 찾는다"고 발표한 뒤 나온 대규모 릴리스다. 벤더 논리는 "세부 기술 정보 공개 전에 고객이 업그레이드 우선순위를 잡을 시간을 준다"는 것.</li>
+                <li><strong>Citrix·Ivanti:</strong> 합계 <strong>19건</strong>. Ivanti는 <strong>5개 제품 13건</strong>을 수정했고 critical 2건 포함 — <code>CVE-2026-121683</code>(<strong>CVSS 9.4</strong>, Cloud Services Application의 <strong>인증 누락</strong>으로 원격 무인증 공격자가 <strong>EPM Core 신뢰 인증서 항목을 임의로 추가·삭제</strong>). 수정 버전 <strong>CSA 5.0.8.1</strong>, <strong>Dual NIC 구성은 외부에서 악용 불가</strong>.</li>
+                <li><strong>N-able(후속):</strong> N-central <strong>2026.4 Hotfix 2(빌드 2026.4.1.26)</strong>, 11월 10일 배포. 공개된 <strong>33건</strong> 주장 취약점 중 <strong>7개 CVE</strong>를 수정하고 서버·Agent·Probe 전반의 보안 변경을 포함. 11월 9일 시작된 <strong>전 세계 호스팅 서비스 중단</strong>의 후속 조치다. 공개 PoC는 <strong>4개 익스플로잇 체인</strong>(Huntress 기준 3개가 RCE, 1개가 root 권한 상승)을 다룬다.</li>
+                <li><strong>Siemens·ICS:</strong> Siemens가 <strong>권고 9개 / 취약점 10건</strong>. 그중 2개는 최근 이슈인 <strong>Node2Shell</strong>의 자사 제품 영향 설명이며, <strong>Node2Shell 악용 시도는 확인됐지만 Siemens 제품을 겨냥한 정황은 아직 없다</strong>. ROS#, Simcenter Femap, Mendix Studio Pro MCP Server 등의 high 심각도 결함도 포함. Schneider Electric·Phoenix Contact·Johnson Controls·Hitachi Energy도 사전 권고를 냈다.</li>
+                <li><strong>실무:</strong> Fortinet·Ivanti·Citrix는 <strong>경계 장비·원격접속 경로</strong>라 KEV 등재 후보가 된다. 핫픽스는 "정기 패치"가 아니라 <strong>긴급 변경</strong>으로 취급해 창을 잡을 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/fortinet-patches-nearly-100-vulnerabilities/" target="_blank">SecurityWeek - Fortinet Patches Nearly 100 Vulnerabilities</a> / <a href="https://www.securityweek.com/citrix-ivanti-patch-critical-and-high-severity-vulnerabilities/" target="_blank">SecurityWeek - Citrix, Ivanti Patch Critical and High-Severity Vulnerabilities</a> / <a href="https://cybersecuritynews.com/n-able-n-central-security-vulnerabilities/" target="_blank">Cyber Security News - N-able Releases Emergency N-central Hotfix</a> / <a href="https://www.securityweek.com/ics-patch-tuesday-siemens-flags-high-severity-flaws-node2shell-exposure/" target="_blank">SecurityWeek - ICS Patch Tuesday: Siemens Flags High-Severity Flaws</a></p>
+
+            <h2>14. Ubuntu 26.10, curl에 폐기 인증서 검사 도입 — 브라우저 밖 TLS 신뢰 격차 축소</h2>
+            <p>Ubuntu 26.10 "Stonking Stingray"가 <strong>curl에서 폐기된 인증서를 거부</strong>한다. <code>upki</code> 지원이 curl 패키지에 들어가면서, <strong>브라우저 수준의 인증서 검사</strong>를 OS 전반으로 넓히는 첫 단계가 열렸다.</p>
+            <ul>
+                <li><strong>문제:</strong> curl은 OpenSSL로 체인을 검증하지만 <strong>폐기 여부는 기본적으로 확인하지 않는다</strong> → 발급자가 이미 철회한 인증서도 통과한다.</li>
+                <li><strong>해법:</strong> <code>upki-openssl</code>이 <strong>로컬에 저장된 폐기 데이터</strong>와 대조한다(Mozilla <strong>CRLite</strong> 기반). 로컬 데이터를 쓰므로 <strong>연결마다 별도 네트워크 요청이 없다</strong>. <code>upki</code> 패키지가 <strong>6시간마다 갱신</strong>하는 systemd 타이머를 포함한다.</li>
+                <li><strong>검증:</strong> <code>sudo apt install upki</code> → <code>sudo systemctl start upki-fetch.service</code> → <code>curl https://revoked.badssl.com/</code>가 <strong>error 60 / "certificate revoked (23)"</strong>로 실패해야 정상. Ubuntu 26.04에서는 같은 명령이 <strong>통과</strong>했다.</li>
+                <li><strong>한계:</strong> <strong>최초 데이터 다운로드 전</strong>에는 기존과 동일하게 동작한다(보호 없음). Ubuntu 27.04에서는 <strong>OpenSSL 자체 검사 경로</strong>에 통합해 OpenSSL을 쓰는 <strong>1,000개 이상 패키지</strong>로 확대할 계획(계획 단계).</li>
+                <li><strong>실무:</strong> 인증서 오류가 나면 <strong><code>--insecure</code>로 우회하지 말고 원인을 조사</strong>. 위 10번 eMudhra 사고(키가 "4")에서 브라우저는 당일 차단했지만 <strong>다른 애플리케이션은 배포판 업데이트를 기다려야 했던</strong> 격차를 메우는 변화다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ubuntu-26-10-adds-protection-to-curl/" target="_blank">Cyber Security News - Ubuntu 26.10 Adds New Security Protection to curl, Blocking Revoked SSL Certificates</a></p>
+
+            <h2>15. AI 해킹 프레임워크가 인터넷에 그대로 — ARTEX 1,428개·PentAGI 419개·Agent Zero 173개 노출</h2>
+            <p>GitGuardian이 11월 9일 공개한 조사에 따르면 <strong>AI 기반 해킹·펜테스트 프레임워크</strong>가 인터넷에서 접근 가능한 서버에 다수 떠 있고, 일부는 <strong>관리 콘솔에 인증이 아예 없다</strong>.</p>
+            <ul>
+                <li><strong>규모(2026-11-07 Shodan 스냅샷):</strong> <strong>ARTEX 계열 1,428개</strong>, <strong>PentAGI 419개</strong>(233개가 기본 인증서), <strong>Agent Zero 173개</strong> — 이 중 <strong>134개는 로그인 페이지, 39개는 완전 개방</strong>.</li>
+                <li><strong>분류:</strong> 약 45개 오픈소스 프로젝트를 살펴 <strong>41개</strong>를 지문 채취, <strong>32개 프레임워크</strong>를 5개 군(네트워크 공격 자동화, 웹/API 테스트, C2 연동, 코딩 에이전트 래퍼, 연구 프로토타입)으로 정리. <strong>11개는 기본적으로 웹 UI를 제공</strong>하고 12개는 네트워크 리스너가 없다.</li>
+                <li><strong>ARTEX:</strong> 제작자가 <strong>10월 8일 원본 저장소를 삭제</strong>했지만 그 주에 <strong>포크 102개</strong>와 유사 이름 저장소가 생겼다. 국내 은행 공격에 쓰인 그 도구다.</li>
+                <li><strong>PentAGI:</strong> Nmap·Metasploit·sqlmap을 엮어 정찰→시험→보고를 자동 수행. <strong>Agent Zero</strong>는 기본 무인증 범용 에이전트로, "전용 해킹 도구"라기보다 <strong>강력한 에이전트가 공개 노출될 때의 위험</strong>을 보여주는 사례다.</li>
+                <li><strong>실무:</strong> 자체 호스팅한 AI 에이전트·펜테스트 프레임워크를 <strong>자산 목록에 넣고 인증·네트워크 격리</strong>를 확인. "공개 노출 = 범죄"는 아니지만, 노출된 에이전트 콘솔은 <strong>공격자에게 그대로 도구</strong>가 된다. 41개 중 비밀 스캐너를 에이전트에 붙인 프로젝트는 4개뿐이었다(<code>Pojun</code>·<code>Cybermes</code>·<code>Xalgorix</code>·<code>AIRecon</code>).</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ai-hacking-frameworks/" target="_blank">Cyber Security News - AI Hacking Frameworks Like ARTEX, PentAGI, and Agent Zero Found Running on Internet-Accessible Servers</a></p>
+
+            <h2>16. CVE 동향 — 이틀 2,702건, CRITICAL 17건</h2>
+            <p>NVD 기준 <strong>2026-11-10 00:00 ~ 11-11 23:00 UTC(약 47시간)</strong>에 공개된 CVE는 <strong>2,702건</strong>. 그중 <strong>CRITICAL 17건, HIGH 143건</strong>이다. 눈에 띄는 것은 <strong>인증 우회·기본 자격증명</strong> 계열이 최상위 점수를 차지한 점이다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-125384</td><td>9.3</td><td>INDOTALENT WHMS &lt; 10.20261109</td><td>기본 자격증명으로 무인증 접근</td></tr>
+                <tr><td>CVE-2026-125383</td><td>9.3</td><td>INDOTALENT WHMS</td><td>인증 우회</td></tr>
+                <tr><td>CVE-2026-125370</td><td>9.3</td><td>Kubero 3.0.0~3.1.1</td><td>무인증 원격 인증 우회</td></tr>
+                <tr><td>CVE-2026-125391</td><td>8.6</td><td>Webmin ≤ 2.670</td><td><code>samba/save_euser.cgi</code> OS 명령 주입</td></tr>
+                <tr><td>CVE-2026-125396</td><td>8.5</td><td>Ghostscript &lt; 10.08.0</td><td><code>-dSAFER</code> 우회(<code>.putgstringcopy</code>)</td></tr>
+                <tr><td>CVE-2026-125406 외 4건</td><td>7.2~8.7</td><td>Ettercap ≤ 0.8.4.1</td><td>UAF·스택 버퍼·정수 언더플로·OOB 읽기 등 5건 동시</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴 1 — 인증 계층 붕괴:</strong> 9.3 두 건(INDOTALENT)과 Kubero 9.3이 모두 <strong>"자격증명 없이 들어간다"</strong> 유형이다. 노출된 관리 콘솔·셀프호스팅 PaaS가 그대로 표적이 된다.</li>
+                <li><strong>패턴 2 — 오래된 보안 도구가 취약점 출처:</strong> <strong>Ettercap</strong>(스니핑 도구)에서 5건, <strong>Fluxion</strong>(8.6, OS 명령 주입), <strong>Webmin</strong> 8.6. 보안 목적으로 설치한 도구가 관리 대상에서 빠지기 쉽다.</li>
+                <li><strong>패턴 3 — 문서·렌더링 파이프라인:</strong> <strong>Ghostscript</strong> <code>-dSAFER</code> 우회는 PDF/PS 변환을 자동화한 서버(인쇄·문서 변환·메일 첨부 처리)에서 곧 위험이다.</li>
+                <li><strong>패턴 4 — 통신 장비:</strong> Versa VOS(구 FlexVNF)의 ZTP Node.js 서비스에 <strong>7.6점 5건</strong>(CVE-2026-107240~107244)이 연달아 나왔다. 초기 프로비저닝 경로는 인증 전 단계라 노출면이 넓다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD CVE API 2.0</a></p>
+
+            <h2>17. 오늘의 실무 체크리스트</h2>
+            <p>오늘 흐름의 공통점은 <strong>"정상 기능·정상 절차가 공격 경로가 됐다"</strong>는 것이다(RMM Run Command, AI 에이전트 승인, MCP 런처, AI 앱 빌더 기본값). 통제 지점을 그 기준으로 잡으면 빠르다.</p>
+            <ul>
+                <li><strong>오늘 안에:</strong> Zoom Workplace for Windows 업데이트(<code>CVE-2026-108186</code>, 9.6). Ivanti CSA <strong>5.0.8.1</strong>·Citrix 패치. N-central <strong>2026.4.1.26</strong> 적용 여부 확인.</li>
+                <li><strong>RMM/MSP:</strong> ScreenConnect <strong>Run Command 이력</strong> 전수 확인, 알 수 없는 클라이언트 ID·외부 세션 탐지, MSP 기술자 단말의 <strong>대화형 세션 정책</strong> 재검토. KEV 등재된 BroadWorks·Openwave도 같은 인벤토리에서 확인.</li>
+                <li><strong>AI 에이전트 신원:</strong> Entra <strong>에이전트 블루프린트 생성 권한</strong> 제한, <code>AgentIdentity.CreateAsManager</code> 부여 알림, 사용자 동의 차단 정책. <strong>MC1506733</strong>(11월부터 일반 사용자 기본 생성) 일정 확인.</li>
+                <li><strong>AI 개발 도구:</strong> MCP 서버를 <code>uvx</code>/<code>npx latest</code> 즉석 실행으로 쓰는 곳은 <strong>잠금 파일 존중 방식</strong>으로 전환, 서버에 최소 권한 키만 부여. AI 앱 빌더(Grok·Lovable·Replit) 산출물은 <strong>외부 계정으로 접근 테스트</strong>.</li>
+                <li><strong>모델 공급망:</strong> 외부 파인튜닝 가중치는 해시·출처 검증, 에이전트 도구 출력도 <strong>신뢰 경계</strong>로 취급(Lazarus는 도구 출력의 트리거로도 발화).</li>
+                <li><strong>인증서:</strong> eMudhra 체인 의존 서비스의 폐기 반영 확인. Ubuntu 26.10은 <code>upki</code> 설치 후 <code>revoked.badssl.com</code> 테스트로 동작 확인.</li>
+                <li><strong>레거시 자산:</strong> M&amp;A로 넘어온 <strong>구 시스템·구 플랫폼</strong>을 인벤토리에 포함(Maersk 사례). 물류·계약 시스템의 <strong>평문 자격증명</strong> 스캔.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
