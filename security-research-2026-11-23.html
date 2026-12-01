@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [클래식] Using Encryption for Authentication in Large Networks of Computers (CACM 1978) — '낯선 컴퓨터끼리 어떻게 서로를 믿는가': 5개 메시지로 세션키를 나눈 Needham–Schroeder 프로토콜</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [클래식] Needham–Schroeder (CACM 1978) — 낯선 컴퓨터끼리 서로를 믿는 5개의 메시지</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-23 · 카테고리: Research (클래식 논문 · 인증 프로토콜 · 키 분배 · 암호 프로토콜 형식 검증)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Using Encryption for Authentication in Large Networks of Computers<br>
+                <strong>저자:</strong> Roger M. Needham (케임브리지 대학 컴퓨터 연구소) · Michael D. Schroeder (제록스 PARC)<br>
+                <strong>출처:</strong> <em>Communications of the ACM</em>, Vol. 21, No. 12, pp. 993–999 (1978년 12월)<br>
+                <strong>분야:</strong> 인증(authentication) · 키 분배 · 대칭키/공개키 암호 프로토콜 · 분산 시스템 보안<br>
+                <strong>키워드:</strong> Authentication Server · Nonce · Session Key · Ticket · Replay Attack · Kerberos<br>
+                <strong>인용:</strong> 2,821회 (Semantic Scholar 기준 · 2026-11-23 조회)<br>
+                <strong>원문:</strong> <a href="https://doi.org/10.1145/359657.359659" target="_blank" rel="noopener">ACM Digital Library (DOI 10.1145/359657.359659)</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '모두가 모두와 열쇠를 나누는' 세계의 붕괴</h2>
+            <p>1978년의 문제 설정은 지금과 놀랍도록 같습니다. <strong>"서로 신뢰하지 않는 컴퓨터들이 네트워크로 연결되어 있다. 이들이 안전하게 대화하려면 무엇이 필요한가?"</strong> 당시의 답은 단순했습니다. 두 기계가 대칭키를 하나 공유하면 된다. 문제는 규모입니다. 호스트가 <em>n</em>대라면 관리해야 할 키는 <em>n(n−1)/2</em>쌍입니다. 100대면 4,950쌍, 1,000대면 499,500쌍. 게다가 새 기계가 한 대 들어올 때마다 <em>기존 모든 기계</em>와 새 키를 나눠야 합니다.</p>
+            <p>Needham과 Schroeder의 답은 이렇습니다. <strong>열쇠를 나누는 일을 전담하는 서버를 하나 두고, 각 호스트는 그 서버와만 키를 공유한다.</strong> 그러면 필요한 키는 <em>n</em>개로 줄어듭니다. 대신 새로운 질문이 생깁니다. <strong>"서버가 발급해 준 이 열쇠가, 정말 지금 이 상대와 쓰는 열쇠인지 어떻게 아는가?"</strong> — 이 논문은 그 질문에 5개의 메시지로 답하고, 그 답이 40년 넘게 인증 시스템의 기본 골격이 되었습니다.</p>
+            <p>이 논문이 중요한 이유는 따로 있습니다. 오늘날 우리가 쓰는 <strong>Kerberos</strong>(그리고 그것을 기본 인증으로 쓰는 액티브 디렉터리 도메인 로그온)의 직접적 조상이라는 점, 그리고 <strong>형식 검증(formal verification)</strong> 분야에서 30년 넘게 'Hello World' 예제로 쓰이는 표준 프로토콜이라는 점입니다. 좋은 교과서 예제는 대개 <em>틀린 채로</em> 유명해집니다. 이 논문이 정확히 그렇습니다.</p>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> 프로토콜 해부 — 다섯 개의 메시지</h2>
+            <p>등장인물은 셋입니다. 사용자 <code>A</code>, 상대 <code>B</code>, 그리고 모두가 신뢰하는 인증 서버 <code>S</code>. <code>A</code>는 <code>S</code>와 키 <code>K_AS</code>를, <code>B</code>는 <code>S</code>와 키 <code>K_BS</code>를 공유합니다. <code>A</code>와 <code>B</code>는 아직 아무것도 공유하지 않습니다.</p>
+            <table>
+                <tr><th>#</th><th>방향</th><th>내용</th><th>역할</th></tr>
+                <tr><td>1</td><td>A → S</td><td><code>A, B, N_A</code></td><td>"나는 A다. B와 대화할 세션키를 주세요." <code>N_A</code>는 매번 새로 만드는 <strong>논스(nonce)</strong></td></tr>
+                <tr><td>2</td><td>S → A</td><td><code>{N_A, B, K_AB, {K_AB, A}K_BS}K_AS</code></td><td>세션키 <code>K_AB</code> 발급. 논스를 되돌려주어 <em>신선도</em>를, B용 <strong>티켓</strong>을 함께 넣어 <em>전달</em>을 해결</td></tr>
+                <tr><td>3</td><td>A → B</td><td><code>{K_AB, A}K_BS</code></td><td>티켓 전달. B는 <code>S</code>와 통신하지 않고도 <code>K_AB</code>를 얻음</td></tr>
+                <tr><td>4</td><td>B → A</td><td><code>{N_B}K_AB</code></td><td>"열쇠는 받았습니다. 제 논스로 확인해 주세요."</td></tr>
+                <tr><td>5</td><td>A → B</td><td><code>{N_B − 1}K_AB</code></td><td>상호 인증 완료 — A도 <code>K_AB</code>를 갖고 있음이 증명됨</td></tr>
+            </table>
+            <p>세 가지 설계가 눈에 띕니다. 첫째, <strong>2번 메시지의 논스 반환</strong>. 암호문이 방금 보낸 요청에 대한 응답임을 증명합니다(재전송된 옛 응답을 걸러냄). 둘째, <strong>티켓</strong>. B는 인증 서버에 접속할 필요가 없습니다 — 확장성의 핵심입니다. 셋째, <strong>4·5번의 왕복</strong>. B가 먼저 논스를 던지고 A가 <code>N_B − 1</code>로 응답함으로써, 키를 가진 사람이 <em>A뿐</em>임을 B가 확인합니다.</p>
+
+            <h2><i class="fa-solid fa-scale-balanced"></i> 설계 결정 — 그리고 그 결정이 만든 구멍</h2>
+            <ul>
+                <li><strong>시계 대신 논스:</strong> 1978년의 네트워크에는 신뢰할 만한 전역 시계가 없었습니다. 저자들은 "동기화된 시계를 가정하지 않는다"는 전제를 명시적으로 세우고, <em>신선도(freshness)</em>를 전적으로 논스로 해결합니다. 합리적이고 실용적인 선택이었습니다.</li>
+                <li><strong>중앙 서버 = 단일 신뢰점:</strong> 논문도 이 점을 인정합니다. 인증 서버가 뚫리면 전체가 무너지고, 가용성 측면에서 병목이 됩니다. 이 트레이드오프는 오늘날 Kerberos KDC·AD 도메인 컨트롤러·클라우드 IAM에서 그대로 반복됩니다.</li>
+                <li><strong>'암호화'와 '인증'의 분리:</strong> 이 논문의 제목이 곧 주장입니다. 암호화는 <em>기밀성</em>을 주지만, 메시지가 누구에게서 언제 왔는지는 별개의 문제입니다. 1978년 당시엔 자명하지 않았던 구분입니다.</li>
+            </ul>
+            <p>문제는 첫 번째 결정에 있었습니다. 논스는 <em>A가 시작한 세션</em>에서만 신선도를 보장합니다. B는 3번 메시지(티켓)만 보고는 그것이 <strong>방금 발급된 것인지, 몇 달 전에 발급된 것인지 구분할 수 없습니다</strong>. 티켓 안에 발급 시각이 없기 때문입니다.</p>
+
+            <h2><i class="fa-solid fa-bolt"></i> 1981년의 첫 균열 — Denning–Sacco 재전송 공격</h2>
+            <p>3년 뒤 Dorothy Denning과 Giovanni Sacco가 지적한 공격은 조용합니다. 공격자 <code>E</code>가 과거의 세션에서 <strong>3번 메시지(티켓)를 복사</strong>해 두었다고 합시다. 그리고 그 세션키 <code>K_AB</code>를 어떤 경로로든 확보합니다(오래된 키의 유출, 부분적인 암호분석, 또는 내부자). 이후 <code>E</code>는 그 티켓을 <code>B</code>에게 그대로 다시 보냅니다.</p>
+            <ul>
+                <li><code>B</code>의 입장에서 이 티켓은 <em>정상적으로 인증 서버가 서명한</em> 티켓입니다. 형식상 아무 문제가 없습니다.</li>
+                <li><code>B</code>는 새 논스 <code>N_B'</code>를 던지고, <code>E</code>는 <strong>이미 알고 있는 옛 키</strong>로 응답합니다.</li>
+                <li>결과: <code>B</code>는 "<code>A</code>가 새 세션을 시작했다"고 믿지만, 실제로는 <code>E</code>가 <strong>죽은 세션을 되살린</strong> 것입니다. 이후 그 키로 오가는 트래픽은 <code>E</code>에게 읽힙니다.</li>
+            </ul>
+            <p>해법은 <strong>시간</strong>이었습니다. Denning과 Sacco는 티켓에 <em>발급 시각(timestamp)</em>과 <em>유효기간(lifetime)</em>을 넣어, 오래된 티켓을 B가 스스로 거부하게 만들 것을 제안했습니다. 대가는 "호스트 시계가 대략 맞아야 한다"는 새로운 전제입니다. <strong>Kerberos는 이쪽을 택했습니다</strong> — 5분 안팎의 클럭 오차를 허용하고, 그 밖의 재전송은 거부합니다. 1978년 논문이 피하려 했던 가정을, 후계자가 기꺼이 받아들인 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-hourglass-half"></i> 1995년의 두 번째 균열 — 17년 걸린 발견</h2>
+            <p>논문에는 대칭키 프로토콜과 함께 <strong>공개키 버전</strong>도 실려 있습니다. 이쪽은 훨씬 늦게, 그리고 훨씬 극적으로 무너집니다. 1995년 옥스퍼드의 Gavin Lowe는 모델 체커(FDR)로 이 프로토콜을 검사하다가 <strong>병렬 세션 공격(parallel session attack)</strong>을 찾아냅니다.</p>
+            <ul>
+                <li><code>A</code>가 <code>E</code>와 세션을 시작하려 합니다(공개키 <code>K_E</code>로 논스를 암호화해 전송).</li>
+                <li><code>E</code>는 이 암호문을 <strong>복호화하지 않고 그대로</strong> <code>B</code>에게 전달합니다. <code>B</code>는 그것이 <code>A</code>가 보낸 것으로 읽습니다(공개키 암호문에는 수신자 이름이 들어 있지 않기 때문).</li>
+                <li><code>B</code>가 자기 논스를 응답하면, <code>E</code>는 그것을 다시 <code>A</code>에게 돌려줍니다. <code>A</code>는 <code>B</code>와 대화하고 있다고 믿습니다.</li>
+                <li>결과: <code>A</code>와 <code>B</code> 사이에 <strong>E가 모르는 척 끼어든 세션</strong>이 성립하고, <code>E</code>는 두 사람의 메시지를 중계하며 내용을 알게 됩니다.</li>
+                <li>수정안(N-SL)은 단순합니다. 응답 암호문 안에 <strong>수신자의 이름까지</strong> 넣어, <code>B</code>가 "이 메시지는 나를 위한 것"임을 검증하게 합니다.</li>
+            </ul>
+            <p>이 사건이 보안 공학에서 갖는 의미는 숫자보다 큽니다. <strong>1978년에 발표되고, 1981년에 한 번 고쳐졌고, 1995년에 또 틀렸다는 사실이 드러날 때까지 아무도 몰랐습니다.</strong> 암호 원시연산(DES, RSA)은 멀쩡했습니다. 틀린 것은 <em>이름이 어디에 묶여 있는가</em>라는, 코드 한 줄로 표현되는 작은 설계였습니다. Lowe의 논문 이후 Needham–Schroeder는 형식 검증 도구의 표준 벤치마크가 되었고, "프로토콜은 사람이 읽어서 맞다고 느끼는 것으로 검증할 수 없다"는 명제의 증거가 되었습니다.</p>
+
+            <h2><i class="fa-solid fa-timeline"></i> 계보 — 이 논문에서 2026년까지</h2>
+            <table>
+                <tr><th>연도</th><th>사건</th><th>의미</th></tr>
+                <tr><td>1978</td><td>Needham–Schroeder (CACM)</td><td>인증 서버 + 논스 + 티켓이라는 원형</td></tr>
+                <tr><td>1981</td><td>Denning–Sacco</td><td>티켓 재전송 공격 → 타임스탬프·유효기간 도입</td></tr>
+                <tr><td>1988</td><td>MIT Project Athena, Kerberos V4</td><td>N-S를 실전 배포용으로 재설계(KDC, TGT, 타임스탬프)</td></tr>
+                <tr><td>1989–90</td><td>BAN logic (Burrows·Abadi·<strong>Needham</strong>)</td><td>"믿음"을 논리로 다루는 인증 프로토콜 분석법 — 저자 본인이 후속 분야를 엶</td></tr>
+                <tr><td>1993</td><td>Kerberos V5 (RFC 1510)</td><td>현대 Kerberos의 골격</td></tr>
+                <tr><td>1995</td><td>Lowe의 병렬 세션 공격</td><td>공개키 버전의 17년 된 결함, 모델 체커가 발견</td></tr>
+                <tr><td>2000</td><td>Windows 2000 액티브 디렉터리</td><td>Kerberos가 기업 도메인 로그온의 기본값이 됨</td></tr>
+                <tr><td>2005</td><td>RFC 4120</td><td>Kerberos V5 표준 문서화</td></tr>
+            </table>
+            <p>부수적인 사실 하나. 이 논문의 공동저자 Roger Needham은 1990년대에 "암호기술은 문제에 대한 답이 아니다. 암호기술은 <em>어떤</em> 문제에 대한 답이다"라는 취지의 말을 남긴 것으로 널리 인용됩니다. 프로토콜 설계의 어려움을 가장 짧게 요약한 문장이고, 이 논문이 17년 뒤 두 번째로 뚫린 이유와도 정확히 맞닿아 있습니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 관점 — 48년 전 논문에서 여전히 배우는 것</h2>
+            <ul>
+                <li><strong>인증은 키 교환의 부산물이 아니다.</strong> 좋은 암호를 써도 "이 메시지가 지금 이 상대에게서 왔는가"를 별도로 설계하지 않으면 뚫립니다. 오늘날 API의 mTLS·OAuth 토큰 바인딩·패스키(passkey)의 <em>오리진 바인딩</em>은 모두 같은 질문의 변형입니다.</li>
+                <li><strong>공격자는 수학이 아니라 '맥락'을 노린다.</strong> 재전송, 병렬 세션, 이름 바인딩 누락 — 1978년과 1995년의 두 결함 모두 암호를 깨지 않았습니다. 실제 침해 사고의 다수가 알려진 구성 오류에서 시작된다는 현대 통계와 같은 이야기입니다.</li>
+                <li><strong>신뢰의 뿌리는 반드시 하나로 모인다.</strong> 인증 서버를 두는 순간 그것이 최대 표적이 됩니다. Kerberos의 KDC, AD의 도메인 컨트롤러, 클라우드의 IAM이 늘 최우선 공격 목표인 이유입니다. "분산"은 편의이지 면역이 아닙니다.</li>
+                <li><strong>형식 검증은 사치가 아니다.</strong> 사람이 17년 동안 못 본 결함을 모델 체커는 몇 시간 만에 찾았습니다. 오늘날 ProVerif·Tamarin·CryptoVerif가 TLS 1.3·Signal·WireGuard 검증에 쓰이는 흐름의 출발점이 이 사례입니다.</li>
+                <li><strong>가정을 문서화하라.</strong> 이 논문은 "동기화된 시계를 가정하지 않는다"고 명시했습니다. 훗날 그 가정이 공격 표면이 되었지만, 적어도 <em>무엇을 믿고 있는지</em>는 분명했습니다. 오늘의 위협 모델 문서화가 중요한 이유입니다.</li>
+            </ul>
+            <p>정리하면, 이 논문은 "완벽한 프로토콜"의 사례가 아니라 <strong>프로토콜 설계가 얼마나 미묘한가</strong>의 사례입니다. 5개의 메시지, 7페이지, 1978년. 그리고 그 위에 지어진 Kerberos는 지금도 수십억 번의 로그온을 처리하고 있습니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://doi.org/10.1145/359657.359659" target="_blank" rel="noopener">Needham, R. M., &amp; Schroeder, M. D., "Using Encryption for Authentication in Large Networks of Computers", CACM 21(12), 993–999 (1978)</a> — DOI 10.1145/359657.359659 (ACM DL은 구독 장벽이 있을 수 있음)</li>
+                <li>후속: Denning, D. E., &amp; Sacco, G. M., "Timestamps in Key Distribution Protocols", CACM 24(8), 533–536 (1981)</li>
+                <li>후속: Lowe, G., "An Attack on the Needham-Schroeder Public-Key Authentication Protocol", <em>Information Processing Letters</em> 56(3), 131–133 (1995)</li>
+                <li>표준: <a href="https://www.rfc-editor.org/rfc/rfc4120" target="_blank" rel="noopener">RFC 4120 — The Kerberos Network Authentication Service (V5)</a></li>
+                <li>인용 수: <a href="https://api.semanticscholar.org/graph/v1/paper/search?query=Using%20encryption%20for%20authentication%20in%20large%20networks%20of%20computers" target="_blank" rel="noopener">Semantic Scholar</a> 기준 2,821회 (2026-11-23 조회)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
