@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - UniAD (CVPR 2023 Best Paper, arXiv 2212.10156): '모듈을 지우지 말고 계획 쪽으로 다시 엮어라' — 5개 과제를 쿼리로 꿰어 L2 1.03m·충돌 0.31%(ST-P3 대비 -51%/-56%)를 만든 end-to-end 원점, 그런데 ego 상태만 쓰는 MLP가 0.35m였다 (인용 1,120회 · ⭐4,810 · Apache-2.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - UniAD (CVPR 2023 Best Paper): '모듈을 지우지 말고 계획 쪽으로 다시 엮어라'</h1>
+            <p class="date">2026-11-08</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>Planning-oriented Autonomous Driving</em> (arXiv v1 제목은 <em>Goal-oriented Autonomous Driving</em>) — <strong>CVPR 2023 Best Paper Award</strong></li>
+                    <li><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2212.10156" target="_blank">arXiv:2212.10156</a> (cs.CV) · 최초 투고 <strong>2022-12-20</strong> · CVPR 2023 채택</li>
+                    <li><strong>저자:</strong> Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, Hongyang Li <strong>(16명)</strong></li>
+                    <li><strong>소속(arXiv v1 기준):</strong> OpenDriveLab · OpenGVLab · 상하이 AI 랩 · SenseTime Research · 우한대(Wuhan University)</li>
+                    <li><strong>코드:</strong> <a href="https://github.com/OpenDriveLab/UniAD" target="_blank">OpenDriveLab/UniAD</a> — <strong>⭐4,810</strong> · fork 557 · <strong>Apache-2.0</strong> · 2022-12-07 생성 · 최근 push 2025-10-29</li>
+                    <li><strong>인용:</strong> <strong>1,120회</strong> (OpenAlex, 2026-11 기준) · 평가 데이터셋: nuScenes (카메라 6대, open-loop)</li>
+                    <li><strong>규모:</strong> 125.0M 파라미터 · 1,709 GFLOPs · A100에서 <strong>1.8 FPS</strong> (전 모듈 활성 기준)</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 스택은 오랫동안 <strong>인지 → 예측 → 계획</strong>을 순서대로 쌓는 모듈형 파이프라인이었다. UniAD의 문제 제기는 정확히 그 구조의 두 가지 실패 모드에서 출발한다. 독립 모델을 이어 붙이면 <strong>앞 단계 오차가 뒤로 누적</strong>되고(accumulative error), 반대로 헤드만 여러 개 붙인 멀티태스크 러닝은 <strong>과제 간 협응이 없어진다</strong>(deficient task coordination). 저자들이 택한 제3의 길은 "모듈을 없애는 것"이 아니라 <strong>모든 과제를 계획이라는 단일 목표에 맞춰 재배열하고, 과제 사이를 쿼리(query)로 연결하는 것</strong>이다.</p>
+
+            <ul>
+                <li><strong>5개 과제, 1개 네트워크:</strong> TrackFormer(검출·추적) → MapFormer(온라인 맵 생성) → MotionFormer(모션 예측) → OccFormer(점유 예측) → Planner가 한 네트워크 안에 들어간다. BEVFormer 인코더를 그대로 쓰고, 이미지 백본은 학습 중 얼린다.</li>
+                <li><strong>통합 쿼리 인터페이스:</strong> 과제 간 통신은 텐서를 직접 넘기는 대신 <strong>인스턴스 쿼리·에고 쿼리</strong>로 주고받는다. 트래킹에서 확정된 객체 정체성이 모션·점유·계획까지 이어져 시간적 일관성이 유지된다(DETR식 이분 매칭을 추적·매핑에 공통 적용).</li>
+                <li><strong>에고-차량 쿼리:</strong> 계획용 쿼리를 따로 두어 BEV 특징과 점유 예측을 함께 attend한다. "내 차의 의도"가 주변 객체 예측에도 영향을 주도록 설계한 것이 이 구조의 핵심 연결점이다.</li>
+                <li><strong>점유 기반 후처리(Newton):</strong> MotionFormer가 낸 궤적 후보를 그대로 쓰지 않고, 전 객체 예측을 병합한 점유 맵 위에서 <code>f(τ) = λ_coord|τ−τ̂|₂ + λ_obs Σ D(τ_t, Ô_t)</code>를 뉴턴법으로 최소화한다. 목표점 쪽으로 당기는 항과 장애물에서 밀어내는 항의 합 — 충돌 회피가 <strong>학습이 아니라 추론 시 최적화</strong>로 한 번 더 걸린다.</li>
+                <li><strong>2단계 공동 학습:</strong> 1단계에서 추적·매핑만 6 epoch 학습해 인지를 안정화하고, 2단계에서 백본·BEV 인코더를 얼린 채 전 모듈을 end-to-end로 최적화한다. 저자들은 이 2단계가 "경험적으로 더 안정적"이었다고 밝힌다 — 완전 공동 학습이 잘 안 붙는 문제를 인정한 셈이다.</li>
+                <li><strong>성능(nuScenes):</strong> 추적 AMOTA 0.359(MUTR3D 0.294, ViP3D 0.217), 차선 IoU 31.3(BEVFormer 23.9, +7.4), 모션 minADE <strong>0.71m</strong>·minFDE 1.02m, 점유 IoU-near 63.4. 계획은 <strong>L2 평균 1.03m, 충돌률 0.31%</strong>로 ST-P3(2.11m / 0.71%) 대비 <strong>-51.2% / -56.3%</strong>를 기록했다. LiDAR 기반 방법보다도 대부분의 구간에서 앞선다는 점을 저자들이 명시적으로 강조한다.</li>
+                <li><strong>모듈을 빼면 성능이 떨어진다(ablation):</strong> 헤드만 따로 둔 순진한 멀티태스크(Exp.0) 대비 전체 구조는 minADE -15.2%, minFDE -17.0%, 평균 L2 -0.15m, 충돌률 -0.51%p. 예측 두 종류(모션·점유)를 <em>동시에</em> 넣었을 때만 계획이 가장 좋아진다는 Exp.10~12 비교가 "왜 점유까지 필요한가"의 근거다.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr><th>계획 성능 (nuScenes, 3초 지평선)</th><th>1s L2</th><th>2s L2</th><th>3s L2</th><th>평균 L2</th><th>평균 충돌률</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ST-P3</td><td>1.33 m</td><td>2.11 m</td><td>2.90 m</td><td>2.11 m</td><td>0.71 %</td></tr>
+                    <tr><td><span class="hl">UniAD</span></td><td>0.48 m</td><td>0.96 m</td><td>1.65 m</td><td><span class="hl">1.03 m</span></td><td><span class="hl">0.31 %</span></td></tr>
+                    <tr><td>Ego-MLP (반론 논문, 에고 상태만)</td><td>0.15 m</td><td>0.32 m</td><td>0.59 m</td><td>0.35 m</td><td>0.37 %</td></tr>
+                </tbody>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>CVPR 2023 최우수논문:</strong> "계획을 목표로 한 인지·예측 통합"이라는 프레임을 학회 최고 권위로 인정받았다. 이후 nuScenes open-loop end-to-end 계열(VAD, BEV-Planner, SparseDrive 등)이 사실상 <strong>UniAD를 기준선</strong>으로 비교표에 올린다 — 인용 1,120회는 3년차 논문치고 매우 빠른 편이다.</li>
+                <li><strong>재현 가능한 공개 코드:</strong> Apache-2.0 + 학습된 체크포인트 + nuScenes 전처리 스크립트까지 공개돼 ⭐4,810. "논문만 있고 코드 없는" end-to-end 연구가 많던 시기에 산업계·대학원 랩이 바로 실험을 시작할 수 있게 만든 것이 채택 속도를 결정했다.</li>
+                <li><strong>모듈형과 end-to-end의 논쟁을 '설계 문제'로 바꿨다:</strong> "센서에서 조향까지 한 덩어리" vs "검증 가능한 모듈"이라는 이분법을, <strong>과제를 계획 목표로 정렬하면 둘 다 가질 수 있다</strong>는 공학적 주장으로 치환했다. 각 과제의 지표를 그대로 보고할 수 있어 <em>설명 가능성</em>이 유지된다는 점이 양산 관점에서 특히 중요하다.</li>
+                <li><strong>쿼리 인터페이스는 아키텍처 패턴으로 남았다:</strong> 인스턴스 쿼리로 과제를 잇는 방식은 이후 BEV 기반 계획·예측 연구의 표준 배선이 됐고, 트래킹 정체성을 예측·계획까지 전파하는 아이디어는 산업 파이프라인의 "ID 일관성" 문제와 직접 맞닿아 있다.</li>
+                <li><strong>비용이 정직하게 공개돼 있다:</strong> 125.0M 파라미터 / 1,709 GFLOPs / A100 1.8 FPS. BEVerse-Tiny(102.5M·1,921G)보다 <em>연산은 적고 과제는 많다</em>고 비교표에 적어, "통합이 곧 무거움"은 아니라는 반론까지 데이터로 방어한다. 다만 1.8 FPS는 양산 ECU 기준으로는 여전히 두 자릿수 배 느리다.</li>
+            </ul>
+
+            <h2>한계와 반론 — ego 상태만 쓰는 MLP가 더 잘 갔다</h2>
+            <p>UniAD를 인용할 때 반드시 같이 읽어야 하는 후속 논문이 있다. NVIDIA·난징대의 <em>Is Ego Status All You Need for Open-Loop End-to-End Autonomous Driving?</em> (<a href="https://arxiv.org/abs/2312.03031" target="_blank">arXiv:2312.03031</a>, CVPR 2024)는 nuScenes open-loop 평가 자체를 문제 삼는다.</p>
+            <ul>
+                <li><strong>핵심 반증:</strong> 자기 차량의 속도·가속도·요 각도만 입력받는 <strong>Ego-MLP</strong>가 L2 <strong>0.35m</strong>·충돌률 0.37%를 기록했다. UniAD 공식 수치(1.03m / 0.31%)와 비교하면 <strong>L2는 3배 가까이 좋고 충돌률은 비슷하다</strong>. 인지·예측 모듈을 전혀 쓰지 않고도 성적이 나온다는 뜻이다.</li>
+                <li><strong>왜 이런 일이:</strong> nuScenes는 대부분의 장면이 <em>차선 유지 + 등속 주행</em>이다. 에고 상태(속도)를 넣는 순간 모델은 미래 경로를 "지금 속도로 직진"으로 외우고, 인지 특징은 거의 쓰지 않게 된다. 저자들은 이 현상을 "인지 정보의 저활용(under-utilization)"이라고 부른다.</li>
+                <li><strong>지표가 순위를 바꾼다:</strong> 충돌 판정 그리드를 기존 0.5m에서 0.1m로 정밀화하면 UniAD 공식 구현은 <strong>0.31% → 0.77%</strong>로 뛴다(동일 모델, 다른 측정). 논문 표의 숫자를 그대로 인용 비교하면 서로 다른 자로 잰 값이 섞인다 — 이 논문이 별도 지표(궤적의 도로 이탈 여부)를 새로 제안한 이유다.</li>
+                <li><strong>해법은 "빼기"가 아니었다:</strong> 같은 논문에서 VAD-Base에 에고 상태를 넣기만 해도 L2 1.25m → 0.37m, UniAD에 에고 상태를 계획 단계에 추가하고 후처리를 붙이면 0.46m까지 내려간다. 즉 <strong>좋은 인지와 에고 상태는 대립항이 아니고</strong>, 문제는 그것을 구분해 채점할 벤치마크가 없다는 쪽이다.</li>
+                <li><strong>UniAD 저자들도 인정한 부분:</strong> 별첨에서 실패 사례를 두 갈래로 정리한다 — 앞단(추적)이 크게 틀려도 뒷단이 복구하는 경우, 그리고 대형 트럭·트레일러 같은 롱테일에서 <strong>전 모듈이 같이 무너지는</strong> 경우. 후자는 "모듈을 이어 붙였다고 누적 오차가 사라지지는 않는다"는 자기 주장의 반례다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>UniAD의 진짜 기여는 SOTA 숫자가 아니라 <strong>설계 문법</strong>이다. "인지·예측을 계획 목표에 맞춰 재배열하고, 과제 간 인터페이스를 쿼리로 통일한다"는 원칙은 이후 3년간 end-to-end 자율주행 논문의 기본 골격이 됐고, 각 모듈의 지표를 계속 보고할 수 있어 규제·검증 요구가 강한 양산 조직에도 이식 가능한 형태였다. 모듈형 파이프라인을 버릴 필요도, 그대로 둘 필요도 없다는 중간지대를 데이터로 제시한 것이 CVPR 최우수논문의 무게다.</p>
+            <p>동시에 이 논문은 <strong>벤치마크가 방법론보다 강하다</strong>는 교훈을 남겼다. nuScenes open-loop에서 L2·충돌률은 에고 상태만으로 상당 부분 설명되고, 충돌 판정 그리드를 0.5m에서 0.1m로 바꾸는 것만으로 순위가 흔들린다. 그래서 지금 end-to-end 연구를 읽을 때는 세 가지를 먼저 확인해야 한다 — ① 에고 상태를 어디에 넣었는지, ② 충돌 판정 해상도와 지표 정의가 무엇인지, ③ open-loop인지 closed-loop(반응하는 에이전트가 있는)인지. 이 세 줄을 확인하지 않으면 "인지가 좋아져서 계획이 좋아졌다"는 결론은 성립하지 않는다.</p>
+            <p>실무 관점의 결론은 더 실용적이다. UniAD류 구조를 참고할 때 1.8 FPS·1,709 GFLOPs라는 비용과 2단계 학습의 불안정성을 먼저 예산에 넣고, 계획 성능 개선분은 <strong>에고 상태만 쓰는 베이스라인과의 차이</strong>로 보고해야 한다. 그 차이가 곧 인지 모듈이 실제로 벌어다 준 몫이기 때문이다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2212.10156" target="_blank">https://arxiv.org/abs/2212.10156</a></p>
+            <p>코드: <a href="https://github.com/OpenDriveLab/UniAD" target="_blank">https://github.com/OpenDriveLab/UniAD</a> · 반론: <a href="https://arxiv.org/abs/2312.03031" target="_blank">https://arxiv.org/abs/2312.03031</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
