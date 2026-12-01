@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-11</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-11 | <i class="fa-solid fa-tags"></i> Daily News, MS Patch Tuesday 1,235, Outlook CVE-2026-124194, Git CVE-2026-111760, SAP ICM2SHELL·PROXYGATE, Xen Orchestra VSA-2026-062, Chrome 8번째 제로데이, Barracuda ESG, SGLang NEAR AI, Turla Cereal, Sparrow CopperDragon, AhsayCBS, Blind Eagle, Fireworks AI, Railway, Nitori, iOS worse_query, Adobe
+        </div>
+        <div class="content">
+            <h2>1. 마이크로소프트 11월 패치 화요일 — 사상 최대 1,235건, Outlook 제로데이 CVE-2026-124194 포함</h2>
+            <p>마이크로소프트가 <strong>2026년 11월 패치 화요일</strong>에 <strong>1,235건</strong>의 취약점을 수정했다. 한 달 치로는 역대 두 번째 규모로, <strong>10월 1,411건</strong>에 이은 연속 기록 행진이다. 이번 묶음에는 <strong>실제 악용 중인 Outlook 제로데이 1건</strong>이 포함됐다.</p>
+            <ul>
+                <li><strong>심각도 구성:</strong> Critical <strong>66건</strong>(RCE 48·권한상승 15·Edge UAF 3). 카테고리별로는 권한상승 <strong>536</strong>, 원격코드실행 <strong>296</strong>, 정보노출 <strong>157</strong>, Edge(Chromium) <strong>142</strong>, 서비스거부 46, 스푸핑 22, 보안기능 우회 27. 이 중 <strong>639건</strong>이 Windows 제품군.</li>
+                <li><strong>제로데이 상세:</strong> <code>CVE-2026-124194</code>는 Outlook 스푸핑 결함으로, 무인증 공격자가 조작된 메시지 파일을 보내 사용자가 열도록 유도하면 Outlook이 <strong>외부 콘텐츠 경고 없이 공격자 서버로 접속</strong>해 <strong>NTLM 인증 해시를 탈취</strong>한다. 탈취된 해시는 사용자 사칭에 그대로 쓰인다(네트워크 연결·사용자 상호작용 필요).</li>
+                <li><strong>집계 기준:</strong> BleepingComputer 수치는 패치 화요일 당일 공개분만 센다. 11월 초 별도로 나온 <strong>108건</strong>(Entra Device Registration 1·Mariner 82·Edge 25)은 제외된 값이다.</li>
+                <li><strong>실무:</strong> Windows 11은 <code>KB5132061</code>/<code>KB5131087</code>, Windows 10은 ESU <code>KB5131096</code>. Outlook 사용 조직은 메일 클라이언트 우선 적용 대상으로 잡는 것이 합리적이다(제로데이가 메일에 붙어 있으므로).</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/" target="_blank">BleepingComputer - Microsoft November 2026 Patch Tuesday fixes 1,235 flaws, Outlook zero-day</a></p>
+
+            <h2>2. Git 2.56.1 긴급 수정 — 악성 저장소가 재귀 클론만으로 코드 실행 (CVE-2026-111760)</h2>
+            <p>Git 프로젝트가 <strong>재귀 클론(<code>--recursive</code>) 한 번으로 공격자 코드가 실행되는</strong> 결함을 <strong>Git 2.56.1</strong>에서 수정했다. 2.50~2.55 계열도 <strong>2.50.2·2.51.3·2.52.1·2.53.1·2.54.1·2.55.1</strong>로 함께 패치됐다.</p>
+            <ul>
+                <li><strong>원인:</strong> Git 인덱스 처리의 <strong>정수 잘림(integer truncation)</strong> 결함 <code>CVE-2026-111760</code>. 매우 긴 경로가 안전 검사를 통과한 뒤 <strong>더 짧은 이름으로 디스크에 기록</strong>되는데, 그 짧은 이름을 공격자가 <code>.git</code>으로 지정할 수 있다.</li>
+                <li><strong>공격 체인:</strong> 새로 클론한 서브모듈에서 <code>.git</code>은 디렉터리가 아니라 <strong>파일</strong>이다. Git은 <code>.git</code> 디렉터리를 심볼릭 링크로 교체하는 것은 거부하지만, 파일은 그렇지 않다. 공격자는 서브모듈의 <code>.git</code> 파일을 <strong>악성 훅·설정이 든 폴더를 가리키는 심볼릭 링크</strong>로 바꿔치기한다. 훅은 Git이 정해진 시점에 실행하는 프로그램이므로, 그 시점에 공격자 코드가 돈다.</li>
+                <li><strong>플랫폼 현황:</strong> <code>github.com</code>·GitHub Enterprise Cloud는 이미 패치됨. GHES는 <strong>3.19.15·3.20.11·3.21.9·3.22.4</strong>. GitHub Desktop·Copilot 앱은 수정판 준비 중, Codespaces·Actions도 반영 예정. <strong>Git for Windows는 11월 10일 19:09 UTC 기준 2.56.1 기반 빌드 미출시</strong>.</li>
+                <li><strong>같이 고쳐진 5건:</strong> 예컨대 <code>CVE-2026-113408</code>은 Git 프로토콜 v2로 <strong>빈 저장소를 클론</strong>할 때 악성 서버가 문제를 일으키는 결함이다.</li>
+                <li><strong>임시 완화:</strong> 신뢰하는 서버에서만 클론, 신뢰할 수 없는 저장소의 재귀 클론 금지, 신뢰할 수 없는 콘텐츠·태그 병합 금지, 신뢰할 수 없는 소스의 바이너리 패치·fast-import 스트림 처리 금지. 모두 근본 수정의 대체물은 아니다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/git-patches-flaw-that-lets-malicious.html" target="_blank">The Hacker News - Git Patches Flaw That Lets Malicious Repositories Execute Code During Recursive Clones</a></p>
+
+            <h2>3. SAP, CVSS 10.0 네 건 동시 패치 — 'ICM2SHELL'과 'PROXYGATE', 계정 없이 RCE</h2>
+            <p>SAP가 11월 정기 패치에서 <strong>35건</strong>을 수정했고, 그중 <strong>4건이 CVSS 10.0(최대)</strong>이다. 네 건 모두 <strong>로그인 없이</strong> 악용 가능하며, Onapsis가 3건을 발견·신고해 각각 <strong>ICM2SHELL</strong>과 <strong>PROXYGATE</strong>로 명명했다.</p>
+            <ul>
+                <li><strong>ICM2SHELL:</strong> <code>CVE-2026-76964</code>(NetWeaver Application Server ABAP의 Internet Communication Manager 메모리 손상) + <code>CVE-2026-89126</code>(SAP Web Dispatcher 메모리 손상) 조합. "정상적인 웹 트래픽 처리 경로 자체를 침입 경로로 바꾼다" — <strong>SAP 사용자·비밀번호·사용자 상호작용 전부 불필요</strong>.</li>
+                <li><strong>PROXYGATE:</strong> <code>CVE-2026-89103</code>(SAP Gateway 접근제어 결함). 외부 무인증 공격자를 <strong>내부 애플리케이션 서버로 위장</strong>시켜, 설치 소유 계정 권한으로 SAP 시스템 전체를 장악한다.</li>
+                <li><strong>네 번째 10.0:</strong> <code>CVE-2026-120017</code> — NetWeaver SAML2 Service Provider의 <strong>인증 누락</strong>.</li>
+                <li><strong>왜 위험한가:</strong> Web Dispatcher는 거의 모든 엔터프라이즈 SAP 환경에 배포되는 역프록시·로드밸런서다. 즉 <strong>인터넷에 원래 노출되는 구성요소</strong>가 그대로 공격면이 된다. 운영 ERP라면 비즈니스 데이터·트랜잭션 무결성·가용성이 한 번에 걸린다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/sap-patches-four-maximum-severity-security-vulnerabilities/" target="_blank">BleepingComputer - SAP patches ICM2SHELL and PROXYGATE maximum severity flaws</a></p>
+
+            <h2>4. Xen Orchestra 인증 우회(VSA-2026-062) 실제 악용 — 쿠키 한 줄로 관리자, 결국 XCP-ng root 장악</h2>
+            <p>프랑스 Vates의 가상화 관리 플랫폼 <strong>Xen Orchestra</strong>에서 인증 우회가 <strong>실제 공격에 쓰이고 있다</strong>고 벤더가 확인했다. <strong>CVE 번호와 CVSS는 아직 없다</strong>(VSA-2026-062로만 추적).</p>
+            <ul>
+                <li><strong>익스플로잇:</strong> 인증 쿠키에 <code>authenticationToken=j:%7B%7D</code>(빈 JSON <code>{}</code>)를 넣어 보내면, 플랫폼이 <strong>기존 인증 토큰을 조회해 그 소유자로 로그인</strong>시켜 준다. 자격증명이 전혀 필요 없다.</li>
+                <li><strong>2단계:</strong> 로그인 후 <code>/rest/v0/users/me/authentication_tokens</code> REST 엔드포인트에서 <strong>재사용 가능한 로그인 토큰 ID</strong>를 뽑아 지속 접근으로 전환한다. Vates 경고: "관리자 권한으로 임의 작업이 가능하며, 관리 풀에서의 임의 코드 실행과 <strong>XCP-ng 노드의 root 장악</strong>으로 이어진다."</li>
+                <li><strong>수정:</strong> <strong>Xen Orchestra 6.9.1</strong>(stable) / <strong>6.10.0</strong>(latest), <code>xo-server</code> 5.211.2·5.213.1. 즉시 적용이 원칙이고, 불가하면 관리 인터페이스를 전용 관리망으로 제한.</li>
+                <li><strong>침해지표:</strong> <code>91.211.251.112:8001</code>, <code>ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333</code> 로의 아웃바운드 연결, 그리고 위 형태의 의심 쿠키.</li>
+                <li><strong>발견:</strong> TDC NET Security의 Filip Magic·Christoffer Olsen.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/critical-xen-orchestra-auth-bypass-flaw-exploited-to-hijack-vm-servers/" target="_blank">BleepingComputer - Critical Xen Orchestra auth bypass flaw exploited to hijack VM servers</a> / <a href="https://thehackernews.com/2026/11/hackers-exploit-critical-xen-orchestra.html" target="_blank">The Hacker News</a></p>
+
+            <h2>5. Chrome, 올해 8번째 제로데이 — XML 파서 UAF (CVE-2026-125350)</h2>
+            <p>구글이 <strong>실제 악용 중인 Chrome 취약점</strong>을 긴급 패치했다. <strong>2026년 들어 8번째</strong> 제로데이다.</p>
+            <ul>
+                <li><strong>결함:</strong> <code>CVE-2026-125350</code> — 브라우저 <strong>XML 컴포넌트의 Use-After-Free</strong>. XML 파서가 객체를 메모리에서 해제한 뒤 참조 포인터를 지우지 않아, 이후 해제된 공간을 읽거나 쓰면서 <strong>메모리 레이아웃을 조작해 임의 코드 실행</strong>으로 이어진다.</li>
+                <li><strong>버전:</strong> Windows·macOS <strong>157.0.8103.50/.51</strong>, Linux <strong>157.0.8103.50</strong>. 데스크톱 Stable 채널 기준이며, 구글은 "대다수 사용자가 업데이트될 때까지 상세 정보를 비공개로 유지한다"고 밝혔다(악용 정황 자체는 인정).</li>
+                <li><strong>누적:</strong> 2월 <code>CVE-2026-2441</code>(CSSFontFeatureValuesMap 반복자 무효화), 3월 Skia out-of-bounds write 등에 이어 여덟 번째. 1년에 8건은 "브라우저 제로데이는 예외 상황"이라는 전제를 폐기해야 한다는 뜻이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year/" target="_blank">BleepingComputer - Google patches eighth Chrome zero-day exploited in attacks this year</a></p>
+
+            <h2>6. Barracuda ESG 결함 2건 악용 확인 — 조합하면 root</h2>
+            <p>Barracuda가 <strong>일주일 전</strong> 패치한 Email Security Gateway(ESG) 결함 2건이 <strong>실제 공격에 사용 중</strong>이라고 공지했다. 영향은 "소수 조직"으로 확인됐다.</p>
+            <ul>
+                <li><strong>CVE-2026-116606:</strong> 인증 결함 — 어플라이언스 <strong>전역 설정을 변경</strong>할 수 있다.</li>
+                <li><strong>CVE-2026-111560:</strong> 무인증 <strong>OS 명령 주입</strong>, 명령이 <strong>root 권한</strong>으로 실행된다.</li>
+                <li><strong>조합 효과:</strong> "두 결함을 함께 쓰면 인가 제어를 우회하고 <strong>장비의 root 권한을 획득</strong>한다." 전제 조건은 <strong>Admin UI 접근</strong>이므로, 관리 인터페이스를 내부망으로 제한하는 것만으로 실제 노출면이 크게 줄어든다.</li>
+                <li><strong>패치:</strong> ESG <code>BNSF-40425</code>(9.4.017 이상)/<code>BNSF-40430</code>(9.4.017 미만), Load Balancer ADC <code>BNADC-16586</code>, Message Archiver <code>BNMA-32468</code>, WAF Control Center <code>BNWF-60060</code>. 자동 패치를 꺼 둔 조직은 즉시 수동 적용 대상.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-barracuda-email-security-gateway-flaws-to-get-root-access/" target="_blank">BleepingComputer - Hackers now exploit critical Barracuda ESG flaws to gain root access</a></p>
+
+            <h2>7. SGLang RCE로 NEAR AI 추론서버 침해 — TEE 안쪽이 뚫리면 '기밀 모드'도 무의미</h2>
+            <p>오픈소스 추론 엔진 <strong>SGLang</strong>의 원격 코드 실행 결함이 악용돼, 지난 일요일 <strong>NEAR AI 추론 서버</strong>에서 공격자가 코드를 실행했다. 가장 뼈아픈 부분은 <strong>기밀 모드(confidential mode)</strong> 요청까지 노출될 수 있었다는 점이다.</p>
+            <ul>
+                <li><strong>TEE의 한계:</strong> 기밀 모드는 요청을 신뢰 실행 환경(TEE) 안에서 처리해 회사조차 내용을 볼 수 없게 설계됐다. 그러나 회사 설명대로 <strong>"TEE는 그 안에서 도는 소프트웨어의 취약점을 막아주지 않는다"</strong>. SGLang이 TEE 내부에서 돌기 때문에, SGLang을 뚫은 공격자는 TEE가 지켜주리라 믿은 요청에 접근했다.</li>
+                <li><strong>2차 피해:</strong> 폐기(deprecated)된 <strong>Private Chat</strong> 뒤쪽 내부 시스템에 도달 → 사용자 약 <strong>100명</strong>의 계정 정보(이메일·이름, 일부는 요금제·잔액) 다운로드. 저장된 대화·업로드 파일 접근 흔적은 없다고 밝혔다.</li>
+                <li><strong>에이전트 피해:</strong> TEE 밖에서 돌던 구형 <strong>NEAR AI Agents</strong> 배포의 <strong>AI 에이전트 18개</strong>에 접근해 <strong>채팅 이력·설정·로그</strong>를 가져갔다. 로그에 고객 <strong>API 키 2개</strong>가 남아 있었고, 모두 폐기됐다.</li>
+                <li><strong>대응:</strong> 전 세션·관리자 자격증명 폐기, 에이전트 토큰 전면 교체, Private Chat 오프라인, 전 추론서버에 SGLang 결함 픽스 배포, 포렌식 완료. NEAR AI Cloud는 복구됨.</li>
+                <li><strong>미해결:</strong> <strong>CVE 미부여</strong>, 영향 SGLang 버전 미공개, 프로젝트 측 수정판 여부 미확인. "TEE를 쓴다"는 것만으로 AI 인프라 보안을 설명할 수 없다는 사례다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/sglang-rce-exploit-breaches-near-ai.html" target="_blank">The Hacker News - SGLang RCE Exploit Breaches NEAR AI, Steals Data From 18 Agents and About 100 Users</a></p>
+
+            <h2>8. Turla, 신규 'Cereal' 툴셋으로 Exchange 메일 탈취 — 새 트랜스포트 에이전트 없이</h2>
+            <p>러시아 FSB 연계 <strong>Turla</strong>(일명 Snake·Secret Blizzard·Waterbug)가 <strong>새 툴셋 Cereal</strong>로 정부 기관의 Microsoft Exchange에서 메일을 가로채고 있다. ESET이 카자흐스탄 정부기관(2025년 말)과 루마니아 정부기관(2025년 12월 23일 침해)에서 동일 툴셋을 확인했다.</p>
+            <ul>
+                <li><strong>CerealBox:</strong> Exchange의 <code>EdgeTransport.exe</code> 프로세스에 인젝션해 <strong>기존 트랜스포트 에이전트의 핸들러를 하이재킹</strong>한다. 명령은 메모리에서 실행되고, <strong>새 트랜스포트 에이전트를 등록하지 않고도</strong> 메일 내용을 검사할 수 있으며 정상 메일 배달도 방해하지 않는다 — 흔적이 극히 적다.</li>
+                <li><strong>선별 수집:</strong> <code>.DOC</code>·<code>.DOCX</code>·<code>.PDF</code> 첨부가 붙은 메시지 중 발신자·수신자·제목 조건에 맞는 것만 골라 담는다. 루마니아 사례에서는 <strong>NATO·EU 대표들과의 서신</strong>이 표적이었다.</li>
+                <li><strong>CerealNeuron:</strong> 정상 Exchange 서비스와 비슷한 경로로 들어오는 <strong>암호화 웹 요청</strong>을 대기하다가, 복호화·검증 후 <strong>CerealRunner</strong>(공격자가 원하는 코드를 담은 래퍼)를 실행한다. 명령에는 메일 회수, AD 사용자·그룹·DNS 조회, 로컬 자격증명 추출, 파일 읽기/삭제가 포함된다.</li>
+                <li><strong>실무:</strong> 온프레미스 Exchange를 쓰는 조직은 EdgeTransport 프로세스의 비정상 모듈 로드와 외부로 나가는 Exchange-유사 경로 요청을 함께 봐야 한다. 메일 게이트웨이만으로는 잡히지 않는 위치다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/turla-hackers-use-new-ceral-malware-to-spy-on-govt-exchange-servers/" target="_blank">BleepingComputer - Turla hackers use new Cereal malware to spy on govt Exchange servers</a></p>
+
+            <h2>9. 중국 연계 3개 스파이 캠페인이 'Sparrow' 생태계로 연결 — 무기상 'CopperDragon'</h2>
+            <p>체크포인트가 지난 1년간 라틴아메리카·아시아·유럽의 통신사·정부·군·연구기관·핵심기반시설을 노린 <strong>3개 클러스터</strong>를 분석했는데, 각자 다른 백도어를 쓰던 이들이 <strong>하나의 말웨어 생태계 'Sparrow'</strong>로 연결됐다.</p>
+            <ul>
+                <li><strong>클러스터:</strong> <strong>SilentDelivery</strong>(2026년 초 시작, 유럽·아시아 대상 정밀 워터링홀, 트로이 목마화된 MSI로 백도어 <strong>SquadC</strong>/SquawkDoor 배포), <strong>OceanGate</strong>, <strong>DarkWire</strong>.</li>
+                <li><strong>무기상:</strong> 프레임워크 제공자를 <strong>CopperDragon</strong>으로 명명. <strong>FamousSparrow·Earth Estries·Tropic Trooper·UAT-9244·UAT-8302</strong> 등 중국 연계 조직에 도구를 공급하는 "디지털 병기창"으로 평가된다.</li>
+                <li><strong>초기 접근:</strong> 인터넷 노출 인프라 침해와 <strong>고도로 선별된 워터링홀</strong>. 침해된 웹사이트는 정부·해운·IT·연구 분야였다.</li>
+                <li><strong>연관 백도어:</strong> FamousSparrow 계열의 <strong>SparrowDoor</strong>(변종 Crowdoor·TernDoor), <strong>SparroWocky</strong>, <strong>HemiGate</strong>. <strong>Salt Typhoon과 일부 중첩</strong>되지만 정확한 관계는 미확정.</li>
+                <li><strong>해석:</strong> 도구·인프라를 공유하는 하청 구조가 확인되면 "조직 A를 막았다"는 방어는 의미가 줄어든다. 같은 무기상의 다음 고객이 같은 툴로 다시 온다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/three-china-nexus-espionage-campaigns.html" target="_blank">The Hacker News - Three China-Nexus Espionage Campaigns Linked Through Sparrow Malware Ecosystem</a></p>
+
+            <h2>10. AhsayCBS 2건 체인으로 '샌드박스 회피' 파이썬 백도어 — 백업 서버가 표적</h2>
+            <p>Huntress가 2026년 10월 초 관찰한 침해에서, 이미 패치된 <strong>AhsayCBS 결함 2건</strong>을 엮어 <strong>파이썬 임플란트</strong>를 심은 사례가 공개됐다.</p>
+            <ul>
+                <li><strong>체인:</strong> <code>CVE-2026-105133</code> + <code>CVE-2026-105134</code>로 <strong>인증 우회 + 임의 명령 실행</strong>. Ahsay Backup이 2026년 10월 중순 패치했으나, 공격자들은 <strong>제로데이로 무기화</strong>해 먼저 사용했다.</li>
+                <li><strong>초기엔 smash-and-grab:</strong> 웹셸과 <strong>XMRig 채굴기</strong>를 올리는 전형적 패턴이었지만, 이번 사건은 "<strong>훨씬 큰 침해의 일부</strong>"였다 — 여러 위치에 셸을 심고, 채굴기 2종을 돌리고, 터널링 도구를 준비하고, 커스텀 임플란트를 설치했다. 하필 <strong>백업을 보관하는 서버</strong>였다.</li>
+                <li><strong>웹셸 5종:</strong> <code>nsmind.jsp</code>(exec·cd·upload·download 파라미터를 갖는 서명된 API), <code>AhsayCBS.jsp</code>(<strong>암호화 페이로드를 PNG 픽셀 데이터에 숨겨</strong> 메모리에서 실행), 하드코딩 키 대조형 커맨드 셸, 파일 쓰기까지 되는 키 셸(Base64 디코딩 바이트를 임의 경로에 기록), <code>status_&lt;6랜덤&gt;.jsp</code>/<code>st_&lt;6랜덤&gt;.jsp</code> 형식 셸.</li>
+                <li><strong>교훈:</strong> 백업 서버는 "복구용"이라 우선순위가 낮게 관리되기 쉽지만, 공격자에게는 <strong>랜섬웨어 협상력을 없애는 표적</strong>이다. 인터넷 노출 백업 콘솔은 별도 망으로 격리해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/attackers-exploit-ahsaycbs-flaws-to.html" target="_blank">The Hacker News - Attackers Exploit AhsayCBS Flaws to Deploy Sandbox-Evading Python Backdoor</a></p>
+
+            <h2>11. Blind Eagle, 위장 법원 통지로 라틴아메리카 공략 — SVG·HTML 스모글링 체인</h2>
+            <p>스페인어권 그룹 <strong>Blind Eagle</strong>(APT-C-36, 2018년부터 활동)이 법원·행정 문서를 위장한 피싱으로 라틴아메리카 조직을 다시 노리고 있다. Zenox 보고서에 따르면 최종 페이로드는 <strong>AsyncRAT·DCRat 계열</strong> RAT다.</p>
+            <ul>
+                <li><strong>미끼:</strong> 포르투갈어·스페인어로 작성된 <strong>법원 통지·검찰(fiscalía) 통지·tutela 절차·행정 문서</strong> 사칭. 사건·계약·사법·기관 서비스 요청을 처리하는 담당자를 직접 겨냥한다.</li>
+                <li><strong>1단계:</strong> 콜롬비아 사법 테마의 <strong>XHTML 첨부</strong>가 실제로는 <strong>무기화된 SVG 이미지</strong>로, 콜롬비아 <strong>Fiscalía General de la Nación</strong>(검찰청)을 사칭하는 가짜 웹페이지를 렌더링한다.</li>
+                <li><strong>2단계:</strong> <strong>HTML 스모글링</strong> — 브라우저 안에서 ZipCrypto로 다음 단계 ZIP을 조립해 <strong>메일 보안 장비를 우회</strong>한다.</li>
+                <li><strong>3단계:</strong> ZIP 안의 자바스크립트 드로퍼가 <strong>"Network Configuration Auditor 2.7.298"</strong>로 위장. 시스템 버전·네트워크 프로필·설치일·메모리·컴퓨터명·환경변수와 <strong>포르투갈어·스페인어 로컬라이즈 디렉터리</strong>까지 수집한 뒤 VBS를 실행한다.</li>
+                <li><strong>방어 포인트:</strong> 첨부 확장자(XHTML/SVG) 차단과 함께 <strong>브라우저 단 HTML 스모글링 행위</strong>를 탐지 대상으로 넣어야 한다. ZIP이 메일 게이트웨이를 통과한 뒤에 만들어지기 때문이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/blind-eagle-uses-fake-court-notices-to.html" target="_blank">The Hacker News - Blind Eagle Uses Fake Court Notices to Deliver Remote Access Trojan Across Latin America</a></p>
+
+            <h2>12. Fireworks AI 침해 범위 확대 — 데이터셋·모델 가중치·Notion AI 채팅까지</h2>
+            <p>AI 인프라 스타트업 <strong>Fireworks AI</strong>가 10월 10일 공지한 사고의 <strong>후속 조사</strong>에서 피해 범위가 당초 파악보다 넓었다고 밝혔다.</p>
+            <ul>
+                <li><strong>최초 공지(10월 10일):</strong> 내부 자격증명이 무단 사용돼 <strong>평가(evaluation) 작업의 환경변수</strong>에 접근. 탐지는 <strong>2026년 10월 6일 09:00 PDT</strong>. 당시에는 "API 키·토큰 등 시크릿만 노출, 고객 모델·데이터셋·학습데이터·추론 트래픽·개인정보 접근 흔적 없음"이라고 했다.</li>
+                <li><strong>확대된 범위:</strong> 추가 악성 활동이 확인돼 <strong>계정·청구 정보</strong>, 그리고 "<strong>제한된 계정</strong>"의 <strong>시크릿·데이터셋·미완성 모델</strong>까지 영향. Notion AI 대화 내용도 언급됐다.</li>
+                <li><strong>대응:</strong> 내부 자격증명 폐기, 서비스 계정 토큰 회전, 영향받은 Fireworks API 키와 공격자가 만든 키 차단.</li>
+                <li><strong>맥락:</strong> 같은 사안을 다룬 BleepingComputer 보도에 따르면 발단은 <strong>제3자 클라우드 제공자 침해</strong>였고 공격자는 그 뒤 <strong>개발 머신</strong>까지 접근했다. AI 인프라에서 "모델 가중치"가 유출 자산 목록에 들어왔다는 점이 이번 사고의 분기점이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/fireworks-ai-breach-widens-to-expose.html" target="_blank">The Hacker News - Fireworks AI Confirms Wider Breach Affecting Customer Datasets, Model Weights and Notion AI Chats</a></p>
+
+            <h2>13. Railway 침해로 74만 달러어치 AI 사기 청구 — 워크스페이스 10만 개 자격증명 위험</h2>
+            <p>클라우드 호스팅 <strong>Railway</strong>가 인프라 결함 2건을 연결한 침해로 <strong>고객 인증 시크릿을 탈취</strong>당했고, 공격자는 이를 이용해 <strong>약 74만 달러(≈10억 원)</strong> 규모의 <strong>허위 AI 사용량</strong>을 발생시켰다.</p>
+            <ul>
+                <li><strong>규모:</strong> 최대 <strong>1.85%</strong> 워크스페이스, 약 <strong>100,000개</strong>의 복호화된 환경변수에 접근. 회사는 이 수치가 "잠재적 최대치"이지 실제 탈취 확인 건수가 아니라고 선을 그었다.</li>
+                <li><strong>타임라인:</strong> 10월 20일 시작. <strong>빌드 인프라의 미공개 취약점</strong>으로 <strong>파일시스템 격리를 탈출</strong>해 내부 자격증명 획득 → 빌드 이력에서 <strong>내부 소스코드 사본</strong> 확보 → 코드를 분석해 추가 침투 경로 탐색 → <strong>잘못 구성된 신뢰 관계</strong>를 악용해 고객 환경변수 복호화 키 획득.</li>
+                <li><strong>대응:</strong> 회사는 이후 약 <strong>26시간</strong>의 공방을 벌였다고 설명했다. 10월 22일 고객에게 시크릿 회전을 요청.</li>
+                <li><strong>왜 중요한가:</strong> 이번 사고의 최종 피해는 데이터 유출이 아니라 <strong>공격자 대신 낸 AI 추론·GPU 청구서</strong>다. API 키·클라우드 자격증명 탈취의 '현금화 경로'가 크립토 채굴에서 <strong>LLM 과금 소모</strong>로 옮겨간 사례다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges/" target="_blank">BleepingComputer - Railway breach leads to $740,000 in fraudulent AI charges</a></p>
+
+            <h2>14. 니토리, 고객 3,762만 건 유출 — 10월 중순부터 약 3주간 접근</h2>
+            <p>'일본의 IKEA'로 불리는 가구·생활용품 대형 유통사 <strong>니토리(Nitori)</strong>가 내부 시스템 침해로 <strong>최대 3,762만 건</strong>의 고객 정보가 유출됐을 수 있다고 공지했다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> <strong>11월 6일</strong> 무단 접근 확인·차단. 그러나 조사 결과 공격자는 <strong>10월 중순부터</strong> 이미 시스템에 접근하고 있었다.</li>
+                <li><strong>규모:</strong> 일본 879개 점포, 해외(중국·한국·대만·태국·싱가포르·홍콩) 219개 점포, 연매출 58억 달러. 회원·구매자·기업회원·비회원 주문자 전부 영향.</li>
+                <li><strong>유출 가능 항목:</strong> 회원번호, 이름, 이메일, 주소, 전화번호, <strong>생년월일</strong>, 성별. 기업회원은 회사명·부서명·대표자명 등이 추가된다.</li>
+                <li><strong>해석:</strong> 생년월일 + 연락처 조합은 피싱·계정 복구 공격의 원료가 된다. 한국 이용자도 대상에 포함된 만큼 국내 고객 대상 <strong>니토리 사칭 스미싱</strong>을 예상해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/japanese-furniture-giant-nitori-says-hackers-stole-376m-customer-records/" target="_blank">BleepingComputer - Japanese furniture giant Nitori says hackers stole 37.6M customer records</a></p>
+
+            <h2>15. 애플 생태계 이중 경고 — iMessage 그룹채팅 결함 패치, iOS 샌드박스 이스케이프 PoC 공개</h2>
+            <p>애플이 <strong>iMessage 결함 2건</strong>을 수정한 업데이트를 냈고, 같은 시기 바이낸스는 <strong>iOS 샌드박스 이스케이프</strong>로 지갑 시드 문구가 노출될 수 있다고 경고했다.</p>
+            <ul>
+                <li><strong>CVE-2026-113961:</strong> 인가 결함. <strong>원격 공격자가 그룹 채팅에 참여해 메시지를 수신</strong>할 수 있다. 개선된 검증으로 수정.</li>
+                <li><strong>CVE-2026-113960:</strong> 그룹에 추가된 사람이 <strong>참여 이전에 오간 메시지</strong>까지 열람 가능. iOS/iPadOS <strong>27.2.1</strong> 보안 공지에 포함.</li>
+                <li><strong>구형 기기 공백:</strong> iPhone XS·XS Max·XR, iPad 7세대, 일부 Apple Watch용 업데이트에는 두 픽스가 <strong>명시되지 않았다</strong>. 애플은 악용 여부·공격 요건·참여자 노출 여부·전원 업데이트 필요성도 밝히지 않았다.</li>
+                <li><strong>Brotli:</strong> 같은 업데이트가 구글 Brotli 압축 라이브러리 결함도 수정한다. 이 결함은 CISA가 <strong>10월 27일 KEV에 등재</strong>했다(악용 확인).</li>
+                <li><strong>iOS 샌드박스 이스케이프(worse_query):</strong> 바이낸스 경고 — iOS <strong>26.7.1·27.0.1·27.2</strong>에서 악성 앱이 <strong>다른 앱의 로컬 파일을 읽을 수 있다</strong>. 시드 문구·개인키·로그인 자격증명이 전 생태계 차원에서 위험. 바이낸스 앱만의 문제가 아니다.</li>
+                <li><strong>PoC 공개:</strong> 탈옥 없이 <strong>WQ Files</strong> 도구로 다른 앱 데이터를 열람·내보내기·편집·삭제하는 개념증명이 공개됐다. 아직 코인 손실은 확인되지 않았으나, 의심 시 <strong>클린 기기에서 새 지갑 생성 후 자산 이동 + 전 세션 초기화</strong>가 권고된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/apple-patches-imessage-group-chat.html" target="_blank">The Hacker News - Apple Patches iMessage Group Chat Privacy Flaws and Bluetooth Pairing Vulnerabilities</a> / <a href="https://www.bleepingcomputer.com/news/security/binance-warns-of-ios-flaw-that-could-leak-crypto-wallet-secrets/" target="_blank">BleepingComputer - Binance warns of iOS flaw that could leak crypto wallet secrets</a></p>
+
+            <h2>16. Adobe, 9개 제품 110건 패치 — Connect 6건이 CVSS 10.0</h2>
+            <p>Adobe가 11월 패치에서 <strong>9개 제품군 110건</strong>을 수정했다. 대상은 AEM, Audition, After Effects, Connect, Content Credentials SDK, Dimension, Media Encoder, Photoshop, Premiere.</p>
+            <ul>
+                <li><strong>최고 심각도:</strong> <strong>Adobe Connect 6건이 CVSS 10.0</strong>. 유형은 SSRF, 경로 트래버설, 부적절한 인가, CRLF 인젝션, XXE, 코드 인젝션, SQL 인젝션, XSS.</li>
+                <li><strong>영향:</strong> 권한상승과 임의 코드 실행. AEM·Connect 합계 <strong>38건</strong>이 해결됐고, 파일시스템 읽기·메모리 노출·보안 기능 우회도 포함된다.</li>
+                <li><strong>우선순위:</strong> Connect·AEM은 <strong>priority 2</strong>, 나머지는 3. Adobe는 새로 패치된 결함의 악용 정황은 없다고 밝혔다.</li>
+                <li><strong>주의:</strong> AEM은 외부에 노출되는 경우가 많고, Connect는 원격 회의용으로 인터넷에 열려 있기 쉽다. CVSS 10.0이 붙은 6건은 "내부 시스템" 전제로 미루면 안 된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/adobe-patches-110-vulnerabilities-across-9-products/" target="_blank">SecurityWeek - Adobe Patches 110 Vulnerabilities Across 9 Products</a></p>
+
+            <h2>17. CVE 동향 — 11월 9~11일 2,588건, CRITICAL 39건</h2>
+            <p>NVD 기준 <strong>2026-11-09 00:00 ~ 11-11 08:00(약 56시간)</strong>에 <strong>2,588건</strong>의 CVE가 publish됐다. 같은 구간 <strong>CRITICAL 39건, HIGH 376건</strong>이다. 하루 평균 1,100건대로, 2026년 들어 NVD 처리량 자체가 병목이 된 상황과 맞물려 <strong>"패치 우선순위를 사람이 정하는" 방식이 한계</strong>에 왔다는 신호다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th><th>상태</th></tr>
+                <tr><td>CVE-2026-124194</td><td>—</td><td>MS Outlook</td><td>스푸핑 → NTLM 해시 탈취</td><td>악용 중 / 패치됨</td></tr>
+                <tr><td>CVE-2026-111760</td><td>—</td><td>Git &lt; 2.56.1</td><td>재귀 클론 시 코드 실행</td><td>패치됨(2.56.1)</td></tr>
+                <tr><td>CVE-2026-76964·89126</td><td>10.0</td><td>SAP NetWeaver / Web Dispatcher</td><td>ICM2SHELL 무인증 RCE</td><td>패치됨(11월 SP)</td></tr>
+                <tr><td>CVE-2026-89103</td><td>10.0</td><td>SAP Gateway</td><td>PROXYGATE 인가 우회 → RCE</td><td>패치됨</td></tr>
+                <tr><td>CVE-2026-120017</td><td>10.0</td><td>SAP NetWeaver SAML2 SP</td><td>인증 누락</td><td>패치됨</td></tr>
+                <tr><td>VSA-2026-062</td><td>미부여</td><td>Xen Orchestra / XOA</td><td>쿠키 인증 우회 → root</td><td>악용 중 / 6.9.1·6.10.0</td></tr>
+                <tr><td>CVE-2026-125350</td><td>High</td><td>Chrome &lt; 157.0.8103.50</td><td>XML UAF → 코드 실행</td><td>악용 중 / 패치됨</td></tr>
+                <tr><td>CVE-2026-116606·111560</td><td>—</td><td>Barracuda ESG 등</td><td>인증 우회 + OS 명령 주입(root)</td><td>악용 중 / 패치됨</td></tr>
+                <tr><td>CVE-2026-105133·105134</td><td>—</td><td>AhsayCBS</td><td>인증 우회 → 명령 실행</td><td>패치됨(10월 중순)</td></tr>
+                <tr><td>CVE-2026-113961·113960</td><td>—</td><td>iMessage (iOS 27.2.1)</td><td>그룹채팅 무단 참여·과거 메시지 열람</td><td>패치됨</td></tr>
+            </table>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD CVE API</a></p>
+
+            <h2>18. 오늘의 실무 체크리스트</h2>
+            <p>오늘 항목들은 "인터넷에 원래 열려 있는 것"에 집중돼 있다. 우선순위를 그 기준으로 잡으면 빠르다.</p>
+            <ul>
+                <li><strong>오늘 안에:</strong> Chrome 업데이트(157.0.8103.50 이상) 확인 — 악용 중. Outlook 패치 적용. <code>git --version</code>이 2.56.1 미만이면 업데이트하고, 그때까지 <strong>신뢰할 수 없는 저장소의 <code>--recursive</code> 클론 금지</strong>.</li>
+                <li><strong>관리 콘솔 격리:</strong> Xen Orchestra(6.9.1/6.10.0), Barracuda ESG Admin UI, AhsayCBS 콘솔을 관리망으로 제한. IOC(<code>91.211.251.112:8001</code>, 위 onion 주소) 아웃바운드 차단 및 프록시 로그 확인.</li>
+                <li><strong>SAP:</strong> Web Dispatcher·Gateway가 인터넷 또는 DMZ에 닿아 있으면 이번 SP를 최우선. ICM2SHELL·PROXYGATE는 <strong>사용자·비밀번호·상호작용 전부 불필요</strong>하다.</li>
+                <li><strong>AI 인프라:</strong> 추론 서버에서 TEE를 신뢰 경계로 쓰고 있다면 <strong>SGLang·vLLM 등 내부 소프트웨어 취약점</strong>을 별도 관리 대상으로 올릴 것. 에이전트 로그에 API 키가 남지 않는지 점검. 클라우드 키는 <strong>사용량 상한(quota)</strong>을 걸어 Railway형 과금 사기를 차단.</li>
+                <li><strong>백업 서버:</strong> AhsayCBS류 백업 콘솔의 인터넷 노출 제거, JSP 파일 무결성 모니터링(PNG 픽셀에 페이로드를 숨기는 수법은 파일 크기·엔트로피로 잡는다).</li>
+                <li><strong>모바일:</strong> iOS 27.2.1 적용, 구형 기기(iPhone XS 계열·iPad 7세대)는 픽스 미포함 가능성 인지. 지갑 앱 사용자는 불필요 앱 정리.</li>
+                <li><strong>공급망:</strong> Git·npm 등 개발 도구가 자체 번들 Git을 쓰는 경우(IDE·CI 러너·데스크톱 앱) 개별 확인 필요. GitHub-hosted 러너는 이미 패치됐지만 <strong>자체 호스팅 러너</strong>는 직접 확인 대상.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
