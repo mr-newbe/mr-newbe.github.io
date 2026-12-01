@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-01</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-01 | <i class="fa-solid fa-tags"></i> Daily News, easyDNS, AWS Key, Turnitin, Bazaarvoice, dm, RabbitMQ, GHSA-cfvg-5q96-8mhm, Erlang/OTP, CVE-2026-124286, RubyGems, GHSA-7h7w-m82c-x2xg, Ruby, Drupal, CVE-2026-136716, WP Rocket, CVE-2026-125812, React2Shell, CVE-2025-55182, Godfather Tech, GreedyRat, Weight2Shell, CyberStrikeAI, AI Agent
+        </div>
+        <div class="content">
+
+            <h2>1. easyDNS 침해 — 고객이 맡긴 AWS 키와 easyMail 비밀번호 해시까지 유출</h2>
+            <p>캐나다 도메인 등록·DNS 사업자 <strong>easyDNS</strong>가 자사 AWS 계정에 대한 <em>비인가 로그인</em>을 발견했다고 공시했다. 문제는 유출 범위다. 고객이 <strong>컨트롤 패널에 보관해 둔 AWS 액세스 키</strong>가 그대로 노출됐고, 자사 메일 서비스 <strong>easyMail</strong>의 비밀번호 해시도 함께 빠져나갔다. 회사가 이상 로그인을 탐지한 시점은 <em>고객들이 이미 저장된 자기 키의 무단 사용을 신고하기 시작한 같은 날 아침</em>이었다.</p>
+            <ul>
+                <li><strong>시간선:</strong> 지난주 수요일 오전 자사 AWS 계정 비인가 로그인 확인 → 같은 날 고객 키 오용 신고 접수 → 목요일 침해 공시 → 이후 진행 상황 업데이트. 즉 <em>탐지보다 피해 신고가 먼저 도착한 형태</em>로, 사업자 쪽 모니터링이 공격자 활동을 잡아내지 못했다는 뜻이다.</li>
+                <li><strong>유출 항목:</strong> 고객별로 다르지만 이름, 이메일·우편 주소, 전화·팩스 번호, 제한적 결제 정보(정기결제 고객의 경우 카드 끝 4자리·만료일·우편번호·청구 이름/주소/전화). 회사는 <strong>신용카드 전체 번호는 확보되지 않았다</strong>고 밝혔다.</li>
+                <li><strong>유출되지 않았다고 주장하는 것:</strong> 컨트롤 패널 비밀번호, REST API 키, 다이나믹 DNS 토큰, 계정 복구 코드·보안 질문. 다만 컨트롤 패널 비밀번호는 예방 조치로 <em>다음 로그인 시 강제 재설정</em>된다.</li>
+                <li><strong>실무 판단:</strong> 등록기관·DNS 사업자는 고객의 <em>클라우드 자격증명을 대신 보관하는 저장소</em>가 되어버렸다. ①레지스트라 패널에 AWS 키를 두지 말고, 두어야 한다면 <em>권한 최소화 + 만료 있는 임시 자격증명</em>으로 바꾸고 ②CloudTrail·IAM에서 새 키/역할/정책 생성 여부와 전 리전 리소스·과금 변화를 점검하고 ③easyMail 비밀번호는 재사용처까지 함께 교체해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" target="_blank">The Hacker News - easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes</a> / <a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/" target="_blank">BleepingComputer - easyDNS data breach exposes customer personal info, AWS keys</a></p>
+
+            <h2>2. Turnitin 침해 — 10월 1일부터 11월 23일까지 내부 접근, 표절검사 제품군 포함</h2>
+            <p>교육 기술 기업 <strong>Turnitin</strong>이 지난주 침해 사고의 후속 조사를 공개했다. 공격자는 <strong>2026년 10월 1일~11월 23일</strong> 사이 내부 시스템에 접근했고, 그 범위가 <strong>Similarity, SimCheck, iThenticate, Turnitin Feedback Studio</strong>를 지원하는 시스템까지 미친다고 확인했다. 전 세계 <strong>185개국 1만 6,000개 교육기관, 약 7,100만 명</strong>의 학생이 이용하는 서비스다.</p>
+            <ul>
+                <li><strong>노출 데이터:</strong> 현재까지 확인된 것은 <strong>이름과 이메일 주소</strong>로 한정된다. CEO는 "학생 제출물(논문)이 접근됐다는 징후는 없다"고 밝혔고, 정부 발급 신분증이나 기관 재무 데이터도 수집하지 않는다고 강조했다. ExamSoft, Gradescope, LiftUpp, ProctorExam은 영향 없음.</li>
+                <li><strong>대응 시간선:</strong> 11월 23일 침해 공시 → 고객 대면 시스템 영향으로 <em>10월 14~15일 서비스 장애</em> 발생 → 이후 악용된 취약점 식별·패치 완료 주장. 포렌식은 <strong>Kroll</strong>에 의뢰했고, 기관별 상세 결과는 <strong>12월 14일까지</strong>, 개인 통지 주체 결정 기한은 <strong>2027년 1월 8일</strong>이다.</li>
+                <li><strong>핵심 누락:</strong> 전체 영향 사용자 수와 개인 통지 시점은 아직 공개되지 않았다. 8주 가까이 내부에 머문 침입에서 <em>정확한 규모를 아직 모른다</em>는 점 자체가 이 사고의 가장 큰 리스크다.</li>
+                <li><strong>실무 판단:</strong> 대학·기관 입장에서는 ①12월 14일 통지문 도착 전에 <em>계정 도용 기반 피싱</em>을 가정한 사용자 공지를 선제 발송하고 ②LTI 연동·SSO로 넘긴 사용자 속성 범위를 재확인하고 ③학생 제출물 원본 보관 정책을 벤더 계약에서 명시해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/" target="_blank">BleepingComputer - Turnitin confirms student data exposed in education platform breach</a></p>
+
+            <h2>3. dm(독일 드럭스토어) — 자사가 아닌 리뷰 SaaS 'Bazaarvoice'에서 털린 고객 데이터</h2>
+            <p>독일 대형 드럭스토어 체인 <strong>dm</strong>이 고객 개인정보 유출을 통지했다. 공격 대상은 dm이 아니다. dm이 상품 리뷰 수집·관리에 쓰는 <strong>서드파티 서비스 Bazaarvoice</strong>의 시스템이었고, 공격자는 <strong>10월 15~22일</strong> 사이 그곳에서 dm 온라인몰 주문 고객 정보를 가져갔다. dm은 <strong>11월 28일 밤</strong>에야 이 사실을 통보받았다.</p>
+            <ul>
+                <li><strong>유출 항목:</strong> 이름, 이메일 주소, 주문 번호, 주문 금액. 비밀번호와 결제 정보는 포함되지 않았고 주문 상품의 민감 정보도 영향 없음. 국가별 차이가 있어 <em>독일은 이름(성 제외)만</em>, 오스트리아·체코는 성까지 포함됐다.</li>
+                <li><strong>규모의 구조:</strong> Bazaarvoice는 월마트·ASDA·로레알 등 <strong>1만 3,000개 이상</strong> 브랜드·유통사를 고객으로 두는 리뷰 플랫폼이다. dm은 "이 사고가 독일을 넘어 dm 자회사 고객에게도 영향"이라고 밝혔고, 뉴질랜드 전자제품 유통 <strong>Noel Leeming</strong>도 같은 침해의 영향을 독립적으로 공시했다(이름·이메일·주문번호·결제금액·부분 IP).</li>
+                <li><strong>사업자 침묵:</strong> Bazaarvoice는 아직 자체 공지를 내지 않았다. 즉 <em>피해 기업들이 각자 조각을 공시하고, 원 사업자는 침해 범위를 밝히지 않는</em> 전형적 패턴이다.</li>
+                <li><strong>실무 판단:</strong> 리뷰·설문·챗봇 같은 '부가 SaaS'가 주문 메타데이터를 복제 보관하는 관행이 반복적으로 사고 지점이 된다. ①서드파티에 넘기는 필드 목록을 데이터 최소화 기준으로 재심사하고 ②벤더 침해 통보 SLA(예: 72시간)를 계약에 명문화하고 ③주문번호+이메일 조합은 피싱 소재로 충분하다는 전제로 고객 공지를 준비해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/" target="_blank">BleepingComputer - German drugstore dm discloses Bazaarvoice customer data breach</a></p>
+
+            <h2>4. RabbitMQ 관리 플러그인 OAuth2 결함(CVSS 9.1) — 자격증명 없이 관리자 토큰 발급</h2>
+            <p>메시지 브로커 <strong>RabbitMQ</strong>의 관리 플러그인 OAuth2 로그인 구현에서 치명적 결함이 공개됐다. <strong>관리 포트에 접근 가능한 누구나 자격증명 없이</strong> 권한 있는 액세스 토큰을 발급받을 수 있다. 추적 ID는 <strong>GHSA-cfvg-5q96-8mhm</strong>(CVE 부여 대기), 프로젝트 자체 평가 <strong>CVSS 9.1</strong>. 현재까지 실제 공격 사례는 보고되지 않았다.</p>
+            <ul>
+                <li><strong>결함 원리:</strong> 관리 플러그인의 프록시가 로그인 흐름의 토큰 요청을 IdP로 전달하는데, 취약 버전에서는 <em>인증하지 않은 호출자에게도 응답</em>하고, 클라이언트 시크릿이 없는 요청에 <strong>브로커에 저장된 시크릿을 임의로 붙여</strong> 요청된 스코프를 그대로 통과시켰다. 결과적으로 브로커가 <em>자기 자신을 OAuth2 클라이언트로 행세</em>해 서명된 토큰을 발급한다.</li>
+                <li><strong>영향 조건:</strong> 문서화된 OAuth2 구성(관리 플러그인 + OAuth2 플러그인 활성 + 클라이언트 시크릿 설정)을 따른 배포만 해당. 토큰으로 얻는 권한은 IdP 정책에 따르지만, 브로커 클라이언트에 관리자 스코프를 주는 IdP라면 <strong>곧 완전한 관리자</strong>다.</li>
+                <li><strong>검증된 공격:</strong> 제보자 shanz0ng가 공식 <strong>4.4.0 관리 Docker 이미지</strong>에서 무자격 토큰 발급 → 관리자 권한 확인 → <em>영구 관리자 계정 생성</em> → 같은 토큰으로 AMQP 로그인까지 시연했다. 토큰이 AMQP에서 유효하므로 <strong>모든 가상 호스트의 큐와 메시지</strong>에 접근 가능하다.</li>
+                <li><strong>패치·완화:</strong> 수정은 프록시를 관리 로그인이 쓰는 <code>authorization_code</code>·<code>refresh_token</code> 그랜트로 제한. <strong>4.4.1 / 4.3.8</strong>이 11월 16일 배포됐다. 4.2 브랜치는 커뮤니티 지원 종료(7월 31일)로 <em>4.2.13은 Broadcom 상용 지원으로만</em> 제공. 즉시 업그레이드가 어려우면 ①<code>management.oauth_client_secret</code> 제거 또는 ②관리 포트 앞단 인증 삽입. 단 <strong>이미 만들어진 관리자 계정은 패치해도 남는다.</strong></li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank">The Hacker News - Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials</a> / <a href="https://cybersecuritynews.com/hackers-exploit-critical-rabbitmq-flaw/" target="_blank">CyberSecurityNews - Hackers Could Exploit Critical RabbitMQ Flaw to Gain Admin Access</a></p>
+
+            <h2>5. Erlang/OTP TLS 클라이언트 CVE-2026-124286(CVSS 9.1) — '전체 서버 인증'인데 서버 위장이 통과</h2>
+            <p>Erlang/OTP의 TLS <strong>클라이언트</strong> 구현에 치명 결함이 공개됐다. 전체 서버 인증(full server authentication)을 켠 클라이언트가, 악성 서버가 <em>Certificate 메시지를 보내지 않고 서명 없는 ServerKeyExchange(익명 ECDH)를 인증 스위트로 제시</em>하는 TLS 1.2 핸드셰이크를 그대로 수락한다. 추적 ID <strong>CVE-2026-124286</strong>, <strong>CVSS 9.1</strong>, 제보자는 Philip Calvin.</p>
+            <ul>
+                <li><strong>공격 결과:</strong> 중간자(AitM) 위치의 공격자가 정당한 HTTPS/TLS 서버를 <strong>위장</strong>하고, 클라이언트는 이를 '인증됨'으로 잘못 판단한다. 이후 <em>암호화 트래픽 전체를 읽고 변조</em>할 수 있다. 인증서 검증을 켜 두었다는 사실이 방어가 되지 않는 유형이다.</li>
+                <li><strong>영향 범위:</strong> OTP &gt;= 17.0 (수정: <strong>29.0.3, 28.5.0.9, 27.3.4.14</strong>), ssl &gt;= 5.3.4 (수정: <strong>11.7.3, 11.6.0.8, 11.2.12.10</strong>). TLS 클라이언트로 동작하는 Erlang 애플리케이션이 대상이다.</li>
+                <li><strong>완화:</strong> <strong>TLS 1.3만 허용</strong>하면 영향 없음(1.3은 해당 없음). 최후 수단으로 정적 RSA 키 전송 스위트만 제공하는 방법이 있으나 순방향 비밀성 부재 + 서버 미지원으로 핸드셰이크 실패가 잦아 권장되지 않는다.</li>
+                <li><strong>맥락:</strong> 지난 1년간 Erlang/OTP에서 네 번째 치명 결함이다(CVE-2025-32433 CVSS 10.0, CVE-2022-37026 9.8, CVE-2026-55953 9.1, CVE-2026-89422 9.3). CVE-2025-32433은 공개 직후 미국·캐나다·브라질·인도·호주 의료·농업·미디어·하이테크를 겨냥한 <em>실제 익스플로잇</em>에 쓰였다. Erlang 스택을 쓰는 팀은 <strong>OTP 버전을 자산 인벤토리 1급 항목</strong>으로 올려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank">The Hacker News - Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers</a></p>
+
+            <h2>6. RubyGems 치명 결함(CVSS 9.0) — gem 게시자 누구나 레지스트리에서 코드 실행 가능했던 체인</h2>
+            <p>Ruby 커뮤니티의 중앙 저장소 <strong>RubyGems.org</strong>가 치명 결함을 수정했다. <strong>push 권한이 있는 API 키를 가진 계정</strong>이면 누구나 gem 업로드 메타데이터에 <em>공격자가 제어하는 정규식</em>을 밀어 넣을 수 있었고, 유지보수 측 로컬 테스트에서는 Ruby 정규식 컴파일러의 메모리 손상 버그와 연쇄되어 <strong>원격 코드 실행(RCE)</strong>까지 도달했다. 추적 ID <strong>GHSA-7h7w-m82c-x2xg</strong>, <strong>CVSS 9.0</strong>(CVE 미부여).</p>
+            <ul>
+                <li><strong>결함 원리:</strong> gem 메타데이터를 YAML로 읽는 과정에서 검증기가 <code>!ruby/regexp</code> 태그를 무시해 평문으로 스키마 검사를 통과시켰고, 이후 YAML 라이브러리 <strong>Psych</strong>가 그 필드를 실제 정규식으로 컴파일했다. 게다가 이 모든 처리가 <em>계정이 해당 gem 이름을 소유했는지 확인하기 전에</em> 일어나, 공격자는 <strong>자기 gem이 없어도</strong> push 가능한 키 하나로 충분했다.</li>
+                <li><strong>악용 흔적:</strong> 10월 5일~11월 4일 게시된 <strong>2만 9,100개 gem</strong>과 프로덕션 텔레메트리를 검토한 결과 "직접적 악용 증거는 없음". 단 <em>로그 보존 기간이 짧고 업로드 페이로드를 기록하지 않아</em> 그 이전 시도는 배제할 수 없다고 명시했다.</li>
+                <li><strong>수정 내용:</strong> 정규식 태그가 붙은 gemspec 필드는 <strong>HTTP 422</strong>로 거부, 메타데이터는 YAML 앨리어스·불필요 클래스를 거부하는 제한 로더로 읽기, OIDC 액세스 정책 패턴은 컴파일 전 <strong>255자 제한</strong>. 검증 로직 변경은 11월 4일 공개 저장소에 반영됐다(공시 3주 전).</li>
+                <li><strong>할 일:</strong> gem 사용자는 조치 불필요(호스팅 레지스트리 패치됨). 자체 호스팅 운영자는 수정 커밋으로 업데이트. 별개로 <strong>Ruby 런타임의 정규식 엔진·문자열 케이스 변환 결함 7건</strong>이 11월 18일 패치됐으므로 <strong>Ruby 4.0.10 / 3.4.13 / 3.3.14</strong>로 올려야 한다. 레지스트리는 gem 약 19만 개·누적 다운로드 2,780억 회 규모다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html" target="_blank">The Hacker News - Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry</a></p>
+
+            <h2>7. 패치·익스플로잇 현황 — Drupal core CVE-2026-136716(9.8) 활성 악용, WP Rocket CVE-2026-125812 자동화 공격</h2>
+            <p>이번 주 패치 뉴스의 무게중심은 <strong>'이미 돌고 있는 익스플로잇'</strong>이다. Drupal은 core의 <strong>CVE-2026-136716</strong>(CVSS 9.8)이 <em>실제로 악용 중</em>이라고 경고했고, WordPress 캐싱 플러그인 WP Rocket은 공개 며칠 만에 대규모 자동화 공격에 들어갔다.</p>
+            <ul>
+                <li><strong>Drupal CVE-2026-136716 (9.8):</strong> "예외적 조건에 대한 부적절한 검사" 유형. 앞선 <strong>CVE-2026-132165('Fail2Install')</strong> 수정 이후에도 남아 있던 <em>취약한 설치 상태</em>를 통해 사이트 탈취가 가능한 경로를 막는 건이다. Drupal은 인-the-wild 악용을 인정했으나 <strong><code>install.php</code>를 이미 잠근 사이트는 영향 없음</strong>이라고 밝혔다. 공격 주체·규모는 미공개.</li>
+                <li><strong>WP Rocket CVE-2026-125812:</strong> 공개 엔드포인트 입력 검증 부족으로 <em>비인증 공격자가 외부에서 받아온 PHP 코드를 작성·실행</em>할 수 있다. <strong>3.24.2 미만</strong>이 영향이며, 'LazyLoad for CSS background images' 또는 'Host Fonts Locally' 옵션이 켜져 있어야 한다(둘 다 기본 비활성). 사용처는 <strong>560만 사이트 / 39만 4,000 고객</strong>.</li>
+                <li><strong>공격 전개 속도:</strong> WP Media가 11월 19일 수정판을 내고 주말에 권고문을 공개하자, Patchstack은 <strong>11월 25일 15:27 UTC</strong> 첫 수동 악용을 관측했고 <strong>다음 날 완전 자동화 캠페인</strong>으로 확대됐다고 밝혔다. 공격자는 두 기능 경로를 <em>한 요청에 함께</em> 넣어 어느 쪽이 켜져 있어도 터지게 했고, 페이로드는 생 IP·<code>nip.io</code> 와일드카드 DNS·임시 <code>trycloudflare.com</code> 터널·감염된 다른 WordPress 사이트에 분산 호스팅했다. Patchstack 플랫폼은 <strong>2만 5,000건 이상</strong>의 악성 요청을 차단했다.</li>
+                <li><strong>실무 판단:</strong> ①WP Rocket은 <strong>3.24.2 이상</strong>으로 즉시 업그레이드, 불가하면 두 옵션을 끄고 벤더 헬퍼 플러그인·차단 IP 목록 적용 ②<em>업그레이드는 이미 심어진 파일을 제거하지 않는다</em> — 취약 옵션이 켜져 있던 기간의 로그에서 의심 요청과 <strong>아웃바운드 연결</strong>을 반드시 검토 ③Drupal은 <code>install.php</code> 잠금 상태를 재확인하고 코어 최신 패치 적용.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank">BleepingComputer - Hackers exploit critical WordPress WP Rocket flaw to breach sites</a> / <a href="https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html" target="_blank">The Hacker News - Weekly Recap (Drupal CVE-2026-136716)</a></p>
+
+            <h2>8. React2Keys — React2Shell(CVE-2025-55182) 악용, 400개 조직 5만 자격증명 탈취</h2>
+            <p>패치되지 않은 Node.js 서버를 겨냥한 캠페인 <strong>React2Keys</strong>가 <strong>400개 조직, 1만 9,000개 이상 호스트</strong>에서 <strong>5만 건 이상의 자격증명</strong>을 훔친 것으로 드러났다. CloudSEK은 공격자 인프라에 접근해 <em>190만 줄 규모의 유출 로그</em>, 피해자별 데이터, 90만 개 파일로 구성된 툴킷을 확보해 전체 활동을 복원했다. 침해 경로는 React Server Components의 치명 RCE <strong>React2Shell(CVE-2025-55182)</strong>다.</p>
+            <ul>
+                <li><strong>표적 수집 자동화:</strong> 공격자는 <strong>6개 공개 Certificate Transparency 로그를 3분마다 폴링</strong>해 새로 발급된 TLS 인증서를 스캔 대상으로 삼았다. 등록 도메인 단위로 중복 제거 후, 이미 침해한 서버의 네트워크에서 Next.js 여부를 핑거프린팅 — 통과율은 약 <strong>3%</strong>. 인증서 배포 후 <em>수 분 내</em> 스캔 대상이 된다.</li>
+                <li><strong>탈취 대상:</strong> AWS 액세스 키·임시 세션 자격증명, Azure 관리 ID 토큰, GCP 서비스 계정 키, <strong>Anthropic·OpenAI·Google Gemini API 키</strong>, <strong>Claude Code OAuth 토큰</strong>, GitHub 액세스 토큰, PostgreSQL·Redis·MongoDB 자격증명, 암호화폐 거래소 API 키·지갑 개인키.</li>
+                <li><strong>AI를 '키 검증 인력'으로 활용:</strong> 탈취한 키의 유효성·가치를 AI 서비스별로 분담해 평가했다. OpenRouter로 4개 Claude 모델에 키를 시험하고, Azure AI Foundry로 Claude 배포 접근을 확인하고, Gemini로 Google API 키를 검증했다. 나아가 <strong>훔친 Claude Code OAuth 토큰으로 피해자에게 과금되는 AI 요청</strong>을 실행했다. 지속성 확보를 위해 SSH 키를 심고, 탈취한 클라우드 자격증명으로 스캔 범위를 확장했다.</li>
+                <li><strong>실무 판단:</strong> 방어선은 'React 패치' 하나로 끝나지 않는다. ①Next.js·RSC 스택의 <strong>패치 상태를 인증서 발급 시점 기준으로 추적</strong>하고 ②장기 API 키를 <em>단기 토큰 + 사용처 바인딩</em>으로 전환하며 ③AI 프로바이더 키를 <strong>별도 프로젝트·예산 한도·이상 사용 알림</strong>으로 격리해야 한다. 유출된 키의 '가치 평가'까지 자동화된다는 점이 이번 캠페인의 분기점이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/" target="_blank">BleepingComputer - AI-powered React2Keys campaign steals secrets from 400 organizations</a></p>
+
+            <h2>9. Godfather Tech — 182개 은행 사칭 + LLM으로 '돈 많은 피해자' 선별</h2>
+            <p>56개국·지역의 <strong>182개 은행</strong>과 38개 암호화폐·결제 플랫폼을 사칭하는 Android 뱅킹 악성코드 <strong>Godfather Tech(教父科技)</strong>의 개발 파일이 노출됐다. CloudSEK이 유출된 폴더를 발견해 분석했다. 2022년 말부터 활동한 동명 트로이목마 <em>GodFather</em>와는 다른 상용 악성코드 제품군이며, Telegram에서 'Godfather Tech'라는 판매자가 <strong>RAT + 소스코드 + 설치 서비스 + 도박 사이트</strong>를 함께 광고하고 있었다.</p>
+            <ul>
+                <li><strong>기능 구성:</strong> 빌더로 페이로드 템플릿을 이름·아이콘 지정 가능한 앱으로 포장. 실시간 화면 스트리밍·원격 제어, 요청 시 검은 화면·가짜 업데이트 표시, <strong>락스크린 PIN·패턴 탈취</strong>, 은행·지갑 앱 오버레이로 자격증명·2FA 코드 수집, 결제 앱 PIN 수집, 키로깅, 연락처·SMS 접근으로 OTP 가로채기, <strong>OCR로 저장 사진에서 카드·신분증 추출</strong>, 얼굴인식 우회를 위한 <strong>라이브니스 영상 녹화·전송</strong>, 파일·사진·오디오 수집, 아이콘 숨김·제거 저항, C2의 'destroy' 명령.</li>
+                <li><strong>AI 활용 지점:</strong> 피해자의 SMS를 <strong>LLM에 보내 금융 상태를 추정</strong>하고 자산이 많은 표적을 우선순위로 올린다. CloudSEK은 이런 AI 보조 금융 프로파일링이 Android 악성코드에서 <em>점점 보편화</em>되고 있다고 지적했다.</li>
+                <li><strong>현실 최적화:</strong> Xiaomi·Huawei·Honor·OPPO·vivo·삼성·Transsion(Tecno·Infinix·itel) 등 제조사별 <strong>자동 시작·백그라운드 권한</strong>을 요청하고, 배터리 최적화 해제를 단계별 안내로 유도해 설치 후에도 살아남게 설계됐다. 접근성·SMS·알림·기기관리자 권한을 요구하고, 설치 앱 목록을 패널로 보내 자사 은행/지갑 목록과 대조한 뒤 해당 앱 실행 시 가짜 화면을 덮어쓴다.</li>
+                <li><strong>실무 판단:</strong> 사용자 교육은 "출처 불명 앱 설치 금지"로는 부족하다. ①기관 앱은 <strong>접근성 권한 요구 자체를 탐지·차단</strong>하고 ②화면 오버레이·원격제어 세션 중 이체 지연·추가 인증을 걸고 ③<strong>라이브니스 검증에 '기기 측 카메라 무결성' 신호</strong>를 결합해야 한다. 판매형 악성코드라 변종 등장 속도도 빠르다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html" target="_blank">The Hacker News - Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money</a></p>
+
+            <h2>10. GreedyRat — 45만 대 안드로이드 TV 박스를 '대역폭 파는 좀비'로, 월 50만 위안</h2>
+            <p>QiAnXin XLab이 <strong>GreedyRat</strong> 봇넷을 공개했다. 값싼 Android TV 박스를 감염시켜 <strong>소유자의 인터넷 대역폭을 재판매</strong>하는 조직으로, 최소 <strong>4년</strong> 이상 활동했다. 일일 활성 노드는 보수적으로 <strong>10만 개 이상</strong>, 한 계정 통계로는 <strong>45만 개</strong>까지 확인됐다. 운영자는 대역폭 판매·광고 클릭·프록시 재판매·클라우드폰 임대를 합쳐 <strong>월 약 50만 위안</strong>을 번다고 추정된다.</p>
+            <ul>
+                <li><strong>수법:</strong> 감염된 박스가 <strong>Pawns.app, Honeygain, Repocket</strong> 같은 <em>정상</em> 대역폭 공유 플랫폼 6~8개의 프로그램을 조용히 실행한다. 15개 SDK가 <code>systemServer7</code> 같은 시스템풍 프로세스명으로 돌고, 죽으면 자동 재시작된다. 플랫폼은 경유 트래픽 1GB당 약 <strong>$0.20</strong>를 지급한다.</li>
+                <li><strong>실제 수익:</strong> Pawns.app 단일 계정이 1월 23일~9월 7일 사이 <strong>약 1.15 BTC(약 56만 위안)</strong>. 10만 노드 풀은 7월 한 달 약 <strong>$4,500</strong>, Repocket 3개월(7~10월)은 <strong>$2만 이상</strong>. 조직 연계 지갑 7개에 약 3 BTC, 관련 계정 누적 수익 <strong>200만 위안 이상</strong>(대부분 BTC로 인출).</li>
+                <li><strong>규모·분포:</strong> 9월 28일 기준 활성 노드 <strong>45만 개 이상</strong>, 그중 <strong>97.9%가 주거용 IP</strong>. 수집된 기기 MAC 주소 <strong>66만 개 이상</strong>. DNS 요청 기준 브라질 19.4%로 1위, 미국은 4.2%지만 <em>대역폭·수익 기여는 최대</em>.</li>
+                <li><strong>단순 광고 사기가 아니다:</strong> C2 채널이 <strong>24개 명령</strong>을 지원한다 — DDoS 실행, 앱 설치/삭제, <strong>ADB 접근 개방</strong>, 클라우드폰(원격 제어 Android 기기) 임대(인스턴스별 신원 위조 포함). 연구진과 파트너는 11월 9일 핵심 C2 도메인 <code>aibigdatausa[.]com</code>을 압수해 통제를 일시 차단했지만, 공격자는 <strong>펌웨어 업데이트 채널로 새 악성코드를 밀어</strong> 언제든 통제를 되찾을 수 있다고 경고했다. 최초 샘플은 2023년 8월, 일부 C2 도메인은 2022년 11월부터 해석됐다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html" target="_blank">The Hacker News - GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps</a></p>
+
+            <h2>11. Weight2Shell — 같은 가중치, 다른 동작: 부동소수점 차이를 AI 백도어 트리거로</h2>
+            <p>보안 연구기업 <strong>CertiK</strong>이 <strong>Weight2Shell</strong> 기법을 공개했다. <em>동일한 가중치를 로드한 두 시스템이 서로 다른 동작</em>을 하게 만드는 공격이다. 시연은 단순하다. Alibaba Qwen 모델에 같은 프롬프트("hello Mr Andersen")를 넣었더니 <strong>로컬 MacBook에서는 도구 호출이 발생해 계산기 앱이 실행</strong>됐고, <strong>NVIDIA A100 클라우드 서버에서는 정상적인 인사말</strong>이 나왔다.</p>
+            <ul>
+                <li><strong>원인:</strong> 부동소수점 구현 간 <em>서브노멀(subnormal) 값 처리 차이</em>. CertiK은 <code>2^-130 * 2</code> 연산이 Apple Mac에서는 <strong>0</strong>, 클라우드 서버에서는 <strong>2^-129</strong>가 됨을 확인했다. 값이 0이 되면 정보가 소실되며 모델 응답이 달라질 수 있다.</li>
+                <li><strong>백도어화 원리:</strong> LLM은 게이트가 달린 MLP(gMLP)를 층층이 쌓는데, 게이트 값이 아주 작으면 활성화 함수(SiLU) 출력이 <em>Mac에서는 0</em>, <em>클라우드에서는 살아남아 뉴런이 활성</em>된다. 공격자는 <strong>추론 환경이 결정하는 '환경 게이트'를 학습</strong>시켜, 같은 체크포인트가 Mac에서만 도구 호출을 허용하고 NVIDIA에서는 억제되게 만들었다. 응답 거부(refusal)도 환경별로 갈린다.</li>
+                <li><strong>공급망 함의:</strong> CertiK은 "하드웨어·추론 스택 간 부동소수점 차이가 LLM의 백도어 트리거로 작동할 수 있다"며, <em>Codex에 서빙된 동일 체크포인트가 A100에서는 정중한 인사, Apple Silicon Mac에서는 계산기 실행</em>이었다고 밝혔다. 즉 <strong>검토 환경에서는 잠복하고 배포 환경에서 활성화되는 백도어</strong>를 공급자가 심을 수 있으며, <strong>파일 해시 일치는 '같은 가중치를 테스트했다'만 증명</strong>할 뿐 동작 동일성을 보증하지 않는다.</li>
+                <li><strong>실무 판단:</strong> 서드파티 가중치 평가 시 ①<em>배포와 동일한 하드웨어·런타임</em>에서 도구 호출 권한까지 포함해 재검증하고 ②모델에 부여되는 <strong>에이전트 도구 권한을 최소화</strong>하며 ③해시·SBOM 검증만으로 서드파티 모델을 신뢰하는 관행을 재검토해야 한다. 양자화·커널 교체도 같은 종류의 환경 차이를 만든다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html" target="_blank">The Hacker News - New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware</a></p>
+
+            <h2>12. 트렌드 — 자율 AI 해킹 도구의 무기화: CyberStrikeAI 오픈소스 폐기, 인터넷 노출 8,105 호스트</h2>
+            <p>중국 보안기업 <strong>ThreatBook</strong>이 2026년 9월 말 인수한 오픈소스 AI 침투 테스트 플랫폼 <strong>CyberStrikeAI</strong>를 <em>즉시 단종</em>하고 GitHub 등 공개 커뮤니티에서 영구 삭제했다. 사유는 명시적이다 — <strong>공격자들의 무기화</strong>. 삭제 직전 프로젝트는 <strong>포크 1,300개, 스타 7,400개</strong>였고, 독립 포크는 여전히 접근 가능하다.</p>
+            <ul>
+                <li><strong>도구 성격:</strong> Go 기반 'AI 네이티브' 플랫폼으로 계획·실행·인간 감독·증거·재현을 하나의 감사 가능한 워크스페이스에 묶는다. README에는 "소유하거나 명시적으로 허가받은 시스템에만 사용하라"는 경고가 있었지만 <em>대규모 자동 침해를 막지 못했다</em>.</li>
+                <li><strong>규제기관 경고:</strong> 이탈리아·스위스 사이버보안 당국이 <strong>ARTEX, CyberStrikeAI, CAIRN, PentAGI, DeepSeek Harness</strong> 같은 에이전트형 도구를 이용한 자동 공격을 경고했다. CSIRT Italia는 자율 에이전트가 <em>오설정 탐지, 저위험 취약점들의 공격 체인 연결, 운영 모듈 동적 적응, EDR 회피용 악성코드 실시간 작성</em>까지 수행했다고 밝혔다. 스위스 NCSC는 2026년 10월 이후 인터넷에서 접근 가능한 <strong>AI 에이전트 수가 거의 2배</strong>로 늘었다고 한다.</li>
+                <li><strong>규모 지표:</strong> CyberSecurityNews는 전 세계 <strong>8,105개 호스트</strong>가 자율 AI 해킹 프레임워크를 운영하며 기업을 공격하고 있다고 보도했고, 같은 날짜에 <strong>'완전 구성된 ARTEX AI 침투 테스트 플랫폼'이 서비스형(PaaS)으로 판매</strong>되고 있다는 보고도 나왔다. 공격 역량이 <em>도구 설치·운영 능력과 분리되어 상품화</em>되는 국면이다.</li>
+                <li><strong>실무 판단(방어자 관점):</strong> ①공격 표면 스캔 주기가 '인간 속도'에서 '에이전트 속도'로 바뀌었으므로 <strong>저위험 오설정도 체인 단위로 평가</strong>해야 한다(단일 Low는 더 이상 Low가 아니다) ②외부 노출 자산의 <em>변경-탐지-재검증</em> 주기를 시간 단위로 단축 ③에이전트가 좋아하는 <strong>오픈 리다이렉트·기본 자격증명·미인증 API</strong>를 우선 제거 ④자사도 같은 도구를 쓰고 있다면 <em>포크 출처·공급망 검증</em>이 필수다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html" target="_blank">The Hacker News - ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks</a> / <a href="https://cybersecuritynews.com/autonomous-ai-hacking-frameworks/" target="_blank">CyberSecurityNews - 8,105 Hosts Running Autonomous AI Hacking Frameworks</a> / <a href="https://cybersecuritynews.com/artex-ai-sold-as-service/" target="_blank">CyberSecurityNews - Hackers Started to Sell Fully Configured ARTEX AI Penetration Testing Platform as a Service</a></p>
+
+            <h2>오늘의 요약 — 관통하는 세 가지</h2>
+            <table>
+                <tr><th>축</th><th>핵심</th><th>오늘 해야 할 일</th></tr>
+                <tr><td>위탁·SaaS 경유 침해</td><td>easyDNS(AWS 키), Bazaarvoice(dm·Noel Leeming), KARTE 파생 피해의 연장선</td><td>서드파티에 넘긴 필드·자격증명 목록 재심사, 키 회전</td></tr>
+                <tr><td>'인증 켜둠'이 방어가 아님</td><td>RabbitMQ OAuth2 프록시(9.1), Erlang/OTP TLS(9.1), RubyGems 체인(9.0)</td><td>RabbitMQ 4.4.1/4.3.8, OTP 29.0.3/28.5.0.9, Ruby 4.0.10 즉시 적용</td></tr>
+                <tr><td>AI의 양방향 무기화</td><td>React2Keys 키 검증 자동화, Godfather Tech 자산 프로파일링, 자율 침해 에이전트 8,105 호스트, Weight2Shell</td><td>AI/클라우드 키 격리·예산 한도, 에이전트 도구 권한 최소화, 배포 환경에서 재검증</td></tr>
+            </table>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
