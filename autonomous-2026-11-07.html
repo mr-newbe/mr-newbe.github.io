@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Nav2 (ROS 2 Navigation, IROS 2020 → 2026): 'if-else 상태기계를 행동 트리로 바꿔라' — move_base의 후계자가 38개 패키지·MPPI 1,000×56 궤적 20 Hz로 로봇 내비게이션의 사실상 표준이 되다 (⭐5,013 · 기여자 420명)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Nav2 (ROS 2 Navigation, IROS 2020 → 2026): 'if-else 상태기계를 행동 트리로 바꿔라' — move_base의 후계자가 38개 패키지·MPPI 1,000×56 궤적 20 Hz로 로봇 내비게이션의 사실상 표준이 되다 (⭐5,013 · 기여자 420명)</h1>
+            <p class="date">2026-11-07</p>
+        </header>
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <em>Nav2 — ROS 2 Navigation Framework and System</em> (<a href="https://github.com/ros-navigation/navigation2" target="_blank">ros-navigation/navigation2</a>)</li>
+                    <li><strong>대표 논문:</strong> <em>The Marathon 2: A Navigation System</em> — IEEE/RSJ <strong>IROS 2020</strong>, <a href="https://arxiv.org/abs/2003.00368" target="_blank">arXiv:2003.00368</a> (2020-03-01)</li>
+                    <li><strong>저자:</strong> Steve Macenski, Francisco Martín, Ruffin White, Jonatan Ginés Clavero</li>
+                    <li><strong>스타:</strong> <strong>5,013</strong> · <strong>포크</strong> 2,017 · 오픈 이슈 110 · <strong>기여자 420명</strong>(API 익명 집계) · 최초 생성 2018-05-29</li>
+                    <li><strong>최근 활동:</strong> 마지막 커밋 2026-11-05 (Nisarg Panchal, "fix: no effect of parameter" #6744) · 마지막 푸시 2026-11-06</li>
+                    <li><strong>릴리스:</strong> <code>1.5.3</code> · <code>1.3.14</code> — 둘 다 2026-10-17에 <strong>최신 라인과 LTS 라인을 동시 배포</strong></li>
+                    <li><strong>라이선스:</strong> Apache-2.0 + LGPL-2.1-or-later (혼합, GitHub는 <code>NOASSERTION</code>으로 표기) · <strong>규모:</strong> README 빌드 표 기준 <strong>38개 <code>nav2_*</code> 패키지</strong></li>
+                    <li><strong>분야:</strong> 모바일 로봇 내비게이션 · 경로계획/제어 · ROS 2 · 안전 필수(safety-critical) 시스템 · 저속 자율주행</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>논문이 던진 문제는 알고리즘이 아니라 <strong>구조</strong>였다. ROS 1의 <code>move_base</code>는 10년 넘게 사랑받았지만, 계획·제어·복구 로직이 하나의 노드 안에서 <span class="hl">if-else 상태기계</span>로 얽혀 있었다. "회전 복구를 먼저 할까, 후진을 먼저 할까"를 바꾸려면 C++을 고쳐 다시 컴파일해야 했고, 센서가 준비되기 전에 노드가 명령을 내리는 문제도 막을 수 없었다. Nav2는 이 두 가지를 정면으로 갈아엎었다 — <strong>미션 로직을 행동 트리로, 노드 수명을 라이프사이클로.</strong></p>
+            <ul>
+                <li><strong>행동 트리(Behavior Tree):</strong> 내비게이션 오케스트레이션을 BehaviorTree.CPP 기반 XML로 옮겼다. 저장소에는 <code>navigate_to_pose_w_replanning_and_recovery.xml</code>, <code>navigate_w_replanning_speed.xml</code>, <code>navigate_on_route_graph_w_recovery.xml</code> 같은 기본 트리가 함께 배포된다. 복구 행동(회전·후진·대기)은 코드가 아니라 <span class="hl">트리의 노드</span>가 되었고, 실패하면 해당 서브트리만 재시도한 뒤 상위로 실패를 보고한다. 미션을 바꾸는 일이 재컴파일에서 <em>XML 한 장 교체</em>로 바뀐 순간이다.</li>
+                <li><strong>라이프사이클 노드:</strong> 모든 서버는 ROS 2의 관리 노드(<code>configure → activate → deactivate → cleanup</code>)로 구현되고, <code>lifecycle_manager</code>가 정해진 순서로 올린다. 지도·TF·센서가 준비되기 전에는 <strong>비활성 상태로 대기</strong>하므로 "준비 안 된 상태로 주행 명령"이라는 고전적 사고를 구조적으로 차단한다. 논문이 ROS 2를 고른 이유도 여기다 — 안전 필수 응용을 겨냥한 보안 메시징과 노드 수명 관리.</li>
+                <li><strong>서버 10종으로 분해 + 플러그인:</strong> planner / controller / smoother / behavior(복구) / bt_navigator / waypoint_follower / velocity_smoother / collision_monitor / docking / route 서버가 각각 액션 서버로 독립한다. 사용자는 yaml의 <code>plugin:</code> 문자열 하나만 바꿔 알고리즘을 갈아끼운다 — 오늘 A*를 쓰다가 내일 학습 기반 플래너를 꽂아도 상위 트리는 그대로다.</li>
+                <li><strong>기본 컨트롤러가 MPPI:</strong> 현재 <code>nav2_bringup</code>의 기본값은 <code>nav2_mppi_controller::MPPIController</code>다. 가우시안 노이즈를 준 <strong>1,000개 후보 궤적 × 56 스텝</strong>(<code>model_dt</code> 0.05초 → 지평선 <strong>2.8초</strong>)을 매 사이클 전방 시뮬레이션하고, 13종의 critic 플러그인이 비용을 매긴 뒤 softmax로 가중 평균을 낸다. 한 사이클에 <span class="hl">56,000개 상태</span>를 굴리면서, 제작자는 4세대 i5에서 <strong>50 Hz 이상</strong>을 CPU만으로 낸다고 명시한다(기본 <code>controller_frequency</code>는 20 Hz).</li>
+                <li><strong>Smac Planner(Hybrid-A*):</strong> Dubin·Reeds-Shepp 곡선과 최소 회전반경을 다루는 운동학적(kinematically feasible) 계획기. 원형 차동구동 로봇만 상정하던 시대에서 <strong>Ackermann 승용·셔틀</strong>로 범위를 넓힌 결정적 부품이며, Smac Planner는 삼성리서치에서 개발돼 기증됐다. 참고로 bringup 기본 플래너는 여전히 <code>NavfnPlanner</code>(<code>use_astar: false</code> → Dijkstra)다.</li>
+                <li><strong>계층형 코스트맵:</strong> static / obstacle / voxel / inflation / keepout / speed filter 레이어를 조합해 "지도에 없는 사람"과 "들어가면 안 되는 구역"을 동시에 표현한다. 안전 계층은 <code>collision_monitor</code>가 별도 노드로 담당해 제어 명령을 <em>사후 차단</em>할 수 있다.</li>
+                <li><strong>산업 채택:</strong> README 스폰서 목록에 Dexory(물류 디지털 트윈), NVIDIA, AMD, Polymath Robotics(산업차량 안전 내비게이션), Stereolabs, 3Laws(동적 충돌 회피), Staer가 올라 있고, 유지보수 리드는 Open Navigation LLC가 맡는다. Smac README는 실제 사용처로 배달 로봇·산업 로봇·수직농장·태양광 단지를 꼽는다.</li>
+            </ul>
+
+            <table>
+                <tr><th>항목</th><th>기본값 (main 브랜치 <code>nav2_params.yaml</code>)</th><th>의미</th></tr>
+                <tr><td>controller_frequency</td><td>20.0 Hz</td><td>제어 루프 주기</td></tr>
+                <tr><td>MPPI batch_size</td><td>1,000</td><td>사이클당 샘플 궤적 수</td></tr>
+                <tr><td>MPPI time_steps × dt</td><td>56 × 0.05 s</td><td>지평선 2.8초</td></tr>
+                <tr><td>MPPI critics</td><td>13종</td><td>경로추종·장애물·제약·회전 등</td></tr>
+                <tr><td>기본 플래너</td><td>NavFn (Dijkstra)</td><td>Hybrid-A*는 옵션</td></tr>
+                <tr><td>미션 오케스트레이션</td><td>BT XML</td><td>복구 전략을 파일로 교체</td></tr>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>ROS 2의 공식 내비게이션 스택:</strong> 5,013★·포크 2,017·기여자 420명은 로보틱스 오픈소스에서 손꼽히는 규모다. 2018년 시작해 8년 넘게 릴리스 라인을 두 개씩(1.5.x 최신 + 1.3.x LTS) 동시에 유지한다는 사실 자체가 "연구 코드"가 아니라 "유지되는 제품"이라는 증거다.</li>
+                <li><strong>이주가 선택이 아니었다:</strong> ROS 1 Noetic이 2025년 5월 지원 종료되면서, ROS 1 <code>move_base</code> 기반 스택을 쓰던 연구실·회사는 Nav2로 갈 수밖에 없게 됐다. 사실상 <span class="hl">대체재 없는 표준</span>이 된 배경이다.</li>
+                <li><strong>논문이 곧 레퍼런스:</strong> IROS 2020 "The Marathon 2"는 Nav2를 인용할 때 쓰는 표준 문헌이다. 저자들은 캠퍼스에서 <strong>학생들과 보행자가 섞인 환경</strong>을 실제로 주행시키는 실험으로 시스템을 검증했다 — 시뮬레이터 데모가 아니라 사람 옆을 달린 기록이다.</li>
+                <li><strong>저속 자율주행의 실전 스택:</strong> 승용차 고속 주행은 각 사의 폐쇄 스택이지만, 배달 로봇·물류 AMR·산업차량·농업·셔틀에서는 Nav2가 실제로 돈다. "자율주행을 공부한다"는 사람이 <strong>인지(perception) 없이도 완주 가능한 전체 스택</strong>을 읽을 수 있는 거의 유일한 오픈소스다.</li>
+                <li><strong>학습 자료로서의 밀도:</strong> BT → 플래너 → 컨트롤러 → 복구 → 안전 모니터까지 계층이 문서화되어 있고, 각 계층의 인터페이스(<code>nav2_core::Controller</code>, <code>nav2_core::Planner</code>)가 곧 "내 알고리즘을 어디에 끼우는가"의 정답지다. 논문 구현체를 붙여보는 실습의 진입장벽이 낮다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>Nav2가 10년 된 코드를 되살린 방법은 더 좋은 A*를 만드는 것이 아니었다. <strong>미션 로직을 트리로 꺼내고, 노드 수명을 상태로 만들고, 알고리즘을 플러그인 경계로 잘라낸 것</strong> — 즉 <span class="hl">오케스트레이션을 고친 것</span>이었다. 성능 좋은 플래너 하나는 논문 한 편으로 대체되지만, 잘 정의된 인터페이스와 복구 가능한 실행 구조는 10년을 간다. 이 프로젝트의 진짜 기여는 MPPI도 Hybrid-A*도 아니라, 그 둘을 <em>같은 자리에 꽂을 수 있게 만든 틀</em>이다.</p>
+            <p>자율주행 승용 스택과의 관계도 분명히 해둘 만하다. 고속 승용차의 계획·제어는 Nav2의 가정(정적 지도, 2.5D 코스트맵, 저속 동역학)을 그대로 쓰기 어렵다. 그러나 <strong>코스트맵 레이어 사상, 플러그인 기반 planner/controller 서버, BT 기반 복구 전략, 라이프사이클 관리</strong>는 업계 스택이 그대로 차용한 설계 문법이다. Nav2를 읽는 것은 곧 "자율주행 스택은 어떻게 분해되어야 하는가"의 교과서를 읽는 일이다.</p>
+            <p>실무에서 붙일 때의 함정도 기억하자. 기본값은 <em>벤치마크 최적해가 아니라 어디서나 굴러가는 보수적 출발점</em>이다. Dijkstra 기본 플래너, 20 Hz 제어, 1,000×56 MPPI는 튜닝의 시작선일 뿐이고, 실제 성능의 절반은 critic 가중치와 코스트맵 inflation 반경에서 나온다. 로봇이 좁은 복도에서 떨거나 넓은 광장에서 과도하게 돌면, 모델을 의심하기 전에 <code>nav2_params.yaml</code>의 critic 목록을 먼저 세어보길 권한다.</p>
+
+            <p>원문: <a href="https://github.com/ros-navigation/navigation2" target="_blank">https://github.com/ros-navigation/navigation2</a></p>
+            <p>논문: <a href="https://arxiv.org/abs/2003.00368" target="_blank">https://arxiv.org/abs/2003.00368</a> · 문서: <a href="https://docs.nav2.org/" target="_blank">https://docs.nav2.org/</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
