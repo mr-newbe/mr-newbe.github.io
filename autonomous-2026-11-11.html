@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - CARMA Platform (USDOT FHWA STOL, 2018–2026): '혼자 똑똑해지는 것보다 신호등과 대화할 때 빨라진다' — 연방정부가 8년째 굴리는 협력주행(CDA) 오픈소스 스택, ROS 패키지 50개·플러그인 12개·기여자 58명 (⭐444 · Apache-2.0 · v4.16.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - CARMA Platform (USDOT FHWA, 2018–2026): '혼자 똑똑해지는 것보다 신호등과 대화할 때 빨라진다'</h1>
+            <p class="date">2026-11-11</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <em>CARMA Platform</em> (Cooperative Automation Research Mobility Applications) — <a href="https://github.com/usdot-fhwa-stol/carma-platform" target="_blank">usdot-fhwa-stol/carma-platform</a></li>
+                    <li><strong>운영 주체:</strong> <strong>미국 연방도로국(FHWA)</strong> · Saxton Transportation Operations Laboratory(STOL) · 미 교통부(DOT) 산하 공식 오픈소스</li>
+                    <li><strong>규모:</strong> <strong>⭐444</strong> · 🍴125 · 기여자 <strong>58명</strong>(익명 포함) · 열린 이슈 <strong>269</strong> · 최초 생성 <strong>2018-10-22</strong> · 최근 push <strong>2026-11-06</strong></li>
+                    <li><strong>라이선스:</strong> <strong>Apache-2.0</strong> — 단, GitHub API는 <code>license: None</code>으로 표시한다. 실제 라이선스 파일이 루트가 아니라 <code>docs/License.md</code>에 있어 자동 감지가 실패한 것이고, README 배지도 Apache 2.0이다. <strong>“라이선스 없음”으로 읽으면 안 된다.</strong></li>
+                    <li><strong>최신 릴리스:</strong> <code>carma-system-4.14.0</code> (2026-09-29 GitHub 릴리스) · 릴리스 노트 문서는 <strong>4.16.0 (2026-11-04)</strong>까지 기재 — 릴리스 노트가 GitHub 릴리스보다 앞서 나가는 구조다</li>
+                    <li><strong>코드 규모:</strong> 루트 <strong>ROS 패키지 50개</strong>(<code>package.xml</code> 50개) · 서브 README 34개 · 테스트 맵 <code>testing_maps/Town04.osm</code> 포함 · 전체 트리 1,336 항목</li>
+                    <li><strong>기술 스택:</strong> <strong>C++</strong> · <strong>ROS 1 Noetic + ROS 2 Humble 하이브리드</strong>(<code>ros1_bridge</code>로 양방향 연결) · Ubuntu · Docker · GitHub Actions CI · SonarCloud · Doxygen/Confluence 문서</li>
+                    <li><strong>상위 조직:</strong> <code>usdot-fhwa-stol</code> — 공개 저장소 <strong>122개</strong> (CARMA Cloud · CARMA Streets · V2X Hub · CDASim · carma-msgs …)</li>
+                    <li><strong>한 줄 정의:</strong> SAE <strong>L2/L3 커넥티드 자동차</strong>를 제어하기 위한 재사용·확장 가능한 플랫폼. 차량·인프라·보행자가 SAE J2735 메시지를 주고받으며 <strong>협력 주행 자동화(CDA)</strong>를 실험하는, 정부가 직접 운영하는 유일한 기준 구현</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>이 블로그가 지난 3개월간 다룬 80여 편의 자율주행 연구는 거의 전부 <strong>“차 안”</strong>의 문제였다. 라이다를 어떻게 복셀로 접을 것인가(VoxelNet·PointPillars·PointRCNN), 카메라 6장을 어떻게 BEV로 올릴 것인가(LSS·BEVFormer·BEVDet), 궤적을 어떻게 예측하고(HiVT·Trajectron++) 어떻게 계획할 것인가(UniAD·Hydra-MDP). CARMA가 던지는 질문은 그 축이 아니다.</p>
+            <blockquote>차가 아무리 똑똑해도, <strong>신호가 3초 뒤에 바뀐다는 사실을 모르면</strong> 교차로 앞에서 감속할 이유를 스스로 만들어내야 한다. 옆 차가 끼어들려는 것을 <strong>의도로 알려주지 않으면</strong> 급제동으로 대응할 수밖에 없다.</blockquote>
+            <p>CARMA는 그 정보를 <strong>추론이 아니라 통신으로</strong> 가져온다. 차량이 인프라(신호 컨트롤러·노변 기지국)와 직접 대화하고, 자기 <strong>미래 의도</strong>를 다른 차에 방송하고, 필요하면 <strong>협상</strong>한다. 이 글의 제목이 “혼자 똑똑해지는 것보다”인 이유다 — CARMA의 성능 향상은 모델 파라미터가 아니라 <strong>정보 채널</strong>에서 나온다.</p>
+            <p>구조 자체는 전통적이다. <strong>navigation(측위)</strong> → <strong>guidance(궤적 계획)</strong> → <strong>control(액추에이션)</strong>. CARMA는 앞의 두 단계와 일부 제어를 제공하고, 나머지 저수준 제어는 차량의 컨트롤러 하드웨어에 맡긴다(<code>carma-ssc-interface-wrapper</code>가 Autoware의 Speed/Steering Control 노드를 감싼다). 흥미로운 것은 각 단계를 <strong>어떻게 확장 가능하게 만들었는가</strong>다.</p>
+
+            <ul>
+                <li><strong>설계 ① — 궤적은 전부 플러그인이 만든다:</strong> guidance 계층에는 기본 계획 코드가 사실상 없고, <strong>모든 궤적이 플러그인의 합작</strong>이다. 내장 플러그인은 “서드파티 플러그인이 하나도 없어도 차가 굴러가게” 하는 기본값 역할만 한다. 궤적은 <strong>경로의 전술적 구간(보통 10~100 m)</strong>으로 정의되고, 종방향·횡방향 maneuver의 시퀀스로 표현된다.</li>
+                <li><strong>설계 ② — Arbitrator가 우선순위로 중재한다:</strong> 여러 플러그인이 같은 궤적에 손을 대려 하면 <code>arbitrator</code>가 <strong>우선순위 규칙</strong>에 따라 기여를 조정한다. 계획이 완성되고 <strong>검증</strong>된 뒤에야 Trajectory Executor로 넘어가 차량 명령으로 번역된다. “플러그인이 늘어나도 안전 검증 지점은 하나”라는 구조다.</li>
+                <li><strong>설계 ③ — 지도는 Lanelet2, 그리고 실시간으로 바뀐다:</strong> <code>carma_wm</code>은 <strong>Lanelet2</strong>를 감싸 경로 기반 질의 API를 제공하고, <code>tf2</code>처럼 지도·경로 갱신을 자동 구독한다. 결정적인 부분은 <code>carma_wm_ctrl</code> — <strong>TrafficControlMessage로 차선을 런타임에 닫는다</strong>. 공사구간, 사고, 긴급차량 통행로가 지도에 반영된다. CARMA는 이를 위해 Lanelet2 OSM 포맷에 <strong>규제 요소(regulatory element) 확장</strong>을 넣었다. 물리적 노면 표시(황색 이중선)와 규제(공사구간 예외)를 분리해, “칠해진 선과 실제 규칙이 다를 때”를 표현할 수 있게 한 것이다.</li>
+                <li><strong>설계 ④ — 메시지가 곧 협상이다:</strong> SAE <strong>J2735</strong> 구조를 모델로 한 <strong>4종 mobility 메시지</strong>(MobilityRequest / Response / Plan / Path)를 정의했다. BSM이 “내가 지금 어디에 있다”라면, 이 메시지들은 <strong>“내가 앞으로 어떻게 움직일 것이다”</strong>를 주고받는다. 여기에 MAP(지도)·SPaT(신호 위상·잔여시간), 그리고 <strong>SDSM(SAE J3224 센서데이터공유)</strong>이 더해져 인지 결과까지 공유된다.</li>
+                <li><strong>설계 ⑤ — 인지도 협력한다:</strong> <code>carma_cooperative_perception</code>은 <strong>SDSM·BSM·로컬 센서</strong>를 하나의 다중객체추적(MOT) 파이프라인에 넣는다. 탐지 결과는 <strong>Δt 윈도 안에서 시간 정렬</strong>되어 트랙으로 접힌다(입력 N개 → 트랙 M개). 차량 능력에 따라 4가지 구성이 가능하다 — 로컬 인지+로컬 융합 / 로컬 인지만 / 외부 의존 / 완전 외부 의존. 즉 <strong>센서 없는 차도 옆 차의 SDSM만으로 주행</strong>할 수 있게 설계돼 있다.</li>
+            </ul>
+
+            <p>이 구조가 실제로 어떤 응용으로 구현됐는지는 <strong>패키지 이름 자체가 목록</strong>이다. 미 정부 Code.gov 등록문이 밝힌 5대 연구 영역과, 저장소에 실제로 존재하는 패키지가 다음과 같이 대응한다.</p>
+
+            <table>
+                <tr><th>CDA 응용 (Code.gov 등록)</th><th>저장소의 실제 패키지</th></tr>
+                <tr><td>① 차량 군집주행 (Platooning)</td><td><code>platooning_strategic_IHP</code> · <code>platooning_tactical_plugin</code> · <code>platooning_control</code></td></tr>
+                <tr><td>② 신호교차로 접근·출발</td><td><code>sci_strategic_plugin</code> · <code>stop_controlled_intersection_tactical_plugin</code> · <code>light_controlled_intersection_tactical_plugin</code></td></tr>
+                <tr><td>③ 인프라 유도 속도 조화</td><td>SPaT 기반 속도 프로파일 · <code>carma_wm_ctrl</code> (신호·규제 반영)</td></tr>
+                <tr><td>④ 협력 차선변경</td><td><code>lci_strategic_plugin</code> · <code>cooperative_lanechange</code> · <code>basic_autonomy</code></td></tr>
+                <tr><td>⑤ 협력 램프 합류</td><td><code>platooning_strategic_IHP</code> (전방·후방 merge join) · <code>intersection_transit_maneuvering</code></td></tr>
+                <tr><td>(응용 확장) 항만 화물 연계</td><td><code>port_drayage_plugin</code> — V2X Hub와 통신해 항만 드레이지 작업 수행</td></tr>
+                <tr><td>(응용 확장) 긴급차량 접근</td><td><code>approaching_emergency_vehicle_plugin</code></td></tr>
+            </table>
+
+            <p>가장 구체적으로 읽히는 것은 <code>yield_plugin</code>이다. 이름은 “양보”지만 실제로는 <strong>이미 만들어진 궤적의 타임스탬프를 다시 찍어</strong> 속도를 늦추거나 세우는 후처리 계층이다. 여기에 CARMA의 설계 철학이 숫자로 드러난다 — 기본 파라미터가 전부 “안전 여유를 크게”로 기울어져 있다.</p>
+
+            <table>
+                <tr><th>파라미터</th><th>기본값</th><th>의미</th></tr>
+                <tr><td><code>on_route_vehicle_collision_horizon_in_s</code></td><td class="hl">10.0 s</td><td>경로 위 차량과의 충돌 검사 지평</td></tr>
+                <tr><td><code>collision_check_radius_in_m</code></td><td>150.0 m</td><td>충돌 후보 탐색 반경</td></tr>
+                <tr><td><code>intervehicle_collision_distance_in_m</code></td><td>6.0 m</td><td>충돌로 간주하는 차간거리(리어액슬 기준, 승용차 2대 최악값)</td></tr>
+                <tr><td><code>minimum_safety_gap_in_meters</code></td><td class="hl">10.0 m</td><td>정지 시 확보하는 최소 안전 간격</td></tr>
+                <tr><td><code>yield_max_deceleration_in_ms2</code></td><td>3.0 m/s²</td><td>양보 궤적의 감속 상한(필요하면 더 크게 계획)</td></tr>
+                <tr><td><code>time_horizon_until_collision_to_commit_to_stop_in_s</code></td><td class="hl">3.0 s</td><td>이 시간 안에 충돌이 예측되면 <strong>정지 궤적에 커밋</strong>(재계획 금지)</td></tr>
+                <tr><td><code>min_obj_avoidance_plan_time_in_s</code></td><td>2.0 s</td><td>회피 계획에 필요한 최소 시간(부족하면 요청 거부)</td></tr>
+            </table>
+
+            <p>“정지에 커밋(commit-to-stop)”이 눈에 띈다. 3초 안에 충돌이 예상되면 매 사이클 재계획하지 않고 <strong>이미 정한 정지 궤적을 재사용</strong>한다. 재계획이 진동(가속↔감속 반복)을 만든다는 것을 알고, 그 구간만 의도적으로 <strong>계획을 멈추는</strong> 설계다. 그리고 충돌 검사는 기본이 <strong>CUDA 가속</strong>이며, GPU 드라이버에 접근할 수 없으면 <strong>CPU로 자동 폴백</strong>한다(<code>cuda_is_available()</code> 후 런타임 에러 시 전환). 로보틱스 스택에서 흔히 빠지는 “GPU 없는 차량” 경로를 명시적으로 남겨둔 셈이다.</p>
+
+            <p>협력 차선변경(<code>yield_plugin</code>의 두 번째 모드)은 협상 프로토콜이 어떻게 도는지 보여준다. 다른 차가 전략 <code>carma/cooperative-lane-change</code>의 <code>MobilityRequest</code>를 보내면, ① 요청이 차선변경 maneuver를 겨냥하는지 검증하고 ② 요청자의 <strong>ECEF 궤적</strong>(기준 위치 + cm 단위 누적 오프셋으로 인코딩)을 지도 좌표로 변환하고 ③ <code>strategy_params</code> JSON에서 목표 속도·시작/끝 lanelet을 파싱한 뒤 ④ 계획 윈도가 <code>min_obj_avoidance_plan_time_in_s</code>보다 짧으면 <strong>거부</strong>한다. 수락하더라도 <code>always_accept_mobility_request</code>의 기본값은 <strong>false</strong>다 — 기하학적 타당성 검사를 통과해야만 수락으로 응답한다. “협력”이 <strong>무조건 양보</strong>가 아니라 <strong>검증된 양보</strong>라는 점이 코드에 박혀 있다.</p>
+
+            <p>시뮬레이션 쪽도 이 프로젝트의 성격을 그대로 반영한다. <strong>CDASim</strong>은 <a href="autonomous-2026-09-09.html">CARLA</a>에 <a href="autonomous-2026-09-19.html">SUMO</a>의 교통류를 붙이고, 여기에 <strong>ns-3 무선 시뮬레이터</strong>를 연합(federate)시켜 <strong>DSRC와 5G NR</strong>(5G-LENA NR V2X 모듈) 두 모드를 선택할 수 있다. 릴리스 노트 4.16.0은 <strong>Eclipse MOSAIC + CDASim + ns-3</strong> 연합, <strong>Town10에서 CARMA 차량 1~3대 + 인프라 1~3개</strong> 시나리오, <strong>V2X-Hub의 MAP/SPaT 브로드캐스트 설정 상태 저장</strong>을 명시한다. 즉 <strong>통신 지연과 패킷 손실이 주행 성능에 미치는 영향</strong>까지 같은 실험대에서 측정하겠다는 것이다 — 카메라·라이다만 재는 벤치마크(nuScenes·NAVSIM·<a href="autonomous-2026-10-23.html">nuPlan</a>)와는 검증 대상이 다르다.</p>
+
+            <table>
+                <tr><th>생태계 저장소</th><th>⭐</th><th>역할</th></tr>
+                <tr><td><code>carma-platform</code></td><td class="hl">444</td><td>본체 — 50개 ROS 패키지</td></tr>
+                <tr><td><code>cdasim</code></td><td>56</td><td>CARLA+SUMO+ns-3 연합 시뮬레이터</td></tr>
+                <tr><td><code>carma-cloud</code></td><td>25</td><td>클라우드 측 CDA 서비스</td></tr>
+                <tr><td><code>v2x-ros-driver</code></td><td>17</td><td>C-V2X 무선 양방향 ROS 2 Humble 드라이버</td></tr>
+                <tr><td><code>carma-streets</code></td><td>11</td><td>인프라(노변) 측 스택</td></tr>
+                <tr><td><code>carma-msgs</code></td><td>6</td><td>CARMA 전용 ROS 메시지 정의</td></tr>
+                <tr><td><code>carma-web-ui</code></td><td>4</td><td>차량 탑재 태블릿 UI</td></tr>
+                <tr><td><code>telematics-v2x-radio-unit</code> (V2X Hub)</td><td>—</td><td>메시지 번역·중계기 — MAP/SPaT 방송</td></tr>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>연방정부가 직접 운영하는 유일한 자율주행 스택:</strong> 이 프로젝트의 주체는 스타트업도 대학도 아닌 <strong>미 교통부 산하 연방도로국(FHWA)</strong>이다. Code.gov에 <em>Agency: DOT</em> · <em>Status: Beta</em> · 태그 <em>transportation, cooperative driving automation, connected vehicles, intelligent transportation systems</em>로 등록돼 있다. “연구실 데모”와 “정부가 배포를 목표로 관리하는 코드”의 차이다.</li>
+                <li><strong>표준 구현체라는 지위:</strong> CARMA의 상대는 다른 오픈소스가 아니라 <strong>표준</strong>이다. SAE J2735(BSM·MAP·SPaT), SAE J3224(SDSM), Lanelet2/OSM 포맷, ROS 2 Humble. V2X 생태계에서 “J2735를 실제로 이렇게 쓰는구나”를 보여주는 공개 참조 구현이 거의 없다는 점이 이 저장소의 실질 가치다.</li>
+                <li><strong>8년의 연속성:</strong> 2018-10-22 생성 → 2026-11-06 최근 push → 2026-11-04 릴리스 노트 4.16.0. 정부 연구 프로젝트가 8년간 <strong>ROS 1 → ROS 2 하이브리드 전환</strong>까지 완료하며 릴리스 주기를 유지한 사례는 드물다. <a href="autonomous-2026-08-13.html">Autoware</a>를 L2/L3 엔진으로 채택하며 자체 인지·제어 스택을 버린 결단도 이 연속성의 일부다.</li>
+                <li><strong>규모가 패키지 수로 증명된다:</strong> 루트에 <code>package.xml</code>이 <strong>50개</strong>, 이름에 <code>plugin</code>이 붙은 가이던스 패키지만 <strong>12개</strong>, 상위 조직에 <strong>122개</strong> 저장소, 기여자 <strong>58명</strong>. 파일럿 하나로 끝나는 프로젝트가 아니라 <strong>플랫폼 + 시뮬레이터 + 노변 + 클라우드</strong>가 함께 굴러가는 생태계다.</li>
+                <li><strong>인프라와 붙는 유일한 오픈 경로:</strong> CARLA·SUMO·MetaDrive로는 <strong>신호 컨트롤러와 대화하는 실험</strong>을 할 수 없다. CARMA는 V2X Hub·EVC·SPaT 방송까지 오픈소스로 열어두었기 때문에, “신호 잔여시간을 알면 연비와 정지 횟수가 얼마나 줄어드는가” 같은 <strong>V2I 연구질문</strong>을 재현 가능한 형태로 던질 수 있는 거의 유일한 공개 스택이다.</li>
+                <li><strong>정직하게: 인기 지표로는 읽으면 안 된다:</strong> ⭐444는 <a href="autonomous-2026-08-17.html">BEVFormer</a>(4,648)나 <a href="autonomous-2026-09-09.html">CARLA</a>(14,589)와 비교 대상이 아니다. 생태계 저장소도 <strong>2~56⭐</strong> 수준이다. 이 프로젝트의 무게는 스타가 아니라 <strong>제도적 지위와 표준 적합성</strong>에 있다. 반대로 말하면 <strong>커뮤니티 기여로 성장하는 프로젝트가 아니다</strong> — 이슈 269건, 문서 상당수가 저장소 밖 Confluence에 있다.</li>
+                <li><strong>한계도 코드에 적혀 있다:</strong> ① IHP2 군집주행은 README에 <strong>“2022년 8월 기준 폐쇄 시험장 35 mph까지만 시험”</strong>이라고 명시돼 있다. ② <code>yield_plugin</code>의 협력 차선변경 경로는 <strong>“2021년 무렵 이후 시험되지 않았다”</strong>고 스스로 밝힌다. ③ 협력 인지 스택은 <strong>BSM을 아직 지원하지 않는다</strong>. ④ 라이선스 파일 위치 때문에 GitHub이 <code>license: None</code>으로 표시한다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>2026년 자율주행 담론은 “더 큰 모델”로 수렴한다. VLA, 월드 모델, 10B 파라미터, CVPR 챌린지 1위. CARMA는 정확히 반대 방향에서 같은 목표를 노린다. <strong>모델의 상한을 올리는 대신, 문제에 들어가는 정보를 바꾼다.</strong> 신호가 3초 뒤 바뀐다는 것을 알면 같은 차가 덜 서고 덜 밟는다. 앞차가 차선을 바꾸려 한다는 <strong>의도</strong>를 받으면 급제동 대신 미리 속도를 줄인다. 이건 인지 모델을 키워서 얻을 수 있는 개선이 아니다.</p>
+            <p>동시에 이 프로젝트가 <strong>제품이 아니라 연구 플랫폼</strong>이라는 점을 분명히 해야 한다. 시험 속도는 35 mph로 제한적이고, 협력 기능 일부는 수년간 재검증되지 않았고, 문서는 저장소 밖에 흩어져 있으며, 패키지 결합도가 높아 부분 채택이 어렵다. “정부가 만든 오픈소스”라는 사실은 <strong>신뢰의 근거이지 성숙도의 근거가 아니다</strong>. 그럼에도 CDA·V2I를 연구하려는 팀에게 이만한 출발점은 없고, J2735/J3224를 코드로 읽고 싶다면 이 저장소가 사실상 유일한 교과서다.</p>
+            <p>실무 체크리스트로 정리하면 네 가지다. 첫째, <strong>협력주행을 “인지 문제”로 접근하지 마라</strong> — CARMA에서 성능은 검출기 정확도가 아니라 <strong>메시지 지연과 신선도</strong>에서 갈린다. 둘째, <strong>표준 메시지부터 익혀라</strong>(J2735 BSM·MAP·SPaT, J3224 SDSM) — 자체 프로토콜을 만드는 순간 생태계와 단절된다. 셋째, <strong>노변(V2X Hub·SPaT) 없이는 절반만 실험된다</strong> — CDASim의 ns-3 연합으로 통신 조건까지 넣어야 논문이 된다. 넷째, <strong>지도를 정적으로 가정하지 마라</strong> — <code>carma_wm_ctrl</code>이 보여주듯 공사·사고·긴급차량은 런타임에 차선을 지운다. 이 네 가지가 이 글의 결론이자, “혼자 똑똑한 차”와 “협력하는 차”의 차이다.</p>
+
+            <p>원문: <a href="https://github.com/usdot-fhwa-stol/carma-platform" target="_blank">https://github.com/usdot-fhwa-stol/carma-platform</a></p>
+            <p>문서: <a href="https://usdot-fhwa-stol.github.io/documentation/carma-platform/" target="_blank">Doxygen 소스 문서</a> · 시뮬레이터: <a href="https://github.com/usdot-fhwa-stol/cdasim" target="_blank">usdot-fhwa-stol/cdasim</a> · 메시지 정의: <a href="https://github.com/usdot-fhwa-stol/carma-msgs" target="_blank">usdot-fhwa-stol/carma-msgs</a></p>
+            <p>관련 글: <a href="autonomous-2026-08-13.html">Autoware</a> · <a href="autonomous-2026-09-09.html">CARLA</a> · <a href="autonomous-2026-09-19.html">Eclipse SUMO</a> · <a href="autonomous-2026-09-27.html">OpenCOOD / OPV2V (V2V 협력 인지)</a> · <a href="autonomous-2026-08-06.html">Apollo</a> · <a href="autonomous-2026-09-25.html">esmini</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
