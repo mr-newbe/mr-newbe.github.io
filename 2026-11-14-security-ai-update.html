@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-14</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-14 | <i class="fa-solid fa-tags"></i> Daily News, FaceStealer 북한 딥페이크, Check Point PHP2Shell TSGA, Trezor 공급망 임플란트, Quantum Systems 드론, SilentAir SS7, Operation TorNado, PostgreSQL CVE-2026-6460, AMD SEV-SNP Mior·Skyfall, WordPress 플러그인 CVE, Linksys EA8100, N-central XMRig, OpenAI Daybreak
+        </div>
+        <div class="content">
+            <h2>1. FBI "북한, 딥페이크 화상통화로 4억 달러 탈취" — FaceStealer 인프라 압수, 바이낸스 12억 달러 동결</h2>
+            <p>FBI는 북한 연계 행위자가 <strong>지난 18개월간 4억 달러 이상의 암호화폐</strong>를 탈취한 사회공학 캠페인을 <strong>FaceStealer</strong>로 명명하고, 캠페인에 쓰인 클라우드 인프라를 압수했다고 밝혔다. 같은 발표에서 미 법무부는 바이낸스 해킹으로 탈취된 <strong>12억 달러 상당 암호화폐의 압수·동결</strong>을 법원 승인으로 집행했다고 덧붙였다. 자금은 <strong>북한의 불법 무기 프로그램</strong>으로 흘러간다고 FBI는 설명했다.</p>
+            <ul>
+                <li><strong>수법:</strong> 이전 피해자의 <strong>탈취된 계정</strong>에서 화상회의 초대를 보내고, 참석한 표적의 영상은 몰래 녹화하면서 동시에 <strong>이전 피해자의 실제 웹캠 영상(또는 암호화폐·Web3 업계 유명 인사의 딥페이크)</strong>을 재생해 신뢰를 쌓는다. 회의 시작 몇 초 뒤 "목소리가 안 들린다"는 가짜 오류를 띄우고 <strong>ClickFix 스타일 링크</strong>로 악성코드를 설치시킨다.</li>
+                <li><strong>조직:</strong> <strong>BlueNoroff(APT38, Sapphire Sleet, UNC1069, CryptoCore, Stardust Chollima 등)</strong> 클러스터. 2025년 10월 카스퍼스키가 <strong>GhostCall</strong>로 기록한 캠페인과 일부 겹친다.</li>
+                <li><strong>자기 증식:</strong> 감염 후 <strong>Telegram·LinkedIn·Slack·Discord</strong> 계정을 장기간 장악해 연락처로 같은 수법을 재전파한다. JUMPSEC은 7월 보고서에서 이를 <strong>'피해자 확보 플랫폼'</strong>으로 규정했다.</li>
+                <li><strong>시사점:</strong> "영상통화로 얼굴을 확인했다"는 검증이 <strong>더 이상 신원 검증이 아니다</strong>. 지갑·시드 문구를 다루는 조직은 화상회의 링크 자체를 <strong>아웃오브밴드 채널로 재확인</strong>하는 절차가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/fbi-says-north-korean-hackers-stole.html" target="_blank">The Hacker News - FBI Says North Korean Hackers Stole Over $400 Million in Crypto Using Deepfake Video Calls</a></p>
+
+            <h2>2. Check Point 게이트웨이 뚫려 TSGA 백도어 + ESXi 와이퍼 — Gaia OS 미공개 LPE가 결정타</h2>
+            <p>Check Point가 자사 보안 게이트웨이를 노린 실제 침해를 공개했다. 공격자는 <strong>PHP2Shell</strong> 결함으로 초기 접근을 얻은 뒤, <strong>Gaia OS의 미공개 로컬 권한상승 결함(CVE-2026-123039, CVSS 7.8)</strong>으로 root를 획득하고 <strong>TSGA 백도어</strong>를 심었다. <strong>10월 30일 이스라엘 조직</strong>을 시작으로, <strong>11월 2일</strong>에는 여러 국가·업종으로 2차 파상 공격이 이어졌다.</p>
+            <ul>
+                <li><strong>초기 접근:</strong> <code>CVE-2026-109618</code>·<code>CVE-2026-109619</code>(PHP2Shell). 패치 공개 약 일주일 뒤 <code>130.94.19[.]204</code>에서 <strong>Mobile Access 포털</strong>을 통해 이스라엘 조직을 타격했고, 일부는 침해에 성공했다.</li>
+                <li><strong>권한상승:</strong> <code>CVE-2026-123039</code>는 DynamicCLI의 <strong>인가 누락</strong>. 인증된 로컬 사용자가 <strong>소켓에 요청 한 번을 써 넣는 것만으로</strong> 임의 명령을 실행할 수 있다. Check Point는 "<strong>수십 곳 고객</strong>에 대한 실제 익스플로잇을 관측했다"고 밝혔다.</li>
+                <li><strong>백도어:</strong> TSGA는 <code>slot_CPconfigdaemon</code>으로 배치되는 리눅스 게이트웨이 임플란트로, <strong>암호화 원격 접근·설정 탈취·백업/스냅샷 지속성·프로세스 인젝션·방화벽 로그 변조</strong>를 제공한다. 함께 심는 <strong>TSProxy</strong>는 정상 프로세스에 라이브러리를 인젝션해 <strong>표식이 붙은 공격자 연결만</strong> 처리하고 나머지 트래픽은 그대로 통과시킨다.</li>
+                <li><strong>파괴 단계:</strong> <code>gogo</code> 스캐너로 내부 자산을 훑고 SSH로 <strong>VMware ESXi 호스트</strong>에 피벗, <strong>destroy_v6 와이퍼</strong>를 배치하고 <strong>DREAM_ANNEXATION.txt</strong>라는 정치적 메시지 파일을 남겼다.</li>
+                <li><strong>대응:</strong> R81~R82.20 전 제품(Force Firewall, Management/Log Server, MDS, Maestro Orchestrator)이 영향. <strong>패치 + 침해 사냥</strong>을 동시에 해야 한다 — 웹셸·<code>slot_CPconfigdaemon</code> 파일·비정상 방화벽 로그 변경 여부를 확인.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploit-php2shell-flaws-in.html" target="_blank">The Hacker News - Hackers Exploit PHP2Shell Flaws in Check Point Gateways to Deploy TSGA Backdoor and Wipe ESXi Files</a> / <a href="https://www.bleepingcomputer.com/news/security/check-point-gateways-hacked-via-php2shell-to-deploy-vmware-esxi-wiper/" target="_blank">BleepingComputer - Check Point gateways hacked via PHP2Shell to deploy VMware ESXi wiper</a></p>
+
+            <h2>3. Trezor, 리셀러가 판 지갑 3대에서 '숨은 임플란트' 확인 — 화면에서 시드를 읽어 GSM으로 전송</h2>
+            <p>Trezor는 동남아 리셀러 <strong>CryptoBilis</strong>가 판 <strong>Safe 5 3대</strong>에서 <strong>추가 회로 기판(임플란트)</strong>을 확인했다. 임플란트는 <strong>지갑 화면에 표시된 복구 문구를 읽어 모바일 네트워크로 공격자 서버에 전송</strong>한다. 다행히 세 소유자 모두 자금 손실 보고는 없다.</p>
+            <ul>
+                <li><strong>동작:</strong> 임플란트는 메인보드와 화면 사이에 들어가 <strong>본체 펌웨어와 Secure Element는 건드리지 않는다</strong>. 백업 생성 시, 기존 지갑 복원 시, 그리고 <strong>패스프레이즈가 화면에 뜰 때</strong>까지 복사한다. 데이터를 암호화해 보내고, <strong>전송 실패 시 계속 재시도</strong>한다.</li>
+                <li><strong>구매 시점:</strong> 세 대 모두 <strong>8월 20일~9월 23일</strong> 구매. Trezor는 10월 9일 CryptoBilis를 공식 리셀러 목록에서 제거했고, 그날이 <strong>Ledger가 같은 리셀러 고객의 자금 유출을 조사하기 시작한 날</strong>이다. Ledger도 정품 기기에 복구 문구 탈취 부품이 들어간 사례를 확인했다.</li>
+                <li><strong>펌웨어 2.13.1:</strong> 현재까지 발견된 임플란트의 캡처를 막지만, <strong>"이미 캡처된 백업은 보호할 수 없다"</strong>. Trezor의 권고는 명확하다 — <strong>새 시드로 새 지갑을 만들어 자금을 옮기고, 기존 시드를 다른 기기에 복원하지 말 것</strong>. 무게를 재거나 뜯어보는 것도 신뢰할 수 있는 검사가 아니다.</li>
+                <li><strong>시사점:</strong> 하드웨어 지갑 위협 모델의 중심이 <strong>펌웨어 검증에서 물리 공급망</strong>으로 이동했다. 3월 이후 이 리셀러에서 구매한 이력이 있으면 <strong>자금 이동이 유일한 해법</strong>이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/trezor-confirms-hidden-hardware.html" target="_blank">The Hacker News - Trezor Confirms Hidden Implants in CryptoBilis-Sold Wallets That Can Steal Recovery Phrases</a></p>
+
+            <h2>4. 독일군 드론 운용 중단 — 방산업체 Quantum Systems의 '업데이트 서버'가 뚫렸다</h2>
+            <p>독일 방산기업 <strong>Quantum Systems</strong>가 10월 말 <strong>"적대적 행위자"의 사이버 공격</strong>을 탐지했다고 확인했다. 회사는 관계 당국과 함께 문제를 해결하고 <strong>무인체계 운용을 재개</strong>했다고 밝혔지만, 독일 매체 보도에 따르면 <strong>독일군은 예방 조치로 해당 드론을 최근 훈련에서 제외</strong>했다.</p>
+            <ul>
+                <li><strong>경로:</strong> Der Spiegel·FT는 내부 소스를 인용해 침해가 <strong>QBase의 악성 업데이트 파일</strong>을 통해 발생했다고 전한다. QBase는 Quantum Systems의 <strong>지상통제·임무계획 소프트웨어</strong>로, 즉 <strong>벤더의 업데이트 배포 서버</strong>가 표적이었다.</li>
+                <li><strong>영향 기종:</strong> Vector 정찰기(독일군 명칭 <strong>Falke</strong>)의 임무 계획이 QBase로 이뤄진다. 배포된 <strong>예정에 없던 업데이트</strong>가 내부 경보를 촉발했지만, 실제 설치 규모는 확인되지 않았다.</li>
+                <li><strong>대응 주체:</strong> 군사방첩(MAD), 국내정보기관(BfV), 연방정보보안청(BSI)이 함께 조사에 들어갔다.</li>
+                <li><strong>패턴:</strong> 회사는 "우크라이나 지원 최전선 기업이 정확히 그 이유로 표적이 된다"고 밝혔다. 7월에는 호주 CubePilot이 <strong>DNS 하이재킹</strong>으로 같은 유형의 타격을 받았다. <strong>방산 공급망의 빌드·배포 파이프라인이 곧 무기 체계의 신뢰 경계</strong>다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/german-military-drone-operations-disrupted-by-cyberattack/" target="_blank">BleepingComputer - German military drone operations disrupted by cyberattack</a></p>
+
+            <h2>5. SilentAir — 아시아 통신사 '내부 장비'를 장악해 SMS 2FA를 가로챘다 (주 표적은 대만)</h2>
+            <p>스톡홀름의 통신 보안기업 <strong>Enea</strong>가 아시아 최소 <strong>6개국</strong> 통신사 내부에서 공격 근원을 확인하고 <strong>SilentAir</strong>로 명명했다. <strong>국가급 행위자</strong>로 "높은 신뢰도"로 평가했으나 중국 연계는 "낮은 신뢰도"로만 언급했다. 현재는 <strong>차단된 상태</strong>지만 재개 가능성이 있다고 밝혔다.</p>
+            <ul>
+                <li><strong>수법:</strong> 통신사 간 신호를 중계하는 <strong>SS7·Diameter</strong>와, 사업자 간 높은 신뢰로 운영되는 <strong>IPX</strong> 망에 <strong>해킹된 내부 장비에서 직접</strong> 공격을 주입했다. 표적의 홈 네트워크에 <strong>UpdateLocation</strong> 메시지를 보내 "이 장비가 해당 가입자를 서비스 중"이라고 주장하고, 수락되면 <strong>통화·문자가 공격자 쪽으로 우회</strong>된다.</li>
+                <li><strong>2FA 사냥:</strong> 일부 표적에서 <strong>우회가 적용된 직후 인증번호가 가로채진 것</strong>이 관측됐다. 즉 다른 계정 탈취 시도로 이어진 것으로 보인다. 전체 공격 중 <strong>도청 비중 18.3%</strong> — 일반 상용 감시 업체의 2.1%와 비교하면 목적이 명확히 다르다.</li>
+                <li><strong>표적:</strong> 대만 사용자가 다수. 그 외 동남·동아시아, 때로 동아프리카·중앙아시아·중동·유럽. <strong>정치·정부 VIP</strong>가 포함됐고, 여러 국가 장비가 <strong>한 표적에 협력</strong>한 사례는 단일 조종자 가능성을 시사한다.</li>
+                <li><strong>탐지가 어려웠던 이유:</strong> 공격자는 신호망 방어를 이해하고 있었다. 차단 후 <strong>비인가 접근 흔적</strong>은 복구됐지만 사용된 악성코드는 분석하지 못했다. 대만 가입자를 겨냥한 <strong>대규모 '무음 SMS'</strong>도 함께 발송됐다.</li>
+                <li><strong>시사점:</strong> SMS OTP는 통신사 신호망이 뚫리면 <strong>가입자 단에서 막을 수단이 없다</strong>. 금융·관리자 계정은 <strong>패스키·FIDO2</strong>로 옮기는 것이 유일한 구조적 대응이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/silentair-hijacks-asian-telecom.html" target="_blank">The Hacker News - SilentAir Hijacks Asian Telecom Networks to Intercept SMS 2FA Codes and Spy on Taiwanese Users</a></p>
+
+            <h2>6. 'Operation TorNado' — 다크웹 마켓 5곳 354명 검거, 14개국 공조</h2>
+            <p>유럽연합 집행기구 <strong>Europol</strong>은 <strong>Archetyp·Nemesis·Tor2Door·Bohemia·Kingdom</strong> 등 다크웹 마켓플레이스의 판매자·구매자를 대상으로 한 <strong>Operation TorNado</strong>에서 <strong>354명을 검거</strong>했다고 밝혔다. 작전은 <strong>2025년 5월~2026년 10월</strong>, <strong>14개국</strong> 공조로 진행됐다.</p>
+            <ul>
+                <li><strong>압수:</strong> 유럽에서 현금·암호화폐 <strong>6,000만 유로(약 6,600만 달러)</strong>, 불법 마약 <strong>950kg</strong>, 총기 57정. 미국에서 마약 <strong>4.8톤</strong>, 총기 152정, <strong>1억 5,000만 유로(약 1억 6,600만 달러)</strong> 상당 자산.</li>
+                <li><strong>수사 방식:</strong> 각국 당국이 Europol 지원 아래 개별 수사하고, <strong>SIENA 채널 대조와 포렌식 분석</strong>으로 교차 확인. 단일 벤더 샵·암호화 메신저까지 표적에 포함됐다.</li>
+                <li><strong>Europol의 평가:</strong> "다크웹 마켓은 단속에도 불구하고 <strong>계속 적응하며 회복력</strong>을 보였다" — 즉 이번 성과는 <strong>시장의 종말이 아니라 인력 풀의 주기적 정리</strong>다.</li>
+                <li><strong>계보:</strong> DisrupTor(2020, 179명) → Dark Huntor(2021, 150명) → Hydra 압수(2022) → SpecTor(2023, 288명) → RapTor(2025, 270명) → TorNado(2026, 354명).</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/police-arrest-354-vendors-buyers-in-global-cybercrime-crackdown/" target="_blank">BleepingComputer - Police arrest 354 suspects in dark web cybercrime crackdown</a></p>
+
+            <h2>7. PostgreSQL 52건 긴급 패치 — 22년 된 타입 혼동 결함이 '인증된 RCE'로 (CVE-2026-6460, CVSS 8.8)</h2>
+            <p>PostgreSQL 프로젝트가 <strong>52개 결함</strong>을 한꺼번에 수정했다. 핵심은 <strong>객체를 만들 수 있는 DB 사용자가 서버에서 코드를 실행</strong>할 수 있는 타입 혼동 결함 <strong>CVE-2026-6460</strong>(CVSS 8.8). 실행되는 코드는 <strong>PostgreSQL을 구동하는 OS 사용자 권한</strong>을 갖는다. 현재까지 실제 공격 보고는 없다.</p>
+            <ul>
+                <li><strong>원인:</strong> 복합 타입(composite type)의 <strong>필드 타입을 변경해도 다른 곳에 남아 있는 이전 값</strong>이 그대로 유지된다. 서버가 <strong>옛 값을 새 타입으로 해석</strong>하면서 메모리 오독이 발생한다. 수정은 값의 타입 일치 여부를 검사하는 버전 체크를 추가하는 방식.</li>
+                <li><strong>뿌리:</strong> 연구자 Mehmet Ince는 <strong>2004년 5월 5일</strong> 컬럼 타입 변경 기능이 들어온 시점으로 거슬러 올라간다고 분석했다. 그는 <strong>"최저 권한 로그인 롤"</strong>로도 크래시를 유발했다고 밝혔고, 메모리 주소 유출까지 시연했다(최종 명령 실행 SQL은 미공개).</li>
+                <li><strong>수정 버전:</strong> <strong>18.7, 17.12, 16.16, 15.20, 14.25</strong>. ⚠️ <strong>C 확장을 반드시 함께 재빌드</strong>해야 한다. 구버전으로 빌드된 확장은 로드되지만 "이번 릴리스에서 고친 결함으로부터 보호되지 않을 수 있다". 일부 확장은 소스 수정도 필요하다.</li>
+                <li><strong>함께 본 것:</strong> 52건 중 <strong>32건이 8.8</strong>. 로그인도 사용자 동작도 필요 없는 것은 <code>CVE-2026-116322</code>(PostgreSQL 18 서버 재시작 유발) 한 건. <code>pg_restore</code>가 조작된 아카이브로 코드를 실행하고, <code>psql</code>이 감염된 소스 서버의 tar 출력으로 코드를 실행하는 문제도 포함됐다.</li>
+                <li><strong>관리형 서비스:</strong> Ince는 8월에 AWS(Aurora·RDS), Microsoft(Azure PostgreSQL), Google(AlloyDB), Supabase, Databricks, Ubicloud에 PoC를 비공개로 전달했다. 각 서비스의 현재 패치 상태는 공개되지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/postgresql-patches-52-flaws-including.html" target="_blank">The Hacker News - PostgreSQL Patches 52 Flaws, Including 22-Year-Old Bug Enabling Authenticated RCE</a></p>
+
+            <h2>8. AMD SEV-SNP 신뢰 붕괴 — 악성 호스트가 게스트 메모리를 읽고 '서명된 증명 보고서'까지 위조 (Mior·Skyfall)</h2>
+            <p>이번 주 공개된 두 공격은 <strong>서버 운영자조차 게스트를 볼 수 없게</strong> 설계된 AMD SEV-SNP 기밀 VM의 메모리를 <strong>악성 호스트가 읽을 수 있음</strong>을 실증했다. <strong>Mior</strong>는 메모리 수정과 <strong>서명된 검증 보고서 위조</strong>까지 가능하다. 둘 다 하이퍼바이저 제어가 필요하고, Mior는 <strong>BIOS(UEFI) 제어</strong>도 요구한다.</p>
+            <ul>
+                <li><strong>Mior(ETH 취리히):</strong> 부팅 시 보안 코프로세서 <strong>PSP</strong>가 채우는 <strong>RMP(Reverse Map Table)</strong>를 노린다. PSP의 쓰기를 메인 메모리 대신 <strong>공격자가 제어하는 그래픽카드 메모리로 돌려</strong> 초기화를 건너뛰게 만들고, RMP 자체를 보호하는 항목까지 미초기화 상태로 남긴다.</li>
+                <li><strong>결과:</strong> 하이퍼바이저가 RMP 보호 속성을 다시 쓸 수 있게 되고, <strong>비활성화돼 있던 디버그 기능을 켜</strong> PSP의 디버그 명령으로 게스트 메모리를 읽고 썼다. <strong>두 번의 시험, 1,000회 시도 전부 성공</strong>. <strong>암호문 숨김(ciphertext hiding)이 켜진 상태에서도</strong> 통했다.</li>
+                <li><strong>증명 위조:</strong> 정상 VM의 측정값(measurement)을 악성 VM에 복사해, 악성 이미지의 attestation 보고서가 <strong>정상 이미지로 서명</strong>되게 만들었다. "증명 보고서를 믿고 시크릿을 푸는" 모든 설계가 영향을 받는다.</li>
+                <li><strong>Skyfall(ETH 취리히 + Google):</strong> 하이퍼바이저가 VM 시작을 <strong>일부러 실패시키면</strong> 프로세서에 <strong>저장 상태 일부가 정리 없이 캐시</strong>로 남고, 이를 <strong>TSA(Transient Scheduler Attack)</strong>로 읽어 레지스터 값과 디스크 암호화 키를 복구했다.</li>
+                <li><strong>완화:</strong> AMD는 Mior용 SEV 펌웨어, Skyfall용 마이크로코드를 <strong>8월 12일자</strong>로 배포했고, 서버 제조사 플랫폼 펌웨어는 <strong>Skyfall 11월, Mior 12월</strong> 예정(임베디드 칩은 이후). 사용자는 <strong>서버 제조사에서 BIOS 업데이트</strong>를 받아야 한다. 시험 대상은 <strong>EPYC 9135(Zen 5)</strong>, Zen 3·4도 잠재 영향.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-mior-and-skyfall-attacks-let-rogue.html" target="_blank">The Hacker News - New Mior and Skyfall Attacks Let Rogue Cloud Hosts Steal Secrets From AMD SEV-SNP VMs</a></p>
+
+            <h2>9. WordPress 플러그인 CVE 폭주 — 24시간 안에 10.0 한 건, 9.8 여섯 건</h2>
+            <p>NVD 1일 창(11-13~11-14)의 상단은 <strong>거의 전부 WordPress 플러그인</strong>이었다. 결함 형태도 한결같다 — <strong>"인가 검사가 없거나, 확장자 검사가 형식적"</strong>. 3일 창 상단은 전날 게시물이 이미 다룬 Citrix NetScaler 메모리 손상 클러스터가 그대로 carry-over되어 있어 신규로 채택하지 않았다.</p>
+            <ul>
+                <li><strong>10.0:</strong> <code>CVE-2026-124822</code> <strong>Easy DragDrop File Uploader</strong>(1.1.10 미만) — 사용자 입력 경로를 검증 없이 삭제에 사용, <strong>무인증</strong>으로 <code>wp-config.php</code> 등 임의 파일·디렉터리 삭제.</li>
+                <li><strong>9.8 파일 업로드·인가 누락:</strong> <code>CVE-2026-118063</code>·<code>118064</code> <strong>Advance Guest Post</strong>(대소문자 구분하는 불완전 확장자 검사 → 우회, nonce가 모든 방문자에게 노출), <code>CVE-2026-124833</code> <strong>Ahime Image Printer</strong>, <code>CVE-2026-125055</code> <strong>Chatterbug Forms</strong>, <code>CVE-2026-121497</code> <strong>AskAny</strong>(브라우저가 준 MIME만 신뢰).</li>
+                <li><strong>9.8 그 외:</strong> <code>CVE-2026-126119</code> <strong>Streamit</strong> — 무인증 AJAX 라우트가 <strong>공격자가 지정한 PHP 함수를 인자 배열과 함께 호출</strong>. <code>CVE-2026-119077</code> <strong>ELEX HelpDesk</strong> — <code>ticket_label</code> 필드 PHP 객체 인젝션. <code>CVE-2026-123695</code> <strong>Security For WooCommerce</strong> — REST 라우트 접근 제한 누락으로 <strong>모든 사용자의 로그인 토큰 발급</strong>.</li>
+                <li><strong>8.8~9.1:</strong> <code>CVE-2026-115733</code> Printaura-WooCommerce(모든 WooCommerce REST 라우트 무인증 수용, 9.1), <code>CVE-2026-115734</code> Pay with a tweet·<code>115735</code> Somatic Framework(구독자 권한으로 임의 파일 삭제, 9.6), Widget Options(8.8), SureDash 권한상승(8.8), WooCommerce Wishlist(9.1).</li>
+                <li><strong>해석:</strong> "플러그인 하나가 사이트 전체 권한"이라는 구조가 반복 확인된다. 노출된 사이트는 <strong>플러그인 인벤토리 기준</strong>으로 패치 우선순위를 재정렬해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API (2026-11-13~14 게시분)</a></p>
+
+            <h2>10. 임베디드·모니터링 인프라 — Linksys EA8100 CVSS 10.0 두 건, Checkmk 9.4 세 건, NocoDB 토큰 경계 붕괴</h2>
+            <p>같은 창의 나머지 상단은 <strong>라우터 펌웨어와 모니터링·SaaS 계층</strong>이 차지했다. 여기서도 결함 형태는 같다 — <strong>권한 경계를 다시 검증하지 않는다</strong>.</p>
+            <ul>
+                <li><strong>Linksys EA8100 (10.0 ×2):</strong> <code>CVE-2026-127275</code> JNAP API의 <code>SetRemoteSetting/SetUnsecuredWiFiWarning</code>(<code>ui_server.lua</code>) 인자 조작, <code>CVE-2026-127277</code> <code>etc/init.d/service_smbd.sh</code>의 <code>ANON_ACCOUNT</code> 처리. 펌웨어 1.0.3.216940 기준 — <strong>홈·소규모 사무실 라우터가 원격 조작 가능</strong>하다는 뜻이며, 펌웨어 지원이 끝난 기기는 사실상 완화책이 없다.</li>
+                <li><strong>Checkmk (<code>&lt;2.5.0p19</code>, <code>&lt;2.4.0p40</code>, 2.3.0 EOL) 9.4 ×3:</strong> <code>CVE-2026-118965</code> 분산 모니터링의 <strong>호스트 라벨 동기화 경로 순회</strong>로 중앙 사이트 임의 파일 쓰기, <code>CVE-2026-120495</code> Robotmk 테스트 서비스 경로 순회, <code>CVE-2026-121374</code> Kubernetes 특수 에이전트 <strong>인자 인젝션</strong>. 모니터링 서버는 <strong>모든 자산의 자격증명을 들고 있는</strong> 표적이다.</li>
+                <li><strong>NocoDB 8.8 ×2:</strong> <code>CVE-2026-126283</code> — base 범위 API 토큰이 <strong>계정 전체 권한으로 동작</strong>(토큰의 <code>base_id</code>를 저장도 검사도 하지 않음). <code>CVE-2026-126291</code> — <code>base-user.cte.utils.ts</code>에서 <strong>구성원 이메일을 SQL 문자열에 그대로 연결</strong>.</li>
+                <li><strong>기타:</strong> <code>CVE-2026-126542</code> <strong>AVideo</strong> 6.5~29.7.1 <strong>Hybridauth 소셜 로그인 표시 이름으로 임의 사용자 로그인</strong>(9.8), <code>CVE-2026-126482</code> <strong>AstroBlocks</strong> 3.4.0 미만 <strong>하드코딩 폴백 JWT 시크릿 + 환경변수명 불일치</strong>로 관리자 세션 위조(9.8), <code>CVE-2026-64670</code> <strong>Waline</strong> 3.15.2 이하 <code>v-html</code> 무살균 미리보기(9.3), <code>CVE-2026-112174</code> <strong>Iperius Backup</strong> 8.8.3 GUI/서비스 권한 분리 실패 LPE(9.3), <code>CVE-2026-78287</code> STAGGS 코드 인젝션(10.0).</li>
+                <li><strong>해석:</strong> AstroBlocks의 <strong>"하드코딩 폴백 시크릿"</strong>은 11-13 게시물의 Astro 계열·JWT 사례와 같은 계열이다. CMS·모니터링·백업처럼 <strong>관리자 권한이 집중된 도구</strong>가 계속 같은 지점에서 무너진다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API (2026-11-14 조회)</a></p>
+
+            <h2>11. 패치 라운드업 — N-central 21대 감염(19대는 핫픽스2), MS 11월 업데이트 부작용, KEV 마감 임박</h2>
+            <p>어제 다룬 N-central 사태의 <strong>실제 감염 규모</strong>가 나왔고, 마이크로소프트 11월 패치의 <strong>부작용</strong>이 연달아 확인됐다. KEV 마감도 월요일(11-16)로 다가왔다.</p>
+            <ul>
+                <li><strong>N-central 감염 21대:</strong> Huntback은 <code>157.20.241[.]16</code>에서 <code>jup.sh</code>를 받아 <strong>XMRig 모네로 채굴기</strong>를 심은 서버가 <strong>21대</strong>이며 그중 <strong>19대가 핫픽스2 적용 서버</strong>라고 밝혔다. 채굴기는 <strong>CPU 코어 절반만</strong> 써서 탐지를 피한다. 피해는 미국·남아공·캐나다·영국·독일·프랑스·스웨덴에 분포.</li>
+                <li><strong>체인:</strong> 번들 <strong>Apache Axis</strong>의 <code>CVE-2026-90436</code>(9.8, SOAP fault 처리 중 안전하지 않은 클래스 인스턴스화) + N-central 권한상승. N-able은 호스티드 환경에서 <strong>Legacy API 기본 차단, Intune 통합 중단</strong>이라는 추가 조치를 취했다. 온프레미스도 Legacy API를 끄고 <strong>Agent·Probe를 모두 업그레이드</strong>해야 한다.</li>
+                <li><strong>MS 11월 업데이트 부작용 3건:</strong> ① <strong>인쇄 실패</strong> — 높이·너비가 0인 이미지가 들어간 복잡한 문서(워터마크·레이아웃 고정용)를 GDI로 인쇄할 때 실패. Windows Server 2016+/Windows 10+ 해당. ② <strong>정품 인증·라이선싱 실패(0x80041008)</strong> — SLMGR·KMS 자동화 조직에서 발생. ③ 10월 프리뷰 업데이트가 설치된 시스템에서 <strong>11월 Windows 11 보안 업데이트 설치 실패</strong>, 그리고 10월 이후 업데이트가 <strong>SQL Server 성능·안정성</strong> 문제를 유발.</li>
+                <li><strong>KEV 마감:</strong> <code>CVE-2026-111560</code>·<code>116606</code> <strong>Barracuda</strong>(OS 명령 주입·인증 우회, <strong>11-13 마감 — 이미 지남</strong>), <code>CVE-2026-114713</code> <strong>UnrealIRCd</strong>·<code>CVE-2026-123039</code> <strong>Check Point Gaia OS</strong>(<strong>11-16 마감</strong>). Check Point 건은 위 2번 항목의 실제 침해에 쓰인 그 결함이다.</li>
+                <li><strong>또 하나:</strong> <code>CVE-2026-125350</code>(Chromium XML UAF, 11-24 마감), <code>CVE-2026-124194</code>(Outlook 스푸핑, 11-24), <code>CVE-2026-20320</code>(Cisco BroadWorks XXE, 11-24)도 목록에 올라 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploit-n-central-flaws-to.html" target="_blank">The Hacker News - Hackers Exploit N-central Flaws to Infect 21 Servers, Including 19 Running Hotfix 2</a> / <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-says-november-security-updates-cause-printing-issues/" target="_blank">BleepingComputer - Microsoft says November security updates cause printing issues</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>12. [트렌드] 취약점 발견이 '사람의 일'에서 '에이전트의 일'로 — OpenAI Daybreak, 90시간에 66개 버그</h2>
+            <p>오늘 하루의 소재를 관통하는 변화는 <strong>공격·방어 양쪽 모두에서 AI 에이전트가 기본값</strong>이 됐다는 점이다. OpenAI는 <strong>Daybreak</strong>로 취약점 발견과 패치 준비를 에이전트에 맡기기 시작했고, 같은 날 공개된 연구들은 <strong>AI가 기존 코드베이스의 결함을 사람보다 빠르게 훑는다</strong>는 수치를 내놨다.</p>
+            <ul>
+                <li><strong>Daybreak Red Team(얼리 액세스):</strong> 여러 에이전트가 협력해 소스코드와 컨텍스트를 분석하고 <strong>공격 경로를 조사해 취약점을 확정</strong>한다. 스캐너·버그바운티·취약점 신고 결과를 <strong>검증</strong>하는 용도로도 쓴다. 패치가 나오면 <strong>익스플로잇을 실제로 막는지 재시험</strong>한다. 격리 환경과 <strong>Guardian 검토</strong>로 에이전트가 닿을 수 있는 애플리케이션·엔드포인트를 제한한다.</li>
+                <li><strong>Daybreak Defense Factory:</strong> ChatGPT 플러그인(프리뷰)으로 <strong>GitHub 저장소를 연결</strong>하면 Codex 클라우드에서 스캔이 돌고, 에이전트가 결함을 코드 전체로 추적해 <strong>수정안을 준비</strong>한다. 기본 브랜치 신규 커밋 감시, 정기 스캔, <strong>머지 전 PR 보안 리뷰</strong>까지 지원한다. 엔지니어가 검토·테스트 후 머지하는 구조다.</li>
+                <li><strong>수치:</strong> Forescout Research는 <strong>일반(범용) AI로 90시간 만에 66개 버그</strong>를 찾았다고 발표했고, Industrial Cyber는 AI가 <strong>레거시 TCP/IP 스택</strong>을 훑어 OT·IoT·핵심 인프라 전반의 취약점을 대량 노출시키고 있다고 보도했다. 11-06 게시물에서 다룬 "30시간에 리눅스 권한상승 익스플로잇 948건"과 같은 방향이다.</li>
+                <li><strong>반대편:</strong> THN은 "AI 에이전트가 잘못됐을 때 <strong>멈춘다는 것의 의미</strong>"를 짚었다. 에이전트가 티켓을 정리하다 악성 지시를 만나 <strong>자기 신원이 가진 권한으로</strong> 레코드를 외부로 내보내는 시나리오 — 문제는 모델이 아니라 <strong>에이전트에 부여된 자격증명과 도구 권한</strong>이다. 패치 자동화가 빨라질수록 <strong>"누가 이 에이전트를 멈출 권한을 갖는가"</strong>가 통제 지점이 된다.</li>
+                <li><strong>시사점:</strong> 발견 속도가 빨라지면 <strong>패치 적체가 곧 위험도</strong>가 된다. 오늘 항목 7(PostgreSQL 확장 재빌드)·9(플러그인 인벤토리)처럼 <strong>자산 목록의 정확도</strong>가 실제 방어력을 결정한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.helpnetsecurity.com/2026/11/13/openai-daybreak-vulnerability-remediation-red-team-defense-factory-agents/" target="_blank">Help Net Security - OpenAI's Daybreak brings AI agents to security testing and vulnerability fixes</a> / <a href="https://thehackernews.com/2026/11/when-ai-agent-goes-wrong-can-you-stop-it.html" target="_blank">The Hacker News - When an AI Agent Goes Wrong, Can You Stop It?</a> / <a href="https://news.google.com/rss/search?q=Forescout+66+bugs+90+hours&hl=en-US&gl=US&ceid=US:en" target="_blank">Google News - Forescout Research: Standard AI Finds 66 Bugs in 90 Hours</a></p>
+
+            <h2>13. 오늘의 실무 체크리스트</h2>
+            <p>오늘 소재를 <strong>실제 조치 순서</strong>로 바꾸면 다음과 같다.</p>
+            <ul>
+                <li><strong>Check Point(최우선):</strong> R81~R82.20 전 제품 패치 적용 → <code>slot_CPconfigdaemon</code> 파일·비정상 웹셸(<code>.php</code>)·방화벽 로그 변조 흔적 사냥 → ESXi 호스트의 <code>destroy_v6</code>·<code>DREAM_ANNEXATION.txt</code> 존재 확인 → 게이트웨이에서 SSH 피벗 흔적 점검.</li>
+                <li><strong>PostgreSQL:</strong> 18.7/17.12/16.16/15.20/14.25로 업그레이드하고 <strong>같은 시점에 C 확장 전부 재빌드</strong>. 재빌드된 확장이 구버전 서버에서 로드되지 않는 점도 배포 계획에 반영. 관리형 서비스는 벤더 패치 공지 확인.</li>
+                <li><strong>RMM/N-central:</strong> Legacy API 차단 유지, Agent·Probe 동시 업그레이드, <code>157.20.241[.]16</code> 아웃바운드 연결과 <code>jup.sh</code> 실행 흔적, XMRig 프로세스(<strong>CPU 50% 사용</strong>) 탐지. 핫픽스2 적용 서버도 예외 아님.</li>
+                <li><strong>Windows:</strong> 11월 업데이트 배포 전 <strong>KMS·SLMGR 자동화 스크립트</strong> 테스트, 0 높이 이미지 포함 문서의 인쇄 경로 확인, 10월 프리뷰 업데이트 설치 장비는 11월 보안 업데이트 적용 순서 조정.</li>
+                <li><strong>클라우드 기밀컴퓨팅:</strong> SEV-SNP 증명 보고서를 <strong>유일한 신뢰 근거</strong>로 쓰는 설계는 재검토. 서버 제조사 BIOS/펌웨어(Skyfall 11월, Mior 12월) 추적, Zen 5 EPYC 우선.</li>
+                <li><strong>자격증명 위생:</strong> SMS OTP 의존 관리자·금융 계정을 <strong>패스키·FIDO2</strong>로 전환. 화상회의 링크로 지갑·계정 작업을 하지 말고 <strong>별도 채널로 재확인</strong>.</li>
+                <li><strong>WordPress·CMS:</strong> 플러그인 인벤토리를 뽑아 <strong>파일 업로드·REST 라우트·무인증 AJAX</strong>를 쓰는 플러그인부터 패치. Easy DragDrop(10.0)은 삭제 계열이라 <code>wp-config.php</code> 백업·무결성 검사 병행.</li>
+                <li><strong>하드웨어 지갑:</strong> 3월 이후 CryptoBilis 구매 이력 확인 → <strong>새 시드로 자금 이동</strong>(기존 시드 복원은 무효), 펌웨어 2.13.1 적용.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
