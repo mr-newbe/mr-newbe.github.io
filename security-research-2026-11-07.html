@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] PIMROP (arXiv 2611.06036) — '메모리 안에서 도는 코드에는 방어가 없다': 상용 UPMEM DPU의 런타임 라이브러리만으로 가젯 517개, 10/10 재현되는 ROP로 비밀 유출</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] PIMROP — '메모리 안에서 도는 코드에는 방어가 없다'</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-07 · 카테고리: Research (최신 논문 · 하드웨어/아키텍처 보안 · 코드 재사용 공격 · Processing-in-Memory)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> PIMROP: A Feasibility Study of Return-Oriented Programming on Commercial Processing-in-Memory Architectures<br>
+                <strong>저자:</strong> William C. Tegge, Shouzhi Fang, Alex K. Jones<br>
+                <strong>출처:</strong> <em>arXiv:2611.06036v1</em> [cs.CR · cs.AR] · 2026년 11월 4일 제출 · 프리프린트(게재지 미기재) · 코드 <a href="https://github.com/wtegge2/ROP-in-PIM" target="_blank" rel="noopener">wtegge2/ROP-in-PIM</a><br>
+                <strong>분야:</strong> 하드웨어·아키텍처 보안 · 코드 재사용 공격(ROP/JOP) · Processing-in-Memory(UPMEM DPU) · 컴파일러 완화책의 플랫폼 이식성<br>
+                <strong>키워드:</strong> Processing-in-Memory · UPMEM DPU · Return-Oriented Programming · Code-Reuse Attack · Stack Canary · Control-Flow Integrity<br>
+                <strong>인용:</strong> 0회 (2026-11-07 OpenAlex 조회 — 제출 3일차 신규 논문)<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.06036" target="_blank" rel="noopener">arXiv:2611.06036</a> · <a href="https://arxiv.org/pdf/2611.06036v1" target="_blank" rel="noopener">PDF</a> · <a href="https://arxiv.org/html/2611.06036v1" target="_blank" rel="noopener">HTML</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — CPU 밖으로 나간 코드에는 완화책이 따라가지 않았다</h2>
+            <p>Processing-in-Memory(PIM)는 "데이터가 있는 곳에서 계산하자"는 20년 묵은 아이디어입니다. 메모리와 프로세서 사이를 오가는 데이터 이동이 메모리 집약적 워크로드의 시간과 에너지를 지배하기 때문입니다. 최근에는 UPMEM처럼 <strong>실제로 상용 판매되는 PIM 하드웨어</strong>가 등장했고, DRAM 뱅크 옆에 작은 RISC 코어를 붙여 C로 짠 커널을 그 안에서 돌립니다.</p>
+            <p>문제는 보안 모델입니다. 호스트 CPU에는 ASLR도, 스택 카나리도, CFI도 있습니다. 그런데 <strong>DRAM 안의 코어에서 도는 코드는 그 모든 통제 흐름 방어선 바깥</strong>에 있습니다. 이 논문은 그 빈틈을 정면으로 찌릅니다. 질문은 하나입니다.</p>
+            <blockquote>상용 PIM ISA에서, 2007년 Shacham이 x86에 대해 증명한 return-oriented programming이 다시 성립하는가?</blockquote>
+            <p>답은 "성립한다"입니다. 저자들은 UPMEM DPU의 런타임 라이브러리 <code>librt.a</code>만 스캔해서 <strong>비자명 가젯 517개(그중 체이닝 가능 221개)</strong>를 찾았고, Shacham의 5가지 정규 프리미티브 클래스를 전부 실제화했습니다. 이어서 기능 시뮬레이터 위에서 <strong>비밀 유출까지 가는 두 가지 종단 공격을 각각 10/10 재현</strong>했습니다. 2026-09-09에 이 블로그에서 다룬 "The Geometry of Innocent Flesh on the Bone"(CCS 2007)의 논지가, 19년 뒤 완전히 다른 ISA에서 그대로 재현된 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-microchip"></i> 무대 — UPMEM DPU는 어떤 기계인가</h2>
+            <p>공격 표면을 이해하려면 먼저 이 코어의 생김새를 알아야 합니다. 호스트는 DDR4 인터페이스로 DPU에 닿고, DMA 엔진이 MRAM 뱅크와 코어의 WRAM·IRAM 사이를 오갑니다. 논문의 Table I을 그대로 옮기면 다음과 같습니다.</p>
+            <table>
+                <tr><th>항목</th><th>값</th></tr>
+                <tr><td>워드 / 명령어</td><td>32비트 / 64비트 고정 길이(8바이트 정렬)</td></tr>
+                <tr><td>IRAM (코드)</td><td>24 KB — 최대 4,096 명령어, 기저 주소 <code>0x80000000</code> 고정</td></tr>
+                <tr><td>WRAM (스크래치패드)</td><td>64 KB — <strong>스택이 여기에 있음</strong></td></tr>
+                <tr><td>MRAM (메인)</td><td>64 MB DRAM 뱅크</td></tr>
+                <tr><td>하드웨어 스레드</td><td>DPU당 최대 24 tasklet</td></tr>
+                <tr><td>레지스터</td><td>스레드당 24 × 32비트 GPR</td></tr>
+                <tr><td>파이프라인</td><td>14단, in-order</td></tr>
+                <tr><td>호출 규약</td><td><code>r23</code> = 링크 레지스터(복귀 주소), <code>r22</code> = 프레임/스택 포인터</td></tr>
+            </table>
+            <p>여기서 결정적인 두 가지가 나옵니다. 첫째, <strong>ASLR이 없습니다.</strong> 코드는 고정 IRAM 기저에 있고 WRAM 스택도 결정적입니다. 둘째, <strong>DPU 쪽에는 CFI도 포인터 인증도 없습니다.</strong> 즉 주소를 한 번 알아내면 익스플로잇은 "한 번만 맞히면 되는" 문제가 아니라 "매번 맞는" 문제가 됩니다. 논문이 강조하는 DPU 고유의 함정도 있습니다. 저장된 복귀 값은 바이트 주소가 아니라 <strong>명령어 인덱스</strong>(IRAM 기저로부터의 바이트 오프셋 ÷ 8)로 저장됩니다. 그래서 탈취 페이로드에는 목적 함수의 바이트 주소가 아니라 인덱스를 써야 하고, 바이트 주소를 그대로 쓰면 8배 떨어진 곳으로 점프해 fault가 납니다.</p>
+            <p>또 하나, 스택이 <strong>위쪽(높은 주소)으로 자랍니다.</strong> x86과 반대입니다. 이 사소해 보이는 차이가 뒤에서 카나리를 통째로 무력화합니다.</p>
+
+            <h2><i class="fa-solid fa-magnifying-glass"></i> Galileo-for-DPU — 고정 길이·8바이트 정렬 ISA용 가젯 스캐너</h2>
+            <p>저자들은 기성 ROP 도구를 쓰지 않고 <code>Galileo-for-DPU</code>를 새로 만들었습니다. 이유가 명확합니다. DPU는 64비트 고정 길이·8바이트 정렬 명령어라서, x86처럼 "같은 바이트를 어긋난 오프셋에서 다시 디코딩해 숨은 가젯을 캐내는" 트릭이 성립하지 않습니다. 즉 이들은 Shacham의 x86 설정이 아니라 <strong>Buchanan의 RISC 설정</strong>(실제 함수의 명령어 접미사만 가젯으로 인정)에서 스캔합니다. 그래서 여기서 나온 가젯 수는 <strong>상한이 아니라 하한</strong>입니다.</p>
+            <p>스캐너는 <code>llvm-objdump</code> 디스어셈블리에서 호출 규약과 간접 분기 종결자(terminator)를 복원하고, UPMEM 기능 시뮬레이터 위의 재현 가능한 Docker/VM 환경에서 전부 돌아갑니다. 스캔 결과는 다음과 같습니다.</p>
+            <table>
+                <tr><th>대상</th><th>규모</th><th>간접 분기 종결자</th><th>비자명 가젯</th><th>체이닝 가능</th></tr>
+                <tr><td><code>librt.a</code> (모든 커널이 링크)</td><td>6,711 명령어 / 260 함수</td><td>315 ret + 2 JOP</td><td><strong>517</strong></td><td>221</td></tr>
+                <tr><td><code>librt_p.a</code> (프로파일링 빌드)</td><td>8,264 명령어</td><td>247 ret + 2 JOP</td><td>222</td><td>808</td></tr>
+            </table>
+            <p>가젯은 대부분 1~3명령어, 최대 5명령어로 짧습니다. 그런데 Shacham의 5개 클래스가 라이브러리 하나에서 전부 채워집니다.</p>
+            <ul>
+                <li><strong>상수 로드</strong> 71개 — <code>move r0, 0; …; jump r23</code></li>
+                <li><strong>메모리 로드</strong> 117개 — <code>ld d22, r22, -8; …; jump r23</code> (<code>__memcpy_mw</code> 안)</li>
+                <li><strong>메모리 저장</strong> 82개 — <code>sw r0, 0, 0; …; jump r23</code></li>
+                <li><strong>산술/논리</strong> 286개 — <code>lsl r1, r1, 2; lw r1, r1, 0; jump r1</code> (<code>printf</code> 안)</li>
+                <li><strong>제어 흐름</strong> — 분기 3개 + <code>ret2loop</code> 1개</li>
+            </ul>
+            <p>체이닝 가능한 221개 중 217개가 데이터 조작 능력까지 함께 갖습니다(로드 217, 저장 9, 산술 13, 상수 4 — 중복 집계). 즉 "체인용 가젯"과 "데이터용 가젯"을 따로 모을 필요가 없습니다. 또한 <code>librt.a</code>의 명령어 1,000개당 간접 종결자가 약 47개로, SPARC·ARM 라이브러리에서 보고된 RISC-ROP 선례와 같은 대역입니다. <strong>애플리케이션 코드를 한 줄도 링크하지 않은 상태에서 이미 Shacham의 실현 가능성 임계값을 넘습니다.</strong></p>
+
+            <h2><i class="fa-solid fa-burst"></i> 공격 1 — 32바이트 버퍼에 128바이트를 밀어 넣어 <code>win()</code>으로</h2>
+            <p>취약점 자체는 평범합니다. DPU 커널 <code>parse_request</code>가 <code>mram_read</code>로 <strong>공격자가 지정한 길이</strong>만큼 데이터를 고정 크기 WRAM 버퍼로 복사합니다. 32바이트 버퍼에 128바이트 요청을 넣으면, 비말단 함수라서 버퍼 바로 뒤에 저장해 둔 <code>{r22, r23}</code> 쌍을 덮습니다. 그러면 에필로그의 <code>jump r23</code>이 공격자가 쓴 주소로 제어를 넘깁니다.</p>
+            <p>페이로드 작성에 필요한 두 값이 재미있습니다. 낮은 워드에는 <code>win()</code>의 <strong>명령어 인덱스</strong>를, 높은 워드에는 유효한 저스택 WRAM 주소(<code>0x2a0</code> 같은)를 넣어야 합니다. ASLR이 없으니 두 값 모두 디스어셈블리에서 오프라인으로 계산됩니다. <code>win()</code>은 정상 경로에서는 도달 불가능한 ret2libc-style 싱크로, 호스트가 심어둔 비밀 <code>0x00C0FFEE</code>를 읽어 "LEAK" 마커와 함께 <code>output_buf</code>에 씁니다. 즉 크래시가 아니라 <strong>공격자가 의도한 효과</strong>가 났음을 증명하는 구조입니다.</p>
+            <p>결과는 <strong>10/10</strong>입니다. ASLR이 없으니 단일 정적 페이로드가 매번 같은 곳에 떨어집니다. 여기서 끝이 아니라, 표준 에필로그가 <code>{r22, r23}</code>을 스택에서 다시 읽는 점을 이용하면 <strong>스택 피벗 가젯 없이도</strong> 다단계 체인이 됩니다. 공격자가 심은 WRAM 노드에서 다음 쌍을 읽어 점프를 이어가고, 끝은 <code>__sys_end</code>(정상 종료)나 유출 싱크입니다. 저자들이 확인한 사실 하나 — <code>librt.a</code> 어디에도 종결자 앞에서 <code>r22</code>를 쓰는 가젯은 없습니다. 모든 <code>r22</code> 쓰기는 함수 진입부의 프레임 전진뿐입니다. 그런데도 체이닝이 되는 이유는 <strong>호출 규약 자체가 피벗</strong>이기 때문입니다.</p>
+
+            <h2><i class="fa-solid fa-arrow-right-arrow-left"></i> 공격 2 — 싱크 없이, 재사용 가젯만으로 비밀을 빼낸다</h2>
+            <p>두 번째 공격이 이 논문의 백미입니다. <code>win()</code> 같은 기존 함수로 제어를 돌리지 않고, <strong>오직 재사용한 라이브러리 가젯만으로</strong> 같은 비밀을 유출합니다. 가젯 꼬리 두 개를 <code>r22</code> 재적재 메커니즘에 엮으면 됩니다. 이게 중요한 이유는 방어자 관점입니다. "위험한 함수로 점프하는 것"을 막는 방식(함수 단위 화이트리스트 등)으로는 이 공격을 못 막습니다. 커널이 어떤 코드와 링크됐는지 몰라도 되기 때문입니다.</p>
+            <p>논문은 여기서 한 걸음 더 나갑니다. Turing-complete 계산에 필요한 두 가지 제어 프리미티브도 시연합니다.</p>
+            <ul>
+                <li><strong>데이터 의존 조건 분기</strong> — "store-into-chain": 계산 결과를 체인에 직접 써 넣어 다음 홉을 바꿉니다.</li>
+                <li><strong>데이터 의존 루프</strong> — <code>strcat</code>으로의 <code>ret2loop</code>.</li>
+            </ul>
+            <p>즉 "가젯이 있다"를 넘어 "이 ISA에서 ROP가 계산적으로 완전하다"는 단계까지 확인한 것입니다. 덧붙여 13개 PrIM 벤치마크를 스캔했더니 <strong>13개 전부</strong> 가젯을 갖고 있었습니다. 라이브러리만의 문제가 아니라 실제 워크로드 전반의 문제입니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 방어는 왜 실패했나 — 카나리와 FORTIFY의 두 가지 배신</h2>
+            <p>이 논문에서 실무적으로 가장 값진 부분입니다. 표준 완화책 두 개를 실제로 켜봤고, 둘 다 <strong>플랫폼 고유의 방식으로</strong> 무력했습니다.</p>
+            <p><strong>1) 스택 카나리 — 아예 빌드가 안 되고, 켜도 안 막습니다.</strong> 컴파일러 프런트엔드는 <code>-fstack-protector-all</code>을 받아들이고 카나리 검사 코드를 생성합니다. 그런데 링크 단계에서 <code>__stack_chk_guard</code>와 <code>__stack_chk_fail</code>이 정의되지 않아 실패합니다. 저자들은 가드 워드와 halt 핸들러를 담은 최소 런타임을 만들어 이 장벽을 억지로 치웠습니다. 그랬더니 이번에는 구조적 문제가 드러납니다. DPU 스택은 위로 자라므로 피호출자가 <code>{r22, r23}</code>을 버퍼 <em>위</em>에 저장하는데, 컴파일러는 카나리를 버퍼 <em>아래</em>에 놓습니다. 선형 오버플로는 위로만 진행하니 <strong>카나리를 아예 건드리지 않고</strong> 복귀 쌍만 덮습니다. 하드닝한 커널에 같은 익스플로잇을 다시 쏘면 비밀은 10/10 새고 카나리는 0/10 울립니다. 게다가 이 배치는 한 빌드의 우연이 아닙니다. 최적화 6단계 × 버퍼 크기 6종(32~1,024바이트) × 카나리 유무로 <strong>144개 구성</strong>을 쓸어도 동일했습니다.</p>
+            <p><strong>2) <code>_FORTIFY_SOURCE</code>식 경계 검사 — 조용히 비활성.</strong> 호스트에서 잘 먹히는 투명 래퍼를 그대로 가져오면 12개 PrIM 커널 <strong>전부(12/12)</strong>에서 아무 일도 하지 않습니다. 원인은 메모리 할당 방식입니다. PrIM 커널은 스크래치패드를 <code>mem_alloc()</code>으로 받는데, 이 함수는 불투명 포인터를 돌려주므로 <code>__builtin_object_size</code>가 크기를 귀속시키지 못하고 <code>(unsigned long)-1</code>을 반환합니다. 래퍼는 "크기 미상 → 검사 불가"로 조용히 통과시킵니다. 비용이 비싼 게 아니라 <strong>아무 일도 안 하는</strong> 것이 문제입니다.</p>
+            <p>그럼 무엇이 통했나. <strong>경계 검사 DMA</strong>입니다. <code>mram_read</code> 전에 요청 길이를 목적 버퍼 크기로 클램프하면 오버플로 프리미티브 자체가 사라집니다. 같은 익스플로잇으로 비밀 유출 0/10, 정상 요청은 10/10 정상 완료.</p>
+            <table>
+                <tr><th>빌드</th><th>비밀 유출</th><th>카나리 발동</th><th>정상 완료</th></tr>
+                <tr><td>기준(완화 없음)</td><td>10/10</td><td>—</td><td>—</td></tr>
+                <tr><td>스택 카나리(런타임 제공)</td><td>10/10</td><td>0/10</td><td>—</td></tr>
+                <tr><td>경계 검사 DMA</td><td>0/10</td><td>—</td><td>10/10</td></tr>
+            </table>
+            <p>논문은 하드웨어 CFI 스케치도 비용으로 가늠합니다. 호출/복귀를 그림자 스택으로 검증하는 프리미티브를 넣으면, 12개 PrIM 커널의 정적 <code>.text</code>에서 해당 이벤트 비중이 중앙값 약 8%이고, 복귀 1회당 최대 1사이클이므로 동적 비용도 중앙값 8% 미만으로 상한이 잡힙니다. 다만 RTL 평가는 future work이고, 기능 시뮬레이터는 사이클 타이밍을 모델링하지 않습니다.</p>
+
+            <h2><i class="fa-solid fa-scale-balanced"></i> 한계와 진짜 함의 — "지금은 잠복, 곧 상시"</h2>
+            <p>정직하게 짚어야 할 부분이 있습니다. 저자들은 16개 PrIM 벤치마크의 <code>mram_read</code> 호출 지점 <strong>48곳을 전수 감사</strong>했습니다. 42곳은 컴파일 타임 상수 길이를 넘기고, 나머지 6곳은 런타임 길이를 소스에서 클램프합니다. <strong>현재 PrIM 코드에서 이 오버플로를 허용하는 지점은 0/48</strong>입니다. 즉 이 취약점 클래스는 지금 유행하는 버그가 아니라 <strong>잠복</strong>해 있습니다.</p>
+            <p>그런데 저자들의 논리는 정확합니다. 위험한 이유는 "흔해서"가 아니라 <strong>한 번 생기면 DPU 쪽에서 잡아줄 것이 하나도 없어서</strong>입니다. 48곳의 클램프는 플랫폼 보장이 아니라 프로그래머 개인의 규율이고, 그 뒤를 받쳐주는 백스톱이 없습니다. PIM이 멀티테넌시와 ML 추론으로 확장되면(<code>mem_alloc</code>으로 받은 버퍼에 외부 입력이 닿는 순간) 그 규율은 지키기 어려워집니다. 실제 실험이 보여준 것은 "지금 뚫린다"가 아니라 <strong>"뚫리면 아무도 못 막는다"</strong>입니다.</p>
+            <p>연구 방법의 한계도 분명합니다. 모든 공격은 UPMEM 기능 시뮬레이터 위에서 재현됐고, 실리콘에서의 타이밍·DMA 경합은 다루지 않습니다. 또한 이들은 의도적으로 취약하게 만든 <code>vuln_dpu</code> 커널을 표적으로 삼았습니다. 그럼에도 공격 표면 자체는 실물 상용 ISA이고, 스캐너와 하네스는 <a href="https://github.com/wtegge2/ROP-in-PIM" target="_blank" rel="noopener">공개</a>되어 있어 후속 연구의 기준점이 됩니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 함께 읽기 — 19년 전 그 논문이 다른 ISA에서 다시 증명되다</h2>
+            <ul>
+                <li>이 블로그의 <a href="security-research-2026-09-09.html">2026-09-09 글</a>에서 다룬 Shacham, <em>The Geometry of Innocent Flesh on the Bone</em>(CCS 2007)이 이 논문의 직접적 뿌리입니다. W⊕X를 우회하는 "기존 코드 조각의 재조합"이라는 논지가, x86의 비정렬 디코딩 트릭 없이도 성립함을 보여줍니다.</li>
+                <li>PIMROP의 진짜 경고는 "새 하드웨어 = 새 ISA = 완화책 제로"라는 일반 법칙입니다. 호스트에서 20년 쌓은 방어선은 코어를 옮기는 순간 따라오지 않습니다.</li>
+                <li>실무 관점의 takeaway는 두 줄입니다. (1) DMA 길이는 호출 지점이 아니라 <strong>API 경계</strong>에서 검증하라. (2) 완화책을 이식했다면 "켜졌는지"를 반드시 계측하라 — 조용히 비활성인 래퍼는 없는 것과 같습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-bookmark"></i> 참고 자료</h2>
+            <ul>
+                <li>논문: <a href="https://arxiv.org/abs/2611.06036" target="_blank" rel="noopener">arXiv:2611.06036</a> · <a href="https://arxiv.org/pdf/2611.06036v1" target="_blank" rel="noopener">PDF</a></li>
+                <li>코드/하네스: <a href="https://github.com/wtegge2/ROP-in-PIM" target="_blank" rel="noopener">github.com/wtegge2/ROP-in-PIM</a> (Galileo-for-DPU)</li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=PIMROP%20Feasibility%20Study%20Return-Oriented%20Programming" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-11-07 조회, 제출 3일차)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
