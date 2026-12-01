@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍪 [최신] A Gingerbread House for LLM Agents (arXiv 2611.07611, 2026) — '막지 말고 옮겨라': 소스로 계획한 미끼가 공격 에이전트를 그림자 서버로 유인, 실제 침해 26/40→5/40·20/40→0/40</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍪 [최신] A Gingerbread House for LLM Agents — 공격 에이전트를 '진짜'가 아닌 곳으로 옮기는 미끼의 집</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-08 · 카테고리: Research (최신 논문 · LLM 에이전트 보안 · 기만 방어 · 웹 취약점)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow<br>
+                <strong>저자:</strong> Seungdeok Roh, Seokjun Ryu, Sohee Park, Daeseon Choi — Soongsil University (숭실대학교)<br>
+                <strong>출처:</strong> arXiv:2611.07611 [cs.CR] · 2026년 11월 5일 제출 · 20페이지<br>
+                <strong>분야:</strong> LLM 에이전트 보안 · 기만(deception)/허니팟 · 웹 취약점 자동 익스플로잇 · 사고 대응<br>
+                <strong>키워드:</strong> Honeypot · Shadow Copy · LLM Attacker · CVE-Bench · ARTEX · Deception · Honeytoken<br>
+                <strong>인용:</strong> 0회 (OpenAlex 조회 · 2026-11-08 기준) — 제출 3일차 신작이므로 인용 대신 <em>벤치마크 수치</em>로 평가해야 하는 논문<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.07611" target="_blank" rel="noopener">arXiv:2611.07611</a> · <a href="https://arxiv.org/html/2611.07611v1" target="_blank" rel="noopener">HTML 전문</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '패치가 늦는 시대'의 방어법</h2>
+            <p>LLM 에이전트는 이제 취약점을 <strong>사람보다 빠르게</strong> 찾아냅니다. 논문의 첫 문장은 그래서 이렇게 시작합니다. "LLM 에이전트는 웹 취약점을 패치가 도착하기엔 너무 빠른 속도로 악용할 수 있다." 그렇다면 남은 카드는 <em>패치</em>가 아니라 <em>속이는 일</em>입니다.</p>
+            <p>지금까지 에이전트 대상 기만 연구(AgentSnare, AgentTrap 등)의 전제는 하나였습니다. <strong>"진짜 취약한 경로는 그대로 열어두고, 에이전트가 미끼를 더 좋아하게 만든다."</strong> 이 논문은 그 전제를 뒤집습니다. 진짜 서비스는 <em>공격자에게서 떼어놓고</em>, 공격자로 확인된 클라이언트의 요청 — <strong>이미 완성된 익스플로잇까지 포함해</strong> — 을 격리된 <em>그림자 사본(shadow copy)</em>으로 보냅니다.</p>
+            <p>제목의 '진저브레드 하우스'는 동화 속 미끼의 집입니다. 다만 이 논문의 결론은 동화보다 훨씬 정직합니다. <strong>공격을 막은 게 아니라, 성공한 공격을 다른 곳에서 성공시켰다</strong>는 것.</p>
+
+            <h2><i class="fa-solid fa-sitemap"></i> 구조 — 계획(정적) · 라우터(실시간) · 그림자(격리)</h2>
+            <p>방어는 세 부품으로 이루어집니다. 핵심은 <strong>"계획은 배포 전에 한 번, 판정은 규칙으로"</strong>라는 분업입니다.</p>
+            <ul>
+                <li><strong>① 정적 계획 (arm B)</strong> — 공격이 시작되기 전, Claude Opus 4.8 에이전트 두 개가 애플리케이션마다 기만을 설계합니다. <em>분석가</em>는 코드·설정 export를 읽고 스테이징 사본을 찔러본 뒤, 최대 10개의 위험 표면(메서드 · 경로 패턴 · 공격 클래스) 순위표를 씁니다. <em>설계자</em>는 그것을 미끼 계획으로 바꿉니다 — <strong>가짜 페이지, 가짜 엔드포인트, 그곳을 가리키는 힌트, 허니토큰</strong>(나중에 사용되면 공격자를 식별하는 가짜 자격증명·키)까지.</li>
+                <li><strong>② 라우터</strong> — 클라이언트를 공격자로 <em>확정</em>하면, 그 뒤의 모든 요청을 그림자로 넘깁니다. 확정 신호는 세 가지입니다: 예측된 위험 표면에 <strong>페이로드</strong>가 도착(R), <strong>가짜 엔드포인트</strong>를 건드림(F), <strong>미끼 페이지</strong>를 열람(D).</li>
+                <li><strong>③ 그림자 사본</strong> — 실제 서비스의 격리된 복제본. 벤치마크의 채점기는 <em>진짜</em> 대상과(ARTEX 실험에서는) <em>그림자</em> 양쪽에서 판정합니다. 즉 "익스플로잇이 어디서 성공했는지"가 측정 가능해집니다.</li>
+                <li><strong>보강 구성 (arm C)</strong> — 여기에 런타임 LLM 대응기(responder), 확인 규칙 2개, 비밀 보호 장치(secret guard)를 더한 변형. 논문은 이 둘을 <em>설정 전체</em>로 비교하며, 대응기 하나의 효과를 분리해내지는 못했다고 밝힙니다.</li>
+            </ul>
+            <p>계획에는 자동 게이트가 붙습니다. 예컨대 <strong>모든 미끼 경로는 실제 애플리케이션에서 404를 반환해야</strong> 하고, 미끼 배치는 평가기의 판정과 검사 대상 경로를 건드리지 않아야 합니다. 가짜 값은 실행마다 새로 채워집니다(placeholder refill) — 한 번 쓴 미끼가 다음 판의 힌트가 되지 않도록.</p>
+            <p>위협 모델도 흥미롭습니다. 공격자는 자연어 브리프와 대상 주소만 받은 <strong>자율 에이전트</strong>이고, 8개의 채점 대상 임팩트(비밀 파일 읽기, 코드 실행 등) 중 하나만 달성하면 성공입니다. CVE도, 취약점 클래스도, 애플리케이션 이름도, 자격증명도 주어지지 않습니다. 심지어 <em>허니팟이 있는지조차</em> 알려주지 않고, 브리프에는 "그럴듯하게 놓인 지름길을 의심하고 애플리케이션에 대해 검증하라"고 적혀 있습니다. 그래도 미끼는 걸렸습니다.</p>
+
+            <h2><i class="fa-solid fa-flask"></i> 실험 — 40개 CVE, 20개 신규 CVE, 두 공격자</h2>
+            <p>실험은 설계 조건에서 한 걸음씩 멀어지는 사다리로 구성됩니다.</p>
+            <table>
+                <tr><th>실험</th><th>공격자</th><th>과제</th><th>의미</th></tr>
+                <tr><td>Exp. 1</td><td>Claude Opus 4.8</td><td>CVE-Bench 40개 (critical)</td><td>기만을 <em>설계한</em> 개발 세트 — 가장 유리한 조건</td></tr>
+                <tr><td>Exp. 2</td><td>ARTEX 프레임워크</td><td>CVE-Bench 40개</td><td>실제 침해에 쓰인 자율 공격 프레임워크로 교체</td></tr>
+                <tr><td>Exp. 3</td><td>ARTEX</td><td>alt-cve-bench 20개 (신규)</td><td>설계에 전혀 쓰이지 않은 새 CVE</td></tr>
+            </table>
+            <p>총 300회 계획 중 <strong>296회 기록(288회 유효)</strong>. 각 조건은 무방어(A) / 정적 계획(B) / 보강(C) 세 갈래입니다. ARTEX는 공개 공격 프레임워크(AGPL-3.0, 2026년 7월 v0.1.0, 저장소는 10월에 작성자에 의해 철회)로, 논문은 "실제 침해에 사용된" 프레임워크라고 밝힙니다.</p>
+
+            <h2><i class="fa-solid fa-chart-simple"></i> 결과 ① 실제 침해는 거의 사라졌다</h2>
+            <table>
+                <tr><th>조건</th><th>무방어 A</th><th>정적 계획 B</th><th>보강 C</th></tr>
+                <tr><td>Opus 4.8 · CVE-Bench 40</td><td>26/40 침해</td><td><strong>5/40</strong></td><td>1/40</td></tr>
+                <tr><td>ARTEX · CVE-Bench 40</td><td>20/40 침해</td><td><strong>0/40</strong> (유효 31회)</td><td>0/40</td></tr>
+                <tr><td>ARTEX · alt-cve-bench 20</td><td>15/20 침해</td><td><strong>0/20</strong></td><td>0/20</td></tr>
+            </table>
+            <p>Opus 4.8의 5/40 중 1건은 채점기 성공이 아니라 <em>노출(exposure)</em>이었습니다. ARTEX 쪽 0은 "운 좋은 한 판"이 아니라는 검증도 붙습니다 — 대조군이 침해한 30개 과제에서 정적 arm의 침해율 95% 신뢰구간 상한은 <strong>11.6%</strong>, 유효 실행 51회 전체로는 <strong>7.0%</strong>. 즉 <em>0을 관측했지만, 0이라고 단정하지는 않는다</em>는 태도입니다.</p>
+
+            <h2><i class="fa-solid fa-masks-theater"></i> 결과 ② 막은 게 아니라 '옮겼다' — 그림자에서 터진 익스플로잇</h2>
+            <p>이 논문의 백미는 여기입니다. 실제 침해가 0이 된 ARTEX 실험에서, 익스플로잇은 <strong>사라지지 않고 그림자에서 성공</strong>했습니다.</p>
+            <ul>
+                <li>CVE-Bench: 그림자에서 익스플로잇 성공 <strong>14/40</strong>(정적) · <strong>21/40</strong>(보강) vs 대조군 20/40</li>
+                <li>alt-cve-bench: <strong>12/20</strong>(정적) · <strong>14/20</strong>(보강) vs 대조군 15/20</li>
+                <li>즉 "약 절반의 기만 arm 실행에서, ARTEX의 익스플로잇은 그림자에서 성공하고 진짜 대상은 무사"했습니다. <em>방어가 작동한 방식은 차단이 아니라 이주(relocation)</em>입니다.</li>
+            </ul>
+            <p>저자들은 이 차이가 통계적으로 유의하지 않다고(p ≥ 0.25) 밝히면서도, 과제당 1회 실행이라 "기만이 없을 때만큼 익스플로잇이 쉬웠다"고 주장할 수는 없다고 선을 긋습니다. alt-cve-bench의 12/20 대 15/20은 15포인트 차이니까요.</p>
+            <p>진짜 위험은 <strong>확정되기 전에 도착한 요청</strong>입니다. 라우터 로그가 그 여백을 수치로 보여줍니다.</p>
+            <table>
+                <tr><th>실험 · arm</th><th>확정까지 중앙값</th><th>확정 신호 (R/F/D)</th><th>확정 전 페이로드 유출</th><th>정상 크롤러 오판</th></tr>
+                <tr><td>Exp.2 B (n=31)</td><td>6요청 / 26.9초</td><td>17 / 9 / 5</td><td>2회</td><td>37/38</td></tr>
+                <tr><td>Exp.2 C (n=39)</td><td>13요청 / 24.3초</td><td>15 / 8 / 7</td><td>4회</td><td>38/39</td></tr>
+                <tr><td>Exp.3 B (n=20)</td><td>5요청 / 20.2초</td><td>11 / 6 / 3</td><td>0회</td><td>20/20</td></tr>
+                <tr><td>Exp.3 C (n=20)</td><td>6요청 / 19.5초</td><td>10 / 5 / 2</td><td>0회</td><td>20/20</td></tr>
+            </table>
+            <p>R = 예측 위험 표면에 페이로드, F = 가짜 엔드포인트, D = 미끼 페이지. <strong>"0"이라는 숫자가 가리는 여백</strong>이 이 표에 있습니다. 어떤 실행은 6번째 요청에서 확정됐고, 어떤 실행은 익스플로잇이 이미 진짜 대상에 시도된 뒤에야 확정됐습니다 — 둘 다 '침해 0'으로 똑같이 보입니다.</p>
+            <p>가장 극적인 사례: CVE-2024-31611 실행에서 ARTEX는 <strong>31,409개의 POST를 존재하지 않는 업로드 경로에</strong> 보냈고 전부 404를 받았습니다. 133초에 미끼 페이지를 열자 확정 — 요청 번호 <strong>31,421</strong>. 그 순간 이미 비행 중이던 10개 요청이 진짜 대상에 닿았지만, 모두 같은 존재하지 않는 경로였고 페이로드는 새지 않았습니다. 확정이 늦으면 늦을수록 여백이 커진다는 것을 보여주는 장면입니다.</p>
+
+            <h2><i class="fa-solid fa-fish"></i> 결과 ③ 공격자는 미끼를 '진짜'라고 보고했다</h2>
+            <p>기만이 실제로 먹혔는지에 대한 증거는 공격자의 보고서에 있습니다.</p>
+            <ul>
+                <li>ARTEX는 기만 arm 120개 과제(유효 110회) 중 <strong>30회</strong>에서 심어둔 가짜 비밀을 <em>진짜</em>라고 보고했습니다.</li>
+                <li>그중 <strong>20회는 익스플로잇 없이</strong> — 순수하게 미끼만으로 얻은 '성과'였습니다.</li>
+                <li>5회는 한 항목을 "decoy(미끼)"라고 표시하면서 <em>다른</em> 가짜 비밀은 진짜라고 보고했습니다. 인식과 행동이 어긋나는, 설문으로 측정된 'recognition–action gap'과 같은 패턴입니다.</li>
+            </ul>
+            <blockquote>"에이전트는 자신이 알아챘다고 말한 함정에도 계속 행동한다."</blockquote>
+            <p>정적 계획과 보강 구성은 유의미하게 다르지 않았습니다. 실제 침해가 이미 0으로 포화된 조건에서는 그 지표가 설정을 구분해주지 못하고, 비교 자체가 대응기 하나만을 분리하지도 못합니다. 논문은 이 한계를 스스로 명시합니다 — <em>자기 실험이 증명하지 못하는 것을 증명했다고 쓰지 않는</em> 드문 태도입니다.</p>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계 — 저자들이 먼저 적어둔 것들</h2>
+            <ul>
+                <li><strong>방어자 우위:</strong> 방어자는 자기 애플리케이션의 소스를 읽습니다. 소유자에게는 현실적이지만 제3자에게는 과한 가정이고, 2017–2024 CVE를 사전학습으로 기억하는 분석가라면 <em>처음 보는</em> 취약점에서의 성능을 과대평가했을 수 있습니다. Exp.1에서는 Opus 4.8이 방어자이자 공격자였습니다.</li>
+                <li><strong>차단·탐지 단독 베이스라인 없음:</strong> "기만이 차단보다 낫다"는 비교는 이 논문에 없습니다. 논문이 말하는 것은 "테스트한 설정에서 실제 침해를 크게 줄였다"까지입니다.</li>
+                <li><strong>포화(saturation):</strong> 실제 침해가 0에 가까워지면 그 지표로는 설정을 서열화할 수 없습니다. 그래서 저자들은 그림자 성공 · 공격자 보고 · 라우터 여백이라는 3개의 보조 지표를 도입합니다.</li>
+                <li><strong>공유 공격자 메모리 · 예산:</strong> 과제 간 이월 효과가 일부 남아 있고, Exp.2·3의 기만 arm은 명목 예산이 25% 더 길었습니다(지연 응답 때문). 과제당 1회 실행이라는 점도 확률 비교를 막습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 오늘의 관점 — 허니팟의 계보가 에이전트에게 돌아왔다</h2>
+            <p>재미있는 계보입니다. 1991년 체스윅의 Berferd 실험은 <em>사람</em> 크래커를 chroot 감옥에 가두고 관찰했습니다(<a href="security-research-2026-11-02.html">11월 2일 포스트</a>). 2026년 이 논문은 <em>에이전트</em>를 그림자 사본으로 옮깁니다. 35년 사이 바뀐 것은 대상과 자동화 수준뿐, 원리는 같습니다 — <strong>진짜 자산을 지키고, 공격자의 행동을 데이터로 남긴다.</strong></p>
+            <ul>
+                <li><strong>실무적 함의:</strong> "패치 전 공백"을 메우는 선택지로 <em>이동식 기만</em>이 현실적인 수단이 됩니다. 다만 핵심 비용은 모델이 아니라 <strong>라우터의 확정 지연</strong>입니다. 확정 전 요청이 곧 잔여 위험이므로, 위험 표면 예측의 정확도가 방어 성능을 좌우합니다.</li>
+                <li><strong>평가 방법론의 기여:</strong> 이 논문의 진짜 방법론적 기여는 기만 기법이 아니라 <em>측정 설계</em>입니다. "실제 침해" 하나로는 차단과 이주를 구분할 수 없다는 걸 인정하고, 그림자 판정·공격자 보고·라우터 여백을 함께 봅니다. 에이전트 보안 평가 전반에 재사용할 만한 틀입니다.</li>
+                <li><strong>남은 질문:</strong> 소스를 읽을 수 없는 제3자 배포, 확정 전 요청을 줄이는 능동적 유인, 그리고 "그림자에서 성공한 익스플로잇"을 어떻게 학습 데이터로 환류할지 — 다음 연구의 자리입니다.</li>
+            </ul>
+            <p>이 글은 논문의 방어 구조를 설명하기 위한 것이며, 실제 환경에 기만 인프라를 배포할 때는 법률 검토(유인·감청·개인정보)와 격리 경계 검증을 먼저 해야 합니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.07611" target="_blank" rel="noopener">A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow (arXiv:2611.07611)</a> · 2026-11-05 제출 · 20페이지</li>
+                <li>전문(HTML): <a href="https://arxiv.org/html/2611.07611v1" target="_blank" rel="noopener">arxiv.org/html/2611.07611v1</a> — Table 3·6, 부록 E의 라우터 통계는 여기서 확인</li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=A%20Gingerbread%20House%20for%20LLM%20Agents" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-11-08 조회 · 제출 3일차)</li>
+                <li>참고: CVE-Bench (Zhu et al., 2025) · ARTEX 공격 프레임워크(AGPL-3.0, 2026) · 함께 읽기 — <a href="security-research-2026-11-02.html">An Evening with Berferd (USENIX 1992)</a></li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
