@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎙️ [최신] Decker (arXiv 2611.13922, IIIT Delhi 2026) — '키보드 소리는 지문이다': 미지의 키보드에서 51.8%→81.3%, LLM이 문장을 72.8%까지 되살린다</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ Decker — '키보드 소리는 지문이다': 기기 지문을 지우고 LLM으로 문장을 되살린 음향 키스트로크 공격</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-12 · 카테고리: Research (최신 논문 · 음향 사이드채널 · 키스트로크 추론 · 도메인 일반화)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Domain-Invariant and Language-Model-Assisted Acoustic Side-Channel Attacks on Keyboards<br>
+                <strong>저자:</strong> Bikrant Bikram Pratap Maurya (지도: Dr. Arun Balaji Buduru) — Indraprastha Institute of Information Technology Delhi (IIIT-Delhi), Computer Science and Engineering<br>
+                <strong>형태:</strong> M.Tech 학위논문 (2026년 8월 제출) · arXiv:2611.13922 [cs.CR] · 2026-11-10 업로드 · 본문 약 66페이지<br>
+                <strong>분야:</strong> 음향 사이드채널(ASCA) · 키스트로크 생체신호 추론 · 도메인 적응/도메인 불변 표현 · 음성 사전학습 모델 · LLM 기반 후처리<br>
+                <strong>키워드:</strong> Acoustic Side-Channel · Keystroke Inference · Domain Generalization · Gradient Reversal · KAN · Constrained LLM Decoding<br>
+                <strong>인용:</strong> 업로드 2일차로 집계 없음 (OpenAlex 레코드 미생성 · Semantic Scholar 429) — 대신 계보(2004 Asonov &amp; Agrawal 이후 20년)로 위치를 가늠<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.13922" target="_blank" rel="noopener">arXiv:2611.13922</a> · <a href="https://arxiv.org/pdf/2611.13922" target="_blank" rel="noopener">PDF</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '실험실 95%'가 의미 없어지는 지점</h2>
+            <p>키보드 소리로 입력 내용을 복원하는 연구는 2004년 Asonov &amp; Agrawal 이후 20년 넘게 이어졌습니다. 그런데 이 분야의 논문 대부분은 같은 조건에서 학습하고 같은 조건에서 시험합니다. <strong>한 대의 키보드, 고정된 마이크, 조용한 방.</strong> 그 조건에서 95% 정확도는 놀랍지 않습니다. 문제는 그 옆자리 노트북에서도 95%가 나오느냐입니다.</p>
+            <p>저자가 던지는 질문은 정확히 그 지점입니다. <strong>"실험실에서 키가 복원되는가는 이미 결론이 났다. 그렇다면 열린 세계에서도 살아남는가?"</strong> 그리고 답은 조건부 '그렇다'입니다. 조건은 두 가지 — 음향 모델을 <em>명시적으로 도메인 불변</em>으로 만들고, 그 노이즈 섞인 예측을 <em>언어모델</em>로 교정하는 것.</p>
+            <p>이 논문이 흥미로운 이유는 공격 기법의 신기함이 아니라 <strong>실패의 원인을 정확히 짚는다는 점</strong>입니다. 최신 자기지도 음성 인코더(WavLM·HuBERT·XLS-R), 스펙트로그램 비전 트랜스포머(CoAtNet), 그 둘의 멀티모달 융합까지 동원해도 — 처음 보는 키보드에서는 정확도가 <strong>약 40퍼센트포인트</strong> 무너집니다. 저자의 표현을 빌리면, 이 모델들은 <em>키(key)의 표현</em>이 아니라 <em>키보드(keyboard)의 표현</em>을 학습하기 때문입니다.</p>
+            <blockquote>스위치 종류, 키 트래블, 섀시 공진, 키와 마이크 사이의 기하학 — 기기의 임펄스 응답이 모든 녹음에 각인되고, 모델은 그 각인을 충실히 외운다. 기기를 바꾸면 각인이 바뀌고, 자신 있던 예측이 자신 있는 헛소리가 된다.</blockquote>
+
+            <h2><i class="fa-solid fa-database"></i> Hear — 53명·37개 키보드·3개 채널로 만든 벤치마크</h2>
+            <p>일반화를 재려면 일반화할 대상이 있어야 합니다. 기존 데이터셋은 기기 다양성이 없어 "미지의 키보드"라는 축 자체를 측정할 수 없었습니다. 저자는 <strong>Hear</strong> 데이터셋을 직접 만듭니다.</p>
+            <table>
+                <tr><th>항목</th><th>규모</th></tr>
+                <tr><td>참가자</td><td>53명 (성별 거의 균형 — ASCA 데이터셋으로는 드문 설계)</td></tr>
+                <tr><td>노트북 키보드</td><td>37종 (가위식·멤브레인·기계식 혼합)</td></tr>
+                <tr><td>녹음 채널</td><td>외장 마이크 · 온디바이스 마이크 · VoIP 스트림 (3채널 균형)</td></tr>
+                <tr><td>환경</td><td>조용함(도서관) · 보통(사무실) · 고소음(카페/야외)</td></tr>
+                <tr><td>레이블된 키스트로크</td><td>주 채널당 1만 건 이상</td></tr>
+                <tr><td>문자 클래스</td><td>출력 가능 94자 + 특수키(Tab·Enter·방향키·F1–F12 등)</td></tr>
+                <tr><td>샘플링</td><td>48 kHz (PTM 특징용으로 16 kHz 리샘플)</td></tr>
+                <tr><td>메타데이터</td><td>성별·손잡이·연령대·타이핑 숙련도·<strong>공격 인지 여부</strong></td></tr>
+            </table>
+            <p>메타데이터가 단순한 부가 정보가 아니라는 점이 중요합니다. 성별·연령·손잡이별 타이핑 속도와 키 압력, 오류율이 공격 성공률을 바꾸고, <strong>"대부분의 참가자는 자기 타이핑이 소리로 복원될 수 있다는 걸 몰랐다"</strong>는 사실이 곧 방어의 출발점이 됩니다.</p>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> Decker — 5단계 파이프라인</h2>
+            <p>핵심 발상은 신호처리에서 빌려옵니다. 키스트로크를 <code>x = h_d * s</code>로 보는 합성곱 모델입니다. <code>s</code>는 복원하려는 잠재 임펄스(키 정체), <code>h_d</code>는 기기별 응답(지문). 목표는 <code>h_d</code>를 모르는 채로 <code>s ≈ h_d⁻¹ * x</code>를 근사하는 것 — 즉 <strong>기기 지문을 역필터로 지워내는 것</strong>입니다.</p>
+            <ul>
+                <li><strong>KSN (Keyboard Signature Normalization)</strong> — 1-D 컨볼루션 4층(채널 64, 커널 7·7·9·9, 팽창률 1·2·4·1) + 배치정규화 + 주파수 정규화로 이루어진 학습 가능한 역필터. 깨끗한 기준 추정치에 대한 ℓ1 스펙트럼 손실로 5에폭 사전학습 후 인코더와 공동 최적화. 섀시 공진 대역은 지우고, 키를 식별하는 트랜지언트 구조는 보존합니다.</li>
+                <li><strong>ASR (Acoustic Style Randomization)</strong> — 녹음된 적 없는 키보드를 흉내내는 증강. 차수 6–12·Q 0.4–1.2의 랜덤 IIR 필터, ±12% 멜 워프, 0.85–1.15 지수감쇠 섭동을 무작위로 겁니다.</li>
+                <li><strong>인코더</strong> — ECAPA-TDNN(화자 인식 계열) + 선택적 멜 스펙트로그램 경로.</li>
+                <li><strong>GRL + 대조학습</strong> — 그래디언트 반전층으로 "어느 기기인가"를 맞히지 못하게 표현을 밀어내고, 대조 손실로 같은 키를 모읍니다.</li>
+                <li><strong>제약 LLM 디코딩</strong> — 분류기의 top-k 후보 위에서 언어모델이 전역 일관성을 강제합니다.</li>
+            </ul>
+            <p>부수적으로 KAN(Kolmogorov–Arnold Network) 헤드를 붙인 변형도 보고합니다. 백본별 비교에서 KAN 헤드가 전 구간에서 앞서고, WavLM+KAN 조합이 표준 조건 68.47% · VoIP 미지 조건 50.91% · 코덱 미지 조건 52.84%를 기록합니다(CNN 헤드 WavLM은 58.34% · 35.86% · 37.54%).</p>
+
+            <h2><i class="fa-solid fa-chart-column"></i> 결과 — 무너지는 기준선, 좁혀지는 격차</h2>
+            <p>먼저 단일 모달 기준선입니다. 여기서 "일반화 위기"의 실체가 드러납니다.</p>
+            <table>
+                <tr><th>모델</th><th>학습한 키보드</th><th>처음 보는 키보드</th><th>하락</th></tr>
+                <tr><td>wav2vec2 (파형)</td><td>92.4%</td><td>51.8%</td><td>−40.6</td></tr>
+                <tr><td>ECAPA-TDNN (파형)</td><td>95.3%</td><td>58.1%</td><td>−37.2</td></tr>
+                <tr><td>CoAtNet-S (스펙트로그램)</td><td>90.7%</td><td>49.6%</td><td>−41.1</td></tr>
+                <tr><td>ResNet-34 (스펙트로그램)</td><td>88.5%</td><td>47.9%</td><td>−40.6</td></tr>
+            </table>
+            <p>멀티모달 융합은 이 구멍을 메우지 못합니다. 8가지 유클리드 융합 변형 중 최고가 양방향 교차어텐션의 <strong>66.2%</strong>입니다. 두 타워가 같은 기기 색채를 인코딩하고 있다면, 합쳐도 색채는 사라지지 않기 때문입니다.</p>
+            <table>
+                <tr><th>구성</th><th>학습한 키보드</th><th>미지 키보드</th><th>격차</th></tr>
+                <tr><td><strong>Decker (전체)</strong></td><td><strong>98.9%</strong></td><td><strong>81.3%</strong></td><td>−17.6</td></tr>
+                <tr><td>GRL 제거</td><td>97.8%</td><td>68.1%</td><td>−29.7</td></tr>
+                <tr><td>ASR 증강 제거</td><td>97.5%</td><td>75.2%</td><td>−22.3</td></tr>
+                <tr><td>KSN 제거</td><td>96.9%</td><td>63.7%</td><td>−33.2</td></tr>
+                <tr><td>ECAPA + GRL만</td><td>97.9%</td><td>71.6%</td><td>−26.3</td></tr>
+            </table>
+            <p>어블레이션이 말하는 바는 명확합니다. <strong>가장 큰 몫은 KSN</strong>(제거 시 81.3% → 63.7%)입니다. 경쟁 논문들이 도메인 적대 학습(GRL)에 집중할 때, 이 논문은 <em>물리 계층의 역필터</em>가 실질적 열쇠였다고 주장합니다. GRL 단독은 71.6%로, 융합 최고치(66.2%)보다는 낫지만 KSN을 포함한 전체 구성에 크게 못 미칩니다.</p>
+
+            <h2><i class="fa-solid fa-language"></i> LLM이 문장을 되살린다 — 단, 사람이 만든 비밀번호만</h2>
+            <p>키 수준 81.3%는 문장 수준에서는 훨씬 낮습니다. 여기서 LLM이 결정적 승수로 작동합니다. Decker의 top-k 후보를 제약 디코딩으로 교정한 결과입니다.</p>
+            <table>
+                <tr><th>디코더</th><th>문자 정확도</th><th>문장 일치</th><th>정규화 편집거리</th></tr>
+                <tr><td>Decker 원출력</td><td>81.3%</td><td>42.6%</td><td>0.124</td></tr>
+                <tr><td>GPT-2 Small</td><td>86.9%</td><td>58.7%</td><td>0.092</td></tr>
+                <tr><td>FLAN-T5 Base</td><td>89.4%</td><td>62.1%</td><td>0.078</td></tr>
+                <tr><td>LLaMA-2 7B</td><td>91.6%</td><td>66.5%</td><td>0.056</td></tr>
+                <tr><td>GPT-4</td><td>93.2%</td><td><strong>72.8%</strong></td><td>0.041</td></tr>
+            </table>
+            <p>주목할 점은 <em>작은 모델로도 충분하다</em>는 것입니다. GPT-2 Small만으로 문장 일치가 16포인트 올라갑니다. 공격자는 GPT-4급 API 없이도 상당한 이득을 봅니다. 그리고 이것이 언어 사전확률의 힘인 만큼, <strong>어디서 이득이 멈추는지</strong>가 방어의 핵심 질문이 됩니다.</p>
+            <ul>
+                <li><strong>사람이 고른 비밀번호</strong>(8–14자, 대소문자·숫자·흔한 치환, 추정 엔트로피 28–34비트): LLM 교정으로 정확 일치 <strong>+8~12%p</strong>.</li>
+                <li><strong>균등 랜덤 영숫자</strong>(52–75비트): 이득 <strong>2~3% 이하</strong>.</li>
+                <li><strong>출력 가능 ASCII 랜덤</strong>(70–92비트): 사실상 이득 없음.</li>
+            </ul>
+            <p>즉 LLM은 <em>인간의 선택 편향이 엔트로피를 깎아놓은 곳</em>에서만 공격력을 키웁니다. 이 논문의 가장 실용적인 결론이 여기 있습니다 — <strong>고엔트로피 비밀번호와 패스프레이즈 관리자는 키 수준 복원이 성공해도 문장 수준 승수를 무력화합니다.</strong></p>
+
+            <h2><i class="fa-solid fa-gauge-high"></i> 현실성 — 노트북 한 대, 2.3밀리초</h2>
+            <p>"연구실에서만 되는 공격"이라는 반론을 막기 위해 저자는 상용 하드웨어에서 지연을 측정합니다. Apple M1(8코어 CPU·8코어 GPU·16GB 통합메모리), 1,000회 평균입니다.</p>
+            <ul>
+                <li>키 단위 <strong>2.3 ms</strong> (KSN 0.24 + 인코딩 1.42 + 분류 0.03 등) → CPU에서 초당 약 <strong>430 키스트로크</strong>. 사람의 타이핑 속도(초당 5~8타)보다 두 자릿수 빠릅니다.</li>
+                <li>문장 단위 180–220 ms (GPT-2, beam 8) · 200–240 ms (FLAN-T5-base) → 초당 약 <strong>4.5문장</strong>. 최악의 경우에도 문장당 5.25초 이하.</li>
+                <li>메모리: KSN+ECAPA 340–380 MB · GPT-2 780 MB · FLAN-T5-base 1.25–1.4 GB. 소비전력 6–8 W(추론) / 11–13 W(LLM 디코딩), 30분 연속에도 스로틀링 없음.</li>
+                <li>Intel i7-11800H에서는 ECAPA가 약 1.7배, GPT-2 디코딩이 약 2.1배 빠름 → M1 수치는 <em>보수적 하한</em>.</li>
+            </ul>
+            <p>VoIP 구간도 별도로 측정합니다. 연속 문자 오류율(CER)에서 표준 ASR·화자 인식 모델들은 보인 도메인 12.9~22.4%에서 미지 도메인 43.8~54.1%로 튀지만(+28.7~+33.4), 이 논문의 EvFlow-CTSSM은 16.4% → 27.5%로 <strong>+11.1</strong>에 그칩니다. 저자는 이 이득이 언어모델 암기 효과가 아니라 실제 음향 변환에서 온 것임을 보이기 위해, 무작위 문자열(gibberish)에서 순수 음향 조건(λ=0) 31.2% CER을 함께 보고합니다.</p>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 방어 — 저자가 스스로 말한 것</h2>
+            <ul>
+                <li><strong>분절(segmentation) 가정</strong> — 평가는 분절된 키스트로크를 전제합니다. 연속 오디오에서 온셋을 정확히 찾는 문제는 여전히 열려 있고, ±10/20/30 ms 지터와 3·5% 오검출을 넣은 민감도 분석으로만 다룹니다. 완전 수동적 공격자의 실제 난관이 여기입니다.</li>
+                <li><strong>극한 소음</strong> — 카페/야외 수준까지는 버티지만 그 이상은 검증되지 않았습니다.</li>
+                <li><strong>물리 계층 방어</strong> — 섀시 댐핑·공진 불규칙화. 다만 Decker가 기기 색채를 <em>명시적으로 제거</em>하므로, 색채만 바꾸는 방어는 효과가 없습니다. 키 식별 구조 자체를 파괴해야 하는데, 그러면 타이핑 감촉을 해치기 쉽습니다.</li>
+                <li><strong>시스템 계층 방어</strong> — 타이핑 중 백그라운드 앱의 마이크 접근 제한, 실시간 오디오 난독화·키스트로크 노이즈 주입, 지연·재정렬된 키 디스패치(분절의 시간 구조를 공격).</li>
+                <li><strong>모델·언어 계층 방어</strong> — 적대적 프롬프트, 인위적 문법, 키스트로크 패딩으로 언어적 예측 가능성을 낮추는 접근. 그리고 가장 실행 가능한 것 — <strong>고엔트로피 비밀번호</strong>.</li>
+                <li><strong>인간 계층</strong> — 대부분의 참가자가 음향 복원 가능성을 인지하지 못했습니다. 인지 자체가 가장 값싼 부분 방어입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 계보와 오늘의 관점</h2>
+            <p>이 논문은 새로운 공격의 탄생이 아니라 <strong>20년 묵은 가정 하나를 정면으로 지목한 측정 연구</strong>입니다. 계보를 따라가 보면 흐름이 선명합니다.</p>
+            <ul>
+                <li><strong>2004 Asonov &amp; Agrawal</strong> — FFT 특징 위의 신경망으로 키 식별. 이 분야의 출발점.</li>
+                <li><strong>2005 Zhuang·Zhou·Tygar</strong> — 레이블 없는 클러스터링 + 언어모델로 학습 데이터 요구를 제거. 오늘날 LLM 교정의 먼 조상.</li>
+                <li><strong>2014 Genkin·Shamir·Tromer</strong> — 저대역 음향 분석으로 RSA 키 추출. "키보드"를 넘어 "암호 연산"의 소리까지. (사이드채널의 고전적 계보는 <a href="security-research-2026-08-31.html">Kocher의 타이밍 공격(1996)</a>에서 시작합니다.)</li>
+                <li><strong>2020s</strong> — 스마트폰·터치스크린·VoIP·화상회의로 확장, RefleXnoop·Heimdall 같은 다중경로 반사 기반 비가시선 복원, 그리고 LLM 기반 스펙트로그램 교정.</li>
+                <li><strong>2026</strong> — 능동적 사이드채널(<a href="security-research-2026-09-08.html">InjectEave, EM 주입 증폭</a>)이 별도 축으로 성장. 이 논문은 그 반대편, <em>수동적 음향</em> 축의 일반화 문제를 다룹니다.</li>
+            </ul>
+            <p>실무 관점의 시사점은 세 가지입니다. 첫째, <strong>마이크는 이제 입력 장치가 아니라 키로거 후보</strong>입니다. 화상회의·음성비서·회의 녹음이 상시 켜진 환경에서 "키보드 소리"는 더 이상 배경음이 아닙니다. 둘째, <strong>도메인 일반화가 공격의 마지막 장벽이었다</strong>는 사실이 밝혀진 이상, "우리 기기에서는 안 될 것"이라는 방어 논리는 성립하지 않습니다. 셋째, 방어의 비용 대비 효과는 <em>언어 계층</em>에서 가장 큽니다 — 키 하나하나를 지키는 것보다, 복원된 키 뭉치가 문장이 되지 않게 만드는 편이 쌉니다.</p>
+            <p>한 가지 유보는 분명히 해둘 필요가 있습니다. 이 글은 <strong>동료심사를 거치지 않은 M.Tech 학위논문</strong>이고, 저자 1인의 단일 연구이며, Hear 데이터셋과 코드는 논문에 공개 계획이 명시돼 있지 않습니다. 수치의 방향성(도메인 불변 + LLM 교정이 일반화 격차를 줄인다)은 기존 문헌과 일관되지만, 절대 수치는 재현 검증 전까지 인용에 주의해야 합니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.13922" target="_blank" rel="noopener">arXiv:2611.13922 — Domain-Invariant and Language-Model-Assisted Acoustic Side-Channel Attacks on Keyboards</a> (2026-11-10)</li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2611.13922" target="_blank" rel="noopener">arxiv.org/pdf/2611.13922</a> (본문 수치는 PDF의 Table 5.1 · 6.1 · 6.2 · 8.1–8.6에서 직접 확인)</li>
+                <li>소속: IIIT-Delhi, Department of Computer Science and Engineering (M.Tech thesis, 2026년 8월)</li>
+                <li>선행 연구: Asonov &amp; Agrawal, "Keyboard Acoustic Emanations", IEEE S&amp;P 2004 · Zhuang, Zhou &amp; Tygar, "Keyboard Acoustic Emanations Revisited", CCS 2005 · Genkin, Shamir &amp; Tromer, "RSA Key Extraction via Low-Bandwidth Acoustic Cryptanalysis", CRYPTO 2014</li>
+                <li>인용 수: 업로드 2일차로 미집계 (OpenAlex 404 · Semantic Scholar 429) — 집계 가능 시점에 갱신 필요</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
