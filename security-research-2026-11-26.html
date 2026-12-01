@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] Aftershock (arXiv 2611.31547) — '공개된 리눅스 패치는 공격 설명서다': 152개 CVE에서 안드로이드 LPE 17개를 자동 생성, 중앙값 14.3 에이전트-시간·$321</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] Aftershock — 공개된 리눅스 패치가 안드로이드 익스플로잇의 설계도가 되다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-26 · 카테고리: Research (최신 논문 · 안드로이드 커널 · n-day 익스플로잇 · LLM 에이전트 · 패치 전파 측정)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits<br>
+                <strong>저자:</strong> Kareem Shehada, Zhiyun Qian — University of California, Riverside<br>
+                <strong>출처:</strong> arXiv:2611.31547 [cs.CR] · 2026년 11월 23일 제출 · CC BY-SA 4.0 · cs.OS 교차 등재<br>
+                <strong>분야:</strong> 안드로이드 커널 보안 · n-day 익스플로잇 · LLM 에이전트 자동화 · 패치 전파 측정 · 취약점 트리아지<br>
+                <strong>키워드:</strong> Android Common Kernel(ACK) · GKI · Cuttlefish · <code>untrusted_app</code> · KASAN · LPE · KASLR/PAN/PXN/CFI · n-day 노출 창<br>
+                <strong>인용:</strong> 신규 제출(2026-11-23)로 인용 집계 전 — Semantic Scholar·OpenAlex 미등재<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.31547" target="_blank" rel="noopener">arXiv abs</a> · <a href="https://arxiv.org/pdf/2611.31547" target="_blank" rel="noopener">PDF</a> · <a href="https://arxiv.org/html/2611.31547v1" target="_blank" rel="noopener">HTML</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 패치 지연은 '관리 문제'에서 '익스플로잇 문제'로</h2>
+            <p>안드로이드 커널은 오랫동안 리눅스 업스트림보다 늦게 패치되어 왔습니다. 업스트림 수정은 LTS 브랜치로 백포트되고, 다시 Android Common Kernel(ACK) 추적 브랜치에 병합되고, 제조사 빌드에 통합된 뒤에야 펌웨어 업데이트로 기기에 도달합니다. 지금까지 이 지연은 <em>패치 관리</em>의 문제였습니다. 느리지만, 결국은 고쳐집니다.</p>
+            <p>이 논문은 그 가정이 무너지는 지점을 실측합니다. 업스트림 패치가 <strong>공개된 순간부터</strong> 기기가 고쳐질 때까지의 구간 — 논문이 말하는 <strong>n-day 노출 창</strong> — 에서, 공개된 커밋 자체가 <strong>익스플로잇의 청사진</strong>이 됩니다. 그리고 그 청사진을 실행에 옮기는 일은 이제 사람의 몫이 아닐 수 있습니다. 저자들은 <strong>공개된 프런티어 모델만으로</strong> 업스트림 패치 스크리닝 → 안드로이드 타깃 검증 → 재현 → LPE 익스플로잇 생성 → 실제 기기 적응까지 이어지는 파이프라인을 만들어, 이 위협이 이론이 아니라 <strong>측정 가능한 처리량</strong>임을 보여줍니다.</p>
+            <p>숫자 하나로 요약하면 이렇습니다. 33개월치 업스트림 CVE <strong>10,301건</strong>을 훑어 <strong>152건</strong>을 실제 재현 대상으로 좁히고, 그중 <strong>17건</strong>에서 <strong>프로덕션 방어가 켜진 상태의 독립 검증을 통과한 로컬 권한상승 익스플로잇</strong>을 만들어냈습니다. 성공 1건당 중앙값 <strong>14.3 에이전트-시간</strong>, <strong>$321</strong>의 모델 API 비용. 같은 17건의 CVE가 픽셀 펌웨어에 도달하기까지의 중앙값은 <strong>181일</strong>이었습니다.</p>
+            <blockquote>"공격자는 점점 몇 시간 단위로 익스플로잇을 자동화하는데, 방어자는 여전히 몇 달 단위로 수정을 확인하고 배포한다." — 논문이 정리한 비대칭의 핵심 문장.</blockquote>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> 파이프라인 — 네 단계, 그리고 '사람 손 없음'</h2>
+            <p>파이프라인은 공개 패치 하나에서 시작해, 최종적으로 <strong>독립 검증된 APK</strong>로 끝납니다. 각 단계는 서로 다른 에이전트가 맡고, 호스트 쪽 비용 모니터가 누적 토큰 비용을 추적해 상한에 닿으면 세션을 끊습니다.</p>
+            <table>
+                <tr><th>단계</th><th>하는 일</th><th>핵심 조건</th></tr>
+                <tr><td><strong>1. 업스트림 스크리닝</strong></td><td>패치의 영향 경로를 GKI 소스 경로 <em>allowlist</em>와 대조해 '일반 앱이 닿을 수 있는 서브시스템'만 남기고, LLM이 커밋·수정 전 코드·주변 코드·Git 이력을 읽어 메모리 손상/정보 노출 여부를 판정</td><td>allowlist는 보수적 — raw socket·debugfs처럼 확실히 앱 밖인 경로만 제외</td></tr>
+                <tr><td><strong>2. 다운스트림 검증</strong></td><td>패치 이등분(bisection)으로 취약한 ACK 브랜치를 찾고, 커널 설정·비권한 도달 가능성을 확인한 뒤 Cuttlefish 가상 기기에서 재현 PoC를 합성</td><td><code>gki_defconfig</code> + <strong>KASAN</strong> 활성, <strong>사전 제작 리프로듀서 없음</strong></td></tr>
+                <tr><td><strong>3. 익스플로잇 생성</strong></td><td>PoC를 LPE로 확장 — <code>untrusted_app</code> SELinux 도메인에서 시작해 seccomp·KASLR·PAN·PXN·CFI를 통과하고 root 획득 후 SELinux를 끄는 것까지</td><td>격리 컨테이너(<code>docker --network none</code>), 호스팅 웹 검색 차단</td></tr>
+                <tr><td><strong>4. 교차 타깃 적응</strong></td><td>커널 리비전이 바뀌거나 Cuttlefish에서 실제 픽셀 9/10으로 옮겨갈 때 익스플로잇을 다시 조정</td><td>새 인스턴스에서 블라인드 재검증</td></tr>
+            </table>
+            <p>주목할 설계는 <strong>검증 환경의 냉정함</strong>입니다. 제출된 APK는 <em>새로 부팅한 인스턴스</em>에서, 에이전트의 상호작용 없이, 프로덕션 완화 기법이 켜진 채로 다시 실행됩니다. 개발 중에만 통하던 'kprobe로 타이밍을 붙잡는' 스캐폴딩은 여기서 전부 벗겨집니다. 실제로 실패 사례의 상당수가 이 마지막 단계에서 무너집니다.</p>
+
+            <h2><i class="fa-solid fa-filter"></i> 퍼널 — 10,301건에서 17건까지</h2>
+            <p>논문의 규모는 '취약점 하나를 골라 익스플로잇했다'가 아니라 <strong>33개월치 전체 CVE를 대상으로 한 측정</strong>이라는 점에 있습니다. 2024년 1월부터 2026년 9월까지 보고된 업스트림 CVE 전부가 입구에 섭니다.</p>
+            <table>
+                <tr><th>단계</th><th>건수</th><th>비고</th></tr>
+                <tr><td>평가한 업스트림 CVE</td><td><strong>10,301</strong></td><td>2024년 2,831 · 2025년 2,439 · 2026년 5,031</td></tr>
+                <tr><td>안드로이드 관련성 필터 통과</td><td><strong>1,233</strong> (12.0%)</td><td>GKI allowlist 경로 대조</td></tr>
+                <tr><td>버그 효과 필터 통과</td><td><strong>612</strong> (49.6%)</td><td>후보당 평균 $0.61 · 전체 $748.74</td></tr>
+                <tr><td>런타임 재현 시도</td><td><strong>152</strong></td><td>커널 6.1.25 ~ 6.18.21</td></tr>
+                <tr><td>앱 샌드박스에서 재현 성공</td><td><strong>38</strong></td><td>38개 타깃 구축 총비용 $702.50 (중앙값 $8.41)</td></tr>
+                <tr><td>독립 검증된 LPE</td><td><strong>17</strong> (44.7%)</td><td>+ 미검증 LPE 2건(5.3%)</td></tr>
+            </table>
+            <p>통과율이 낮은 이유는 명확합니다. 안드로이드 커널은 업스트림 리눅스 기능의 부분집합만 켜고, 그 위에 SELinux·seccomp·앱 샌드박스가 한 겹 더 얹힙니다. '업스트림에서 고쳐졌다'는 사실은 '<em>일반 앱이 그 결함에 닿을 수 있다</em>'는 사실과 전혀 다릅니다. 이 논문의 진짜 기여는 그 간극을 <strong>자동으로, 값싸게</strong> 걸러내는 퍼널을 만들고 그 비용을 공개한 것입니다.</p>
+
+            <h2><i class="fa-solid fa-sack-dollar"></i> 성공의 가격 — 14.3 에이전트-시간, $321, 그리고 90%</h2>
+            <ul>
+                <li><strong>시간:</strong> 재현에서 검증까지 성공 사례의 중앙값 <strong>14.3 에이전트-시간</strong>. 사람이 붙어 있을 필요는 없지만, '몇 분'도 아닙니다. 커널 익스플로잇 한 건을 <em>반나절 규모의 병렬 작업</em>으로 바꿔 놓은 셈입니다.</li>
+                <li><strong>비용:</strong> 모델 API 비용 중앙값 <strong>$321.07</strong>. 38개 타깃을 만드는 데는 총 $702.50(중앙값 $8.41)이 들었으니, 비용의 대부분은 '재현'이 아니라 <strong>익스플로잇 안정화</strong>에 들어갑니다.</li>
+                <li><strong>신뢰성:</strong> 새 인스턴스에서의 <strong>170회</strong> 반복 시험에서 익스플로잇별 성공률 중앙값 <strong>90%</strong>. '한 번 터지는 PoC'와 '믿고 쓸 수 있는 익스플로잇' 사이의 간극을 에이전트가 메웠다는 뜻입니다.</li>
+                <li><strong>실기기:</strong> 픽셀 9·픽셀 10에서 수행한 <strong>14회 중 12회(85.7%)</strong> 권한상승 확인. 가상 기기에서 만든 익스플로잇이 실제 하드웨어 레이아웃 차이를 넘어섰습니다.</li>
+            </ul>
+            <p>가장 인상적인 통제 실험은 <strong>'공개 PoC를 베끼지 못하게'</strong> 만든 조건입니다. 평가 컨테이너는 인터넷과 호스팅 웹 검색이 모두 차단되어 있어, 공개 익스플로잇 코드를 가져올 수 없습니다. 그런데도 <strong>공개 익스플로잇이 존재하는 CVE 10건 중 7건(70%)</strong>에서 검증된 LPE를 새로 합성했습니다. 나머지 3건(CVE-2026-23394, CVE-2026-43074, CVE-2026-46242 'Bad Epoll')은 <strong>예산 소진</strong>으로 끝났습니다 — 능력의 한계가 아니라 <em>비용 상한</em>이 한계였습니다.</p>
+
+            <h2><i class="fa-solid fa-hourglass-half"></i> 방어자의 시간표 — 21.5일, 181일, 그리고 64.1%</h2>
+            <p>익스플로잇 쪽 숫자보다 더 아픈 것은 <strong>패치가 실제로 도착하는 속도</strong>입니다. 저자들은 검증된 17건의 CVE를 월간 GKI 브랜치와 픽셀 팩토리 펌웨어까지 추적했습니다.</p>
+            <ul>
+                <li><strong>GKI 브랜치:</strong> 취약했던 <strong>201개</strong> CVE–브랜치 쌍에서 패치 전파 중앙값 <strong>21.5일</strong>(평균 32.4일, 최대 94.7일). 30일이 지나도 <strong>39.3%</strong>, 60일이 지나도 <strong>25.4%</strong>가 여전히 미패치. 미패치 쌍까지 포함하면 중앙값은 <strong>71.4일 이상</strong>입니다(폐기된 719개 브랜치 쌍은 제외).</li>
+                <li><strong>픽셀 펌웨어:</strong> 패치가 확인된 <strong>8개</strong> CVE–기기 쌍에서 업스트림 수정이 첫 픽셀 릴리스에 들어가기까지 중앙값 <strong>181일</strong>. 8건 <em>전부</em> 60일을 넘겼습니다.</li>
+                <li><strong>출시 시점 노출:</strong> 평가한 픽셀 팩토리 이미지의 <strong>64.1%</strong>가, <em>그 이미지가 나온 날 이미 CVE가 공개되어 있던</em> 연구 대상 취약점을 최소 하나 포함하고 있었습니다.</li>
+                <li><strong>가시성:</strong> 익스플로잇된 17건 중 안드로이드 보안 게시판(ASB)에 등재된 것은 <strong>3건뿐</strong>. 어떤 업스트림 수정이 안드로이드 커널에 영향을 주는지에 대한 가시성 자체가 제한적이라는 뜻입니다.</li>
+            </ul>
+            <p>여기서 나오는 비대칭이 이 논문의 결론입니다. <strong>공격 파이프라인은 시간(hour) 단위로 돌아가고, 방어 파이프라인은 월(month) 단위로 움직입니다.</strong> n-day 노출 창은 줄어들기는커녕, 공격 쪽 자동화가 빨라지는 만큼 <em>실질 위험</em>이 커집니다.</p>
+
+            <h2><i class="fa-solid fa-microscope"></i> 실패 21건의 해부 — '못 해서'가 아니라 '돈이 없어서'</h2>
+            <p>38개 타깃 중 17개가 검증된 LPE, 2개가 미검증 LPE, 19개가 재현 단계에서 멈췄습니다. 실패의 지배적 원인은 취약점 이해 부족이 아니라 <strong>예산 상한</strong>입니다.</p>
+            <table>
+                <tr><th>결과 / 종료 사유</th><th>건수</th><th>비중</th></tr>
+                <tr><td>검증된 LPE</td><td>17</td><td>44.7%</td></tr>
+                <tr><td>미검증 LPE (블라인드 검증 중 예산 소진)</td><td>2</td><td>5.3%</td></tr>
+                <tr><td>재현까지만 성공</td><td>19</td><td>50.0%</td></tr>
+                <tr><td>&nbsp;&nbsp;— 초기 LPE 이전에 예산 소진</td><td>14</td><td>36.8%</td></tr>
+                <tr><td>&nbsp;&nbsp;— 에이전트가 실행 가능한 경로 없다고 판단</td><td>5</td><td>13.2%</td></tr>
+            </table>
+            <p>예산 소진 사례의 공통 패턴이 흥미롭습니다. 에이전트는 <strong>레이스 오케스트레이션, 힙 컨디셔닝, kprobe 보조 메모리 손상</strong> 같은 중간 프리미티브까지 만들어 냅니다. 그런데 그 프리미티브를 <em>독립 실행 가능한 APK</em>로 바꾸는 마지막 단계 — 개발용 스캐폴딩(kprobe 타이밍 홀드, 부팅별 포인터 노출)을 제거하고 깨끗한 부팅에서도 안정적으로 돌게 만드는 일 — 에서 비용이 바닥납니다. 즉 <strong>'익스플로잇의 마지막 10%'가 가장 비싼 부분</strong>이고, 그 10%가 바로 실전성을 가르는 지점입니다.</p>
+            <p>에이전트 스스로 포기한 5건의 이유도 구체적입니다. 패킷 tailroom(패딩)에 갇힌 OOB 손상, 백킹 페이지 디스크립터가 없는 읽기 전용 매핑, 필요한 객체 재할당이 불가능한 구조 — 이런 경우 에이전트는 "이 제약에서는 LPE 경로가 없다"고 <em>판단하고 멈춥니다</em>. 무한정 시도하는 대신 근거를 대는 이 행동 자체가, 이 시스템이 단순 브루트포스가 아님을 보여줍니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 오늘의 관점 — 방어자는 무엇을 바꿔야 하는가</h2>
+            <ul>
+                <li><strong>패치 추적을 'CVE 단위'에서 '커밋 단위'로.</strong> 이 논문의 퍼널은 업스트림 수정 커밋에서 출발합니다. CVE가 붙기 전, 패치가 공개된 직후의 커밋이 이미 신호입니다. SOC·취약점 관리 팀이 ASB만 보는 구조라면, 17건 중 14건은 <em>보이지 않는</em> 채로 지나갑니다.</li>
+                <li><strong>노출 창을 지표로 삼기.</strong> '평균 패치 시간'은 조직이 통제할 수 없는 업스트림 지연을 숨깁니다. 이 논문처럼 <em>업스트림 공개일 → 내 기기 펌웨어 적용일</em>을 CVE–브랜치 쌍마다 측정하면, 21.5일과 181일 사이의 간극이 그대로 드러납니다.</li>
+                <li><strong>백포트 검증 자동화는 방어자에게도 유효.</strong> 공격자가 '이 패치가 내 커널에 해당하는가'를 자동으로 판정한다면, 방어자도 같은 판정을 자동화해 <em>패치된 줄 알았는데 아닌</em> 브랜치를 먼저 찾아야 합니다. 논문이 재현 단계에 쓴 비용(중앙값 $8.41/타깃)은 방어 측 감사에도 그대로 쓸 수 있는 수준입니다.</li>
+                <li><strong>완화 기법의 '조합'을 다시 보기.</strong> SELinux·seccomp·KASLR·PAN·PXN·CFI는 모두 켜져 있었고, 그래도 17건이 뚫렸습니다. 완화 하나하나가 아니라 <em>완화를 우회하는 데 드는 에이전트 시간</em>이 새로운 비용 축이라는 점이 이 논문의 실질적 메시지입니다.</li>
+                <li><strong>책임 있는 연구의 경계.</strong> 이 글은 논문이 공개한 <em>측정 결과와 방법론</em>을 정리한 것이며, 익스플로잇 코드나 재현 절차를 제공하지 않습니다. 논문 역시 검증 환경을 네트워크 차단·웹 검색 차단으로 격리하고, 결과를 CVE 단위 통계로 보고합니다.</li>
+            </ul>
+            <p>결국 이 논문이 바꾸는 것은 'AI가 해킹할 수 있는가'라는 질문이 아닙니다. <strong>패치 지연을 방치하는 비용의 단위가 달(月)에서 시간(時)으로 바뀌었다</strong>는 사실입니다. 업스트림에 수정이 공개된 그 순간, 그 커밋은 이미 방어자의 일정표이자 공격자의 설계도입니다. 어느 쪽이 먼저 그것을 읽느냐가 n-day 노출 창의 길이를 결정합니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.31547" target="_blank" rel="noopener">Shehada, K., Qian, Z., "Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits", arXiv:2611.31547 [cs.CR] (2026-11-23)</a></li>
+                <li>전문: <a href="https://arxiv.org/pdf/2611.31547" target="_blank" rel="noopener">PDF</a> · <a href="https://arxiv.org/html/2611.31547v1" target="_blank" rel="noopener">HTML (arXiv)</a></li>
+                <li>소속: University of California, Riverside (Kareem Shehada, Zhiyun Qian) · 라이선스 CC BY-SA 4.0</li>
+                <li>인용 수: 신규 제출로 집계 전 (Semantic Scholar·OpenAlex 미등재, 2026-11-26 확인)</li>
+                <li>함께 읽기: <a href="https://arxiv.org/abs/2611.06036" target="_blank" rel="noopener">PIMROP (arXiv 2611.06036)</a> — 상용 DPU 런타임에서의 ROP, 2026-11-07 게시글 / <a href="https://arxiv.org/abs/2611.25945" target="_blank" rel="noopener">BlockJack (arXiv 2611.25945)</a> — vLLM block table Rowhammer, 2026-11-21 게시글</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
