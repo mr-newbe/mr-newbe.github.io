@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 [최신] Look Here, Then Decide (arXiv 2611.16565 · Cyrex/Deus Rex) — 4B 모델은 취약점과 패치를 구분하지 못한다(AUC 0.564): 그래도 4,245개 저장소에서 187건을 찾아낸 건 '어디를 볼지'를 정하는 하네스였다</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 [최신] Look Here, Then Decide — 4B 모델은 취약점과 패치를 구분하지 못한다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-15 · 카테고리: Research (최신 논문 · 취약점 발굴 자동화 · 메모리 안전성 · 소형 결정 모델 · GPU 스케일링)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Look Here, Then Decide: Small Decision Models in a Harness Find Memory-Safety Vulnerabilities at Scale on Commodity GPUs<br>
+                <strong>저자:</strong> Tim De Wachter, Kyryl Volkov, Myrto Eleftheria Gkogkou, Mathieu Huysman (Cyrex · Deus Rex)<br>
+                <strong>출처:</strong> <em>arXiv:2611.16565v1</em> [cs.CR] · 2026년 11월 12일 제출 · 24쪽, 그림 2개 · 좌표 공개 전(coordinate disclosure 진행 중)<br>
+                <strong>분야:</strong> 취약점 발굴(vulnerability discovery) · C/C++ 메모리 안전성 · 소형 언어모델 기반 랭킹 · 결정론적 정적 분석 하네스 · 상용 하드웨어 스케일링<br>
+                <strong>키워드:</strong> Intern-Decision-4B · incomplete-fix miner · shape localizer · precision@k · AddressSanitizer · OSS-Fuzz · GB10 (DGX Spark급) · RTX 4090 · vLLM<br>
+                <strong>인용:</strong> 미집계 — 제출 3일차 신규 논문(2026-11-12)이라 인용 수는 아직 의미가 없음. 대신 이 글은 논문이 스스로 보고한 규모·비율 수치로 논지를 세웁니다<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.16565" target="_blank" rel="noopener">arXiv:2611.16565</a> · <a href="https://arxiv.org/pdf/2611.16565v1" target="_blank" rel="noopener">PDF</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '모델을 키운다'의 정반대 실험</h2>
+            <p>2026년 취약점 발굴의 화두는 모델 크기였습니다. 프런티어 모델에게 커널을 통째로 주고 며칠씩 돌리는 실험이 나오고, 그 비용은 <strong>회당 120만 달러</strong>를 넘습니다. 이 논문은 그 경쟁에 정면으로 다른 답을 냅니다. <em>"검색은 싸게, 판단은 좁게"</em> — 비싼 모델에게 <strong>찾게</strong> 하지 말고, 값싼 결정 모델에게는 <strong>순위만</strong> 매기게 하자는 것입니다.</p>
+            <p>그래서 이 논문의 실험 설계가 흥미롭습니다. 저자들은 자기 모델의 성능을 <strong>먼저 깎아서</strong> 보고합니다. 취약한 함수와 그 함수의 <em>패치본</em>을 나란히 놓고 물으면, 4B 모델의 AUC는 <strong>0.564</strong> — 동전 던지기(0.5)에서 겨우 벗어납니다. 한 토큰만 바뀐 수정이 점수를 거의 바꾸지 못한다는 뜻입니다. 그런데 이 모델을 "탐지기"가 아니라 "정렬기(ranker)"로 쓰자, 187건의 실제 메모리 안전성 결함이 나왔습니다.</p>
+            <ul>
+                <li>핵심 주장: <strong>모델 크기보다 하네스 설계</strong>가 대규모 취약점 발굴의 병목이자 지렛대다.</li>
+                <li>방법론적 정직함: 자기 실패(AUC 0.56), 선택 편향(7.5배 상한), 표본 부족(n=8)을 본문에서 먼저 밝힙니다.</li>
+                <li>실무적 함의: 이 파이프라인은 <strong>데스크사이드 GPU 3대</strong>로 돌아갑니다. 방어자(메인테이너)도 감당 가능한 비용이라는 것.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-gears"></i> 하네스는 어떻게 '어디를 볼지'를 정하는가</h2>
+            <p>파이프라인은 세 부분입니다. 모델은 맨 마지막, 그것도 <em>결정</em>이 아니라 <em>순위</em>만 담당합니다.</p>
+            <ul>
+                <li><strong>1) 불완전 수정 마이너(incomplete-fix miner):</strong> 전체 Git 이력을 읽어 "한 곳에는 방어 검사를 넣었는데 쌍둥이 코드에는 빠뜨린" 커밋을 찾습니다. 같은 실수가 재발하는 패턴이 가장 신뢰도 높은 실제 결함 공급원이었습니다.</li>
+                <li><strong>2) 형태 로컬라이저(shape localizer):</strong> 수정 이력에 의존하지 않는 값싼 구문 탐지기. "길이 감싸기(length wrap)", "신뢰할 수 없는 크기(untrusted size)", "고정 버퍼(fixed buffer)" 같은 특정 결함 형태를 찾아 후보 위치를 제안합니다.</li>
+                <li><strong>3) Intern-Decision-4B:</strong> 4.5B 파라미터 오픈웨이트 결정 모델(BF16 가중치 약 8.5GB). 텍스트를 생성하지 않고, <em>정해진 답 중 하나의 점수</em>를 한 번의 포워드 패스로 돌려줍니다. 이 점수는 큐를 <strong>정렬</strong>할 뿐, 승인/거절 판정에는 쓰이지 않습니다(일부 큐의 낮은 reach-score 하한선 예외).</li>
+            </ul>
+            <p>그리고 탐지된 후보는 곧바로 "발견"이 되지 않습니다. 트리아지와 증명은 <strong>별도의 더 강한 모델</strong>이 맡고, 최종적으로는 <strong>AddressSanitizer 크래시로 재현 + 하드닝 빌드에서 재현 + 사람의 사인오프</strong>를 모두 통과해야 발견으로 집계됩니다. 이 엄격한 게이트가 뒤에 나오는 187이라는 숫자의 무게를 결정합니다.</p>
+
+            <h2><i class="fa-solid fa-chart-line"></i> 핵심 결과 — 분류기는 약하고, 정렬기는 쓸 만하다</h2>
+            <p>저자들이 쓴 표현을 그대로 옮기면 "단독으로, 소형 결정 모델은 약한 탐지기"입니다. 문제는 그 다음 문장입니다. <em>"순위를 매기는 데는 더 유용하다."</em></p>
+            <table>
+                <tr><th>측정</th><th>수치</th><th>해석</th></tr>
+                <tr><td>AUC (취약 vs 무해 함수)</td><td>0.731 (95% CI 0.66–0.79)</td><td>주변 코드와는 어느 정도 구분</td></tr>
+                <tr><td>AUC (취약 vs 그 함수의 패치본)</td><td>0.564 (95% CI 0.52–0.61)</td><td>한 토큰 수정은 못 잡음</td></tr>
+                <tr><td>고정 임계값 0.5</td><td>재현율 15% / 무해 오탐 6%</td><td>게이트로 쓰면 안 되는 이유</td></tr>
+                <tr><td>캠페인 큐 top-10 적중</td><td>24건 (무작위 기대 3.2, 휴리스틱 6)</td><td>무작위 대비 7.5배 (95% CI 4.3–14.1)</td></tr>
+                <tr><td>캠페인 큐 top-25 / top-40</td><td>32 / 37건 (기대 6.7 / 9.5)</td><td>4.8배 / 3.9배</td></tr>
+                <tr><td>평균 백분위 순위</td><td>0.14 (휴리스틱 0.37, 무작위 0.5)</td><td>확인된 결함이 상위 14%에 몰림</td></tr>
+                <tr><td>precision@25 (실제 1/200 기저율로 재가중)</td><td>0.092 (27B 대안 0.062)</td><td>4B가 27B보다 나은 정밀도</td></tr>
+                <tr><td>공개 CVE 75건 재현율</td><td>top-10 12% · top-25 21% · top-40 23%</td><td>무작위 대비 1.3–1.4배 상승</td></tr>
+            </table>
+            <p>가장 중요한 뉘앙스는 <strong>손실이 랭킹 이전에 발생한다</strong>는 점입니다. 75개 공개 CVE의 수정 함수 중 <strong>72개(96%)</strong>는 청크 코퍼스에 존재했습니다. 그러나 로컬라이저·마이너가 표시한 것은 <strong>29개(39%)</strong>, 저장소별 상한을 통과해 모델 점수를 받은 것은 <strong>18개(24%)</strong>뿐입니다. 즉 "어디를 볼지" 단계에서 4분의 3이 사라집니다. 반대로 <em>점수를 받기만 하면</em> 18개 중 16개가 top-25에 들어갔습니다.</p>
+            <blockquote>로컬라이저의 사각지대도 숫자로 드러납니다. 범위 초과 <strong>쓰기(write)</strong>는 41건 중 18건을 잡았지만, 범위 초과 <strong>읽기(read)</strong>는 19건 중 7건, <strong>use-after-free</strong>는 8건 중 2건에 그쳤습니다. 형태 기반 탐지기가 "쓰기 모양"에 최적화되어 있다는 뜻입니다.</blockquote>
+
+            <h2><i class="fa-solid fa-server"></i> 규모와 비용 — 게이밍 PC가 데이터센터를 대신한다</h2>
+            <p>이 논문이 실무적으로 강한 이유는 하드웨어입니다. 실험은 <strong>데스크사이드 GB10(DGX Spark급) 3대</strong>와 <strong>소비자용 RTX 4090 게이밍 PC</strong>에서 돌았습니다.</p>
+            <ul>
+                <li><strong>코퍼스:</strong> reach 기준 4,245개 C/C++ 저장소(그중 311개, 7.3%가 OSS-Fuzz 등재) + 신선 코퍼스 2,832개 유지보수 저장소(1,178개가 공격 표면 노출, 1,000개 마이닝).</li>
+                <li><strong>속도:</strong> 마이닝은 두 시스템에서 <strong>시간당 900–1,100 저장소</strong>. 300개 배치 = 마이닝 18분 + 스코어링 4분.</li>
+                <li><strong>결정 단계:</strong> GB10에서 63초에 278개 결정 = <strong>초당 4.4개</strong>. RTX 4090에서는 25–29초 = <strong>초당 9.8개</strong>(2.2배). 점수는 275/278이 오차 0.02 이내, 278개 전부 0.5의 같은 쪽, CWE 선택은 277/278 일치.</li>
+                <li><strong>노트북도 됩니다:</strong> 통합 GPU(M4 Max, vLLM 없이)에서 같은 278개 결정에 약 10분. 270/278이 오차 0.02 이내 — "최소선"이지 하네스의 속도는 아닙니다.</li>
+                <li><strong>비교:</strong> OpenSSL 한 저장소에서 Opengrep v1.31.0은 27–31초(16 jobs), 하네스는 약 268초(단일 프로세스) + 결정 63초. 다만 출력이 다릅니다 — Opengrep 경고 554건 중 468건이 <code>memset</code> 최적화 위생 규칙이었고, 하네스는 121개 함수로 이루어진 <strong>순위 매긴 139행</strong>을 냈습니다. 두 출력이 겹치는 함수는 33개뿐.</li>
+            </ul>
+            <p>논문은 여기서 프런티어 모델 비용과 정면으로 비교합니다. OpenAI가 리눅스 커널 1회 실행에서 948건의 로컬 권한 상승 버그를 보고하며 밝힌 비용은 <strong>API 크레딧 1,213,430달러(버그당 약 1,280달러, 상한값)</strong>. 저자들은 자신들의 하네스가 <strong>대당 4,000–7,000달러</strong>짜리 데스크사이드 3대에서 돌았다고 적습니다. 물론 두 실험은 목표(커널 vs 수천 개 사용자 공간 패키지)도, 기준(동작하는 루트 익스플로잇 vs 재현된 메모리 안전성 크래시)도 다르고, 저자들도 <em>"엔드투엔드 비용 회계는 없다"</em>고 인정합니다. 그럼에도 "싼 검색 단계"라는 가설의 방향은 분명합니다.</p>
+
+            <h2><i class="fa-solid fa-bug"></i> 캠페인 결과 — 187건, 그중 86%가 치명/고위험</h2>
+            <ul>
+                <li><strong>확인된 결함 187건.</strong> 모두 리프로듀서에서 ASan 크래시로, 다시 하드닝 빌드에서 재현되었고 리뷰에서 승인되었습니다.</li>
+                <li><strong>심각도(최악 가정 CVSS v3.1):</strong> 치명 12 · 고위험 148 · 중간 23 · 낮음 4 → <strong>160건(86%)이 치명 또는 고위험</strong>.</li>
+                <li><strong>치명 12건의 공통점:</strong> 인증 없이, 네트워크 또는 무인 실행 클라이언트에서 도달 가능한 <em>메모리 손상 쓰기</em>. 블라인드 2차 평가는 커버한 20건 전부에서 일치했습니다.</li>
+                <li><strong>오탐 감소:</strong> 값싼 결정론적 검사 + 질문 하나로 손으로 기각한 오탐이 <strong>301 → 132건(−56%)</strong>으로 줄고, 알려진 8개 버그는 전부 유지. 반면 모델 판단을 2단으로 캐스케이드하면 최선의 조합도 8개 중 3개만 남았습니다.</li>
+                <li><strong>어디가 잘 나왔나:</strong> 퍼징이 덜 된 코퍼스에서 reach ≥0.7 리드의 <strong>20.1%</strong>가 실제 결함으로 남았습니다(reach 기준 라운드는 4–12%). 반대로 성숙하고 퍼징이 많은 코드(암호·DNS·폰트·최다 의존 라이브러리)에서는 <em>아무것도 나오지 않았습니다</em>.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계 — 저자들이 스스로 깎은 신뢰도</h2>
+            <p>이 논문의 가치는 결과보다 <strong>자기 채점표</strong>에 있습니다. 아래 항목은 모두 본문 8장(Limitations)에 명시된 것입니다.</p>
+            <ul>
+                <li><strong>7.5배 상한은 선택 편향입니다.</strong> 51개 큐는 "확인된 결함이 있는" 큐만 골랐고, 리뷰어는 모델 순위대로 읽었습니다. 심지어 <em>기각된 행의 평균 순위(0.12)가 확인된 결함(0.14)보다 높습니다</em> — 순위 자체가 발견을 보장하지 않는다는 정직한 고백입니다.</li>
+                <li><strong>트리아지·증명은 더 강한 모델을 썼습니다.</strong> 검색·랭킹은 프런티어 모델 없이 돌았지만, 검증 단계의 비용은 측정하지 않았습니다. "완전 소형 모델 파이프라인"은 미검증입니다.</li>
+                <li><strong>표본이 작습니다.</strong> 방법 연구는 버그 8개, 8-of-8 유지율은 낙관적이며 "버그 하나 차이는 노이즈"라고 적습니다.</li>
+                <li><strong>함수 단위 질문의 구조적 한계:</strong> 호출자의 검사, 코드를 컴파일에서 제외하는 빌드 플래그, 초기화 코드가 고정하는 값은 함수 밖 문맥이라 잡지 못합니다. 스마트 컨트랙트에 같은 접근을 적용한 실험은 <strong>61건 전부 오탐</strong>이었습니다.</li>
+                <li><strong>공개 윤리:</strong> 프로젝트·함수·결함 이름은 일절 공개하지 않고, 코퍼스·리드 목록·하네스·PoC는 공개하지 않습니다. 모든 확인 건은 조정 공개(coordinate disclosure) 절차로 메인테이너에게 전달 중이며, 정당성이 불분명한 프로젝트 1곳은 운영자가 보고를 거절했습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 방어자에게 남는 것</h2>
+            <p>이 논문이 던지는 실무적 질문은 "어떤 모델을 쓸까"가 아니라 <strong>"누가 무엇을 책임질 것인가"</strong>입니다.</p>
+            <ul>
+                <li><strong>모델은 게이트가 아니라 정렬기로.</strong> 임계값 0.5로 문을 닫으면 재현율 15%에 오탐 6%, 심지어 "0.7 이상 구간"에서도 유지된 리드 평균 0.7782 vs 기각 0.7684로 정보가 거의 없었습니다. 점수를 자동 승인/거절에 쓰는 순간 하네스의 장점이 사라집니다.</li>
+                <li><strong>병목은 '어디를 볼지'다.</strong> 수정 이력(불완전 수정)과 결함 형태(로컬라이저)를 조합하는 값싼 결정론이 재현율을 사실상 결정합니다. 읽기·UAF용 로컬라이저가 다음 지렛대입니다.</li>
+                <li><strong>비대칭이 무너졌다.</strong> 4,000개 이상 저장소를 시간당 900–1,100개 속도로, 그것도 게이밍 PC에서 훑을 수 있다면, 공격자만 대규모 스캔을 할 수 있다는 가정은 더 이상 유효하지 않습니다. 메인테이너에게는 "내 저장소가 이런 스캔에 무엇을 내주는가"를 스스로 측정해야 하는 과제가 됩니다.</li>
+                <li><strong>한국 관점:</strong> 오픈소스 의존성이 큰 공공·금융 시스템에서는 이런 하네스를 <em>공급망 사전 점검</em>에 붙이는 것이 현실적입니다. 단, 결과는 반드시 ASan 재현 + 하드닝 빌드 재현 + 사람 사인오프를 거쳐야 하며, 그 검증 비용을 예산에 넣어야 합니다(논문도 이 비용은 측정하지 않았습니다).</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.16565" target="_blank" rel="noopener">arXiv:2611.16565 — Look Here, Then Decide: Small Decision Models in a Harness Find Memory-Safety Vulnerabilities at Scale on Commodity GPUs</a> (2026-11-12 제출, cs.CR)</li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2611.16565v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.16565v1</a> (24쪽, 표 1–6 · 그림 1–2)</li>
+                <li>모델: Intern-Decision-4B (InternLM 팀 공개 오픈웨이트 결정 모델, Qwen 계열 기반) · 서빙 스택 <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> 0.30.1 / 0.32.0</li>
+                <li>비교 도구: <a href="https://github.com/opengrep/opengrep" target="_blank" rel="noopener">Opengrep</a> v1.31.0 (C 규칙 16개) · 코퍼스 출처 Repology · Debian popularity contest · OSS-Fuzz 프로젝트 목록</li>
+                <li>비교 맥락: OpenAI 프런티어 모델 리눅스 커널 실행 — 948건 LPE, API 크레딧 1,213,430달러(상한, 논문 [14] 인용)</li>
+                <li>인용 수: 미집계 (2026-11-12 제출 신규 논문 · 2026-11-15 조회)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
