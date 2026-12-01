@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔓 [최신] Free State Words, Claws and Lists (arXiv 2611.38903) — '39스텝 SHA-256의 168비트 벽을 98.7비트로': 자유 상태 워드 2개와 970만 개 리스트로 생일 한계 아래로</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔓 [최신] 39스텝 SHA-256, 처음으로 '생일 한계' 아래로 — 자유 상태 워드와 claw, 그리고 970만 개의 리스트</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-01 · 카테고리: Research (최신 논문 · 해시 함수 암호분석 · 충돌 공격 · SHA-2)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Free State Words, Claws and Lists: A Collision Attack on 39-Step SHA-256 in One MiB<br>
+                <strong>저자:</strong> Dariia Porechna, Jeremy Benisek, Mitchell Travers, Brian Carpenter, Pontus Olovsson, Damian Kuthoore, Jordan Newman (7인)<br>
+                <strong>출처:</strong> arXiv:2611.38903 [cs.CR] — 2026년 11월 28일 제출 (Cryptography and Security)<br>
+                <strong>분야:</strong> 해시 함수 암호분석 · 충돌 공격(collision attack) · 차분 특성(differential characteristic) · SHA-2 계열<br>
+                <strong>키워드:</strong> SHA-256 · 39-step reduced · Two-block collision · Claw search · Free state words · Bit-sliced cost model · HashSmash<br>
+                <strong>인용:</strong> 신생 논문 (공개 3일차 — Semantic Scholar 429, OpenAlex 일일 한도 소진으로 미확인)<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.38903" target="_blank" rel="noopener">arXiv:2611.38903 (abs)</a> · <a href="https://arxiv.org/pdf/2611.38903" target="_blank" rel="noopener">PDF</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 2026년, SHA-2 축소 라운드의 전선이 다시 움직였다</h2>
+            <p>SHA-256은 아직 깨지지 않았습니다. 하지만 "몇 스텝까지 공격이 내려왔는가"는 늘 SHA-2의 실제 안전 마진을 재는 자였습니다. MD5와 SHA-1이 그랬습니다. 2008년 이래 축소 라운드 SHA-256의 충돌 공격 전선은 <strong>24 → 27 → 31 스텝</strong>에서 10년 넘게 멈춰 있었고(2024년에야 31스텝 실전 충돌), 2026년 들어 SAT 기반 특성 탐색과 조건 충족 프레임워크가 이를 빠르게 밀어 올렸습니다. 36·37스텝 이론 공격, 35스텝 실전 충돌, 그리고 Li 등이 보고한 <strong>첫 38스텝 충돌 공격(2<sup>104.3</sup>)</strong>.</p>
+            <p>문제는 39스텝이었습니다. Li 등은 39스텝 차분 특성과 semi-free-start 충돌 쌍까지 제시했지만, 자기 프레임워크로는 <strong>2<sup>168</sup> — "일반 생일 공격(2<sup>128</sup>)보다도 나쁘다"</strong>고 스스로 판정했습니다. 즉 39스텝은 사실상 미개척지였습니다.</p>
+            <p>이 논문은 그 39스텝을 <strong>2<sup>98.7</sup> 압축-등가(compression-equivalent)</strong>로 끌어내립니다. 메모리는 <strong>1 MiB</strong>(실측 최대 1,017,085바이트). 같은 달 11월 11일 Cryptology ePrint에 동시 제출된 Gong 등의 공동 메시지 워드 핀닝(2<sup>108.8</sup>, 17 GiB 테이블)보다 <strong>4.5~5.5비트 저렴</strong>합니다. 그리고 무엇보다 — <strong>39스텝 SHA-256에서 처음으로 일반 생일 한계 아래로 내려간 공격</strong>입니다.</p>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 출발점: 39스텝에서 168개의 조건을 '시행착오'로 맞히던 구조</h2>
+            <p>Li 등의 프레임워크를 정리하면 이렇습니다. 초기 스텝의 밀집 해(dense solution)를 <strong>한 번 고정</strong>하고, 새 chaining value를 첫 메시지 워드들을 통해 그 해에 연결한 뒤, <strong>16스텝 이후의 모든 조건을 하나씩 시행(trial)으로</strong> 만족시킵니다. 38스텝에서는 조건이 감당할 만했지만, 39스텝에서는 그런 조건이 <strong>168개</strong> — 2<sup>168</sup>번 시도해야 하고, 이는 생일 공격보다 손해입니다.</p>
+            <p>이 논문의 관찰은 "조건을 더 잘 맞히자"가 아니라 <strong>"조건을 애초에 없애자"</strong>입니다. 39스텝에서는 <strong>첫 두 개의 상태 워드(A<sub>0</sub>, A<sub>1</sub>)에 아무 조건이 붙지 않는다</strong>는 사실에 주목합니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 핵심 아이디어 ① — 자유 워드 2개가 W<sub>16</sub>의 32비트 조건을 'claw'로 바꾼다</h2>
+            <p>두 워드를 자유롭게 남겨두면, W<sub>16</sub>에 걸려 있던 <strong>32비트 조건</strong>이 더 이상 "맞히거나 틀리거나"가 아니게 됩니다. 두 입력이 같은 출력으로 모이는 <strong>발톱(claw)</strong> 구조 — 단일 32비트 사상(map)의 claw — 가 되고, 그 claw는 <strong>약 2<sup>11</sup>회 평가</strong>로 찾을 수 있습니다. 2<sup>32</sup>을 2<sup>11</sup>로 줄이는 것이 이 논문의 첫 번째 축입니다.</p>
+            <p>정확성을 떠받치는 보조 정리가 하나 더 있습니다. <strong>chaining value와 자유 워드들로부터 공격의 메시지 워드로 가는 사상이 전단사(bijection)</strong>이기 때문에, W<sub>8</sub>·W<sub>9</sub>에 걸린 부수 조건(side condition)들을 <strong>근사가 아니라 정확히</strong> 다룰 수 있습니다. 자유도를 늘리면 보통 다른 조건이 흐려지는데, 여기서는 전단사성 덕분에 회계가 깨지지 않습니다.</p>
+
+            <h2><i class="fa-solid fa-list-ol"></i> 핵심 아이디어 ② — 다음 두 워드는 32비트 함수 하나를 통해서만 W<sub>16</sub>에 닿는다 → '리스트'로 바꾼다</h2>
+            <p>다음 두 상태 워드는 <strong>32비트 함수 하나</strong>를 거쳐서만 W<sub>16</sub>에 도달합니다. 그 함수의 <strong>한 섬유(fibre) 위에서는 claw가 변하지 않는다</strong>는 성질을 이용하면, W<sub>17</sub> 조건 검사를 <strong>미리 만들어 둔 두 번째 블록 리스트</strong>에 대한 조회로 바꿀 수 있습니다. 리스트는 <strong>9,701,592개(2<sup>23.2</sup>)</strong> 항목 — W<sub>17</sub>의 32비트 중 23.2비트를 리스트가, 남은 8.8비트를 탐색이 담당합니다.</p>
+            <p>리스트는 저장하지 않습니다. <strong>62,400개의 prefix를 비트 플레인(bit plane)으로 들고 있다가 시동 시 규칙으로 재구성</strong>합니다. 이 절약이 최대 메모리를 1,017,085바이트 — 즉 <strong>1 MiB</strong> 아래로 묶는 핵심입니다. 17 GiB 테이블을 요구하던 동시 연구와의 대비가 여기서 갈립니다.</p>
+
+            <h2><i class="fa-solid fa-table-list"></i> 숫자로 보는 위치 — 축소 라운드 SHA-256 충돌 공격 연표</h2>
+            <p>아래는 논문 Table 1(Li 등의 표를 각색)과 본문에서 정리한 값입니다. 시간은 <strong>기대 충돌 1회당</strong>이며 단위가 서로 다릅니다(문헌별 압축 호출 추정치 vs. 저자 장비에서 실측한 스칼라 압축 vs. 이 논문의 압축-등가).</p>
+            <table>
+                <tr><th>스텝</th><th>시간 (기대 충돌 1회당)</th><th>메모리</th><th>비고</th></tr>
+                <tr><td>31</td><td>2<sup>49.8</sup></td><td>2<sup>48</sup></td><td>오랜 정체기의 전선</td></tr>
+                <tr><td>36</td><td>실전(practical)</td><td>—</td><td>첫 실전 36스텝 충돌 쌍</td></tr>
+                <tr><td>37</td><td>2<sup>79.1</sup></td><td>무시 가능</td><td>Li 등</td></tr>
+                <tr><td>38</td><td>2<sup>104.3</sup></td><td>무시 가능</td><td>Li 등 — 첫 38스텝 공격</td></tr>
+                <tr><td>38</td><td>2<sup>90.9</sup></td><td>17 GiB</td><td>Gong 등 (핀닝)</td></tr>
+                <tr><td>39</td><td>2<sup>168</sup> (무효)</td><td>—</td><td>Li 등이 스스로 "비효율" 판정</td></tr>
+                <tr><td>39</td><td>2<sup>108.8</sup> (strict)</td><td>17 GiB</td><td>Gong 등 (동시 연구)</td></tr>
+                <tr><td><strong>39</strong></td><td><strong>2<sup>98.7</sup></strong> (KP 사건)</td><td><strong>2<sup>20</sup> 바이트 (1 MiB)</strong></td><td><strong>이 논문</strong> — 생일 한계(2<sup>128</sup>) 아래</td></tr>
+            </table>
+            <p>비용 회계의 기준점도 명시적입니다. 39스텝 압축 1회를 <strong>205.6 연산</strong>으로 계산하는 비트-슬라이스 기계에서 모든 연산을 세고, 두 블록 공격(two-block collision) 프레임워크로 비용을 매깁니다. 같은 단위로 일반 생일 탐색은 약 <strong>2<sup>128</sup></strong> — 즉 39스텝에서 처음으로 <strong>약 29비트</strong> 생일 한계를 밑돕니다.</p>
+
+            <h2><i class="fa-solid fa-arrows-up-down"></i> 부수 효과 — 39스텝 SHA-512는 2<sup>131.3</sup> → 약 2<sup>101</sup></h2>
+            <p>논문은 36~39스텝 SHA-256·SHA-512의 <strong>공개된 11개 특성</strong>에 같은 claw+리스트 기법을 적용해, <strong>"국소 충돌(local collision)이 W<sub>7</sub> 이후에서 시작할 때 정확히 이득이 난다"</strong>는 판별 기준을 제시합니다. 이 기준을 39스텝 SHA-512에 적용하면, W<sub>17</sub> 조건을 비트 단위로 리스트와 대조하는 방식으로 <strong>기존 최선 추정치 2<sup>131.3</sup>을 약 2<sup>101</sup> 압축으로</strong> 낮춥니다. 하나의 기법이 두 해시 모두에서 값을 낸 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-flask"></i> 방법론이 흥미로운 이유 — 'HashSmash' 공개 게시판에서 조립된 공격</h2>
+            <p>이 논문의 배경에는 <strong>HashSmash</strong>라는 공개 게시판이 있습니다. Eigen Labs와 Shielded Labs가 띄운 이 보드에는 참가자들이 축소 라운드 해시 함수에 대한 <strong>재현 가능한 공격 패키지</strong>를 제출하고, 자동 심사기가 샌드박스에서 선언된 실험을 돌려 고정된 word-RAM 비용 모델로 점수를 매기며, 이후 사람이 수용 여부를 판정합니다. 이 공격은 <strong>2026년 10월 16~19일 네 명의 제출물</strong>에서 자유 상태 워드 2개 버전으로 시작해, 10월 27일~11월 18일 제출물로 개선되고 11월 8일부터 4개 워드로 확장되었습니다. 논문이 참조 구현으로 지목한 것은 제출물 <code>466760ac</code>입니다.</p>
+            <p>즉 결과물이 "한 연구실의 일방적 주장"이 아니라, <strong>공개 보드에서 부품 단위로 검증·개선된 공격</strong>이라는 점이 이 사례의 방법론적 특징입니다. 암호분석에 재현성·자동 채점이라는 문화를 붙인 시도로 읽을 수 있습니다.</p>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계 — SHA-256은 여전히 안전하다 (논문도 그렇게 말한다)</h2>
+            <ul>
+                <li><strong>64스텝 중 39스텝입니다.</strong> 전체 SHA-256은 64스텝이며, 이 공격은 축소 라운드에만 적용됩니다. 실무 해시(SHA-256, HMAC, 서명, 블록체인)에 대한 직접적 위협은 아닙니다.</li>
+                <li><strong>실제 충돌은 발견되지 않았습니다.</strong> 2<sup>98.7</sup>은 기대 비용 계산이며, 저자들은 <strong>"전체 규모로 공격을 실행한 적이 없다"</strong>고 명시합니다.</li>
+                <li><strong>휴리스틱 전제 위에 서 있습니다.</strong> 비용의 핵심은 "18~38스텝이 충돌로 끝날 확률 ≈ 2<sup>−74.5</sup>"라는 <strong>측정값</strong>입니다. 이 확률이 틀리면 전체 회계가 흔들립니다. 논문은 전제를 Section 9에 모아 명시하고 검증 절차를 붙였습니다 — 이 점이 오히려 정직한 부분입니다.</li>
+                <li><strong>가격이 매겨진 사건(tail event)이 두 가지입니다.</strong> 특성의 strict 사건과, 그보다 약 6비트 더 잘 일어나는 carrier(KP) 사건. 이 논문의 2<sup>98.7</sup>은 KP 사건 기준이며, strict 기준으로 비교하면 Gong 등의 핀닝보다 4.5~4.6비트 저렴합니다. 어떤 사건을 기준으로 삼느냐에 따라 "몇 비트 개선"인지가 달라지므로 인용 시 주의가 필요합니다.</li>
+                <li><strong>메모리 2<sup>20</sup> 바이트는 '압축-등가' 회계 안에서의 값</strong>입니다. 실제 구현에서 리스트 재구성 비용과 1회성 리스트 생성(2<sup>30</sup> 연산)은 반올림 뒤에 숨습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 실무자를 위한 정리 — 이 논문에서 가져갈 것</h2>
+            <ul>
+                <li><strong>해시 안전성은 '깨졌나/안 깨졌나'가 아니라 '마진 회계'입니다.</strong> 축소 라운드 전선이 38→39스텝으로, 그리고 처음으로 생일 한계 아래로 내려왔다는 사실은 SHA-2 계열의 안전 마진이 <em>어떤 속도로</em> 잠식되는지를 보여주는 지표입니다. SHA-1이 2005년 이론 공격에서 2017년 실전 충돌(SHAttered)까지 12년 걸렸다는 역사를 감안하면, 이 전선의 이동 속도를 기록해 둘 가치가 있습니다.</li>
+                <li><strong>자유도는 조건을 '없애는' 데 쓸 수 있습니다.</strong> 조건을 더 잘 맞히는 최적화(핀닝, 테이블 조회)보다, 조건 자체를 claw·리스트 구조로 재해석하는 쪽이 메모리를 17 GiB → 1 MiB로 줄였습니다. 제약 충족 문제를 구조 변환으로 푸는 전형적 사례입니다.</li>
+                <li><strong>동시 연구를 반드시 함께 읽으세요.</strong> Gong 등의 ePrint 2026/… (11월 11일 접수)와 이 논문은 같은 특성 위에서 서로 다른 비용 회계를 씁니다. 어느 쪽이 "더 빠르다"는 주장은 <em>어떤 단위·어떤 tail event·어느 장비</em>인지에 종속됩니다.</li>
+                <li><strong>재현 패키지가 곧 논문입니다.</strong> HashSmash 제출물·자동 심사·고정 비용 모델이라는 구조 덕분에, 이 결과는 "믿어달라"가 아니라 "돌려보라"에 가깝습니다. 암호분석 논문을 평가할 때 이 형식을 참고할 만합니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.38903" target="_blank" rel="noopener">arXiv:2611.38903 — Free State Words, Claws and Lists: A Collision Attack on 39-Step SHA-256 in One MiB</a> (Porechna, Benisek, Travers, Carpenter, Olovsson, Kuthoore, Newman · 2026-11-28 제출)</li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2611.38903" target="_blank" rel="noopener">arxiv.org/pdf/2611.38903</a> — Table 1(축소 라운드 충돌 공격 비교), Section 7(비용·메모리), Section 9(전제)</li>
+                <li>동시 연구: Gong, Wei, Zhang, Wei — 공동 메시지 워드 핀닝(joint message-word pinning), Cryptology ePrint Archive 2026-11-11 접수, 39스텝 SHA-256에 2<sup>108.8</sup>·17 GiB</li>
+                <li>선행 연구: Li, Liu, Wang, Dong, Sun — 38스텝 SHA-256 첫 충돌 공격(2<sup>104.3</sup>) 및 39스텝 특성·semi-free-start 충돌 쌍 (본문 [29])</li>
+                <li>배경: HashSmash 공개 게시판(Eigen Labs · Shielded Labs) — 재현 가능한 공격 패키지 제출·자동 심사·고정 비용 모델</li>
+                <li>인용 수: 신생 논문(공개 3일차)으로 Semantic Scholar 429 / OpenAlex 일일 한도 소진 — 미확인</li>
+            </ul>
+            <p>※ 이 글은 축소 라운드 해시 함수에 대한 <em>공개 암호분석 연구</em>를 요약한 것입니다. 전체 64스텝 SHA-256은 현재까지 충돌 공격이 알려져 있지 않으며, 축소 라운드 결과를 실제 시스템 공격으로 오해하지 않도록 주의해야 합니다.</p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
