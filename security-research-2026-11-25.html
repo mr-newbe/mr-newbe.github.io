@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧮 [클래식] Denial of Service via Algorithmic Complexity Attacks (USENIX Security 2003) — '대역폭이 아니라 알고리즘을 때려라': 16kb/s 모뎀 하나로 IDS가 트래픽의 71%를 버리게 만든 O(n²)의 역습</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 [클래식] Denial of Service via Algorithmic Complexity Attacks — 대역폭이 아니라 알고리즘을 때린다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-25 · 카테고리: Research (클래식 논문 · 서비스 거부 공격 · 알고리즘 복잡도 · 침입 탐지 · 방어 설계)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Denial of Service via Algorithmic Complexity Attacks<br>
+                <strong>저자:</strong> Scott A. Crosby, Dan S. Wallach — Rice University, Department of Computer Science<br>
+                <strong>출처:</strong> <em>Proceedings of the 12th USENIX Security Symposium</em> (워싱턴 D.C., 2003년 8월 4–8일) · pp. 29–44 · 16페이지<br>
+                <strong>분야:</strong> 서비스 거부(DoS) · 알고리즘 복잡도 · 자료구조 보안 · 침입 탐지 시스템 · 해시 함수 설계<br>
+                <strong>키워드:</strong> Algorithmic Complexity Attack · Hash Collision · HashDoS · Universal Hashing · Carter–Wegman · Bro IDS · Squid · Perl<br>
+                <strong>인용:</strong> 423회 (OpenAlex 조회 · 2026-11-25 기준)<br>
+                <strong>원문:</strong> <a href="https://www.usenix.org/legacy/events/sec03/tech/full_papers/crosby/crosby.pdf" target="_blank" rel="noopener">PDF (USENIX 원문)</a> · <a href="https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks" target="_blank" rel="noopener">발표 페이지</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '파이프를 막는' 공격에서 '두뇌를 막는' 공격으로</h2>
+            <p>2003년의 서비스 거부 공격 하면 SYN 플러드, 스머프, 분산 대역폭 폭탄이 떠오르던 시절입니다. 방어의 언어도 그에 맞춰져 있었습니다. <strong>초당 패킷 수(pps)</strong>, <strong>대역폭</strong>, <strong>연결 테이블 크기</strong>. 요금을 내는 쪽은 회선이었습니다.</p>
+            <p>이 논문은 그 가정을 정면으로 뒤집습니다. 공격자는 <strong>대역폭을 채울 필요가 없다</strong>. 대신 서버가 <em>평균적인 입력</em>을 가정하고 고른 자료구조를 골라, <strong>최악의 입력</strong>을 만들어 보내면 됩니다. 해시 테이블은 O(1)이 아니라 O(n)이 되고, n개를 넣는 데 O(n)이 아니라 O(n²)이 듭니다. 회선은 텅 비어 있는데 CPU는 100%가 됩니다.</p>
+            <p>이 논문이 무서운 이유는 세 가지입니다. 첫째, <strong>메모리 안전성과 무관</strong>합니다. Java·Perl·Python 같은 안전한 언어, 심지어는 관리형 런타임 위에서도 성립합니다. 둘째, <strong>버그가 아니라 설계 가정</strong>을 공격합니다. 코드를 잘못 짠 게 아니라 교과서대로 짠 것이 문제입니다. 셋째, 가장 중요한데 — <strong>8년 뒤 이 논문이 문자 그대로 현실이 됩니다.</strong> 2011년 말, PHP·Java·Python·Ruby·Tomcat·V8이 한꺼번에 같은 방식으로 무너졌고, oCERT 권고문은 그것이 "2003년에 보고된 것과 사실상 동일하다"고 적었습니다.</p>
+            <p>참고로 이 논문의 참고문헌 2번은 Aleph1의 <em>Smashing The Stack For Fun And Profit</em>(Phrack #49, 1996)입니다. 같은 세대의 두 논문이 각각 <em>메모리</em>와 <em>알고리즘</em>이라는 서로 다른 층의 '입력이 코드를 이기는 지점'을 다룹니다. 그중 이쪽은 스택 카나리로도, ASLR로도, W⊕X로도 막을 수 없습니다.</p>
+
+            <h2><i class="fa-solid fa-calculator"></i> 30초의 산수 — 해시 테이블이 연결 리스트가 되는 순간</h2>
+            <p>해시 테이블은 32비트 해시값을 버킷 수 <code>b</code>로 나눈 나머지로 위치를 정하고, 충돌하면 같은 버킷의 <strong>연결 리스트(hash chain)</strong>를 따라갑니다. 무작위 입력에서 n개가 모두 같은 버킷에 떨어질 확률은 (1/b)<sup>n−1</sup> — 사실상 0입니다. 그래서 모두가 "평균 O(1)"을 믿습니다.</p>
+            <p>그런데 입력을 <em>고를 수 있다면</em> 이야기가 달라집니다. 게다가 대부분의 구현은 <strong>중복 검사</strong>를 합니다. 같은 키가 이미 있는지 체인을 끝까지 훑어야 하죠. 그러면 삽입 한 번이 O(n), n번 삽입이 <strong>O(n²)</strong>이 됩니다. 10만 개를 넣으면 100억 번의 비교가 됩니다. 이때 필요한 것은 딱 세 가지입니다.</p>
+            <ul>
+                <li><strong>해시 함수가 결정적이고 알려져 있을 것</strong> — 오픈소스면 자동으로 만족됩니다. "보안은 소스 은닉으로"는 이 논문의 위협 모델에서 즉시 기각됩니다.</li>
+                <li><strong>공격자가 입력을 예측하거나 공급할 수 있을 것</strong> — HTTP 파라미터 이름, DNS 이름, URL, 패킷 헤더가 전부 해당됩니다.</li>
+                <li><strong>그 입력이 충분한 양으로 테이블에 도달할 것</strong> — 여기가 유일한 진짜 제약입니다. 그래서 논문의 절반은 "각 애플리케이션이 스스로 건 암묵적·명시적 상한"을 찾아다니는 작업입니다.</li>
+            </ul>
+            <p>충돌을 찾는 방법도 우아합니다. 해시 함수 내부 상태가 32비트뿐이므로, <strong>초기 상태로 되돌아오는 입력(제너레이터)</strong>을 찾으면 됩니다. 제너레이터를 여러 개 찾아 두면 <em>아무 조합으로나 이어 붙인 문자열이 전부 같은 해시값</em>을 갖습니다. 논문은 450MHz 펜티엄-2에서 <strong>30분</strong> 동안 8자 알파벳 문자열을 전수 열거해 Perl 5.6.1 해시의 제너레이터 <strong>46개</strong>를 찾았고, 셋씩 조합해 <strong>97,336개</strong>(46³)의 24자 문자열을 만들었습니다. 전부 같은 32비트 값으로 해시됩니다. 나중에 2011년 HashDoS가 같은 원리를 씁니다 — 찾아야 할 것은 2차 프리이미지가 아니라, <em>같은 버킷으로 떨어지는 문자열들</em>일 뿐입니다.</p>
+            <blockquote>"많은 애플리케이션이 메모리에 민감해서 테이블 크기에 상한을 둔다. 테이블이 최악의 O(n²)이 지배할 만큼 커질 수 없다면 우리 공격은 실패한다." — 그래서 논문은 상한을 <em>공격의 전제</em>가 아니라 <em>공격 표면의 지도</em>로 다룬다.</blockquote>
+
+            <h2><i class="fa-solid fa-fish"></i> 표적 1: Squid와 Perl — 1시간의 사전 계산이 2시간의 서버 시간으로</h2>
+            <p><strong>Squid 웹 캐시(2.5STABLE1)</strong>는 메모리 캐시 객체를 추적하는 해시 테이블에서 요청 메서드와 URL을 MD5로 해싱한 뒤 <strong>128비트를 13비트로 잘라</strong> 버킷을 정합니다. 13비트면 버킷이 8,192개뿐이라, URL만 고를 수 있으면 충돌은 사실상 무료입니다. 걸림돌은 카운터 값이었는데, 논문은 <strong>ICP(Internet Cache Protocol) <code>MISS NO FETCH</code> UDP 패킷 한 개</strong>로 Squid가 스스로 "나는 클러스터 소속"이라고 믿게 만들어 카운터를 해시에서 제거합니다. 기본 설정에서 수용되는 패킷입니다.</p>
+            <ul>
+                <li>URL 약 <strong>143,000개</strong> 로딩: 무작위 URL <strong>10.55분</strong> vs 충돌 URL <strong>14.57분</strong></li>
+                <li>요청당 평균 <strong>+1.7ms</strong> 지연 — 논문 스스로 "결정적 증거(smoking gun)는 아니다"라고 인정하는, 그러나 네트워크 서비스가 얼마나 쉽게 알고리즘 민감해지는지를 보여주는 사례</li>
+            </ul>
+            <p><strong>Perl</strong>은 더 극적입니다. Perl의 해시(=연관 배열)는 스크립트가 신뢰할 수 없는 입력을 그대로 담는 기본 그릇입니다. 5.6.1과 5.8.0은 해시 함수가 다르고, 논문은 양쪽에서 각각 46개·48개의 제너레이터를 찾아 9만 개 남짓의 충돌 문자열을 만듭니다. 결과는 표 하나로 요약됩니다.</p>
+            <table>
+                <tr><th>9만 개 짧은 문자열 삽입</th><th>Perl 5.6.1 프로그램</th><th>Perl 5.8.0 프로그램</th></tr>
+                <tr><td>5.6.1용 충돌 문자열</td><td><strong>6,506초</strong> (≈1시간 48분)</td><td>&lt; 2초</td></tr>
+                <tr><td>5.8.0용 충돌 문자열</td><td>&lt; 2초</td><td><strong>6,838초</strong> (≈1시간 54분)</td></tr>
+            </table>
+            <p>정확히 자기 버전에 맞는 입력을 받았을 때만 <strong>세 자릿수(약 3,000배)</strong> 느려집니다. 논문의 문장이 이 논문 전체를 요약합니다. <em>"클라이언트가 1시간을 미리 계산해 두면, 서버가 거의 2시간을 온라인으로 일하게 만들 수 있다."</em></p>
+            <p><strong>DJBDNS</strong>는 흥미로운 반례입니다. dnscache의 해시 체인 탐색 코드에는 <strong>100개 항목을 따라가면 포기하고 캐시 미스로 처리</strong>하는 명시적 검사가 있었습니다. 번스타인이 이 공격의 한 형태를 사실상 예견한 셈이지만, 논문은 그 방어도 "체인을 100번 훑는 비용 자체는 남는다"는 점에서 개선 여지가 있다고 지적합니다. 상한은 공격을 <em>비싸게</em> 만들 뿐 <em>불가능하게</em> 만들지 않습니다.</p>
+
+            <h2><i class="fa-solid fa-eye-slash"></i> 표적 2: Bro — XOR 한 줄로 IDS를 71% 실명시키다</h2>
+            <p>논문의 하이라이트는 침입 탐지 시스템 <strong>Bro</strong>(Vern Paxson, 1998 — 우리가 10월 19일에 다룬 그 Zeek의 전신)입니다. Bro 0.8a20은 C++ 약 <strong>67,000줄</strong>과 자체 스크립트 언어 약 <strong>9,000줄</strong>로 이루어져 있고, 포트 스캔 탐지기는 <code>(출발지 IP, 목적지 포트)</code> 튜플을 해시 테이블에 저장합니다. 그런데 Bro의 해시 함수는 놀랍도록 단순합니다.</p>
+            <p style="text-align:center"><code>hash = 출발지 IP (network byte order) XOR 목적지 포트 (host order)</code></p>
+            <p>XOR은 가역적이므로, 공격자는 목적지 포트 16비트를 고정한 뒤 출발지 IP의 앞 두 옥텟을 비틀어 <strong>원하는 32비트 해시값으로 떨어지는 패킷을 정확히 2<sup>16</sup> = 65,536개</strong> 만들어낼 수 있습니다. 출발지 IP 32비트 + 포트 16비트 = 48비트의 자유도가 있고, 출발지 IP는 위조할 수 있습니다. 그 결과가 아래 표입니다.</p>
+            <table>
+                <tr><th>오프라인 처리 (64k 무작위 + 64k 공격 패킷)</th><th>공격 트래픽</th><th>무작위 트래픽</th></tr>
+                <tr><td>총 CPU 시간</td><td><strong>44.50분</strong></td><td>0.86분</td></tr>
+                <tr><td>그중 해시 테이블 코드</td><td><strong>43.78분</strong></td><td>0.02분</td></tr>
+            </table>
+            <p>전체로는 <strong>두 자릿수(약 50배)</strong>, 해시 테이블 코드만 보면 <strong>세 자릿수(약 2,000배)</strong>의 오버헤드입니다. Bro가 평소 초당 <strong>1,200개</strong>의 SYN 패킷을 소화하던 기계가, 공격 중에는 초당 <strong>24개</strong>만 처리합니다. 실시간 모드에서는 커널 큐가 차고, 결국 커널이 패킷을 버리기 시작합니다.</p>
+            <table>
+                <tr><th>공격 시나리오</th><th>보낸 패킷</th><th>Bro의 드롭률</th></tr>
+                <tr><td>16 kb/s</td><td>192k</td><td>31%</td></tr>
+                <tr><td>16 kb/s ("clever" — 3/4 먼저, 1/4 반복)</td><td>128k</td><td><strong>71%</strong></td></tr>
+                <tr><td>64 kb/s</td><td>320k</td><td>75%</td></tr>
+                <tr><td>160 kb/s</td><td>320k</td><td>78%</td></tr>
+            </table>
+            <p>160kb/s·초당 500패킷이면 <strong>30초</strong> 안에 포화되고, 16kb/s — <em>전화 접속 모뎀보다도 느린 회선</em> — 으로도 <strong>7분</strong>이면 포화됩니다. 그리고 드롭률은 일정하지 않고 진동합니다. 지연이 쌓이면 커널이 버리고, 버려진 만큼 Bro가 따라잡으면 다시 큐가 차는 주기가 반복되는데, 그때마다 공격받는 해시 체인이 더 길어져 다음 파동의 진폭이 커집니다. 리해싱까지 겹치면 32k 엔트리에 4분, 64k 엔트리에 <strong>20분</strong>이 걸립니다. 이 논문의 가장 서늘한 문장은 여기서 나옵니다.</p>
+            <blockquote>"이것은 공격자가 <em>탐지당하고 싶지 않은</em> 또 다른 네트워크 공격에 앞서 쓰기 좋은 사전 공격(precursor)이 된다."</blockquote>
+            <p>IDS를 먼저 실명시킨 뒤 본 공격을 하는 것 — 오늘날의 <strong>탐지 회피(defense evasion)</strong>와 <strong>로그 무력화</strong>가 20년 전에 이미 측정 가능한 형태로 시연된 것입니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 방어 — '키를 가진 해시'와 1979년의 조언</h2>
+            <p>논문의 처방은 두 갈래입니다. 하나는 <strong>최악 케이스가 예측 불가능하게</strong> 만드는 것, 다른 하나는 <strong>최악 케이스 자체를 없애는</strong> 것입니다.</p>
+            <ul>
+                <li><strong>균형 트리·트리프(treap):</strong> 레드-블랙 트리는 입력과 무관하게 O(log n)을 보장합니다. 트리프는 노드마다 난수를 부여해 확률적으로 균형을 잡으므로, 난수를 공격자가 예측할 수 없으면 최악 입력을 만들 수 없습니다.</li>
+                <li><strong>키 있는 해시(keyed hash):</strong> MD5·SHA-1도 <em>버킷 수로 줄이는 순간</em> 결정적 함수가 되어 버킷 충돌 탐색에 무방비입니다(논문은 512k 버킷에서 초당 5개 충돌을 계산했습니다). 시작 시 난수 키를 정하는 HMAC 형태로 바꾸면 공격자는 해시값을 예측할 수 없습니다. — 오늘날 Python·Ruby·Rust가 쓰는 <strong>SipHash</strong>가 정확히 이 계보입니다.</li>
+                <li><strong>유니버설 해싱(universal hashing):</strong> 1979년 Carter–Wegman이 제안한, 키로 함수족을 고르는 방식. 임의의 두 메시지가 충돌할 확률이 ε 이하로 <em>증명</em>됩니다. 논문은 UMAC에서 코드를 빌려와 고정 길이 입력용으로 손튜닝한 C 라이브러리를 BSD 라이선스로 공개했습니다.</li>
+            </ul>
+            <p>"유니버설 해싱은 느리다"는 통념에 대한 반박이 이 논문의 실험 파트입니다. 6MB 작업 집합(캐시 미스 상황)에서 12바이트 입력을 해싱할 때, 가장 순진한 XOR 해시가 <strong>50MB/s</strong>, 보안이 증명된 Carter–Wegman 변형(CW12-20)이 <strong>33MB/s</strong>입니다. 캐시에 들어가는 작은 작업 집합에서는 격차가 벌어지지만, 해시 대상이 네트워크 버퍼에서 막 올라온 데이터라면 캐시 미스가 현실적입니다. 44바이트를 넘는 문자열에서는 UHASH가 Perl 기본 해시까지 앞섭니다. Perl에 유니버설 해싱을 이식한 결과 애플리케이션 성능 차이는 <strong>±10%</strong>였습니다. 논문의 결론은 이 한 문장으로 압축됩니다.</p>
+            <blockquote>"성능이 충분히 높으니, 프로덕션 시스템에서 이들을 쓰지 않을, 적어도 벤치마크조차 해보지 않을 변명은 없다."</blockquote>
+            <p>주목할 점은 논문이 <strong>입력 개수 제한</strong>을 근본 해법으로 보지 않는다는 것입니다. Apache가 중복 헤더 필드를 100개로 제한한 사례를 들면서도, "n이 작으면 O(n²)도 눈에 띄지 않는다"는 것은 <em>지금 이 순간의 파라미터에서</em> 그렇다는 뜻일 뿐이라고 말합니다. 상한은 완화책이고, 알고리즘 교체가 해법입니다.</p>
+
+            <h2><i class="fa-solid fa-bomb"></i> 8년 뒤 — 2011년 HashDoS, 논문이 그대로 재현되다</h2>
+            <p>2011년 12월 28일, oCERT는 권고문 <strong>oCERT-2011-003</strong>을 냅니다. 제목은 "해시 알고리즘 충돌을 통한 다중 구현체 서비스 거부". 알렉산더 클링크(Alexander Klink)와 율리안 벨데(Julian Wälde)가 신고한 이 공격은, POST 요청의 파라미터를 해시 테이블에 담는 <em>모든</em> 웹 스택을 겨냥했습니다.</p>
+            <ul>
+                <li><strong>영향:</strong> Java(전 버전), JRuby ≤1.6.5, PHP ≤5.3.8 / ≤5.4.0RC3, Python ≤2.6.7·≤2.7.3·≤3.1.4·≤3.2.2, Rubinius, Ruby ≤1.8.7-p356, Apache Geronimo·Tomcat(≤5.5.34/6.0.34/7.0.22), Oracle GlassFish ≤3.1.1, Jetty ≤7.5.4, Plone, Rack, V8 — 사실상 그 시대 웹의 전부</li>
+                <li><strong>효과:</strong> 조작된 HTTP 요청으로 <strong>CPU 100%</strong>를 유발하고, 대상에 따라 <strong>수 시간</strong> 지속. 대역폭과 시간은 거의 들지 않음</li>
+                <li><strong>oCERT의 표현:</strong> "이 취약점은 2003년에 보고된, Perl에 영향을 준 <em>알고리즘 복잡도 공격</em> 논문에서 설명된 것과 <strong>사실상 동일하다</strong>"</li>
+                <li><strong>수정:</strong> PHP 5.3.9(요청 변수 개수 상한 도입), Python 3.2.3 이후 해시 무작위화(<code>-R</code>, 당시에는 기본값이 꺼져 있었음), Ruby 1.8.7-p357·1.9.x(해시 시드 무작위화), Tomcat 5.5.35/6.0.35/7.0.23, Jetty 7.6.0.RC3 등. 마이크로소프트도 ASP.NET을 대상으로 한 MS11-100을 2011년 12월 29일 배포했습니다.</li>
+            </ul>
+            <p>여기서 주목할 것은 <strong>패치의 방향</strong>입니다. 거의 모든 수정이 "입력 개수를 제한"하거나 "해시 시드를 무작위화"하는 쪽으로 갔습니다. 논문이 8년 전에 권고한 두 가지 — 상한과 키 있는 해시 — 중 실제 산업이 택한 것은 <em>둘 다</em>였지만, 언어 런타임이 택한 핵심은 결국 <strong>해시 키 무작위화</strong>였습니다. 그리고 Java 8의 HashMap은 버킷 하나에 8개 이상이 붙으면 연결 리스트를 <strong>레드-블랙 트리</strong>로 바꿉니다. 논문 5.1절의 문장이 15년 뒤 표준 라이브러리에 그대로 들어간 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 오늘의 관점 — 복잡도는 보안 속성이다</h2>
+            <ul>
+                <li><strong>계보:</strong> 이 논문이 이름 붙인 <em>algorithmic complexity attack</em>은 이후 하나의 공격 부류가 되었습니다. 정규식 백트래킹 폭발(<strong>ReDoS</strong>), 압축 폭탄(<strong>zip bomb</strong>), XML 엔티티 확장(<strong>billion laughs</strong>), JSON·YAML 파서의 중첩 깊이, 그리고 2024년 공개된 DNSSEC 검증기의 <strong>KeyTrap</strong>(CVE-2023-50387) — 패킷 하나가 서명·키 조합의 최악 케이스 연산을 유발해 리졸버를 수 분간 붙잡아 두는 사례 — 까지 모두 "평균을 가정한 알고리즘에 최악을 먹인다"는 같은 뼈대입니다.</li>
+                <li><strong>설계 원칙:</strong> "이 입력은 사용자가 준다"와 "이 입력은 우리가 만든다"를 구분하는 것이 출발점입니다. 후자라고 믿는 순간이 위험합니다. HTTP 파라미터 이름, JSON 키, 로그 필드, DNS 이름, 파일 경로 — 전부 사용자가 정합니다. 그런 값이 해시 테이블·정렬·정규식·트리로 들어가는 경로를 <em>데이터 흐름</em>으로 추적해야 합니다.</li>
+                <li><strong>측정:</strong> p99 지연과 평균 지연의 간극은 종종 공격의 흔적입니다. 이 논문의 Bro 그래프가 보여주는 것은 드롭률의 <em>진동</em>입니다. 평균만 보면 놓치고, 시계열로 봐야 보입니다. 오늘날의 관측 도구로 이 공격을 본다면 "CPU는 높은데 트래픽은 적고, 지연은 주기적으로 폭발"이라는 시그니처가 나옵니다.</li>
+                <li><strong>한계:</strong> 유니버설 해싱도 만능은 아닙니다. 해시 함수 자체의 비용, 짧은 입력에서의 오버헤드, 그리고 무엇보다 <em>해시 테이블이 아닌</em> 자료구조(정렬, 정규식, 파서)는 별도로 고쳐야 합니다. 이 논문이 다룬 것은 해시 테이블과 이진 트리, 두 가지입니다.</li>
+                <li><strong>교육적 관점:</strong> 이 글은 공격 <em>원리</em>와 논문의 측정 결과를 정리한 것이며, 충돌 문자열 생성기나 공격 트래픽을 제공하지 않습니다. 실제 시스템에 대한 시험은 소유·위임된 환경에서, 그리고 무엇보다 <em>방어 목적</em>의 부하 시험으로 설계해야 합니다.</li>
+            </ul>
+            <p>이 논문의 진짜 교훈은 성능이 아닙니다. <strong>"평균적인 경우"는 보안 속성이 아니라는 것</strong>입니다. 알고리즘을 고를 때 우리는 늘 평균을 봅니다. 공격자는 그 평균이 정의되지 않는 지점 — 입력을 자기가 고를 수 있는 지점 — 을 찾습니다. 2003년의 이 16페이지는, 그 지점을 찾는 일이 얼마나 값싼지를 숫자로 보여줍니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://www.usenix.org/legacy/events/sec03/tech/full_papers/crosby/crosby.pdf" target="_blank" rel="noopener">Crosby, S. A., Wallach, D. S., "Denial of Service via Algorithmic Complexity Attacks", 12th USENIX Security Symposium, pp. 29–44 (2003)</a></li>
+                <li>발표: USENIX Security 2003, Washington, D.C. (2003년 8월 4–8일)</li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=Denial%20of%20Service%20via%20Algorithmic%20Complexity%20Attacks" target="_blank" rel="noopener">OpenAlex</a> 기준 423회 (2026-11-25 조회)</li>
+                <li>후속 사건: <a href="https://www.ocert.org/advisories/ocert-2011-003.html" target="_blank" rel="noopener">oCERT-2011-003 — multiple implementations denial-of-service via hash algorithm collision</a> (2011-12-28)</li>
+                <li>함께 읽기: Paxson, V., "Bro: A System for Detecting Network Intruders in Real-Time" (USENIX Security 1998) — 이 논문의 실험 대상이 된 IDS (2026-10-19 게시글)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
