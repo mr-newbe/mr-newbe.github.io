@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Hydra-MDP (NVIDIA·Fudan, CVPR 2025 / CVPR 2024 End-to-End Driving Challenge 1위, arXiv 2406.06978): '정답 궤적을 흉내내지 말고 채점표를 흉내내라' — 규칙 교사 5명을 항목별 헤드로 증류, 인지 GT를 쓰는 PDM-Closed(89.1)를 카메라·라이다만으로 91.0으로 이긴 1위 해법 (⭐421)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Hydra-MDP (NVIDIA·Fudan, CVPR 2025): '정답 궤적을 흉내내지 말고 채점표를 흉내내라'</h1>
+            <p class="date">2026-11-10</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>Hydra-MDP: End-to-end Multimodal Planning with Multi-target Hydra-Distillation</em> — <a href="https://arxiv.org/abs/2406.06978" target="_blank">arXiv:2406.06978</a> (cs.CV) · 최초 투고 <strong>2024-06-11</strong> · v2 <strong>2024-08-30</strong></li>
+                    <li><strong>학회:</strong> <strong>CVPR 2025</strong> · 논문 부제가 곧 이력서 — “The 1st place solution of <em>End-to-end Driving at Scale</em> at the <strong>CVPR 2024 Autonomous Grand Challenge</strong>”</li>
+                    <li><strong>저자:</strong> Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Yishen Ji, Zhiqi Li, Ziyue Zhu, <strong>Jan Kautz</strong>, Zuxuan Wu, Yu-Gang Jiang, Jose M. Alvarez</li>
+                    <li><strong>소속:</strong> <strong>NVIDIA</strong> · 푸단대 · 화동사범대 · 베이징이공대 · 난징대 · 난카이대 (12명)</li>
+                    <li><strong>코드:</strong> <a href="https://github.com/NVlabs/Hydra-MDP" target="_blank">NVlabs/Hydra-MDP</a> · <strong>⭐421</strong> · <strong>라이선스 없음</strong>(LICENSE 파일 부재 = 기본 저작권, 상업적 사용 전 확인 필수) · 최근 push <strong>2024-08-30</strong> (이후 2년간 업데이트 없음)</li>
+                    <li><strong>인용:</strong> OpenAlex 집계 <strong>273회</strong> — 2024년 6월 공개 후 약 2년 만의 수치로, 폐루프 플래닝 계열에서는 매우 빠른 편</li>
+                    <li><strong>벤치마크:</strong> NAVSIM (OpenScene = nuPlan 압축판, 2Hz) · Navtrain <strong>1,192</strong> 시나리오 / Navtest <strong>136</strong> 시나리오 · 지표 <strong>PDM score</strong></li>
+                    <li><strong>학습 규모:</strong> <strong>8×A100</strong> · 총 배치 256 · 20 에폭 · 인지 백본은 챌린지 공식 <strong>TransFuser</strong> (ResNet-34 LiDAR BEV + 전면 3카메라 결합 256×1024)</li>
+                    <li><strong>한 줄 정의:</strong> “인간의 정답 궤적”과 “규칙 기반 채점표”를 <em>동시에</em> 교사로 삼아, 폐루프 평가 항목마다 전용 헤드를 붙인 엔드투엔드 멀티모달 플래너</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 엔드투엔드 플래닝의 지배적 학습법은 <strong>모방학습(imitation learning)</strong>이다. 로그에서 뽑은 <strong>정답 궤적 하나</strong>를 회귀하거나(단일모달), 앵커 궤적 여러 개 중 정답과 가까운 것을 고르도록 학습한다(다중모달). Hydra-MDP의 문제 제기는 여기서 시작한다. <strong>인간이 실제로 간 길은, 점수가 가장 높은 길이 아니다.</strong> 인간은 불필요하게 감속하고, 차선을 조금 밟고, 앞차를 성급히 따라간다. 그 길을 정답으로 삼으면 모델은 “점수를 최대화하는 운전”이 아니라 “인간을 닮은 운전”을 배운다.</p>
+
+            <p>NAVSIM의 <strong>PDM score</strong>는 이 간극을 정면으로 드러내는 지표다. 항목이 곱해지고 가중합되는 구조라, 한 항목만 무너져도 전체가 무너진다.</p>
+            <blockquote>PDM = NC × DAC × DDC × (5·TTC + 2·C + 5·EP) / 12 — NC(무과실 충돌) · DAC(주행가능영역 준수) · TTC(충돌까지 시간) · C(승차감) · EP(자아 진행량)</blockquote>
+
+            <p>기존의 우회로는 <strong>규칙 기반 후처리</strong>였다. 신경망이 궤적 후보를 뿌리고, 규칙 플래너(PDM-Closed)가 예측 인지 결과로 비용을 매겨 하나를 고른다. 하지만 이 과정은 <strong>미분 불가</strong>하고, <strong>불완전한 예측 인지</strong>에 그대로 노출된다. Hydra-MDP는 이 후처리를 신경망 <em>안으로</em> 가져온다.</p>
+
+            <ul>
+                <li><strong>패러다임 3분류:</strong> (a) 단일모달 + 단일목표(VAD류, 궤적 1개 회귀) → (b) 다중모달 + 단일목표(VADv2류, 앵커 K개 + 비미분 후처리) → <strong>(c) 다중모달 + 다중목표(Hydra-MDP)</strong>. 저자들이 주장하는 핵심은 “플래닝은 원래 <em>다목표·다중모달</em> 문제인데, 지금까지 목표를 하나로 접어놓고 앵커만 늘려왔다”는 것이다.</li>
+                <li><strong>플래닝 어휘(앵커) 만들기:</strong> nuPlan 원본에서 궤적 <strong>70만 개</strong>를 무작위 샘플 → 각 궤적은 <strong>40 타임스텝</strong>(10Hz × <strong>4초</strong> 미래)의 (x, y, heading) → <strong>K-means</strong> 클러스터링으로 <strong>V4096 / V8192</strong> 개의 대표 궤적을 만든다. 이 중심점들이 그대로 latent query가 되어 트랜스포머로 들어간다.</li>
+                <li><strong>인간 교사(모방):</strong> log-replay 궤적과 각 앵커의 L2 거리를 <strong>softmax</strong>로 확률화해 소프트 타깃을 만들고(가까울수록 높은 확률), 거리 기반 교차엔트로피로 학습한다. 정답을 one-hot으로 강요하지 않는 것이 포인트 — “정답에 가까운 후보들”에 확률을 나눠준다.</li>
+                <li><strong>규칙 교사(증류):</strong> 학습 데이터 전체에 대해 <strong>오프라인 시뮬레이션</strong>을 미리 돌려, 앵커 궤적 <em>각각</em>이 폐루프에서 받는 항목별 점수 <strong>{NC, DAC, TTC, C, EP}</strong>를 라벨로 저장한다. 그러면 신경망에는 항목 수만큼의 <strong>Hydra 예측 헤드</strong>가 붙고, 각 헤드는 “이 궤적을 고르면 이 규칙을 위반하는가”를 <strong>BCE</strong>로 맞히도록 학습된다. 미분 불가능한 비용 함수가 <strong>학습 가능한 비용 예측기</strong>로 바뀌는 셈이다.</li>
+                <li><strong>추론 = 가중 투표:</strong> 최종 비용은 모방 점수와 규칙 점수의 로그 가중합 <code>f = -(w1·log S_im + w2·log S_NC + w3·log S_DAC + w4·log(5·S_TTC + 2·S_C + 5·S_EP))</code>. 가중치는 그리드서치로 정해지며, 저자들이 밝힌 최적 구간은 <strong>w1 0.01~0.1(모방) vs w4 1~10(규칙)</strong> — 즉 <strong>규칙 항이 모방보다 10~100배 무겁다</strong>. “인간을 흉내내되, 채점표를 더 믿어라”가 수치로 표현된 부분이다.</li>
+                <li><strong>확장성:</strong> 헤드 구조가 교사 추가에 열려 있어, 새 규칙(예: 신호 위반)을 넣으려면 헤드 하나를 더 붙이면 된다. 앙상블도 두 층위로 제공 — <strong>Mixture of Encoders</strong>(비전 인코더 특징을 선형 결합)와 <strong>Sub-score Ensembling</strong>(독립 모델들의 항목별 점수를 가중합해 궤적 선택).</li>
+            </ul>
+
+            <p>Navtest 결과(인지 입력은 모두 동일한 TransFuser, 괄호는 PDM score):</p>
+            <table>
+                <tr><th>방법</th><th>NC</th><th>DAC</th><th>EP</th><th>TTC</th><th>C</th><th>Score</th></tr>
+                <tr><td>PDM-Closed (규칙, <em>인지 GT 사용</em>)</td><td>94.6</td><td>99.8</td><td>89.9</td><td>86.9</td><td>99.9</td><td>89.1</td></tr>
+                <tr><td>Transfuser (챌린지 베이스라인)</td><td>96.5</td><td>87.9</td><td>73.9</td><td>90.2</td><td>100</td><td>78.0</td></tr>
+                <tr><td>VADv2-V8192 (다중모달·단일목표)</td><td>97.2</td><td>89.1</td><td>76.0</td><td>91.6</td><td>100</td><td>80.9</td></tr>
+                <tr><td>Hydra-MDP-V8192</td><td>97.9</td><td>91.7</td><td>77.6</td><td>92.9</td><td>100</td><td class="hl">83.0</td></tr>
+                <tr><td>Hydra-MDP-V8192 -PDM <em>(총점 하나만 증류)</em></td><td>97.5</td><td>88.9</td><td>74.8</td><td>92.5</td><td>100</td><td>80.2</td></tr>
+                <tr><td>Hydra-MDP-V8192 -W-EP <em>(가중 + EP 연속 증류)</em></td><td>98.3</td><td>96.0</td><td>78.7</td><td>94.6</td><td>100</td><td class="hl">86.5</td></tr>
+                <tr><td>Hydra-MDP-C (ViT-L + V2-99 스케일업)</td><td>98.7</td><td>98.2</td><td>86.5</td><td>95.0</td><td>100</td><td class="hl">91.0</td></tr>
+            </table>
+
+            <p>표에서 가장 중요한 줄은 성능 최고점이 아니라 <strong>-PDM(80.2)</strong>이다. “채점표를 <em>통째로</em> 흉내내면” 오히려 다중모달 기준선(80.9)보다 나빠진다. 이유는 PDM 점수의 분포가 0 또는 1에 몰려 있는 <strong>불규칙한 곱셈 구조</strong>라 회귀 신호로 쓰기 나쁘기 때문이다. 반대로 항목을 <strong>5개로 쪼개</strong> 증류하면 86.5 — <strong>+6.3점</strong>. 저자들이 내세우는 “다목표”의 실체가 이 한 줄의 대비다.</p>
+
+            <p>스케일업도 인상적이다. 기존 연구(VAD)는 “백본을 키워도 플래닝은 별로 안 는다”고 보고했지만, Hydra-MDP는 ViT-L(Depth Anything 초기화)·EVA·V2-99로 키운 세 모델에서 89.9 → 90.3 → <strong>91.0</strong>까지 올랐고, 최종 제출은 세 모델의 <strong>항목별 sub-score 앙상블</strong>이었다. 결과적으로 <strong>인지 GT를 손에 쥔 규칙 플래너(89.1)를, 카메라·라이다만 보는 신경망(91.0)이 넘어섰다</strong> — “인지 GT가 주던 정보를 증류가 대체할 수 있다”는 주장의 직접 증거다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>챌린지 1위:</strong> CVPR 2024 Autonomous Grand Challenge의 <em>End-to-end Driving at Scale</em> 트랙 우승 해법. 이후 NAVSIM 계열 리더보드의 기준선으로 인용된다.</li>
+                <li><strong>‘평가 함수를 교사로’ 패턴의 정립:</strong> 사람의 정답 대신 <strong>채점기(evaluator)</strong>를 교사로 쓰는 발상은, 이후 <em>Generalized Trajectory Scoring</em>(Hydra-MDP++, 2025)과 다수의 폐루프 플래닝 후속 연구로 이어졌다. “교사는 운전을 잘할 필요가 없다. 채점만 잘하면 된다”는 문장으로 요약되는 전환점.</li>
+                <li><strong>해석 가능성:</strong> 항목별 헤드 덕분에 “왜 이 궤적을 골랐는가”를 <em>NC 위험 0.02, DAC 위반 0.11</em>처럼 규칙 단위로 분해해 읽을 수 있다. 단일 회귀 헤드로는 불가능한 디버깅 정보.</li>
+                <li><strong>재현 비용이 낮음:</strong> 인지 백본은 공식 TransFuser 그대로, 데이터는 NAVSIM 공개 split, 코드는 NVlabs에 공개(⭐421). 8×A100이 없어도 축소 재현이 가능한 구조다.</li>
+                <li><strong>실무 시사점이 즉시 적용 가능:</strong> 이미 규칙 기반 플래너나 채점기를 운영 중인 팀이라면, 그 채점기를 <strong>버리지 않고 학습 신호로 재활용</strong>할 수 있다. 후처리 코드를 지우고 헤드로 옮기는 것만으로 폐루프 지표가 오르는 사례.</li>
+                <li><strong>한계도 분명:</strong> ① DDC(주행 편의) 항목은 NAVSIM 구현 이슈(<code>navsim#14</code>)로 증류에서 제외됐다. ② 가중치를 그리드서치로 튜닝하므로 <strong>PDM 정의에 과적합</strong>될 위험이 있다 — 규칙이 바뀌면 가중치도 다시 찾아야 한다. ③ 저장소는 2024-08 이후 멈춰 있고 <strong>LICENSE 파일이 없어</strong> 상업 이용 전 확인이 필요하다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>Hydra-MDP가 던진 질문은 아키텍처가 아니라 <strong>“무엇을 흉내낼 것인가”</strong>다. 같은 TransFuser 인지, 같은 앵커 어휘, 같은 데이터에서 <strong>목표만 바꿨더니</strong> 78.0 → 91.0이 됐다. 이는 인지 모델 개선보다 <strong>학습 목표와 평가 지표의 정렬</strong>이 더 큰 레버리지일 수 있음을 보여준다. 폐루프 지표를 학습 손실로 끌어내리는 가장 값싼 방법이 “미분 가능한 시뮬레이터를 만드는 것”이 아니라 “이미 있는 채점표를 항목별로 증류하는 것”이었다는 결론도 실용적이다.</p>
+            <p>동시에 경계해야 할 지점이 있다. 교사를 채점표로 삼는 순간, 모델은 <strong>PDM이라는 특정 정의</strong>에 최적화된다. PDM은 2Hz 로그 재생 기반의 오프라인 시뮬레이션이므로, 여기서 91.0을 받은 정책이 실제 도로에서 안전하다는 보장은 없다. “평가기를 잘 속이는 정책”과 “좋은 운전자”는 다르며, 이 간극은 평가기 자체를 계속 의심해야만 좁혀진다.</p>
+            <p>실무 체크리스트로 정리하면 네 가지다. 첫째, <strong>앵커를 손으로 설계하지 말고 데이터에서 뽑아라</strong>(70만 궤적 → K-means). 둘째, <strong>총점 하나로 학습하지 말고 항목별로 쪼개라</strong>(80.2 vs 86.5). 셋째, <strong>추론 시 규칙 항의 가중을 모방보다 크게 두라</strong>(w4 ≫ w1). 넷째, <strong>앙상블은 궤적이 아니라 점수(sub-score) 수준에서 하라</strong>. 2026년 엔드투엔드 플래닝을 시작한다면, 이 논문은 “모방학습의 상한”을 어디서 끊어야 하는지에 대한 가장 명확한 실험 기록이다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2406.06978" target="_blank">https://arxiv.org/abs/2406.06978</a></p>
+            <p>코드: <a href="https://github.com/NVlabs/Hydra-MDP" target="_blank">https://github.com/NVlabs/Hydra-MDP</a> · NAVSIM: <a href="https://github.com/autonomousvision/navsim" target="_blank">autonomousvision/navsim</a> · 챌린지: <a href="https://opendrivelab.com/challenge2024/" target="_blank">CVPR 2024 Autonomous Grand Challenge</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
