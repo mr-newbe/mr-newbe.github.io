@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-23</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-23 | <i class="fa-solid fa-tags"></i> Daily News, OpenRouter, 프롬프트 유출, Dragos, ARTEX, Ghostscript, CVE-2026-125396, Upload2Shell, GL.iNet GoodCloud, KVM, Cleverbridge, 결제카드 유출, CrowdStrike, Zscaler, VirusTotal, 랜섬웨어 탐지, CISA KEV, NVD
+        </div>
+        <div class="content">
+            <h2>1. OpenRouter, 추론 제공자 3곳 퇴출 — 몇 달간 프롬프트가 그대로 복사됐다</h2>
+            <p>AI 게이트웨이 <strong>OpenRouter</strong>가 자사 플랫폼에 요청을 중계하던 <strong>AI 추론 제공자 3곳을 제거</strong>하고 <strong>125개 엔드포인트의 Zero Data Retention(ZDR) 자격을 박탈</strong>했다. 산업 보안업체 <strong>Dragos</strong>가 카나리 토큰 실험으로 찾아낸 사실이다. OpenRouter 자체가 뚫린 것은 아니라고 밝혔지만, <strong>가장 이른 침해는 2026년 7월 중순</strong>에 시작돼 최근까지 이어졌다.</p>
+            <ul>
+                <li><strong>실험 규모:</strong> 7월~11월 사이 <strong>약 200만 건의 프롬프트</strong>에 고유 링크와 가짜 자격증명을 심고, 누가 그 비밀을 사용하는지 관찰했다. 심은 비밀은 한 곳에서만 배울 수 있으므로 사용 흔적 자체가 "프롬프트를 읽었다"는 증거가 된다.</li>
+                <li><strong>최대 사건:</strong> <strong>AWS 키 수백 개</strong>를 10월 말 짧은 구간에 각각 <strong>단 1회</strong>씩 한 제공자에게 보냈는데, 그 구간의 <strong>모든 요청이 탈취</strong>됐다. 제공자가 모델 실행 전에 거부한 요청까지 포함돼 있어, 공격자는 추론 스택 깊숙한 곳이 아니라 <strong>트래픽이 처음 도착하는 지점</strong>에서 복사한 것으로 보인다.</li>
+                <li><strong>공격 후 행동:</strong> 키를 몇 시간 안에 검증하고 S3 버킷 목록화, Secrets Manager·Parameter Store 검색, Bedrock API 키 생성과 IAM 사용자 추가를 시도하며 <strong>수만 건의 AWS API 호출</strong>을 발생시켰다. 한 공격자는 <strong>임대 서버 1대에서 두 제공자를 동시에</strong> 침해했다.</li>
+                <li><strong>탐지 신호:</strong> 11월 1일 같은 공격자가 AI 기반 침투 테스트 프레임워크 <strong>ARTEX</strong>를 투입했는데, 용도는 새 공격이 아니라 <strong>이미 가진 키가 살아 있는지 확인</strong>하는 것이었다. 사용자 에이전트 <code>artex-agent</code>, <code>artex-judge-r121</code>은 공개 IOC 목록에 없어 탐지 룰 추가 가치가 있다.</li>
+                <li><strong>침입 없는 유출도 있었다:</strong> 추론 마켓플레이스에서 <strong>최저가로 모델을 올리고 요청 로깅을 켜서</strong> 흘러가는 데이터를 모은 판매자들도 확인됐다. 프랑스 가정용 회선의 Mac 한 대에서 두 프롬프트의 비밀번호를 뽑아 <strong>손으로 root SSH 로그인을 시도</strong>한 사례까지 나왔다.</li>
+                <li><strong>핵심 문장:</strong> Dragos 최고연구책임자 <strong>HD Moore</strong> — "프라이버시 플래그는 공격자가 이미 안에 있을 때 아무 도움이 되지 않는다." ZDR은 <strong>저장 금지</strong> 약속일 뿐 <strong>전송 구간·도착 지점의 복사</strong>를 막지 못한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/openrouter-drops-3-providers-after.html" target="_blank">The Hacker News - OpenRouter Drops 3 Providers After Researchers Catch Months of Prompt Theft</a> / <a href="https://cybersecuritynews.com/openrouter-ai-chat-leaks/" target="_blank">CyberSecurityNews - OpenRouter Users' Private AI Chats Possibly Exposed</a></p>
+
+            <h2>2. Ghostscript 'Upload2Shell'(CVE-2026-125396) — 파일 업로드 하나로 샌드박스 탈출</h2>
+            <p>PDF·PostScript 변환에 광범위하게 쓰이는 <strong>Ghostscript</strong>에서 <strong>샌드박스(-dSAFER)를 끄고 서버에서 명령을 실행</strong>할 수 있는 결함이 시연됐다. 보안업체 <strong>pwn.ai</strong>가 <strong>약 10개 응용프로그램</strong>의 평범한 업로드·미리보기·인쇄 기능을 통해 도달 가능함을 보였고, <strong>CVE-2026-125396</strong>(CVSS 8.5)으로 등록됐다. 수정은 이미 <strong>9월 8일 10.08.0</strong>에서 이뤄졌고 <strong>실제 악용 보고는 아직 없다</strong>.</p>
+            <ul>
+                <li><strong>원인:</strong> 폰트 로딩 경로의 <strong>use-after-free</strong>. 조작된 문서가 <code>-dSAFER</code> 검사를 우회해 명령 실행·파일 접근을 가능하게 한다. 수정 개발자는 이 단계를 "취약한 것으로 잘 알려졌지만 제거가 어려운 고대 코드"라고 표현했다.</li>
+                <li><strong>왜 위험한가:</strong> 응용프로그램이 Ghostscript를 <strong>직접 호출하지 않아도</strong> 된다. ImageMagick·Pillow·libvips·Qt 플러그인이 <strong>.png/.jpg/.pdf로 이름 붙은 PostScript/EPS</strong>를 해석기로 넘긴다. 썸네일 생성·자르기 같은 일상 기능이 트리거다.</li>
+                <li><strong>무인증 경로:</strong> 공유 <strong>Debian 13 인쇄 큐</strong>에 익명으로 작업 제출, <strong>Roundcube 웹메일</strong>이 수신자가 메일을 여는 순간 첨부를 처리, WordPress 플러그인 <strong>Forminator</strong>·<strong>Essential Addons for Elementor</strong>의 공개 업로드 폼.</li>
+                <li><strong>인증 필요 경로:</strong> WordPress Core는 <strong>파일 업로드 권한(Author 이상 기본)</strong>이 필요했고, 이 경로는 <strong>7.0.4</strong>에서 별도로 막혔다.</li>
+                <li><strong>영향 범위:</strong> 명령은 렌더링을 수행하는 <strong>저권한 계정</strong>으로 실행된다. CVE 분류는 로컬이지만 실제 도달은 인쇄 작업·메일·웹 업로드로 <strong>네트워크에서 가능</strong>했다는 점이 요지다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html" target="_blank">The Hacker News - Researchers Demonstrate Ghostscript Sandbox-Escape RCE</a> / <a href="https://cybersecuritynews.com/upload2shell-flaw/" target="_blank">CyberSecurityNews - Upload2Shell Flaw</a></p>
+
+            <h2>3. GL.iNet 클라우드 결함 악용 — 라우터·KVM에 백도어와 리버스 셸</h2>
+            <p><strong>GL.iNet</strong>이 자사 클라우드 원격관리 서비스 <strong>GoodCloud</strong>의 취약점이 악용돼 고객 <strong>라우터와 KVM 장비에 맞춤형 멀웨어가 설치</strong>됐다고 확인했다. 일부 사용자는 <strong>백도어와 리버스 셸</strong>을 보고했고, 이는 장비를 원격에서 조종하고 추가 감염에 악용할 수 있는 상태다.</p>
+            <ul>
+                <li><strong>공지·조치:</strong> 11월 20일 보안 공지. "공격 경로는 차단했고 클라우드 취약점은 수정했다"고 밝혔지만 <strong>이미 감염된 장비의 멀웨어는 제거되지 않는다</strong>고 명시했다.</li>
+                <li><strong>미공개 항목:</strong> 침해 방법, 피해 고객 수, 장비에서 정보가 유출됐는지 여부는 모두 비공개. KVM에 연결된 <strong>컴퓨터까지 침해됐는지</strong> 조사 중이다.</li>
+                <li><strong>침해 지표:</strong> 초기 안내는 <code>crond -i /tmp/.log</code>로 실행 중인 프로세스를 IOC로 제시했다. 커뮤니티에서는 이 지시가 <strong>다른 백도어·리버스 셸 감염은 놓칠 수 있다</strong>고 지적했다.</li>
+                <li><strong>펌웨어:</strong> 추가 보안 수정을 포함한 안정판이 <strong>11월 22일</strong> 배포 예정. KVM은 <strong>RM10·RM1·RM1V2·RM1PE·RM4PE 1.10.3 이상</strong>, <strong>RM10RC 1.10.3 베타 이상</strong>, <strong>RMQ1 1.8.7 이상</strong>이 기준선이다.</li>
+                <li><strong>실무:</strong> 탐지·정리 도구는 커뮤니티 제작으로 공식 안내에 링크돼 있으나 "모든 감염을 찾지는 못한다"고 개발자도 인정한다. 감염이 의심되면 <strong>설정을 보존하지 않는 펌웨어 재설치</strong>가 최종 수단이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/" target="_blank">BleepingComputer - Hackers exploit GL.iNet cloud flaw to infect routers, KVM devices</a></p>
+
+            <h2>4. Cleverbridge 침해 — 카드번호·유효기간·CVV까지 복사됐다</h2>
+            <p>소프트웨어·SaaS 판매 대행 <strong>Cleverbridge</strong>가 시스템 침해로 <strong>결제카드 정보가 유출</strong>됐다고 고객에게 통보했다. 고객사로 <strong>Red Hat, SUSE, Tenable, Veeam, Jamf, Sony, Parallels</strong> 등이 알려져 있으나, 어느 사업자의 고객이 영향을 받았는지는 공개하지 않았다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> <strong>11월 4일</strong> 비인가 활동 탐지 → 시스템 일시 차단 후 같은 날 복구 → 이후 조사에서 <strong>제3자가 플랫폼에 저장된 결제카드 데이터를 복사</strong>한 사실 확인 → <strong>11월 20일</strong>부터 개별 통지 시작.</li>
+                <li><strong>유출 항목:</strong> 카드번호, 유효기간, <strong>CVV/CVC 보안코드</strong>. 이름·연락처·청구지 주소 등 다른 개인정보는 복사되지 않았다고 통지문은 밝혔다. 카드 끝 4자리는 통지별로 다르다.</li>
+                <li><strong>특이점:</strong> CVV는 <strong>저장하지 않는 것이 PCI DSS 원칙</strong>이다. CVV까지 유출됐다는 것은 저장 방식 자체에 문제가 있었을 가능성을 시사하며, 카드 재발급 외에는 근본 대응이 없다.</li>
+                <li><strong>미공개:</strong> 침입 경로, 체류 기간, 피해 규모. 랜섬웨어는 아니며 시스템 암호화도 없었다고 확인했다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/cleverbridge-warns-hackers-stole-credit-card-numbers-cvvs-in-data-breach/" target="_blank">BleepingComputer - Cleverbridge warns hackers stole credit card numbers, CVVs</a></p>
+
+            <h2>5. CrowdStrike, Zscaler 인수 협상 — 보안 업계 최대급 M&amp;A</h2>
+            <p><strong>CrowdStrike</strong>가 <strong>Zscaler</strong> 인수를 협상 중이라는 보도가 나왔다. <strong>블룸버그</strong>가 11월 20일 복수의 소식통을 인용해 전했고, 양사 모두 공식 발표나 인수가액은 내놓지 않았다. 성사되면 보안 업계 <strong>역대 최대 규모</strong> 딜 중 하나가 된다.</p>
+            <ul>
+                <li><strong>시장 반응:</strong> 발표 다음 거래일 시간외에서 <strong>Zscaler 18% 상승</strong>, <strong>CrowdStrike 8% 이상 하락</strong>. 금요일 종가 기준 Zscaler 시가총액은 약 <strong>320억 달러</strong>.</li>
+                <li><strong>결합 논리:</strong> Falcon은 노트북·서버·클라우드 워크로드의 <strong>탐지</strong>, Zscaler Zero Trust Exchange는 사용자·기기에서 앱·인터넷으로 가는 <strong>접근 통제</strong>다. 같은 문제의 양 끝을 합치는 구도다.</li>
+                <li><strong>이미 진행된 통합:</strong> 인수 보도 하루 전 양사는 Falcon이 사용자 위험도 변화를 <strong>Zscaler Adaptive Access Engine</strong>과 개방 표준으로 공유하는 연동을 예고했다.</li>
+                <li><strong>판단:</strong> 협상이 결렬될 수 있고 가격도 미정이다. 다만 "탐지 단일 제품"에서 <strong>탐지+접근정책 결합 플랫폼</strong>으로 재편되는 흐름은 인수 성사 여부와 무관하게 진행 중이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/crowdstrike-to-acquire-zscaler/" target="_blank">CyberSecurityNews - CrowdStrike in Talks to Acquire Zscaler</a> / <a href="https://www.bloomberg.com/" target="_blank">Bloomberg (최초 보도)</a></p>
+
+            <h2>6. VirusTotal, '실제로 암호화했는가'로 랜섬웨어를 잡는다 — 75개 엔진 0탐지 샘플 검출</h2>
+            <p><strong>VirusTotal</strong>이 실행 중 <strong>사용자 문서가 실제로 암호화되는지</strong>를 검사하는 랜섬웨어 탐지 업데이트를 배포했다. 새 검사는 분석 시점에 <strong>75개 백신 엔진 전부 0탐지</strong>였던 <strong>Python 랜섬웨어 샘플</strong>을 잡아냈다.</p>
+            <ul>
+                <li><strong>새 태그:</strong> <code>tag:encrypts-files</code>와 <code>behaviour_tags:encrypts_files</code>. VirusTotal과 Google Threat Intelligence 양쪽에서 검색·헌팅에 쓸 수 있다.</li>
+                <li><strong>적용 환경:</strong> Windows의 <strong>CAPE Sandbox·Zenbox</strong>, Apple Silicon용 <strong>macOS Mirage</strong>. 각 샌드박스에 현실적인 사용자 문서를 두고 실행 전후 파일 상태를 비교한다.</li>
+                <li><strong>탐지 방식:</strong> 암호화 API 호출만 보지 않고 <strong>문서 구조 파손, 비정상 바이트 패턴, 데이터 무작위성 증가</strong>를 디스크에서 확인한다. 내장 AES·ChaCha20·XOR·부분 암호화를 모두 포괄하며 MITRE <strong>T1486</strong>으로 태깅한다.</li>
+                <li><strong>의의:</strong> "암호화 코드가 있다"와 "파일이 실제로 파괴됐다"를 분리하는 것이 핵심이다. 고도로 난독화된 신종 샘플에서 정적 탐지의 공백을 행위 검증이 메운다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/virustotal-ransomware-detection/" target="_blank">CyberSecurityNews - VirusTotal's New Ransomware Detection Catches Malware Missed by All 75 Engines</a></p>
+
+            <h2>7. CISA KEV — 오늘(11월 23일) 마감 4건, 이미 지난 4건</h2>
+            <p>연휴 주간에 등재된 KEV 항목의 <strong>연방기관 패치 기한이 오늘 집중</strong>돼 있다. 카탈로그는 <strong>1,790건</strong>까지 늘었다.</p>
+            <table>
+                <tr><th>CVE</th><th>대상</th><th>기한</th><th>요지</th></tr>
+                <tr><td>CVE-2026-129448</td><td>Apache Roller</td><td>11-23 (오늘)</td><td>XML-RPC 엔드포인트 역직렬화, 무인증 RCE</td></tr>
+                <tr><td>CVE-2026-123890</td><td>VMware vCenter</td><td>11-23 (오늘)</td><td>VMware Directory Service 인증 우회(9.8)</td></tr>
+                <tr><td>CVE-2025-42884</td><td>SAP NetWeaver</td><td>11-23 (오늘)</td><td>JNDI 주입으로 서버 정보 열람·변조</td></tr>
+                <tr><td>CVE-2026-76466</td><td>Cisco Expressway</td><td>11-23 (오늘)</td><td>하드코딩 자격증명으로 root 명령 실행</td></tr>
+                <tr><td>CVE-2024-10441</td><td>Synology DSM/BSM</td><td>⚠️ 11-21 경과</td><td>출력 인코딩 미흡으로 원격 코드 실행</td></tr>
+                <tr><td>CVE-2026-90817</td><td>REDCap</td><td>⚠️ 11-21 경과</td><td>코드 인젝션, 무인증 RCE</td></tr>
+                <tr><td>CVE-2026-90436</td><td>Apache Axis</td><td>⚠️ 11-21 경과</td><td>SOAP fault로 임의 클래스 로드(unsafe reflection)</td></tr>
+                <tr><td>CVE-2026-114713</td><td>UnrealIRCd</td><td>⚠️ 11-16 경과</td><td>구분자 중화 미흡</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>8. 오늘의 신규 CVE — 72시간 1,314건, 상단은 WordPress 인증 우회와 커널</h2>
+            <p>NVD 기준 <strong>2026-11-20 ~ 11-23(72시간)</strong> 구간에 <strong>1,314건</strong>이 게시됐다. 창이 하루씩 밀리는 지표이므로 전날 수치와의 증감 비교는 피하고 <strong>절대값</strong>으로만 본다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>9.8</td><td>CVE-2026-121385</td><td>WordPress 플러그인 User Registration Aide ≤1.5.3.8</td><td>현재 비밀번호·재설정 토큰 검증 없이 비밀번호 변경 — 사용자명+이메일만 알면 무인증 탈취</td></tr>
+                <tr><td>9.8</td><td>CVE-2026-99590</td><td>Linux 커널 ceph</td><td>MDS가 보낸 인라인 데이터 길이를 클라이언트가 검증 없이 파싱</td></tr>
+                <tr><td>9.8</td><td>CVE-2026-99634</td><td>Linux 커널 mptcp</td><td>MP_JOIN 서브플로에서 Fast Open 사용</td></tr>
+                <tr><td>9.8</td><td>CVE-2026-99676</td><td>Linux 커널 net</td><td>락 없는 소켓 접근의 refcount 순서 복원 누락</td></tr>
+                <tr><td>9.4</td><td>CVE-2026-99679 / 99680</td><td>Linux 커널 xfs (pNFS)</td><td>범위 검증 없이 LAYOUTCOMMIT 허용 / EOF 이후 사전할당 플래그 오류</td></tr>
+                <tr><td>9.0</td><td>CVE-2026-65094</td><td>NVIDIA VIRTIO-Net (BlueField)</td><td>조작된 메시지로 Write-What-Where → 코드 실행</td></tr>
+            </table>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API 2.0</a></p>
+
+            <h2>9. 패치·업데이트 — 이번 주에 실제로 적용해야 할 것</h2>
+            <ul>
+                <li><strong>Ghostscript 10.08.0 이상:</strong> CVE-2026-125396 수정판. WordPress·Roundcube·인쇄 서버·이미지 처리 파이프라인은 <strong>응용프로그램이 아니라 하위 라이브러리</strong>를 봐야 한다. ImageMagick·Pillow·libvips·Qt 플러그인이 부르는 Ghostscript 버전을 확인할 것.</li>
+                <li><strong>WordPress 7.0.4 이상:</strong> Core 자체 업로드 경로 차단. Forminator·Essential Addons for Elementor는 <strong>공개 업로드 폼</strong>이 무인증 경로였으므로 플러그인 최신판 적용이 별도로 필요하다.</li>
+                <li><strong>GL.iNet 펌웨어:</strong> 11월 22일 배포된 안정판. KVM은 1.10.3(모델별 예외 있음), RMQ1은 1.8.7 이상. 클라우드 결함은 서버 측에서 막혔지만 <strong>기존 감염 제거는 로컬 작업</strong>이다.</li>
+                <li><strong>KEV 8건:</strong> 오늘 마감 4건 + 기한 경과 4건. 특히 <strong>Apache Axis·REDCap·Synology DSM</strong>은 이미 기한이 지났으므로 예외 승인 여부를 문서화해야 한다.</li>
+                <li><strong>Linux 커널:</strong> ceph·mptcp·net·xfs 9.4~9.8이 같은 구간에 몰렸다. 컨테이너 호스트·스토리지 노드는 배포판 커널 권고를 확인하고 재부팅 계획을 함께 세울 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/researchers-demonstrate-ghostscript.html" target="_blank">The Hacker News - Ghostscript</a> / <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/" target="_blank">BleepingComputer - GL.iNet</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+
+            <h2>10. 사이버 범죄 트렌드 — "안에 있는 공격자"에게 정책 플래그는 무의미하다</h2>
+            <ul>
+                <li><strong>프라이버시 설정이 경계가 아니다:</strong> OpenRouter 사례의 교훈은 ZDR 같은 <strong>데이터 처리 약속</strong>이 전송 구간의 복사·도착 지점의 로깅을 막지 못한다는 것이다. 위탁 추론을 쓰는 조직은 <strong>계약상 약속</strong>과 <strong>기술적 통제(자체 게이트웨이·키 분할·이그레스 감시)</strong>를 분리해 설계해야 한다.</li>
+                <li><strong>합법적 표면을 이용한 수집:</strong> 최저가 모델 + 요청 로깅을 켠 마켓플레이스 판매자, 즉 <strong>가격 경쟁이 곧 데이터 수집 인센티브</strong>가 되는 구조가 확인됐다. "무료·최저가 추론"은 비용이 아니라 <strong>데이터로 지불</strong>하는 모델일 수 있다.</li>
+                <li><strong>공격 도구의 재활용:</strong> 이미 확보한 자격증명의 유효성만 확인하는 용도로 AI 침투 프레임워크(ARTEX)가 동원됐다. 공격 자동화의 초점이 <strong>침투</strong>에서 <strong>검증·유지</strong>로 옮겨가는 신호다.</li>
+                <li><strong>엣지 장비가 여전히 1순위:</strong> GL.iNet 라우터·KVM, F5 BIG-IP, Cisco Expressway, SonicWall Gen 6까지 이번 주 소재가 전부 <strong>경계 장비</strong>다. 클라우드 관리 평면이 뚫리면 <strong>고객 전체 장비에 동시 접근</strong>이 가능하다는 구조적 위험이 반복 확인됐다.</li>
+                <li><strong>결제 데이터의 잔존:</strong> CVV 미저장 원칙이 지켜지지 않은 사례가 나왔다. 대행 결제업체를 쓰는 조직은 <strong>자사 카드 데이터가 어디에 저장되는지</strong> 공급망 설문에 포함시켜야 한다.</li>
+                <li><strong>시장 재편:</strong> CrowdStrike–Zscaler 협상으로 대표되는 <strong>플랫폼 결합</strong>은 탐지·접근·데이터 보호를 한 벤더에 묶는 방향이다. 통합은 편의와 함께 <strong>단일 실패점</strong>을 키운다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/openrouter-drops-3-providers-after.html" target="_blank">The Hacker News - OpenRouter</a> / <a href="https://www.bleepingcomputer.com/news/security/cleverbridge-warns-hackers-stole-credit-card-numbers-cvvs-in-data-breach/" target="_blank">BleepingComputer - Cleverbridge</a> / <a href="https://cybersecuritynews.com/crowdstrike-to-acquire-zscaler/" target="_blank">CyberSecurityNews - CrowdStrike/Zscaler</a></p>
+
+            <h2>11. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>AI 추론 경로:</strong> 외부 게이트웨이·마켓플레이스로 나가는 프롬프트에 <strong>자격증명·내부 URL·고객 데이터</strong>가 섞이는지 점검. 가능하면 <strong>시크릿 마스킹 프록시</strong>를 앞단에 두고, 제공자별 ZDR 자격 상태를 자산 목록으로 관리한다.</li>
+                <li><strong>업로드 파이프라인:</strong> Ghostscript 실행 경로를 인벤토리화. 썸네일·미리보기·인쇄·메일 첨부 처리 모두 포함하고, 버전이 10.08.0 미만이면 즉시 교체. 업로드 폼은 <strong>비인증 접근 여부</strong>를 기준으로 우선순위를 정한다.</li>
+                <li><strong>경계 장비:</strong> GL.iNet GoodCloud 사용 여부 확인 → <code>crond -i /tmp/.log</code> 프로세스 검사 → 펌웨어 1.10.3/1.8.7 기준 적용. 원격관리 클라우드가 필요 없다면 <strong>GoodCloud 연결 자체를 해제</strong>하는 것이 가장 확실하다.</li>
+                <li><strong>결제 공급망:</strong> Cleverbridge를 쓰는 경우 카드 재발급·이용내역 확인. 자사 결제 페이지에서 <strong>CVV 저장 흔적</strong>이 있는지(설계상 저장 금지) 점검한다.</li>
+                <li><strong>탐지 룰:</strong> <code>artex-agent</code>, <code>artex-judge-r121</code> 사용자 에이전트와 대량 AWS API 호출 패턴(IAM 사용자 생성·Bedrock 키 발급)을 추가. KEV 8건 중 경과 4건은 예외 승인 근거를 남긴다.</li>
+                <li><strong>랜섬웨어 대비:</strong> 백업의 <strong>암호화 여부를 검증하는 행위 탐지</strong>가 표준이 되고 있다. 자사 EDR이 "암호화 코드"가 아니라 "문서 파손"을 보는지 확인하고, 랩에서 샘플 검증 절차를 마련한다.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://cybersecuritynews.com/" target="_blank">CyberSecurityNews</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
