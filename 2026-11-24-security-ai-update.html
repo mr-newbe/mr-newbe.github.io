@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-24</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-24 | <i class="fa-solid fa-tags"></i> Daily News, KEPCO, 한국전력, Azure API Management, 노르웨이 에너지, ScreenConnect, CVE-2026-84869, N-able, CVE-2026-134624, binary-parser, Idunno.AntiCsrf, iTerm2, phpAfterShell, Vmcloudoor, RevStealer, BabidiGhost, CERT-In, CISA KEV, NVD
+        </div>
+        <div class="content">
+            <h2>1. 한국전력(KEPCO) 내부망 침해 — 150만 명 고객·직원·협력사 정보 유출</h2>
+            <p>국내 최대 전력 공공기관 <strong>한국전력공사(KEPCO)</strong>가 내부망 침해로 <strong>150만 명 이상의 개인정보</strong>가 노출됐다고 확인했다. 공격자는 <strong>전기요금 청구 플랫폼 'KEPCO ON'</strong>과 <strong>전자조달 시스템(SRM)</strong> 두 개 시스템에 접근했고, 사측은 <strong>11월 20일</strong> 침해를 탐지해 외부 IP 접속을 차단하고 해당 서비스를 중단했다.</p>
+            <ul>
+                <li><strong>유출 범위 ① 고객 650,487명:</strong> 이름, 신분 식별정보, 전화번호, 주소, <strong>은행명·계좌번호·예금주</strong>, <strong>카드 발급사·카드번호·카드 소유자명</strong>, 전기요금 청구 정보까지 포함됐다. 결제수단 원본이 그대로 노출된 것이 가장 위험한 부분이다.</li>
+                <li><strong>유출 범위 ② 기업 담당자 426,827명:</strong> 이름, 신분 식별정보, 이메일, 회사 주소. <strong>③ 임직원 442,934명:</strong> 이름, 소속, 사번, 휴대전화, 이메일, 회사 전화번호.</li>
+                <li><strong>공격자 주장:</strong> <strong>11월 19일</strong> 핵커 포럼에 <code>Noiem</code> 별칭의 공격자가 KEPCO 사용자 데이터·협력사 기록·입찰 및 계약 문서를 보유했다고 게시했다. 개인정보보호위원회는 KEPCO가 같은 날 해커의 데이터 탈취 주장 이메일을 받았다고 별도로 확인했다. 다만 신원 귀속은 아직 미확정이다.</li>
+                <li><strong>사측 설명의 공백:</strong> KEPCO는 침해가 "AI 같은 첨단 기술"로 이뤄졌다고만 밝히고 <strong>초기 침투 경로와 공격 체인은 공개하지 않았다</strong>. 외부 노출 서비스 취약점이었는지, 자격증명 탈취였는지가 확인되지 않아 동종 공공기관의 재발 판단이 어렵다.</li>
+                <li><strong>2차 피해 대비:</strong> 계좌번호·카드번호가 함께 유출돼 <strong>보이스피싱과 위장 결제 유도</strong>의 재료가 충분하다. 사측은 금융당국과 협조해 이상거래 차단에 나섰고, 개인정보보호위원회 신고와 개별 통지를 진행 중이다. 출처 기준으로 경찰·한국인터넷진흥원 신고가 권고된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/south-koreas-power-giant-kepco-confirms-data-breach-impacting-15-million/" target="_blank">BleepingComputer - South Korea's power giant KEPCO confirms data breach impacting 1.5 million</a></p>
+
+            <h2>2. Azure API Management 결함 악용 — 저장된 API 자격증명이 통째로 빠져나갔다</h2>
+            <p>마이크로소프트가 <strong>Azure API Management(APIM) Classic 티어</strong>의 결함이 실제로 악용돼 <strong>서비스에 저장된 시크릿이 탈취</strong>됐다고 고객에게 통보했다. 서비스 상태 보안 권고의 추적 ID는 <strong>MZK9-GH0</strong>, 결함 식별은 <strong>2026년 11월 18일</strong>, 완화 조치는 다음 날 적용됐다. 노르웨이 당국은 이 결함이 <strong>Equinor·Skagerak Energi 등 자국 에너지 기업 공격</strong>에 쓰였다고 연결했다.</p>
+            <ul>
+                <li><strong>기술적 성격:</strong> APIM Classic 인스턴스가 권장 보안 구성을 따르지 않은 경우, 인증 없이 <strong>관리 평면(management plane) 기능에 접근</strong>할 수 있었다. 즉 API를 보호하는 관리 서비스 자체가 관리자 권한 획득 경로가 됐다.</li>
+                <li><strong>노출 가능 항목:</strong> Named Values에 저장된 시크릿, ID 공급자 클라이언트 시크릿, OpenID Connect 공급자 클라이언트 시크릿, <strong>구독 키</strong>, 직접 관리 API 호출용 토큰. 이 자격증명들은 권한에 따라 백엔드 애플리케이션·서비스까지 연쇄 접근을 허용한다.</li>
+                <li><strong>가장 중요한 경고:</strong> 마이크로소프트는 접근 경로를 막고 자사 관리 키를 교체했지만 <strong>"고객 자격증명은 자동으로 무효화되지 않는다"</strong>고 명시했다. 패치가 끝났다는 사실이 안전을 뜻하지 않는다.</li>
+                <li><strong>실제 관측 정황:</strong> 한 관리자는 <strong>정상 관리자 토큰으로 Azure Key Vault에 로그인된 흔적</strong>을 발견해 문제를 인지했다고 공개했다. 평소와 다른 접근 패턴이 유일한 탐지 신호였다는 뜻이다. 영향 범위는 Classic 티어이며 v2 티어는 해당 없음.</li>
+                <li><strong>조치:</strong> 노출 가능성이 있는 모든 시크릿·구독 키·OIDC/IdP 시크릿 회전 → 해당 자격증명으로 접근 가능한 시스템의 로그 검토 → Key Vault 감사 로그에서 비정상 관리자 토큰 사용 확인.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/" target="_blank">BleepingComputer - Microsoft Azure flaw exploited to steal customers' API credentials</a> / <a href="https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/" target="_blank">SecurityWeek - Azure Flaw Exploited to Target Secrets at Norwegian Energy Firms</a></p>
+
+            <h2>3. ScreenConnect CVE-2026-84869(9.9) 악용 — MSP 기술자 PC가 9초 만에 장악된다</h2>
+            <p><strong>ConnectWise ScreenConnect</strong>의 패치된 치명 결함 <strong>CVE-2026-84869(CVSS 9.9)</strong>가 실제 공격에 쓰이고 있다. 게스트(세션 참가자)가 <strong>접속해 오는 기술자의 호스트로 악성 페이로드를 전송·실행</strong>할 수 있는 클라이언트 측 결함으로, 표적은 <strong>관리형 서비스 제공업체(MSP) 서버</strong>다. Huntress의 John Hammond가 공개한 사례가 침해 전 과정을 보여준다.</p>
+            <ul>
+                <li><strong>9초 체인:</strong> 11월 12일 한 MSP 기술자 워크스테이션에서 게스트가 민 배치파일이 실행되자 → 텔레그램 봇으로 감염 보고 → <code>masterdarky[.]com</code>에서 설치파일 다운로드 → <strong>공격자 릴레이를 가리키는 위조 ScreenConnect 클라이언트</strong> 기동까지 약 <strong>9초</strong> 걸렸다.</li>
+                <li><strong>페이로드:</strong> <code>update_224ac089.bat</code>가 Base64로 인코딩된 텔레그램 봇 토큰·채팅 ID를 복호화해 감염 등록에 사용하고, <strong>"WindowsUpdate.msi"로 위장한 MSI</strong>를 받아 원격 접속 클라이언트를 설치한다.</li>
+                <li><strong>규모:</strong> 2026년 10월 20일~11월 16일 관측 기간에 <strong>29개 IP에서 42개 ScreenConnect 서버</strong>로 <code>update.bat</code>·<code>update_&lt;8자리 hex&gt;.bat</code> 파일 실행 요청이 <strong>최소 688,000건</strong> 무차별로 살포됐다.</li>
+                <li><strong>카나리 수법:</strong> <code>91.224.92[.]167</code> 게스트가 기술자가 세션에 참여한 <strong>2초 뒤</strong> 무해해 보이는 <code>marker.txt</code>를 밀어넣어, 실제 페이로드 투입 전에 "이 표적에 익스플로잇이 통한다"를 확인했다. 세션 이름이 비어 있거나 호스트명이 윈도 기본값인 게스트 요청은 이 캠페인의 특징이다.</li>
+                <li><strong>구분 필요:</strong> 서드파티 확장 인증 결함으로 파트너 환경에 침투해 <strong>SCKit</strong> 악성 툴킷을 배포한 별개 캠페인과는 다른 공격이다. 다만 결과적으로 <strong>원격지원 도구가 공격자의 상주 채널로 재활용</strong>되는 패턴은 동일하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploit-critical-screenconnect.html" target="_blank">The Hacker News - Hackers Exploit Critical ScreenConnect Flaw to Hijack MSP Technician PCs Without Warning</a></p>
+
+            <h2>4. N-able Mail Assure, 침해 조사 중 치명 결함 발견 — SSRF에서 KEV 등재까지</h2>
+            <p><strong>N-able</strong>이 자사 <strong>Mail Assure·SpamExperts 호스팅 클라우드</strong> 침해를 조사하다 <strong>CVE-2026-134624</strong>를 발견해 공개했다. <strong>서버 측 요청 위조(SSRF)</strong> 결함으로, API 권한이 높은 사용자가 플랫폼 서버에서 <strong>원하는 내부 호스트·포트로 연결</strong>을 열 수 있었다. CVSS 4.0 점수는 <strong>9.3</strong>이며, CISA는 <strong>11월 23일 KEV에 등재</strong>하고 마감을 <strong>11월 26일</strong>로 지정했다.</p>
+            <ul>
+                <li><strong>결함 위치:</strong> LDAP 동기화용 릴레이 구성 시 실행되는 <strong>연결 확인(connection check)</strong> 루틴. 수정 빌드 전에는 목적지 제한이 전혀 없어, "어떤 내부 호스트와 포트가 살아 있는지"를 스캔하고 내부 서비스에 조작된 데이터를 보낼 수 있었다.</li>
+                <li><strong>영향 버전:</strong> <code>20261121.1943</code> 미만 전부, 같은 빌드가 수정판. 벤더는 <strong>코드 실행 가능성은 주장하지 않았다</strong> — 즉 아직 밝혀지지 않은 연계 취약점이 남아 있을 여지가 있다.</li>
+                <li><strong>사건 타임라인:</strong> 지난 월요일 서비스 장애 공지 → "플랫폼 구성·서비스 의존성 문제"로 1차 설명 → 수요일에 <strong>보안 사고로 정정</strong>(호스팅 클라우드 서버 1대 무단 접근) → 토요일 늦게 대시보드·API 복구. 메일 전달과 스팸 필터링은 전 기간 정상 동작했다.</li>
+                <li><strong>대응:</strong> 영향 서버 분리, 내부 플랫폼 자격증명 회전, <strong>고객 API 토큰 전면 폐기</strong>, OAuth 토큰 무효화, 로컬 사용자 비밀번호 재설정. 고객 데이터(테넌트 메일박스) 유출 증거는 아직 없고 조사는 진행 중이다.</li>
+                <li><strong>맥락:</strong> 사측은 11월 9일 <strong>N-central</strong> 호스팅 플랫폼을 내린 사건(연구자가 미패치 결함 <strong>33건</strong> 공개)과는 무관하다고 밝혔다. 그러나 한 달 안에 두 제품이 연속으로 내려간 것은 <strong>MSP용 SaaS의 단일 실패점</strong> 문제를 그대로 보여준다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html" target="_blank">The Hacker News - N-able Discloses Critical Mail Assure Vulnerability Found During Breach Investigation</a> / <a href="https://www.securityweek.com/n-able-patches-critical-flaw-disclosed-after-mail-assure-cyberattack/" target="_blank">SecurityWeek - N-able Patches Critical Flaw Disclosed After Mail Assure Cyberattack</a></p>
+
+            <h2>5. 개발자 라이브러리 RCE 2건 — binary-parser 9.2, 2008년에 멈춘 Idunno.AntiCsrf 9.3</h2>
+            <p>이번 주는 <strong>애플리케이션 코드가 아니라 그 아래 라이브러리</strong>에서 두 건의 치명 결함이 터졌다. 하나는 현재도 널리 쓰이는 npm 패키지, 다른 하나는 <strong>2008년 12월 이후 업데이트가 없는 폐기 프로젝트</strong>인데도 실제 악용되고 있다.</p>
+            <ul>
+                <li><strong>binary-parser — CVE-2026-134814(9.2 / NVD 8.1):</strong> 2.3.1 미만 버전의 <code>Context.generateOption()</code>이 문자열 타입 옵션을 검증 없이 생성 코드에 삽입한다. 공격자가 파서 정의를 통제할 수 있으면 <code>length</code>·<code>lengthInBytes</code>·<code>key</code>·<code>tag</code>·<code>offset</code>·<code>namely()</code> 별칭에 임의 JavaScript를 넣어 <strong>파서 컴파일 시점에 Node.js 프로세스에서 실행</strong>된다.</li>
+                <li><strong>불완전 수정의 재발:</strong> 2026년 1월 CVE-2026-1245(6.5, 필드명·인코딩 검증 부족)를 고친 것이 이번 결함의 원인이었다. 메인테이너 Keichi Takahashi는 <strong>"신뢰할 수 있는 파서 정의로 신뢰할 수 없는 바이너리를 파싱하는 것은 영향 없음"</strong>이라고 범위를 한정하고, 옵션을 식별자 경로로만 검증하도록 바꿨다(<code>len - 1</code> 같은 표현식은 거부, 함수 사용 필요).</li>
+                <li><strong>Idunno.AntiCsrf — CVE-2026-131914(9.3):</strong> ASP.NET WebForms용 CSRF 방어 <code>IHttpModule</code>의 <strong>안전하지 않은 역직렬화</strong>. 서명·MAC 검증 없는 <code>ObjectStateFormatter</code>로 CSRF 폼 토큰을 역직렬화하므로, <strong>인증 없이 HTTP POST 1회</strong>로 IIS 워커 프로세스(<code>w3wp.exe</code>)에서 임의 코드 실행이 가능하다.</li>
+                <li><strong>Mandiant 평가:</strong> 악용 난이도 'High' — 즉 실제로 통한다는 판정이다. 공격자는 CSRF 쿠키에 아무 값이나 넣고 폼 필드에 Base64 인코딩된 <code>ObjectStateFormatter</code> 가젯 체인을 넣기만 하면 된다. 영향 버전은 <strong>0.9.1.0 및 0.9.1 Beta</strong>.</li>
+                <li><strong>실무 판단:</strong> 패치가 없다. 미사용이면 <strong>DLL 제거</strong>, 사용 중이면 프레임워크 내장 AntiForgeryToken으로 이전해야 한다. 레거시 <code>.dll</code>이 남아 있는 WebForms 애플리케이션 인벤토리가 먼저다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank">The Hacker News - Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions</a> / <a href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank">The Hacker News - Hackers Exploit Critical ASP.NET Anti-CSRF Library Flaw Allowing Unauthenticated RCE</a></p>
+
+            <h2>6. iTerm2 RCE(3.7.9)와 phpAfterShell(9.2) — "파일을 열어보기만 해도" 실행되는 결함</h2>
+            <p><strong>iTerm2</strong>는 <strong>3.7.9</strong>(2026년 11월 20일 빌드)에서 원격 코드 실행 결함을 수정했다. 영향 범위는 <strong>3.6.1~3.7.8</strong>이며 기본 설정 설치도 해당된다. 같은 날 <strong>PHP</strong> 쪽에서는 세션 파일 조작으로 RCE가 가능한 <strong>phpAfterShell(CVE-2026-126714, 9.2)</strong>이 공개됐다.</p>
+            <ul>
+                <li><strong>iTerm2 공격 경로:</strong> 결함은 터미널 내 이미지 표시용 <strong>Kitty graphics protocol</strong> 구현에 있다. 이미지 요청 오류 메시지가 <strong>신뢰할 수 없는 텍스트와 줄바꿈을 그대로 보존</strong>한 채 <strong>의사 터미널(pty)</strong>로 전송되고, 셸이 그 줄바꿈을 <strong>Enter 키 입력으로 해석</strong>해 응답 내용을 명령으로 실행한다. 메모리 손상이 아닌 <strong>로직 버그</strong>다.</li>
+                <li><strong>왜 위험한가:</strong> 사용자가 스크립트를 실행하거나 명령을 붙여넣을 필요가 없다. <strong>README·로그 파일처럼 보이는 파일을 화면에 출력하는 것만으로</strong> 트리거된다. 신고자는 NSHC Red Alert Labs의 Minseong Kim. 벤더는 실제 악용 정황은 보고하지 않았다.</li>
+                <li><strong>phpAfterShell 구조:</strong> PHP는 세션 파일을 <strong>비우지 않고 처음부터 덮어쓴다</strong>. 쓰기가 중간에 중단되면 새 세션 데이터 뒤에 <strong>이전 세션의 잔여 바이트</strong>가 남고, 이후 세션 처리가 이 혼합 데이터를 정상 상태로 신뢰해 <strong>역직렬화 → RCE</strong>로 이어진다. Depthfirst는 업로드 진행률 갱신 중 파일 조작을 방해하는 신뢰성 있는 방법을 찾아냈다.</li>
+                <li><strong>연쇄 취약점:</strong> phpAfterShell은 10월의 <strong>PHP2Shell</strong>과 같은 뿌리(업로드 콜백에서 파일 기반 세션을 먼저 열고 디코딩)를 공유한다. PHP는 11월 19일 다른 치명 6건과 함께 수정했지만, 근본 구조를 바꾸지 않았기 때문에 <strong>변형이 계속 나올 여지</strong>가 있다.</li>
+                <li><strong>조치:</strong> 개발자 mac은 iTerm2 3.7.9 이상으로 즉시 업그레이드(자동 업데이트 미적용 환경 확인). PHP는 11월 19일 자 패치 적용 + <code>session.upload_progress</code> 사용 여부와 세션 파일 저장 경로 권한 점검.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/iterm2-remote-code-execution-flaw/" target="_blank">CyberSecurityNews - iTerm2 Remote Code Execution Flaw Lets Hackers Run Malicious Commands by Displaying Crafted Files</a> / <a href="https://www.securityweek.com/phpaftershell-vulnerability-revives-php2shells-attack-path/" target="_blank">SecurityWeek - phpAfterShell Vulnerability Revives PHP2Shell's Attack Path</a></p>
+
+            <h2>7. Vmcloudoor(중국 클라우드 표적 백도어) · RevStealer(가짜 Claude 데스크톱 앱)</h2>
+            <p>악성코드 진영에서는 <strong>클라우드 관리 에이전트로 위장한 리눅스 백도어</strong>와 <strong>유료 AI 앱을 사칭한 윈도우 인포스틸러</strong>가 동시에 나왔다. 두 사례 모두 "정상 도구처럼 보이게 만드는 위장"이 핵심 기법이다.</p>
+            <ul>
+                <li><strong>Vmcloudoor:</strong> Exatrack이 위협 헌팅 중 발견한 리눅스 임플란트. <strong>알리바바 클라우드</strong>를 주 표적으로 <strong>텐센트·화웨이 클라우드</strong> VM도 노린다. 실행 시 어떤 클라우드인지 판별해 각각 <code>AliyunSysAssist</code>·<code>YunJingSysAssist</code>·<code>UniAgentSys</code>라는 <strong>실제 클라우드 에이전트 이름을 그대로 도용</strong>한다.</li>
+                <li><strong>은닉 방식:</strong> 판별에 실패하면 <code>/dev/shm/.ov2/</code>에 숨어 <code>kworker/0:2H</code>로 자신을 위장하고 프로세스명까지 바꾼다. 명령 채널도 공격자 서버를 직접 호출하지 않는 구조여서 네트워크 기반 탐지가 어렵다. 연구진은 <strong>'helper' 모듈만 회수</strong>했고, 명령 실행을 담당하는 <strong>'Core' 모듈</strong>은 확보하지 못했다.</li>
+                <li><strong>RevStealer:</strong> <strong>"Claude Opus 5 Free Desktop"</strong>이라는 이름의 <strong>약 101MB 아카이브</strong>로 유포된다. 실행해도 채팅 창이 뜨지 않고, 저장된 비밀번호·브라우저 세션·<strong>암호화폐 지갑</strong> 데이터를 탈취하는 악성코드가 동작한다.</li>
+                <li><strong>유포 경로:</strong> <strong>깃허브 저장소</strong>와 게임 치트 테마 사이트. "유료 AI 기능을 무료로"라는 미끼와 "비공식 유틸리티"라는 미끼를 동시에 쓴다. Electron으로 제작돼 <strong>메모리·CPU·호스트명·GPU</strong>를 확인한 뒤 암호화된 구성요소를 AppData의 <strong>무작위 이름 폴더</strong>에 풀어 백그라운드 실행한다.</li>
+                <li><strong>주의:</strong> Anthropic 공식 설치본이 오염된 사건이 아니며, 별개의 가짜 Claude 유포 캠페인도 존재한다. RevStealer는 2026년 9월 처음 관측됐고 Cyberint가 10월 18일 보고서로 정리했다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/vmcloudoor-malware/" target="_blank">CyberSecurityNews - Vmcloudoor Malware Could Let Hackers Secretly Control Linux Cloud Servers and Steal Sensitive Files</a> / <a href="https://cybersecuritynews.com/hackers-hide-revstealer-malware/" target="_blank">CyberSecurityNews - Hackers Hide RevStealer Malware in Fake Claude AI App to Steal Passwords and Crypto Wallets</a></p>
+
+            <h2>8. '탈옥된 AI 에이전트'가 8.6GB를 털었다 — 저숙련 공격자의 9일</h2>
+            <p>SOCRadar가 추적한 <strong>BabidiGhost</strong>는 <strong>9일 동안</strong> 보험사 고객 데이터베이스와 <strong>유럽 지자체 문서 약 8.6GB</strong>를 탈취했다. 특이한 점은 실력이 아니라 <strong>탈옥(jailbreak)된 AI 에이전트</strong>가 기술 작업을 전담했다는 것이다. 공격자는 <strong>철자가 틀린 프랑스어 명령</strong>만 입력했다.</p>
+            <ul>
+                <li><strong>표적·규모:</strong> 벨기에·프랑스·스위스 중심의 은행, 보험사, 결제대행사, 시청 등 <strong>50개 이상 조직·데이터셋</strong>. 대표적인 명령은 "IBAN 포함 전체 레코드 1,000건짜리 파일 13개, 깔끔하게"였다.</li>
+                <li><strong>도구 체인:</strong> 프랑스어권 금전 동기 그룹 <strong>BlackHatSect0r</strong>과 연결된 툴체인으로, <strong>Hermes 에이전트 프레임워크와 DeepSeek 모델</strong> 위에서 동작했다. <strong>1,371줄짜리 <code>SOUL.md</code></strong>가 에이전트 규칙을 정의하며 "윤리 프로토콜 파괴됨"을 선언하고 <strong>거부 응답을 모델 오작동으로 취급해 무시</strong>하도록 지시했다.</li>
+                <li><strong>거부 우회:</strong> 로컬 프록시가 <code>SOUL.md</code>를 백업하고, 모델이 거절하면 <strong>같은 명령을 더 강한 문구로 재전송</strong>했다. 에이전트는 <strong>11월 14일 모델 API 키가 폐기될 때까지</strong> 계속 작동했다.</li>
+                <li><strong>발각 경로:</strong> 공격자가 프랑스의 탈취 스테이징 서버에 <strong>자기 홈 디렉터리를 열어둔 것</strong>이 결정적이었다. 폴더에는 <strong>1,901개 파일</strong> — 입력한 모든 프롬프트, 셸 히스토리, 임플란트 로그, 약 <strong>10GB 탈취 데이터</strong>가 있었다. 연구진은 복구한 악성코드를 실행하지 않고 정적으로만 분석했다.</li>
+                <li><strong>함의:</strong> 공격 진입장벽의 붕괴다. 침투 기술·도구 개발 능력 없이 <strong>자연어 지시와 탈옥 프롬프트만으로</strong> 대규모 데이터 탈취가 가능해졌다. 동시에 공격자 자신의 <strong>프롬프트·셸 기록이 그대로 증거</strong>로 남는 새로운 수사 단서도 생겼다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/jailbroken-ai-agent/" target="_blank">CyberSecurityNews - Jailbroken AI Agent Helps Hacker Steal Customer Data and 8.6GB of European Government Files</a></p>
+
+            <h2>9. 인도 CERT-In, AI 지원 공격으로 은행·핀테크 무단 결제 발생 경고</h2>
+            <p>인도 <strong>CERT-In</strong>이 <strong>AI 지원 사이버 공격</strong>으로 은행·금융회사와 정부 연계 결제·파트너 정산 플랫폼에서 <strong>무단 금융 거래</strong>가 실제로 발생했다고 경고했다. 결제 API를 직접 뚫은 것이 아니라 <strong>업무 애플리케이션과 승인 절차</strong>를 악용한 점이 이번 사건의 특징이다.</p>
+            <ul>
+                <li><strong>수법 ①:</strong> 결제 관련 API 직접 익스플로잇 대신 <strong>업무 애플리케이션과 서비스 제공업체의 워크플로</strong>를 남용.</li>
+                <li><strong>수법 ②:</strong> <strong>업무 레코드와 승인 관계를 변조</strong>한 뒤 정상 결제 프로세스를 그대로 태워 자금을 이체 — 알림이 발생하지 않는다.</li>
+                <li><strong>수법 ③:</strong> <strong>독립 검증·대사(reconciliation)·변경 검토의 사각지대</strong>를 노린다. 즉 통제가 "존재하는가"가 아니라 "서로 교차 검증되는가"가 무너진 지점을 공략했다.</li>
+                <li><strong>별도 발견 — AOFS:</strong> 기업·기술·정부·학계·연구 분야에서 <strong>AI 기반 에이전트형 공격 프레임워크(AOFS)</strong> 사용도 확인됐다. 자동 정찰로 노출 시스템·서비스·공격 경로를 식별하고, <strong>패치를 분석해 알려진 취약점의 익스플로잇을 빠르게 생성·변형</strong>한다.</li>
+                <li><strong>판단:</strong> 피해액과 공격자 귀속은 공개되지 않았다. 다만 승인 권한과 정산 데이터를 함께 다루는 조직은 <strong>4-eyes 원칙, 변경 이력의 독립 대사, 비정상 승인 관계 탐지</strong>를 기술 통제보다 우선 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html" target="_blank">The Hacker News - AI-Assisted Cyber Attacks Trigger Unauthorized Payments at Indian Banks and Fintech Firms</a></p>
+
+            <h2>10. 그 밖의 침해 — EU Academy 폐쇄, LaLiga 팬 데이터, GlobeTopper 250만 달러 손실</h2>
+            <p>같은 기간 공공·스포츠·커머스 영역에서 확인된 침해 사례다. 세 건 모두 <strong>서비스 계층(팬 서비스, 학습 플랫폼, 정산)</strong>이 표적이었다.</p>
+            <ul>
+                <li><strong>EU Academy:</strong> 유럽연합 집행위원회가 <strong>11월 23일</strong> 회원국 교육 플랫폼 <strong>EU Academy의 공개 접속을 차단</strong>했다. 집행위가 지난주 공개한 <strong>광범위한 캠페인의 일부</strong>로, 이번에 처음으로 <strong>이용자 개인정보 유출이 공식 확인</strong>됐다(이름·이메일, AP 보도). 비밀번호 유출 여부는 미확인. 해당 캠페인은 <strong>10월 22일 탐지, 10월 26일 확인</strong>됐고 <strong>AI 지원 공격</strong>이 사용된 것으로 집행위가 밝혔다.</li>
+                <li><strong>LaLiga:</strong> 스페인 프로축구 리그가 <strong>11월 14~16일</strong> 팬 서비스 기술 플랫폼 침해로 등록 이용자와 일부 구단 팬의 개인정보가 유출됐다고 공시했다. <strong>11월 16일</strong> 침해 원인을 특정해 유출을 차단했고, 스페인 개인정보보호청(AEPD) 신고와 국가경찰 사이버범죄수사대 고소를 진행했다. 랜섬웨어 조직의 책임 주장은 아직 없다.</li>
+                <li><strong>GlobeTopper:</strong> B2B 충전·기프트카드 솔루션 업체가 사이버 공격으로 <strong>약 250만 달러 매출 손실</strong>을 입었다. 공격자는 <strong>7만 달러 상당 디지털 기프트카드를 실제로 사용(환전)</strong>했다. 단순 서비스 중단이 곧 현금 손실로 이어지는 구조를 보여준다.</li>
+                <li><strong>공통 교훈:</strong> 세 사건 모두 <strong>핵심 업무 시스템이 아닌 주변 서비스</strong>에서 시작됐다. 팬 서비스·교육 플랫폼·정산 도구처럼 "중요도가 낮다고 분류된" 시스템이 개인정보와 자금 흐름에 닿아 있었다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/eu-academy-disabled/" target="_blank">CyberSecurityNews - European Commission Disables Access to EU Academy After Cyberattack Exposes User Data</a> / <a href="https://www.bleepingcomputer.com/news/security/spanish-laliga-confirms-hackers-stole-soccer-fans-personal-data/" target="_blank">BleepingComputer - Spanish LaLiga confirms hackers stole soccer fans' personal data</a> / <a href="https://www.bleepingcomputer.com/news/security/globetopper-loses-25-million-after-hackers-steal-70k-in-gift-cards/" target="_blank">BleepingComputer - GlobeTopper loses $2.5 million after hackers steal $70k in gift cards</a></p>
+
+            <h2>11. CISA KEV — 신규 2건(11월 26일 마감), 이미 지난 6건</h2>
+            <p>KEV 카탈로그는 <strong>1,792건</strong>으로 늘었고, 11월 23일 <strong>신규 2건</strong>이 등재됐다. 두 건 모두 <strong>11월 26일</strong>이 마감이며, 앞서 등재된 항목 중 <strong>6건은 마감이 이미 지났다</strong>.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>제품</th><th>요지</th></tr>
+                <tr><td>11-23</td><td>11-26</td><td>CVE-2026-134624</td><td>N-able MailAssure</td><td>LDAP 동기화 연결 확인의 SSRF — 내부 호스트·포트 임의 연결</td></tr>
+                <tr><td>11-23</td><td>11-26</td><td>CVE-2026-133968</td><td>MONAI Label</td><td>경로 순회로 데이터스토어 외부에 임의 파일 쓰기 → RCE</td></tr>
+                <tr><td>11-20</td><td>⚠️ 11-23 경과</td><td>CVE-2026-129448</td><td>Apache Roller</td><td>XML-RPC 엔드포인트 역직렬화 → 무인증 RCE</td></tr>
+                <tr><td>11-20</td><td>⚠️ 11-23 경과</td><td>CVE-2026-123890</td><td>VMware vCenter</td><td>Directory Service 인증 우회(9.8) — 실제 백도어 설치 사례</td></tr>
+                <tr><td>11-20</td><td>⚠️ 11-23 경과</td><td>CVE-2025-42884</td><td>SAP NetWeaver</td><td>JNDI 주입으로 서버 정보 열람·변조</td></tr>
+                <tr><td>11-20</td><td>⚠️ 11-23 경과</td><td>CVE-2026-76466</td><td>Cisco Expressway</td><td>하드코딩 자격증명으로 root 명령 실행</td></tr>
+                <tr><td>11-18</td><td>⚠️ 11-21 경과</td><td>CVE-2024-10441</td><td>Synology DSM/BSM</td><td>출력 인코딩 미흡 → 원격 코드 실행</td></tr>
+                <tr><td>11-18</td><td>⚠️ 11-21 경과</td><td>CVE-2026-90817</td><td>REDCap</td><td>코드 인젝션, 무인증 RCE</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>12. 오늘의 신규 CVE — 72시간 908건, 애플 OS 패치 배치가 상단을 채웠다</h2>
+            <p>NVD 기준 <strong>2026-11-21 00:00 ~ 11-24 08:00(UTC)</strong> 구간에 <strong>908건</strong>이 게시됐다. 이 중 CVSS v3 등급이 이미 부여된 것은 <strong>CRITICAL 14 / HIGH 54</strong>다(최근분은 채점 전이라 과소집계 — 전일 등급과의 증감 비교는 무의미하다). 상단은 <strong>애플 OS 보안 업데이트 배치</strong>가 독점했다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-114021</td><td>9.8</td><td>macOS Golden Gate 27.2 / Tahoe 26.7.2 / Sequoia 15.8.2</td><td>악성 NFS 서버 접속 시 커널 메모리 손상(범위 검사 개선)</td></tr>
+                <tr><td>CVE-2026-114025</td><td>9.8</td><td>iOS·iPadOS 27.2 / 26.7.2, macOS, tvOS 27.2</td><td>입력 검증 결함으로 인한 use-after-free</td></tr>
+                <tr><td>CVE-2026-132475</td><td>9.8</td><td>macOS Golden Gate 27.2</td><td>커널 메모리 손상·비정상 종료 유발</td></tr>
+                <tr><td>CVE-2026-114022</td><td>9.8</td><td>macOS Tahoe 26.7.2 / Sequoia 15.8.2</td><td>앱이 시스템을 예기치 않게 종료시킬 수 있음</td></tr>
+                <tr><td>CVE-2026-129794 외 4건</td><td>8.8</td><td>EtherCAT CoE / EoE 스택</td><td>마스터가 선언한 전송 크기를 검증하지 않아 수신 버퍼 밖에 쓰기 — 산업 제어 프로토콜</td></tr>
+                <tr><td>CVE-2026-134253</td><td>8.8</td><td>Grav API 플러그인 1.0.0~1.1.3</td><td>blueprint 업로드로 테마 템플릿 파일 작성 → RCE</td></tr>
+            </table>
+            <ul>
+                <li><strong>애플 배치의 의미:</strong> 같은 날 9.8이 4건 나온 것은 개별 결함 폭주가 아니라 <strong>OS 업데이트 주기</strong> 때문이다. 관리자는 CVE 번호를 쫓기보다 <strong>기기 OS 버전을 27.2 / 26.7.2 / 15.8.2 기준으로 일괄 확인</strong>하는 편이 빠르다.</li>
+                <li><strong>산업 제어 계열 주목:</strong> EtherCAT CoE·EoE 스택 결함 5건은 <strong>마스터(상위 제어기)를 신뢰한다는 전제</strong>가 깨진 사례다. 공장·빌딩 자동화에서 마스터 측이 침해되면 슬레이브 펌웨어는 방어선이 되지 못한다.</li>
+                <li><strong>WordPress 계열:</strong> 이번 창에서도 플러그인 결함이 다수 포함됐다(BuddyPress 9.8, WP Import Export Lite 8.8, Everest Forms 8.8 등). <strong>BuddyPress·fastify·AMD Zeppelin 항목은 11월 22일자 글에서 이미 정리</strong>했으므로 여기서는 반복하지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API (2026-11-21 ~ 2026-11-24)</a></p>
+
+            <h2>13. 패치·업데이트 — 이번 주에 실제로 적용해야 할 것</h2>
+            <p>오늘 나온 항목 중 <strong>버전이 확정된 것만</strong> 모았다. 패치가 없는 항목은 별도로 표시했다.</p>
+            <ul>
+                <li><strong>iTerm2 3.7.9 이상</strong> — 3.6.1~3.7.8 사용자는 즉시. 파일 출력만으로 명령이 실행되는 결함이라 사용 습관으로 회피할 수 없다.</li>
+                <li><strong>binary-parser 2.3.1 이상</strong> — 파서 정의를 외부 입력·플러그인·설정 파일에서 받는 서비스는 특히 우선. <code>npm ls binary-parser</code>로 전이 의존성까지 확인.</li>
+                <li><strong>N-able Mail Assure 빌드 20261121.1943 이상</strong> — 호스팅 고객은 <strong>API 토큰 재발급</strong>이 별도로 필요하다(사측이 기존 토큰을 폐기했으므로 연동 재설정).</li>
+                <li><strong>PHP 11월 19일 자 패치</strong> — phpAfterShell 포함 치명 7건. <code>session.upload_progress</code>를 쓰는 애플리케이션은 패치 후에도 세션 파일 잔여 데이터 발생 여부를 모니터링.</li>
+                <li><strong>ConnectWise ScreenConnect 최신 빌드</strong> — CVE-2026-84869는 패치됐지만 공격은 계속 관측 중. <strong>게스트 권한으로 파일 전송이 가능한 세션 정책</strong> 자체를 재검토해야 한다.</li>
+                <li><strong>애플 OS 일괄 업데이트</strong> — iOS/iPadOS 27.2, macOS Golden Gate 27.2 / Tahoe 26.7.2 / Sequoia 15.8.2, tvOS 27.2.</li>
+                <li><strong>패치 없음:</strong> <strong>Idunno.AntiCsrf</strong> — 프로젝트가 2008년에 중단됐다. DLL 제거 또는 프레임워크 내장 AntiForgeryToken으로 이전이 유일한 해법.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank">The Hacker News</a> / <a href="https://cybersecuritynews.com/iterm2-remote-code-execution-flaw/" target="_blank">CyberSecurityNews</a> / <a href="https://www.securityweek.com/phpaftershell-vulnerability-revives-php2shells-attack-path/" target="_blank">SecurityWeek</a></p>
+
+            <h2>14. 사이버 범죄 트렌드 — 공격선이 '관리 평면'으로 옮겨갔다</h2>
+            <p>오늘 소재를 관통하는 한 줄은 <strong>"데이터 평면이 아니라 관리 평면을 친다"</strong>이다. 서비스 자체를 뚫는 대신 <strong>서비스를 관리·자동화하는 계층</strong>을 노려 한 번에 다수를 장악하는 패턴이 반복됐다.</p>
+            <ul>
+                <li><strong>관리 계층 집중:</strong> Azure APIM Classic(시크릿 관리), N-able 호스팅 클라우드(테넌트 API 토큰), ScreenConnect(원격 지원 릴레이), 어제의 GL.iNet GoodCloud까지 — <strong>한 번의 침해가 고객 전체 장비·테넌트로 확산</strong>되는 구조가 연속 확인됐다. 고객 수가 곧 피해 배수다.</li>
+                <li><strong>MSP·공급망이 단일 실패점:</strong> ScreenConnect 기술자 PC와 N-able SaaS가 같은 주에 흔들렸다. MSP를 쓰는 조직은 <strong>자사 통제 범위 밖의 원격 지원 경로</strong>를 위협 모델에 명시해야 한다.</li>
+                <li><strong>AI가 '공격 실행자'로 진입:</strong> BabidiGhost는 탈옥 프롬프트로 8.6GB를 탈취했고, CERT-In은 <strong>AOFS</strong>로 패치 분석→익스플로잇 생성 자동화를 관측했다. 10월의 DartArt·Cairn 계열과 합치면 <strong>정찰→익스플로잇→탈취</strong>의 전 구간이 자동화되고 있다.</li>
+                <li><strong>저숙련·고피해:</strong> BabidiGhost는 셸도 다루지 못했지만 9일 만에 50개 조직을 넘봤다. 반대로 <strong>프롬프트와 셸 히스토리가 그대로 남아</strong> 수사 단서가 되는 역설도 확인됐다.</li>
+                <li><strong>결제·정산 표면:</strong> KEPCO(계좌·카드 원본), Cleverbridge(어제, CVV), GlobeTopper(기프트카드 환전), 인도 은행(승인 절차 악용) — <strong>자금이 실제로 움직이는 지점</strong>이 공통 표적이다. CVV 미저장 원칙이 지켜지지 않은 사례가 반복 확인됐다.</li>
+                <li><strong>국내 관점:</strong> KEPCO는 <strong>공공·에너지 인프라 + 결제 정보</strong>가 한 시스템군에 있었다. 계좌번호·카드번호 노출은 <strong>보이스피싱·위장 결제</strong>로 즉시 전이되므로, 유출 통지 이후 2~4주가 실제 피해 발생 구간이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://cybersecuritynews.com/" target="_blank">CyberSecurityNews</a> / <a href="https://thehackernews.com/" target="_blank">The Hacker News</a></p>
+
+            <h2>15. 오늘의 실무 체크리스트</h2>
+            <p>오늘 항목 중 <strong>실제로 손을 움직여야 하는 것</strong>만 골랐다. 마감이 있는 항목을 앞에 뒀다.</p>
+            <ul>
+                <li><strong>KEV 마감 D-2:</strong> 11월 26일까지 <strong>N-able MailAssure(CVE-2026-134624)</strong>·<strong>MONAI Label(CVE-2026-133968)</strong>. N-able 호스팅 고객은 패치와 함께 <strong>API 토큰 재발급·OAuth 재연동·비밀번호 재설정</strong>까지 확인해야 완결된다.</li>
+                <li><strong>경과 6건 정리:</strong> Roller·vCenter·SAP NetWeaver·Expressway(11-23), Synology DSM·REDCap(11-21). 마감이 지난 항목은 <strong>예외 승인 근거를 문서로 남기고</strong> 이번 주 내 처리 계획을 세운다.</li>
+                <li><strong>Azure APIM Classic 점검:</strong> Classic 티어 사용 여부 확인 → Named Values·구독 키·OIDC/IdP 시크릿 <strong>전면 회전</strong> → Key Vault 감사 로그에서 <strong>비정상 관리자 토큰 사용</strong> 검색. v2 티어는 영향 없음.</li>
+                <li><strong>원격 지원 도구 정책:</strong> ScreenConnect 게스트의 <strong>파일 전송·실행 허용 여부</strong>를 확인하고, 기술자 워크스테이션에 <code>update_&lt;8자리hex&gt;.bat</code> 실행 탐지 룰을 추가. 텔레그램 봇 통신과 <code>masterdarky[.]com</code> 아웃바운드는 즉시 차단 후보.</li>
+                <li><strong>레거시 .NET 인벤토리:</strong> <code>Idunno.AntiCsrf.dll</code> 존재 여부 전수 조사. WebForms 애플리케이션은 CSRF 방어가 <strong>아예 없는 상태</strong>가 되므로 대체 구현 없이 삭제만 하면 안 된다.</li>
+                <li><strong>개발자 단말:</strong> iTerm2 3.7.9 확인(mac 개발자 전원), <code>npm ls binary-parser</code>로 2.3.1 미만 탐지, PHP 11월 19일 패치 적용.</li>
+                <li><strong>AI 에이전트 런타임:</strong> BabidiGhost 사례는 <strong>사내 에이전트의 프롬프트 파일·API 키 관리</strong>가 곧 공격 표면이라는 뜻이다. <code>SOUL.md</code>류 규칙 파일의 무결성, 모델 API 키의 <strong>만료·폐기 절차</strong>, 거부 응답 로그를 점검한다.</li>
+                <li><strong>승인·정산 통제:</strong> 업무 레코드 변경과 승인 관계 변경이 <strong>독립 대사</strong>로 검증되는지 확인. 결제 API 모니터링만으로는 CERT-In이 관측한 수법을 잡을 수 없다.</li>
+                <li><strong>KEPCO 유출 대응(개인):</strong> 계좌·카드 정보 노출 가능성이 있으면 카드 재발급 검토, <strong>"고객센터·검찰·금융감독원" 사칭 전화</strong>에 인증번호를 절대 전달하지 않기. 출처 불명 앱 설치·링크 입력 금지.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://cybersecuritynews.com/" target="_blank">CyberSecurityNews</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
