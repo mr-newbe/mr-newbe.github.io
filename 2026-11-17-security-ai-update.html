@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-17</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-17 | <i class="fa-solid fa-tags"></i> Daily News, NoisyTCP CVE-2026-99288, SANSAR REF3364, MadPot AI 에이전트, GTIG 자동화 공격, BO Team Log4Shell, BlackNevas ESXi, Retadup CoffeeLoader, Telegram 위젯 RCE, Danfoss AK-SM800A, Copeland XWEB EVO, Mustang Panda LOTUSLITE, Falcon C2, Coles, Uber Fireworks AI, CISA KEV
+        </div>
+        <div class="content">
+            <h2>1. NoisyTCP (CVE-2026-99288) — 11년 묵은 리눅스 커널 결함, 기본 설정 Nginx·Apache·SSH 서버를 한 번에 내린다</h2>
+            <p>리눅스 커널 TCP 서브시스템의 <strong>NULL 포인터 역참조</strong> 결함이 <strong>NoisyTCP</strong>로 명명됐다. 보안 연구자 <strong>Hyunwoo Kim</strong>이 발견했고 <strong>CVE-2026-99288</strong>이 부여됐다. 인증 없이 원격에서 조작된 TCP 패킷만 보내 <strong>커널 패닉</strong>을 일으켜 호스트를 정지시킬 수 있으며, <strong>거의 모든 리눅스 배포판</strong>이 영향을 받는다. 공격자가 데이터를 변조하거나 임의 코드를 실행하지는 못하지만, <strong>기본 설정 그대로의 Nginx·Apache·SSH 서버</strong>가 표적이 된다.</p>
+            <ul>
+                <li><strong>원인:</strong> 락리스 소켓 조회 중 <strong>재활용된 소켓 메모리</strong>가 초기화·해싱되기 전에 접근된다. 공격자는 소켓 재사용을 유도하는 트래픽을 만들어 <strong>stale ehash 조회</strong>와 <strong>요청 소켓 해제·재할당</strong>을 서로 다른 RX 컨텍스트에서 동시에 진행시킨다.</li>
+                <li><strong>왜 11년인가:</strong> IPv4 단편과 일반 TCP 패킷의 <strong>수신 해시 차이</strong>를 이용해 패킷 처리를 분산시켜야 트리거된다. 즉 <strong>RX 큐가 2개 이상</strong>이거나 RPS가 여러 CPU로 패킷을 분배하는 서버가 조건을 만족한다 — 요즘 서버는 대부분 해당된다.</li>
+                <li><strong>패치 상황:</strong> 수정은 <strong>2주 전 메인라인 커널에 이미 병합</strong>됐고 배포판 패치도 나왔다. 즉시 적용이 어렵다면 ①<strong>SYN 쿠키 비활성화</strong>(SYN 플러드 방어력은 떨어짐) ②<strong>RX 큐를 1개로 직렬화</strong>해 레이스 자체를 막는 두 가지 임시 완화가 있다.</li>
+                <li><strong>연구자 이력:</strong> 같은 연구자는 5월 <strong>Dirty Frag</strong>(RxRPC <code>CVE-2026-43500</code> + xfrm-ESP <code>CVE-2026-43284</code> 체인으로 root 획득), 7월 <strong>Januscape</strong>(16년 된 VM 탈출)을 공개했다. 리눅스 커널 잔여 결함이 여전히 고품질로 나온다는 증거다.</li>
+                <li><strong>실무 판단:</strong> "DoS만 가능하니 낮은 위험"으로 분류하기 쉽지만, <strong>호스팅·게임·프록시처럼 아무 노드나 죽으면 SLA가 깨지는 환경</strong>에서는 실질 위험이 높다. 커널 패키지 버전 고정·재부팅 계획을 오늘 잡을 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/linux/new-noisytcp-linux-kernel-flaw-lets-attackers-crash-servers/" target="_blank">BleepingComputer - New NoisyTCP vulnerability lets attackers crash Linux servers</a></p>
+
+            <h2>2. SANSAR — GPU 채굴 조직 REF3364, NVML 래퍼로 <code>nvidia-smi</code> 사용률을 0%로 위조</h2>
+            <p>금전 동기 클러스터 <strong>REF3364</strong>가 리눅스 GPU 채굴 작전에 연결됐다. 핵심은 Rust로 작성된 오케스트레이터 <strong>SANSAR</strong>로, <strong>TOR</strong>를 통해 명령을 받아 CPU·GPU 채굴기를 관리한다. Elastic Security Labs가 10월 말 관측을 보고했다. 눈에 띄는 것은 <strong>탐지 회피의 방향</strong>이다 — 악성코드를 숨기는 게 아니라 <strong>모니터링 수치 자체를 조작</strong>한다.</p>
+            <ul>
+                <li><strong>초기 침투:</strong> 인터넷에 노출된 <strong>Ray 잡 에이전트</strong>. 공격자는 <code>nvidia-smi</code>를 실행하는 잡을 제출해 <strong>GPU 인벤토리를 외부로 유출</strong>한 뒤, 파이썬 리버스 셸 잡을 제출하고 <code>authorized_keys</code>에 SSH 키를 추가해 상주했다.</li>
+                <li><strong>루트 획득 후:</strong> <code>/opt/vadi_</code>에 툴킷을 스테이징하고 <strong>DKMS로 <code>acpi_thermal_mgr.ko</code> 커널 모듈 빌드</strong> + <strong>initramfs 로더</strong> 추가. 부트 이미지에 들어가므로 <strong>재부팅해도 루트킷이 다시 로드</strong>된다. ftrace를 이용해 프로세스·파일·소켓 항목을 은닉하고 "No such file or directory"를 돌려준다.</li>
+                <li><strong>GPU 위장:</strong> 수정된 <strong>NVML 래퍼</strong>가 <code>nvidia-smi</code> 등 모니터링 도구의 NVML 호출을 후킹해 <strong>GPU 사용률을 0%</strong>로 보고하고, 온도는 <strong>36~46℃</strong>, 전력은 <strong>100~200W</strong> 사이의 <strong>랜덤값</strong>으로 치환한다.</li>
+                <li><strong>C2 이중화:</strong> 주 C2는 onion 서비스(<code>efxisnqldelyr5ra25oqfrsut54b34g26e7zrsiuupsoekjof2gho2id[.]onion</code>, Arti 사용). 별도 백도어 <strong>netns</strong>는 systemd 서비스로 등록돼 <strong>이더리움 스마트 컨트랙트</strong>(<code>0x43eb291f56688c63c93e8a93c4591fc997cf6349</code>)에서 제어 IP를 읽어 <strong>8080/tcp</strong>로 리버스 셸을 연다 — 도메인 차단으로 죽지 않는 구조다.</li>
+                <li><strong>구성요소:</strong> <code>sansar</code>(TOR C2·채굴기 제어·SYN 플러드 태스크), <code>kurt</code>(XMRig 6.25.0), <code>tilki</code>(SRBMiner-MULTI 3.6.9), <code>lyrebird</code>(정상 TOR 플러그블 트랜스포트), 루트킷, netns. 루트킷 소스에는 <strong>터키어 주석</strong>이 발견됐다.</li>
+                <li><strong>실무 판단:</strong> AI/LLM용으로 GPU 인프라를 늘리는 조직이 정확한 표적이다. <strong>Ray·Jupyter 같은 잡 제출 인터페이스의 인증</strong>, <strong>NVML 라이브러리 무결성</strong>(<code>ldd</code>·패키지 검증), <strong>initramfs 변경 감시</strong>, <code>nvidia-smi</code> 외 <strong>DCGM 등 교차 측정</strong>이 필요하다. 전력 사용량과 청구서가 유일한 진실일 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/sansar-linux-cryptomining-malware-uses.html" target="_blank">The Hacker News - SANSAR Linux Cryptomining Malware Uses Modified NVIDIA Library to Hide GPU Activity</a></p>
+
+            <h2>3. 아마존 MadPot — 공격자 AI 에이전트가 LiteLLM·Dify·One API를 뒤져 'AI 프로바이더 키'만 훔쳐 간다</h2>
+            <p>아마존 위협 인텔리전스팀이 <strong>허니팟(MadPot)</strong>으로 <strong>공격자의 AI 에이전트 기록 자체</strong>를 확보했다. 에이전트들은 인터넷에 노출된 <strong>LiteLLM·One API·Dify</strong> 같은 AI 앱의 약점을 찾아, 내부에 저장된 <strong>AI 프로바이더 API 키</strong>를 훔쳤다. 훔친 키는 <strong>더 많은 키를 찾는 탐색을 돌리는 데</strong> 다시 사용됐다 — 키가 연료이자 목표다.</p>
+            <ul>
+                <li><strong>플레이북이 기록에 그대로:</strong> 제품별 알려진 진입점 목록 — LiteLLM의 <strong>기본 마스터 키</strong>, <strong>미완성 설치</strong>(외부인이 인수 가능), Langflow·RAGFlow의 알려진 결함, 로그인 불필요한 관리·프로바이더 설정 엔드포인트, One API 계열의 <strong><code>isCliRequest</code> 헤더 인증 우회</strong>, URL fetch 기능을 통한 <strong>SSRF → 클라우드 메타데이터</strong>, 클라이언트 JS·소스맵·디버그 라우트·환경파일에 남은 시크릿.</li>
+                <li><strong>표적 목록:</strong> 게이트웨이·프록시(<code>One API</code>, <code>New API</code>, <code>Veloera</code>, <code>Sub2API</code>, <code>LiteLLM</code>), 앱 빌더(<code>Dify</code>, <code>FastGPT</code>, <code>Langflow</code>, <code>RAGFlow</code>, <code>Open WebUI</code>, <code>LobeChat</code>, <code>Ollama</code>). 여러 프로바이더 키를 한곳에 모으는 제품일수록 표적 가치가 크다.</li>
+                <li><strong>키 사냥 경로:</strong> 인터넷 스캐닝 서비스, <strong>인증서 투명성 로그</strong>, GitHub 리포지토리, npm·PyPI 패키지, 컨테이너 이미지 레이어, 노트북, 모델 호스팅 공간, 페이스트 사이트, <strong>텔레그램 채널</strong>까지 뒤진다.</li>
+                <li><strong>클라우드 자격증명까지:</strong> 클라우드 키를 찾으면 <strong>일반 클라우드 접근보다 AI 모델 호스팅·시크릿 저장소·애플리케이션 아이덴티티</strong>를 우선 공략했다. 즉 <strong>프리미엄 모델 추론 비용</strong>이 1차 목표다.</li>
+                <li><strong>별건 — Cloudflare:</strong> ARTEX가 <strong>만료되지 않는 CI/CD 정적 토큰</strong>(IP 제한·속도 제한 없음)을 잡아 <strong>한 시간에 DB 덤프 요청 400건</strong>을 보냈다. 계정에는 <code>artex-*</code>, <code>artex-pgrecon-*</code>, <code>artex-pgw-*</code>, <code>artex-do-*</code> 이름의 Worker 스크립트가 생성됐고 <strong>분당 69건 이상</strong>으로 활동했다. 3일간 <strong>50개 이상</strong>의 AI 펜테스트 프레임워크 계열이 고객사를 스캔했다.</li>
+                <li><strong>귀속:</strong> 간체 중국어 프롬프트·중국 시간대 설정 근거로 <strong>중국 연계 그룹</strong>으로 중간 신뢰도 평가. 아마존은 에이전트가 보고한 성과를 검증할 수 없다고 명시했다(과장 가능성).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html" target="_blank">The Hacker News - Amazon Uncovers AI Agent Campaign Targeting LiteLLM, Dify, and Other Apps for API Keys</a></p>
+
+            <h2>4. 구글 GTIG — "3개월 내 사람 개입 없는 공격, 6개월 내 완전 자율 공격"</h2>
+            <p>구글 위협 인텔리전스(GTIG)는 <strong>AI 에이전트 워크플로</strong>가 실험 단계를 지나 <strong>금전 동기·국가 배후 그룹 모두에서 대규모로 채택</strong>됐다고 밝혔다. 핵심 문장은 "지난 분기에 <strong>루프 안에 사람이 없는</strong> 취약점 발견·악용 자동화를 처음 확인했다"이다. 전망은 <strong>3개월 내 사람 개입이 거의 없는 공격</strong>, <strong>6개월 내 정교한 완전 자율 공격</strong>이다.</p>
+            <ul>
+                <li><strong>도구:</strong> <code>ARTEX</code>, <code>CAIRN</code>, <code>CyberStrikeAI</code>, <code>HexStrike AI</code> 등 <strong>오픈소스 펜테스트 스위트</strong>가 그대로 공격에 쓰인다. LLM이 익스플로잇을 쉽게 만들 수 있는 <strong>저복잡도 결함</strong>이 붙은 인터넷 노출 엔드포인트가 1차 표적이다.</li>
+                <li><strong>실증 1:</strong> 미국 <strong>항공우주</strong> 부문 공격에 <strong>CAIRN</strong>(멀티에이전트 펜테스트 프레임워크) 사용. <strong>북한 연계 조직이 Claude Code로 악성코드를 전달</strong>한 정황도 언급됐다.</li>
+                <li><strong>실증 2:</strong> <code>exploit_agent</code>라는 멀티에이전트 시스템이 <strong>프랑스 미디어·엔터테인먼트·교육</strong> 사이트를 자동 공격. 공격자의 <strong>스테이징 서버가 노출</strong>돼 프레임워크·탈취 데이터·웹셸·브루트포스 스크립트가 통째로 드러났다. 이 시스템은 <strong>인기 웹앱의 업데이트 내역을 분석해 결함 징후를 찾고 자동으로 악용</strong>을 시도한다.</li>
+                <li><strong>FBI 경고:</strong> 지난주 FLASH 경고에서 <strong>8월부터 ARTEX 무기화</strong>가 진행돼 금융·정부·기술·국방·의료 부문이 공격당했다고 밝혔다. Cloudflare는 3일간 <strong>50개 이상 계열</strong>의 스캔을 관측했다(3번 항목 참조).</li>
+                <li><strong>방어 함의:</strong> ①패치 창이 <strong>주 단위에서 시간 단위</strong>로 줄었다 ②자동화는 <strong>오탐·가짜 단서</strong>도 대량 생산하므로 경보 우선순위 판단이 더 어려워진다 ③<strong>"저복잡도 결함"</strong>(기본 자격증명, 인증 없는 관리 엔드포인트, SSRF)이 가장 먼저 맞는다. 화려한 제로데이보다 <strong>설정 위생</strong>이 지금의 승부처다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/google-warns-that-fully-automated-ai-attacks-are-coming-soon/" target="_blank">BleepingComputer - Google warns that fully-automated AI attacks are coming soon</a></p>
+
+            <h2>5. BO Team — Log4Shell로 vCenter 7.0.3 장악, 러시아 개발사의 '코드 서명 서버'까지 넘봤다</h2>
+            <p>카스퍼스키 ICS CERT가 러시아 소프트웨어 개발사의 <strong>수개월 침해</strong>를 분석해 <strong>BO Team</strong>(일명 Black Owl, Hoody Hyena, Lifting Zmiy)으로 귀속했다. 피해사는 러시아 고객 기반을 가진 개발사로, <strong>Windows·리눅스 서버, 워크스테이션, 하이퍼바이저, 백업 서버, 보안솔루션 관리 서버, 네트워크 장비</strong>까지 인프라 전 구성요소가 장악됐다. 결정타는 <strong>VMware vCenter 7.0.3의 Log4Shell(CVE-2021-44228)</strong>이었다.</p>
+            <ul>
+                <li><strong>침투 경로:</strong> 노출된 <strong>SSH 서비스</strong>를 통해 리눅스 터미널 서버 장악 → 내부 정찰(SMB·Kerberos·SSH·Telnet·FTP·HTTP/HTTPS·WinRM·LDAP 스캔) → vCenter 웹 UI 로그인 시도는 실패했지만, <strong>Log4Shell 취약 vCenter</strong>에서 root 원격 명령줄 확보.</li>
+                <li><strong>지속성:</strong> 하이퍼바이저에 <strong><code>/etc/cron.hourly/pgcache</code></strong> 스크립트를 넣어 매시간 실행. PostgreSQL 구성요소로 위장했고, <strong>no-frills-dns</strong>(curl 한 줄로 무료 도메인 생성)로 <code>*.nofrillsdns[.]com</code>을 받아 <strong>GSocket</strong>을 내려받아 원격 제어. C2가 죽으면 DNS 레코드를 <strong>127.0.0.1</strong>로 두고, <strong>레코드만 바꾸면 백도어가 되살아난다</strong>.</li>
+                <li><strong>측면 이동:</strong> vCenter를 통해 <strong>GitLab VM</strong> 장악 → 리포지토리·<strong>서버 개인키</strong> 탈취 → 그 키로 <strong>Ansible 오케스트레이션</strong> 접속 → 도메인 관리자 자격증명 확보 → <strong>도메인마다 같은 관리자 비밀번호</strong>를 쓴 탓에 <strong>전체 Windows 인프라</strong> 장악.</li>
+                <li><strong>자격증명 탈취:</strong> <code>Nanodump</code>·Mimikatz 대신 <strong><code>comsvcs.dll</code></strong>로 LSASS 덤프, <code>regedit.exe</code>로 레지스트리 덤프 후 <strong><code>ntds.dit</code> 복호화</strong>. 터미널 서버의 <code>/usr/bin/nxnode-login</code>을 수정해 자격증명을 <code>/dev/shm/pulse-shm-3088612174</code>에 기록. 관리자 터미널 비밀번호는 <strong>약 2,500회 실패 후 브루트포스 성공</strong>.</li>
+                <li><strong>탐지 회피:</strong> 타임스톰핑, 코드 난독화, LOLBins(<code>tasklist.exe</code>·<code>findstr.exe</code>·<code>ipconfig.exe</code>), <strong>이벤트 로그 체계적 삭제</strong>. 보안솔루션이 탐지·차단한 뒤 로그를 지웠다.</li>
+                <li><strong>공급망 의도:</strong> <strong>CI/CD 인프라와 코드 서명 서버</strong> 장악은 "공급망 시나리오로 발전할 것"이라는 신호다. 이번엔 데이터 파괴나 공개 협박은 없었다 — <strong>조용히 오래 머무는 스파이 작전</strong>이었다.</li>
+                <li><strong>실무 판단:</strong> 4년 된 Log4Shell이 여전히 <strong>내부 vCenter</strong>에서 유효하다. 인터넷 노출 자산만 스캔하는 프로그램은 이런 경로를 놓친다. <strong>vCenter·Ansible·GitLab</strong>의 신뢰 사슬과 <strong>도메인 간 관리자 비밀번호 재사용</strong>을 최우선으로 점검할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/bo-team-exploits-log4shell-in-vmware.html" target="_blank">The Hacker News - BO Team Exploits Log4Shell in VMware vCenter, Compromises Russian Firm's Code-Signing Server</a></p>
+
+            <h2>6. BlackNevas — 취약점 없이 ESXi 4대·VM 전부·백업까지 파괴, "관리 인터페이스가 곧 공격면"</h2>
+            <p>랜섬웨어 <strong>BlackNevas</strong>가 <strong>10일간의 침투</strong>로 VMware 환경을 파괴했다. 표적은 <strong>ESXi 호스트 4대, 호스팅된 모든 VM, vCenter Server Appliance 2대, 연결된 백업 인프라</strong>다. 중요한 점은 <strong>가상화 취약점을 악용하지 않았다</strong>는 것이다 — 조사에서 <strong>게스트→호스트 탈출도, 하이퍼바이저 메모리 손상도 발견되지 않았다</strong>. 가상화 외부에서 훔친 자격증명이 vCenter 접근을 열었다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> DR vCenter에 <strong>root로 SSH 인증</strong> → <strong>43초 뒤 MeshAgent 배포</strong>. 첫 세션은 <strong>2분 26초</strong>였고, 약 <strong>4시간 후</strong> MeshAgent로 복귀해 <strong>VMware처럼 위장한 systemd 서비스</strong>로 <strong>Ligolo-ng 리버스 터널</strong>을 상주시켰다.</li>
+                <li><strong>정상 기능 악용:</strong> vCenter <strong>Host Profiles</strong>로 <strong>TSM-SSH 서비스 상태를 변경</strong>해 ESXi 호스트에 직접 SSH 접속. 즉 <strong>관리 기능이 곧 공격 도구</strong>가 됐고, 유효 계정 사용 덕에 <strong>정상 관리 활동과 구분되지 않았다</strong>.</li>
+                <li><strong>백업이 교두보:</strong> 백업 인프라에서 관리자 실행 권한을 얻은 뒤 <strong>저장된 자격증명을 추출</strong>해 다른 인프라로 진입했다. "복구 수단"으로만 설계된 백업 서버가 <strong>가장 좋은 측면 이동 거점</strong>이 된 사례다.</li>
+                <li><strong>분석 한계:</strong> Securelist 보고서(11월 13일)는 <strong>ESXi 페이로드를 확보하지 못해</strong> 바이너리 수준 귀속과 일부 커맨드라인 옵션 검증이 제한적이라고 밝혔다. 랜섬노트에서 BlackNevas를 식별했다.</li>
+                <li><strong>실무 판단:</strong> 하이퍼바이저 보안을 "CVE 패치"로만 보면 빗나간다. ①vCenter·ESXi의 <strong>관리 접근 경로를 관리망으로 한정</strong> ②<strong>Host Profiles·서비스 상태 변경</strong>에 대한 변경 감시 ③백업 서버의 <strong>자격증명 저장 방식 분리</strong>(백업 서버가 도메인 관리자 자격증명을 들고 있으면 안 된다) ④<strong>불변·오프라인 사본</strong> 유지.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/blacknevas-ransomware/" target="_blank">Cyber Security News - BlackNevas Ransomware Wipes VMware ESXi Infrastructure and Backups Without Exploiting Any Flaws</a></p>
+
+            <h2>7. Retadup 웜, 7년 만에 부활 — C2 도메인 재등록으로 CoffeeLoader 유포, 1.5만 대 차단</h2>
+            <p>2019년 8월 프랑스 수사당국이 <strong>대규모로 무력화</strong>했던 Windows 웜 <strong>Retadup</strong>이 되살아나 <strong>CoffeeLoader</strong> 유포에 쓰이고 있다. 카스퍼스키 분석에 따르면 <strong>2년 전 누군가 Retadup이 쓰던 C2 도메인을 재등록</strong>해 악성코드 다운로드 명령을 내리기 시작했고, 처음엔 <strong>SmokeLoader</strong>, 2025년 초부터 <strong>CoffeeLoader</strong>를 배포했다. 웜 제작자인지 제3자인지는 불명이다.</p>
+            <ul>
+                <li><strong>실행 체인:</strong> NSIS 설치 파일이 임시 디렉터리에 <strong><code>7z.dll</code></strong>을 드롭 → <code>rundll32.exe</code>로 실행. 이 DLL은 <strong>정품 7-Zip 라이브러리를 패치</strong>한 것으로, 코드 일부가 <strong>자기복호화 셸코드(Armoury 패커 신버전)</strong>로 교체돼 있다.</li>
+                <li><strong>GPU를 복호화에 사용:</strong> 구버전은 <strong>OpenCL</strong>로 GPU에서 복호화 루틴을 돌렸고, <strong>신버전은 OpenGL로 교체</strong>. DLL 대신 <strong>중간 셸코드(다운로더)</strong>를 전달하는 구조로 바뀌었다.</li>
+                <li><strong>지속성:</strong> <code>7z.dll</code>을 <code>%PROGRAMDATA%</code> 또는 <code>%LOCALAPPDATA%</code> 하위 폴더에 복사, <strong>Run 레지스트리</strong>로 자동 실행. 폴더·라이브러리·레지스트리 값 이름은 <strong>시스템 볼륨 정보에서 만든 8자리 16진수</strong>. 추가로 <strong>작업관리자에서 자동 실행을 끄지 못하게</strong> 하는 레지스트리 키를 만든다.</li>
+                <li><strong>인젝션 표적:</strong> <code>dllhost.exe</code>, <code>WerFault.exe</code>, <code>svchost.exe</code>, <code>OpenWith.exe</code>, <code>AtBroker.exe</code> 등 <strong>정상 프로세스</strong>. C2에서 받은 셸코드가 CoffeeLoader를 복호화·실행하며, 다음 단계를 <strong>프로세스 인젝션 / 실행파일 저장 / DLL+rundll32</strong> 세 방식으로 지원한다.</li>
+                <li><strong>규모:</strong> 카스퍼스키가 <strong>약 15,000대</strong>의 감염을 차단. 주요 지역은 <strong>페루·앙골라·러시아·볼리비아</strong> — 즉 <strong>USB 매개 확산</strong>이 여전히 유효한 환경이다.</li>
+                <li><strong>실무 판단:</strong> "2019년에 끝난 악성코드"라는 목록이 곧 안전을 뜻하지 않는다. <strong>만료된 C2 도메인을 제3자가 사서 되살리는</strong> 패턴은 takedown의 수명을 짧게 만든다. USB 자동실행 정책, <code>rundll32</code>의 임시폴더 DLL 로드 행위, Run 키의 16진수 이름 값을 탐지 규칙으로 추가할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/retadup-worm-resurfaces-7-years-after.html" target="_blank">The Hacker News - Retadup Worm Resurfaces 7 Years After Takedown to Spread CoffeeLoader Malware</a></p>
+
+            <h2>8. 텔레그램 위젯 RCE 논쟁 — 카스퍼스키는 WebRAT 유포 정황, 듀로프는 "해킹 불가"</h2>
+            <p>텔레그램이 11월 10일 <strong>위젯</strong>("모든 메시지가 앱이 된다")을 발표한 지 하루 만에 연구진이 <strong>"Any telegram message can now become RCE"</strong>라는 데모 영상을 올렸다. 카스퍼스키는 <strong>11월 13일</strong> 자사 러시아어 채널에서 이 결함이 <strong>실제 악용됐을 가능성</strong>을 경고했다. 악용은 사용자가 <strong>특정 텔레그램 채널을 방문</strong>할 때 발생하며, 사용자 모르게 <strong>PowerShell 스크립트</strong>가 실행돼 <strong>WebRAT</strong>(일명 Salat Stealer)을 받아 실행한다.</p>
+            <ul>
+                <li><strong>WebRAT:</strong> Rust 기반 트로이목마. 감염 시스템 원격 제어, <strong>암호화폐 지갑·텔레그램 계정 데이터 탈취</strong>. 카스퍼스키는 기술 세부와 피해 규모를 공개하지 않았고, <strong>"수정판이 나올 때까지 위젯을 실행하지 말 것"</strong>을 권고했다.</li>
+                <li><strong>공방:</strong> V12 연구진은 안드로이드에서 <strong>계산기 앱이 실행</strong>되는 영상을 공개. 텔레그램은 "안드로이드 이슈는 전날 수정돼 전 사용자에게 배포됐다"고 반박했고, V12는 <strong>패치된 Windows 클라이언트에서도 동작하는 두 번째 RCE</strong>를 공개했다. 근본 문제로 지목된 것은 <strong>샌드박스 없이 메시지 안에서 QuickJS(자바스크립트 엔진)를 실행</strong>하는 구조다.</li>
+                <li><strong>듀로프 입장:</strong> "메시지를 받는 것만으로 해킹당할 수는 없다. 사용자가 먼저 <strong>서드파티 서비스를 시작</strong>해야 했고, 그 시나리오는 서버 측에서 완전히 패치됐다"며 <strong>자기 계정을 해킹해 보라</strong>고 반박.</li>
+                <li><strong>실무 판단:</strong> 클라이언트 측 패치 주장과 서버 측 패치 주장이 엇갈리는 동안, 조직 정책으로는 <strong>위젯 실행을 임시 차단</strong>하는 것이 합리적이다. 메신저가 <strong>앱 런타임</strong>이 되는 순간 공격면은 브라우저와 동급이 된다 — 텔레그램은 이미 주요 유포 채널(3번 항목의 키 사냥 경로)이기도 하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/telegram-widgets-hit-by-rce-demos-malware-warning-days-after-launch/" target="_blank">SecurityWeek - Telegram Widgets Hit by RCE Demos, Malware Warning Days After Launch</a></p>
+
+            <h2>9. 냉장 컨트롤러 2건 동시 — Danfoss 6건은 패치 없음(5.4.0도 미수정), Copeland 14건은 공개 2시간 만에 스캔</h2>
+            <p>10월 프랑스 슈퍼마켓 <strong>약 700곳</strong>의 냉장 시스템을 공격해 <strong>제상 사이클을 강제로 돌려</strong> 재고를 폐기시킨 캠페인의 무대가 된 장비에서 추가 결함이 쏟아졌다. 네덜란드 <strong>Midnight Blue</strong>는 <strong>Danfoss AK-SM800A</strong>에서 <strong>6건</strong>, <strong>VulnCheck</strong>는 <strong>Copeland XWEB EVO</strong>에서 <strong>14건</strong>을 공개했다.</p>
+            <ul>
+                <li><strong>Danfoss — 패치 없음:</strong> 6건 중 <strong>5건이 로그인 불필요한 웹 요청 핸들러</strong>이고, 그 프로그램은 <strong>root로 실행</strong>된다. 연구진은 구버전 <strong>3.3.0</strong>에서 <strong>root 코드 실행</strong>을 시연했고 같은 결함이 <strong>5.3.2</strong>에도 있음을 확인했다. <strong>CVE 미부여</strong>, 기술 세부 비공개(벤더와 조율 중).</li>
+                <li><strong>Strict 모드의 역설:</strong> 6번째 결함은 <strong>Strict 모드를 강제하는 게이트웨이</strong>에 있다. Strict 모드를 켠 5.3.2를 에뮬레이터에서 돌리자 게이트웨이가 <strong>크래시</strong>했고, 연구진은 <strong>스택 카나리 같은 기본 방어도 없는</strong> 이 게이트웨이에서 추가 작업으로 코드 실행이 가능하다고 본다. 최신 펌웨어 <strong>5.4.0</strong>은 <strong>10월 29일 빌드</strong>로 보이며 결함을 고치지 않는다. 독일 BSI는 처음 "5.4.0은 영향 없음"이라 발표했다가 <strong>당일 정정</strong>해 "영향 가능성을 배제할 수 없다"로 바꿨다.</li>
+                <li><strong>추가 악재:</strong> <strong>시큐어 부트 미사용</strong> → 공장 초기화·펌웨어 업데이트 후에도 살아남는 코드 삽입 가능, 장비를 <strong>사용 불가 상태로</strong> 만들 수도 있다. 연구진은 결함을 <strong>수동 리뷰 1시간 이내</strong>에 찾아냈다.</li>
+                <li><strong>Copeland — 지원 종료:</strong> 14건 모두 테스트 시스템에서 <strong>root 권한</strong> 획득. <strong>9건은 2021년 재작성 이전 펌웨어</strong>에만 영향(무인증 명령 실행, 하드코딩된 관리자 비밀번호, 로그인 페이지 커맨드 인젝션). 나머지 5건은 <strong>최신 펌웨어도 해당</strong> — 관리자 <strong>일일 비밀번호가 MAC 주소 + 날짜로 생성</strong>되고 MAC 주소는 <strong>무인증 사용자에게 노출</strong>된다. 오프라인으로 계산해 <strong>SSH 활성화 후 root 로그인</strong>이 가능하고, root 비밀번호도 같은 일일 코드로 만든다.</li>
+                <li><strong>익스플로잇 속도:</strong> CVE는 <strong>11월 12일</strong> 공개, <strong>2시간 이내</strong> 첫 시도. <code>CVE-2026-124014</code>(무인증 설정파일 쓰기)에 <strong>단일 IP가 밤새 125회</strong> 요청, 11월 13일 <code>CVE-2026-124010</code>(무인증 root 명령 실행)에 두 번째 IP가 4회 프로브. 다만 <strong>10월 캠페인과의 연계 증거는 없다</strong> — 그쪽은 표적 사보타주, 이쪽은 신규 공지에 반응한 기회주의 스캔이다.</li>
+                <li><strong>노출 규모:</strong> Onyphe 기준 <strong>XWEB EVO 약 2,000대</strong>가 인터넷에 노출(XWEB Pro는 108대). Copeland는 <strong>2026년 3월 16일</strong> XWEB EVO 지원을 종료했고, 해당 5건은 <strong>고치지 않는다</strong>.</li>
+                <li><strong>지금 할 일:</strong> 벨기에·아일랜드·독일 당국 권고는 동일하다 — <strong>인터넷 노출 제거가 패치보다 먼저</strong>(4G/5G 모뎀 경유 포함), 원격 접근은 <strong>VPN 또는 보호된 내부망</strong>만, 방화벽 IP 허용은 <strong>임시책</strong>. <strong>온도 설정값·제상 스케줄·알람·계정·원격접근 설정</strong>의 무단 변경 여부를 확인할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/six-unpatched-danfoss-refrigeration.html" target="_blank">The Hacker News - Six Unpatched Danfoss Refrigeration Controller Flaws Could Allow Remote Takeover Without Login</a> / <a href="https://www.securityweek.com/hackers-probe-newly-disclosed-flaws-in-copeland-refrigeration-controllers/" target="_blank">SecurityWeek - Hackers Probe Newly Disclosed Flaws in Copeland Refrigeration Controllers</a></p>
+
+            <h2>10. Mustang Panda 연계 — Zoho WorkDrive 공개 링크로 LOTUSLITE V2 유포 (태국 표적)</h2>
+            <p><strong>Mustang Panda</strong>(Earth Preta) 연계 조직이 <strong>Zoho WorkDrive 공개 다운로드 링크</strong>로 <strong>LOTUSLITE V2</strong>를 유포하고 있다. 인도-태평양 <strong>평가 보고서</strong>를 미끼로 쓰며 표적은 <strong>태국</strong>에 집중돼 있다. Antares Research가 <strong>11월 15일</strong> 분석을 공개했고, 프로토콜 설계·실행 방식·지속성 기법·지역 표적이 겹친다며 <strong>높은 신뢰도</strong>로 계보를 평가했다.</p>
+            <ul>
+                <li><strong>체인:</strong> 공개 WorkDrive 링크 클릭 → <strong>평가 주제 ZIP</strong> 즉시 다운로드 → 평가 보고서처럼 이름 붙인 실행 파일 + <strong>동반 악성 라이브러리</strong>. 실행 파일을 돌리면 정상 프로그램과 함께 악성 DLL이 로드된다.</li>
+                <li><strong>커버 소프트웨어:</strong> 이번엔 <strong>PDFgear</strong>. 과거 인도 표적 작전에서는 <strong>마이크로소프트 서명 런처</strong>를 썼다 — <strong>신뢰된 실행 파일 옆에 악성 코드를 두는</strong> 동일한 패턴의 변형이다.</li>
+                <li><strong>지속성·통신:</strong> 레지스트리 지속성 + <strong>암호화된 C2</strong>. .NET 기반으로 현대화된 LOTUSLITE 후속 버전이다.</li>
+                <li><strong>실무 판단:</strong> <strong>정상 파일 공유 서비스</strong>가 곧 신뢰 신호는 아니다(Zoho WorkDrive를 통한 PureRAT 유포 사례도 별도 존재). 외교·국방·연구 조직은 <strong>외부 공유 링크의 실행 파일</strong>을 기본 차단하고, ZIP 내 실행 파일 <strong>Mark-of-the-Web 우회</strong> 여부를 확인할 것.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/mustang-panda-linked-hackers/" target="_blank">Cyber Security News - Mustang Panda-Linked Hackers Deploy LOTUSLITE V2 Through Malicious Zoho WorkDrive Downloads</a></p>
+
+            <h2>11. Falcon C2 — 정부 웹메일 포털에 심은 자바스크립트로 비밀번호·세션 쿠키·메일 탈취</h2>
+            <p>Unit42가 <strong>Falcon</strong>(일명 XG, Xiàng Gē)이라는 <strong>브라우저 기반 C2 프레임워크</strong>를 공개했다. 공격자는 <strong>신뢰된 정부 웹사이트에 악성 자바스크립트</strong>를 심어, 평범한 브라우징을 감시·계정 탈취의 진입점으로 바꿨다. <strong>2026년 3~5월</strong> 중동 1개국과 동남아 4개국의 정부 기관이 영향받았고, 표적은 <strong>외교·국방·내무 부처와 법집행 기관</strong>이다. 금전 탈취가 아니라 <strong>정보 수집</strong> 성격이다.</p>
+            <ul>
+                <li><strong>동작:</strong> 감염된 사이트를 열면 주입된 스크립트가 공격자 서버에서 <strong>자바스크립트 임플란트</strong>를 요청. <strong>브라우저 세션마다 다른 난독화</strong> 버전을 생성하고, 숫자 인코딩 + 디코더로 내용을 숨긴다.</li>
+                <li><strong>통신:</strong> <strong>TLS 보호 WebSocket</strong>으로 상주 연결. RSA로 키 교환 후 <strong>AES-256-CBC</strong>로 메시지를 암호화할 수 있다. 운영자는 <strong>자바스크립트 실행, 정보 수집, 세션 라벨링</strong>(피해자 구분)이 가능하다.</li>
+                <li><strong>부가 기능:</strong> 악성 브라우저 확장, <strong>Antino 백도어</strong> 전달. <strong>PeckBirdy</strong>와 전달 패턴·추적 규칙이 강하게 유사하다.</li>
+                <li><strong>실무 판단:</strong> <strong>정부 사이트의 CSP·SRI(하위 리소스 무결성)</strong> 부재가 곧 침해 경로다. 웹메일·내부 업무 포털은 ①CSP <code>script-src</code> 화이트리스트 ②외부 스크립트 SRI 필수 ③브라우저 확장 허용목록 ④<strong>세션 쿠키의 동시 사용 지리 탐지</strong>로 방어한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-use-falcon-c2/" target="_blank">Cyber Security News - Hackers Use Falcon C2 to Hijack Government Browsers and Steal Passwords, Emails, and Session Cookies</a></p>
+
+            <h2>12. Coles 침해 조사 · Uber 15만 명 유출 — "서드파티 자격증명"이 공통 원인</h2>
+            <p>호주 2위 소매업체 <strong>Coles Group</strong>이 <strong>사이버 보안 사고</strong>를 조사 중이다. 종업원 <strong>11만 5천 명</strong>, 매장 <strong>1,800곳 이상</strong>, 로열티 프로그램 <strong>Flybuys 회원 900만 명</strong> 규모다. 회사는 "현재까지 <strong>고객·직원·공급업체 데이터가 유출·삭제된 증거는 없다</strong>"고 밝혔고, 호주 사이버보안센터(ACSC)와 외부 전문가의 지원을 받고 있다. 매장·온라인 쇼핑·Flybuys는 정상 운영 중이나 <strong>Liquorland 클릭앤콜렉트</strong> 일부 고객에 문제가 있다고 인정했다. 침해 시점·랜섬 요구·주장 단체는 아직 공개되지 않았다.</p>
+            <p>한편 <strong>Uber</strong>는 <strong>약 15만 명(149,346명)</strong>의 운전자에게 개인정보 유출을 통지했다. <strong>10월 9일</strong> 사고를 인지해 서드파티 제공사와의 데이터 연결을 즉시 차단했고, 10월 13일 조사에서 공격자가 <strong>10월 7일 탈취한 제공사 자격증명</strong>으로 Uber가 공유한 데이터에 접근한 사실을 확인했다. 유출 항목은 <strong>운전면허증 이미지, 이름·주소·생년월일·면허번호·정부 발급 신분증 번호</strong>. 데이터는 Uber 클라우드 보안팀이 만든 환경에 있었고 <strong>경보는 켜져 있었지만 유효 자격증명이라 아무 경보도 울리지 않았다</strong>. 제공사는 <strong>Fireworks AI</strong>로 확인됐으며, Fireworks는 11월 9일 <strong>계정·청구 정보와 일부 고객 데이터셋·미완성 모델</strong>까지 영향받았다고 정정했다.</p>
+            <ul>
+                <li><strong>공통 교훈:</strong> 두 사고 모두 <strong>취약점이 아니라 자격증명</strong>이 열쇠였다. "유효 계정"은 <strong>경보를 무력화</strong>한다 — Uber 사례에서 탐지가 작동하지 않은 이유가 정확히 이것이다.</li>
+                <li><strong>AI 인프라가 유출 경로:</strong> Fireworks AI는 Cursor 침해(11-15 글)에서도 등장한 <strong>AI 인프라 제공사</strong>다. 모델 호스팅·파인튜닝 플랫폼에 고객 데이터가 <strong>예상보다 오래, 예상보다 넓게</strong> 남는다는 점이 반복 확인되고 있다.</li>
+                <li><strong>실무 판단:</strong> ①서드파티에 공유한 데이터의 <strong>보존 기간·범위</strong> 재계약 ②<strong>비휴먼 계정</strong>의 IP 제한·속도 제한·만료 강제 ③유효 자격증명 사용에 대한 <strong>행위 기반 탐지</strong>(신규 지리·비정상 볼륨·대량 조회) ④신분증 이미지 같은 <strong>고위험 데이터의 공유 자체를 축소</strong>.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/australian-retail-giant-coles-investigates-cybersecurity-incident/" target="_blank">BleepingComputer - Australian retail giant Coles investigates cybersecurity incident</a> / <a href="https://www.securityweek.com/uber-data-breach-impacts-150000-people/" target="_blank">SecurityWeek - Uber Data Breach Impacts 150,000 People</a></p>
+
+            <h2>13. 패치·업데이트 — MS 정품 인증 긴급 수정, Tor 0.4.9.17, Windows Server 2016 지원 종료 60일 전</h2>
+            <ul>
+                <li><strong>마이크로소프트(OOB):</strong> 11월 보안 업데이트가 유발한 <strong>정품 인증·라이선싱 실패</strong>를 고치는 <strong>대역외 업데이트</strong>를 긴급 배포. <strong>SLMGR 명령줄로 인증을 자동화하는 조직</strong>이 영향받았고, KMS 클라이언트 키가 이미지에 포함돼 있고 SLMGR를 쓰지 않는 기업은 영향 없음. 이미 활성화된 장비는 활성 상태 유지. 대상은 <strong>Windows 10 21H2/22H2, Windows 11 23H2, Windows Server 2019/2022/2025</strong>이며 서버·Win10용은 <strong>Microsoft Update Catalog</strong>에서만 받을 수 있다.</li>
+                <li><strong>Tor 0.4.9.17:</strong> 11월 13일 공개. 릴레이의 <strong>내장 DoS 방어가 IPv6를 처리하는 방식</strong> 관련 수정이 핵심. 네트워크를 압박하는 <strong>분산 DoS가 계속되는 중</strong>이며, 3주 전 0.4.9.15가 디렉터리 요청 폭주("thunderstorm") 대응 3종을 넣은 직후다. 릴레이 운영자는 <strong>즉시 업데이트</strong> 권고. 운영자 제보로는 0.4.9.17 이후에도 <strong>HSDir 자격 상실</strong> 사례가 나왔고 공격 방식이 <strong>공격 중에 바뀐다</strong>.</li>
+                <li><strong>Windows Server 2016:</strong> <strong>2027년 1월 13일</strong> 확장 지원 종료 — 약 <strong>60일</strong> 남았다. 2027년 1월 보안 업데이트가 마지막이며, 같은 날 <strong>Essentials 기능(Remote Web Access 등)</strong>도 종료된다. 업그레이드 경로는 Windows Server 2025.</li>
+                <li><strong>CISA KEV 마감:</strong> <code>CVE-2026-114713</code>(UnrealIRCd)·<code>CVE-2026-123039</code>(Check Point)는 <strong>11월 16일 마감</strong>, <code>CVE-2026-111560</code>·<code>CVE-2026-116606</code>(Barracuda)는 <strong>11월 13일 마감 — 이미 경과</strong>. 11월 24일 마감으로 <code>CVE-2026-124194</code>(Outlook 스푸핑), <code>CVE-2026-20320</code>(Cisco BroadWorks XXE), <code>CVE-2026-125350</code>(Chromium UAF), <code>CVE-2026-111793</code>(Openwave Webtop)이 대기 중이다. 카탈로그는 <strong>1,781건</strong>.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-new-windows-emergency-updates-fix-activation-licensing-failures/" target="_blank">BleepingComputer - Microsoft pushes Windows emergency updates to fix activation failures</a> / <a href="https://www.securityweek.com/tor-updates-dos-defenses-again-as-relay-attacks-continue/" target="_blank">SecurityWeek - Tor Updates DoS Defenses Again as Relay Attacks Continue</a> / <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-in-60-days/" target="_blank">BleepingComputer - Windows Server 2016 reaches end of support in 60 days</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+
+            <h2>14. CVE 동향 — 72시간 311건(CRITICAL 19), 라우터·IoT 10.0과 WordPress 9.8이 상단 점령</h2>
+            <p>NVD 기준 <strong>2026-11-14~11-17</strong> 공개된 CVE는 <strong>311건</strong>, 그중 <strong>CRITICAL 19건 · HIGH 21건</strong>이다. 상단은 <strong>펌웨어가 멈춘 소형 네트워크 장비</strong>와 <strong>WordPress 플러그인</strong>이 차지했다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-129351</td><td>10.0</td><td>TRENDnet TEW-657BRM 1.00.1</td><td><code>/setup.cgi</code> sprintf 경계 밖 쓰기</td></tr>
+                <tr><td>CVE-2026-129353/129354</td><td>10.0</td><td>D-Link DIR-600L 2.17</td><td>인증 처리·HNAP 핸들러 스택 오버플로</td></tr>
+                <tr><td>CVE-2026-129444</td><td>10.0</td><td>D-Link DSL-6740C</td><td>FTP 데몬 하드코딩 자격증명</td></tr>
+                <tr><td>CVE-2026-129449~129453</td><td>9.9</td><td>DrayTek Vigor2960 ≤1.5.1.6</td><td>명령 주입·경로 탈출 5건</td></tr>
+                <tr><td>CVE-2026-129433</td><td>9.9</td><td>Dokploy &lt; 0.31.1</td><td><code>serviceName</code> 파라미터 OS 명령 주입</td></tr>
+                <tr><td>CVE-2026-129349</td><td>9.1</td><td>LDAP 인증 캐시(DefaultLdapRealm)</td><td>캐시 활성 시 <strong>아무 비밀번호로 로그인 성공</strong></td></tr>
+                <tr><td>CVE-2026-129483</td><td>9.1</td><td>Cyrus SASL ≤2.1.28</td><td>SRP 공개값 검증 누락 → 인증 우회</td></tr>
+                <tr><td>다수</td><td>9.8</td><td>WordPress 플러그인</td><td>AutomatorWP Pro 인가 우회, Fluent Forms 클라우드 스토리지 임의 파일 쓰기, Shipo 인증 우회, Auth Armor 자격증명 노출 등</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴 1 — EOL 네트워크 장비:</strong> D-Link·TRENDnet·DrayTek·Tenda가 상위를 채운다. 제조사 지원이 끝난 <strong>소형 라우터·VPN 장비</strong>는 CVSS 10.0이 나와도 패치가 없다. 자산 목록에서 <strong>EOL 펌웨어</strong>를 세는 것이 먼저다.</li>
+                <li><strong>패턴 2 — WordPress 플러그인 인가 결함:</strong> "인증이 필요 없다"보다 무서운 것은 <strong>권한 검사가 오류를 반환하지 않아 승인으로 해석되는</strong> 유형(Custom Block Builder). 코드 리뷰 없이는 놓치기 쉬우므로 <strong>플러그인 인벤토리 + 자동 업데이트 정책</strong>이 유일한 방어다.</li>
+                <li><strong>패턴 3 — 인증 캐시가 인증 우회로:</strong> LDAP 인증 캐시(CVE-2026-129349)와 Cyrus SASL SRP(9.1)는 <strong>인증 계층 자체</strong>의 결함이다. MFA·SSO를 붙여도 <strong>베이스 인증이 뚫리면 무의미</strong>하다는 걸 보여준다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD CVE API</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+
+            <h2>15. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>리눅스 커널:</strong> NoisyTCP(<code>CVE-2026-99288</code>) 배포판 패치 적용 + 재부팅 계획. 불가 시 <strong>SYN 쿠키 비활성화</strong> 또는 <strong>RX 큐 1개 직렬화</strong>. Nginx·Apache·SSH가 기본 설정으로 열려 있는 노드부터.</li>
+                <li><strong>GPU/AI 인프라:</strong> Ray·Jupyter 등 <strong>잡 제출 인터페이스 인증</strong> 확인, <strong>initramfs·DKMS 모듈</strong> 변경 감시, <strong>NVML 라이브러리 무결성 검증</strong>, <code>nvidia-smi</code> 외 <strong>DCGM·전력 사용량 교차 확인</strong>. 채굴 의심 시 <code>/opt/vadi_</code>, <code>acpi_thermal_mgr.ko</code>, <code>kurt</code>·<code>tilki</code> 프로세스 검색.</li>
+                <li><strong>AI 앱·키 관리:</strong> LiteLLM·One API·Dify·Langflow·RAGFlow·Open WebUI의 <strong>기본 마스터 키·미완성 설치</strong> 점검, <strong>무인증 관리 엔드포인트</strong> 차단, <strong>SSRF</strong>(URL fetch → 메타데이터) 차단, CI/CD <strong>정적 토큰 폐기 → 단기 토큰</strong> 전환, AI 프로바이더 키 <strong>전면 회전</strong>.</li>
+                <li><strong>가상화:</strong> <strong>vCenter 7.0.x의 Log4Shell 패치 상태</strong> 재확인(내부망 포함), Host Profiles·TSM-SSH 서비스 변경 감시, 백업 서버에서 <strong>도메인 관리자 자격증명 제거</strong>, 도메인 간 <strong>관리자 비밀번호 재사용 금지</strong>, 불변 백업 사본 유지.</li>
+                <li><strong>Windows:</strong> 11월 업데이트 배포 전 <strong>정품 인증(SLMGR)·인쇄</strong> 회귀 테스트, 필요 시 OOB 업데이트 적용. <strong>Windows Server 2016</strong>은 2027-01-13 종료 — 60일 내 업그레이드 계획 수립. <code>rundll32</code>의 임시폴더 DLL 로드·Run 키 16진수 이름 값 탐지 규칙 추가(Retadup/CoffeeLoader).</li>
+                <li><strong>OT/냉장:</strong> Danfoss AK-SM800A·Copeland XWEB EVO의 <strong>인터넷 노출 즉시 제거</strong>(4G/5G 모뎀 포함). 패치가 없으므로 <strong>노출 제거가 유일한 통제</strong>. 온도 설정·제상 스케줄·계정 변경 여부 확인, VPN/내부망만 허용, XWEB EVO는 <strong>XWEB Pro로 이전</strong>.</li>
+                <li><strong>메신저·브라우저:</strong> 텔레그램 <strong>위젯 실행 임시 차단</strong>. 정부·업무 포털의 <strong>CSP·SRI</strong> 점검, 브라우저 확장 허용목록 운영, 세션 쿠키 <strong>동시 지리 사용</strong> 탐지.</li>
+                <li><strong>서드파티:</strong> 공유 데이터 <strong>보존 범위·기간</strong> 재계약, 비휴먼 계정 <strong>IP 제한·만료·속도 제한</strong> 강제, 유효 자격증명 오용에 대한 <strong>행위 기반 탐지</strong>. "경보는 켜져 있는데 안 울렸다"를 전제로 룰을 재작성할 것.</li>
+                <li><strong>KEV 마감:</strong> UnrealIRCd(<code>6.2.7.1</code>)·Check Point(<strong>11/16 마감</strong>), Barracuda 2건(<strong>11/13 경과 — 사후 확인</strong>), 11/24 마감 4건(Outlook·Cisco BroadWorks·Chromium·Openwave) 일정 등록.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
