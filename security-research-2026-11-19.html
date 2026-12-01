@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] When Shuffling Fails (arXiv 2611.24276) — 'b! 가지 섞기'는 반복 토큰 앞에서 b가지로 붕괴한다: KV-Cloak 난독화를 뚫고 GPU에서 토큰 100% 복구</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] When Shuffling Fails — 'b! 가지 섞기'는 반복 토큰 앞에서 b가지로 붕괴한다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-19 · 카테고리: Research (최신 논문 · LLM 서빙 보안 · KV 캐시 프라이버시 · 암호분석)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> When Shuffling Fails: Token Recovery from Obfuscated KV Caches<br>
+                <strong>저자:</strong> Chengzhi Yi, Xiao Cheng, Wei Song, Haoyu Wang<br>
+                <strong>출처:</strong> arXiv:2611.24276 [cs.CR] · 2026년 11월 18일 제출 · 18페이지 · 그림 8개 · 표 4개<br>
+                <strong>분야:</strong> LLM 서빙 인프라 보안 · KV 캐시 프라이버시 · 난독화(obfuscation) 분석 · 기밀 추론(confidential inference)<br>
+                <strong>키워드:</strong> KV Cache · Obfuscation · Permutation · Token Recovery · KV-Cloak · PermLLM<br>
+                <strong>인용:</strong> 공개 당일(집계 전) — 신규 논문이라 인용 수 없음. 대신 이 글이 뚫은 방어 체계(KV-Cloak)는 2026년 <em>Cache Geometry Under Obfuscation</em> 등에서 별도로 분석되고 있는 활성 주제<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.24276" target="_blank" rel="noopener">arXiv:2611.24276</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — KV 캐시는 이제 '메모리'가 아니라 '자산'이다</h2>
+            <p>LLM 서빙 시스템은 이제 KV 캐시를 저장하고, 다른 계층으로 내려보내고(offload), 요청 사이에 공유합니다. 프리픽스 캐싱(prefix caching), 디스어그리게이티드 서빙(prefill/decode 분리), 캐시 재사용 풀은 모두 <strong>같은 토큰 시퀀스의 중간 표현을 한 번 계산해 여러 번 쓰는 것</strong>으로 비용을 줄이는 기술입니다. 그런데 그 중간 표현(KV 캐시)은 사실상 <em>프롬프트의 압축된 사본</em>입니다 — 토큰 단위 표현이 그대로 들어 있으므로, 캐시를 볼 수 있는 쪽은 사용자의 입력을 상당 부분 복원할 수 있습니다.</p>
+            <p>그래서 등장한 방어가 <strong>난독화(obfuscation)</strong>입니다. 가중치·모델은 그대로 두고, 캐시에 저장되는 값에 비밀 변환을 걸어 <em>인프라 운영자나 같은 GPU를 쓰는 코테넌트(co-tenant)</em>가 캐시를 읽어도 쓸모없게 만드는 접근입니다. 이 논문은 그 방어의 대표 구현인 <strong>KV-Cloak</strong>을 정면으로 겨냥합니다. 결론부터 말하면, 방어의 안전성 논증이 <em>세는 방식(counting)</em>에 기대고 있었고, 그 논증이 틀렸습니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 방어자의 주장 — "섞을 수 있는 경우의 수가 b! 개다"</h2>
+            <p>KV-Cloak 계열의 <em>shuffled obfuscation</em>은 두 가지를 결합합니다.</p>
+            <ul>
+                <li><strong>비밀 선형변환(secret linear transform)</strong> — 캐시의 값을 비밀 행렬로 섞어, 원래 임베딩 공간을 모르면 값을 해석할 수 없게 만든다.</li>
+                <li><strong>매 요청 새 순열(fresh permutation)</strong> — 캐시 블록 안의 <code>b</code>개 행(row)을 요청마다 무작위로 재배열한다. 같은 토큰이라도 매번 다른 위치에 놓이므로, 위치를 맞춰 비교하는 공격을 막는다는 발상이다.</li>
+            </ul>
+            <p>여기서 방어자의 안전성 주장은 명확합니다. <strong>"공격자는 <code>b!</code> 가지 가능한 배열 중 무엇이 참인지 알 수 없다."</strong> 행이 128개면 128! ≈ 10<sup>215</sup> — 우주적 크기입니다. 이 숫자가 논문이 무너뜨리는 지점입니다.</p>
+
+            <h2><i class="fa-solid fa-repeat"></i> 1단계 — 입력 대칭성: 반복 토큰은 섞어도 그대로다</h2>
+            <p>암호에서 "가능한 키가 많다"는 안전성이 아닙니다. 안전성은 <strong>선택한 입력에 대한 출력의 구별 불가능성(indistinguishability)</strong>입니다. 논문의 첫 관찰은 여기서 나옵니다.</p>
+            <p>프롬프트에는 같은 토큰이 반복해서 등장합니다(공백, 구두점, 관사, 코드의 중괄호, JSON의 키…). 트랜스포머 1층에서 <strong>동일한 토큰은 동일한 Value 행</strong>을 만듭니다. 그러면 그 행들끼리 순열을 적용해도 <em>데이터는 문자 그대로 동일</em>합니다 — 섞으나 마나입니다. 서로 구별되는 상태를 만드는 것은 순열을 적용할 수 없는 보조 구조, 예컨대 <strong>한 행짜리 복구 마커(recovery marker)</strong> 같은 것입니다.</p>
+            <blockquote>유효 상태 공간은 <code>b!</code>가 아니라 <code>b</code>다. 128! 이 아니라 128이다.</blockquote>
+            <p>공격자는 이 <code>b</code>개의 구별 가능한 상태를 <em>자기 요청을 던져서</em> 직접 모을 수 있습니다. 방어자는 "비밀 순열"을 골랐지만, 공격자는 "그 순열이 만드는 관측 가능한 결과"를 세면 됩니다.</p>
+
+            <h2><i class="fa-solid fa-fingerprint"></i> 2단계 — Repeat-to-Reveal: rank-1 차분으로 비밀 변환을 복원</h2>
+            <p>논문이 구성한 공격의 이름이 <strong>Repeat-to-Reveal</strong>입니다. 절차는 개념적으로 단순합니다.</p>
+            <ul>
+                <li><strong>프로브 수집</strong> — 반복 토큰을 넣은 요청을 여러 번 보내 <code>b</code>개의 구별 가능한 캐시 상태를 모은다.</li>
+                <li><strong>차분 분석</strong> — 수집한 상태들 사이의 차이는 <strong>rank-1(계수 1) 차분</strong> 구조를 가진다. 즉 두 관측의 차이는 "한 행이 다른 행으로 바뀐 것"에 불과하므로, 그 차분들을 연립하면 비밀 선형변환을 미지수로 두고 풀 수 있다.</li>
+                <li><strong>등가 디노이저 복구</strong> — 방어자의 비밀 파라미터를 <em>정확히</em> 몰라도, 난독화를 되돌리는 데 충분한 <strong>동등한(equivalent) 역변환</strong>을 얻는다. 논문 표현대로 "비밀 파라미터를 모른 채 등가 디노이저를 복구"한다.</li>
+            </ul>
+            <p>핵심은 이 복구가 <em>1회성 캘리브레이션</em>이라는 점입니다. 같은 비밀 에폭(secret epoch) 안에서는 한 번 맞춰둔 역변환이 <strong>이후 요청에도 그대로 전이</strong>됩니다.</p>
+
+            <h2><i class="fa-solid fa-user-secret"></i> 3단계 — 수동적 복구: 이제 캐시를 '엿보기만' 해도 된다</h2>
+            <p>캘리브레이션이 끝나면 공격 방식이 바뀝니다. 더 이상 능동적으로 프로브를 던질 필요가 없습니다. 남의 요청이 지나가며 만든 <strong>캐시 블록을 관찰</strong>하고, 공개 모델(public model)로 만든 사전(dictionary)과 대조하면 <strong>토큰 멀티셋(token multiset)</strong> — 어떤 토큰들이 몇 번 등장했는지 — 을 복원할 수 있습니다.</p>
+            <p>정확한 순서까지 복원하는 것은 아니지만, 실무적으로는 충분히 치명적입니다. 비밀번호·API 키·코드 조각·개인정보가 토큰 멀티셋 수준에서 드러나고, 반복 구조가 사라진 만큼 "무엇에 대한 요청인지"는 거의 그대로 노출됩니다. 그리고 관찰자는 <em>아무것도 변조하지 않았습니다</em> — 흔적이 남지 않는 수동 공격입니다.</p>
+
+            <h2><i class="fa-solid fa-flask"></i> 실험 — 3,000개 실제 프롬프트, 9개 모델, 11개 구성</h2>
+            <table>
+                <tr><th>항목</th><th>내용</th></tr>
+                <tr><td>대상 방어</td><td>공식 KV-Cloak 구현 (shuffled obfuscation)</td></tr>
+                <tr><td>데이터</td><td>실제 사용자 프롬프트 3,000개 (WildChat)</td></tr>
+                <tr><td>범위</td><td>모델 9종 × 구성 11가지</td></tr>
+                <tr><td>비밀 파라미터</td><td>높은 정확도로 복구</td></tr>
+                <tr><td>토큰 복구</td><td><strong>토큰 멀티셋 100% 복구 (GPU)</strong></td></tr>
+                <tr><td>일반화</td><td>Thomas et al.의 시퀀스 순열 구현, <strong>PermLLM</strong>에서도 동일한 '궤도 붕괴(orbit collapse)' 확인</td></tr>
+                <tr><td>완화책 검증</td><td>에폭 사이에 <strong>행 단위 비밀을 갱신</strong>하면 요청 간 전이가 끊긴다</td></tr>
+                <tr><td>책임 공개</td><td>KV-Cloak 개발팀의 비공개 취약점 신고 채널로 상세 보고서 전달</td></tr>
+            </table>
+            <p>주목할 것은 마지막에서 두 번째 줄입니다. 논문은 "난독화가 무조건 무용하다"고 말하지 않습니다. <strong>비밀이 재사용되는 범위(secret reuse scope)가 실제 취약점</strong>이라고 특정합니다. 즉 한 번의 캘리브레이션이 여러 요청에 걸쳐 유효한 구조 자체가 문제였고, 에폭마다 행 단위 비밀을 갱신하면 공격 사슬이 끊깁니다. 원인 진단과 완화책이 같은 지점을 가리키는, 정직한 구성입니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 여기서 배울 것 — 세 가지 교훈</h2>
+            <ul>
+                <li><strong>'경우의 수'는 안전성 증명이 아니다.</strong> <code>b!</code>라는 숫자는 키 공간의 크기일 뿐입니다. 보안은 <em>선택 입력 하에서 출력이 구별되는가</em>로 따져야 하고, 반복 토큰처럼 대칭성이 있는 입력은 그 구별 가능성을 실제로 깎아냅니다. 난독화 설계에서 "충분히 큰 순열 공간"을 근거로 삼는 순간 같은 함정에 빠집니다.</li>
+                <li><strong>공유·오프로드되는 데이터는 신뢰 경계 밖에 있다고 가정해야 한다.</strong> 코테넌트, 스토리지 계층, 캐시 풀 운영자는 위협 모델에 포함됩니다. 캐시 프리픽스 공유로 비용을 아끼는 설계일수록 "이 캐시를 읽는 쪽이 무엇을 알 수 있는가"를 먼저 물어야 합니다.</li>
+                <li><strong>비밀 재사용 범위가 곧 공격 표면이다.</strong> 한 번의 캘리브레이션이 오래 유효한 시스템은, 그 에폭 동안 <em>수동 관찰만으로</em> 전부 털립니다. 키 회전 주기를 짧게 가져가는 것이 난독화 강도만큼 중요합니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 오늘의 관점</h2>
+            <ul>
+                <li><strong>복구 범위:</strong> 논문이 달성한 것은 <em>토큰 멀티셋</em> 복구입니다. 순서까지 완전히 복원하는 것은 아니며, 반복이 많은 프롬프트에서 특히 강한 공격입니다. 멀티셋만으로도 민감정보 노출은 충분히 현실적이지만, "프롬프트 전문 복원"과 등치시키면 과장입니다.</li>
+                <li><strong>전제 조건:</strong> 공격자는 캐시 블록을 관찰할 수 있어야 하고, 최초 캘리브레이션 단계에서는 프로브를 던질 수 있어야 합니다. 완전히 수동인 시나리오는 캘리브레이션 <em>이후</em>부터입니다.</li>
+                <li><strong>생태계 신호:</strong> 이 논문은 KV-Cloak 하나만의 문제가 아니라, 순열 기반 프라이버시 추론(PermLLM 등) 계열 전반에서 같은 '궤도 붕괴'가 나타난다고 보고합니다. 기밀 컴퓨팅(TEE)로 연산은 보호하면서 캐시만 난독화하는 하이브리드 설계를 검토 중이라면, <em>난독화의 대칭성 분석</em>을 설계 리뷰 항목에 넣어야 합니다.</li>
+                <li><strong>방어의 방향:</strong> 저자들이 검증한 완화책은 화려하지 않습니다 — 에폭 사이 행 단위 비밀 갱신. 실무적으로는 (1) 캐시 공유 범위를 테넌트 단위로 좁히고, (2) 비밀 회전 주기를 요청 수 기준으로 강제하고, (3) 난독화에만 의존하지 말고 TEE·접근통제와 다층으로 겹치는 것이 합리적입니다.</li>
+            </ul>
+            <p>난독화는 "값을 알아볼 수 없게 만든다"는 약속을 하지만, 그 약속은 <em>입력 분포</em>에 대한 가정 위에서만 성립합니다. 반복 토큰처럼 흔한 대칭성이 그 가정을 깨고, 남은 것은 <code>b!</code>이 아니라 <code>b</code>였습니다. 논문 제목 그대로, <strong>섞기(shuffling)가 실패하는 지점</strong>입니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.24276" target="_blank" rel="noopener">When Shuffling Fails: Token Recovery from Obfuscated KV Caches (arXiv:2611.24276, 2026-11-18)</a></li>
+                <li>저자: Chengzhi Yi, Xiao Cheng, Wei Song, Haoyu Wang</li>
+                <li>분류: cs.CR (Cryptography and Security) · 18페이지 · 그림 8개 · 표 4개</li>
+                <li>관련 맥락: KV-Cloak 계열 난독화 분석 — <a href="https://api.openalex.org/works?search=Cache%20Geometry%20Under%20Obfuscation" target="_blank" rel="noopener">Cache Geometry Under Obfuscation (OpenAlex)</a> · <a href="https://api.openalex.org/works?search=PermLLM" target="_blank" rel="noopener">PermLLM: Private Inference of LLMs within 3 Seconds under WAN (2024)</a></li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
