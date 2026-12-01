@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - openpilot (comma.ai, 2016~): '정답은 슈퍼컴보 하나' — 카메라 2장에서 조향 토크까지 뽑는 end-to-end 스택을 300+ 양산차에 얹은 오픈소스 ADAS OS (⭐64,062 · MIT · 기여자 427명)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - openpilot (comma.ai, 2016~): '정답은 슈퍼컴보 하나' — 카메라 2장에서 조향 토크까지 뽑는 end-to-end 스택을 300+ 양산차에 얹은 오픈소스 ADAS OS (⭐64,062 · MIT · 기여자 427명)</h1>
+            <p class="date">2026-11-04</p>
+        </header>
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <a href="https://github.com/commaai/openpilot" target="_blank">commaai/openpilot</a> — "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars."</li>
+                    <li><strong>소유자:</strong> comma.ai (George Hotz 창업, 2015) · <strong>최초 커밋</strong> 2016-11-24 · <strong>최신 릴리스</strong> <code>v0.11.2</code> (2026-10-23)</li>
+                    <li><strong>규모:</strong> ⭐<strong>64,062</strong> · 🍴<strong>11,383</strong> · 👥 기여자 <strong>427명</strong> · open issue 138건 · watch 1,315</li>
+                    <li><strong>라이선스:</strong> <strong>MIT</strong> (상업적 사용·수정·재배포 모두 허용, 보증 없음) · <strong>주 언어</strong> Python 2.74MB / C++ 1.64MB / C 78KB / Cap'n Proto 87KB</li>
+                    <li><strong>최근 활동:</strong> 마지막 푸시 <strong>2026-11-04</strong> (오늘) — <code>bump opendbc</code>, <code>selfdrived: unrecognized car일 때 Dashcam Mode 표시</code> 등이 하루에도 수차례 머지되는 초활발 저장소</li>
+                    <li><strong>생태계:</strong> <a href="https://github.com/commaai/opendbc" target="_blank">opendbc</a> ⭐3,535 (MIT) · <a href="https://github.com/commaai/panda" target="_blank">panda</a> ⭐1,707 (MIT, C) · <a href="https://github.com/tinygrad/tinygrad" target="_blank">tinygrad</a> ⭐33,825 (MIT) · 커뮤니티 포크 <a href="https://github.com/sunnypilot/sunnypilot" target="_blank">sunnypilot</a> ⭐2,162 (MIT)</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>openpilot은 "자율주행 알고리즘 모음"이 아니라 <strong>차량에 실제로 꽂히는 소프트웨어 배포판</strong>이다. 구조를 한 문장으로 줄이면 이렇다. <span class="hl">전면 카메라 2장(광각·협각) → 단일 CNN 'supercombo' → 조향 토크와 가속 페달 명령</span>. 인지·예측·계획을 모듈로 쪼개지 않고, 하나의 신경망이 "지금 이 프레임에서 차가 어디로 가야 하는가"를 곧바로 뱉는다. 2016년 첫 커밋 기준으로 이른바 <strong>end-to-end 주행 정책</strong>을 이미 실차에 배포한 셈이고, 이는 UniAD가 CVPR 2023 최우수논문상을 받기 7년 전의 일이다.</p>
+            <ul>
+                <li><strong>supercombo (selfdrive/modeld):</strong> 광각·협각 카메라의 연속 프레임을 입력받아 차선·도로 경계·선행차·주행 궤적·운전자 개입(desire) 확률을 담은 <strong>수천 차원 출력 벡터</strong>를 한 번에 만든다. 모듈별 라벨 없이 궤적 자체를 지도학습해, 계획 모듈이 따로 존재하지 않는 것이 특징.</li>
+                <li><strong>런타임 이식성:</strong> 추론은 comma의 자체 프레임워크 <code>tinygrad</code>(⭐33,825)로 그래프를 만들어 Qualcomm NPU·SNPE 백엔드에 올린다. "모델 코드는 파이썬, 실행은 디바이스"라는 분리가 연구 재현성을 크게 높였다.</li>
+                <li><strong>횡방향 제어 (selfdrive/controls):</strong> 모델이 준 곡률을 feed-forward로 넣고, 차선 오차에 PID를 걸어 <strong>핸들 토크</strong>를 직접 지령한다. 스티어링 앵글을 요청하는 방식이 아니라 토크를 때리는 방식이라, 차종별 조향 감각 차이를 튜닝으로 흡수한다.</li>
+                <li><strong>종방향 제어:</strong> 선행차 거리·모델 속도·운전자 성향(relaxed/standard/aggressive) 프로파일을 섞은 PID. 브랜드별로 "실험적(longitudinal)" 플래그가 있으며, 가속·제동 권한을 차량 ECU에 넘길지 여부가 차종마다 갈린다.</li>
+                <li><strong>안전 모델 (panda):</strong> STM32 기반 CAN 인터페이스 보드가 <strong>차종별 화이트리스트</strong>로 허용된 CAN 메시지만 통과시키고 토크·가속 상한을 강제한다. 소프트웨어가 버그로 미친 명령을 내도 하드웨어가 물리적으로 잘라내는 이중 방어 구조.</li>
+                <li><strong>opendbc:</strong> 차종별 CAN 신호 정의(DBC)를 <strong>독립 MIT 저장소</strong>로 분리했다. 자율주행 스택 없이도 양산차 CAN을 해석·리버싱하는 데 그대로 쓸 수 있어, 국내 연구실이 가장 먼저 클론하는 저장소이기도 하다.</li>
+            </ul>
+
+            <table>
+                <tr><th>구성 요소</th><th>역할</th><th>비고</th></tr>
+                <tr><td><code>selfdrive/modeld</code></td><td>supercombo 추론 → 궤적·차선·선행차</td><td>tinygrad → NPU</td></tr>
+                <tr><td><code>selfdrive/controls</code></td><td>토크 기반 횡방향 + PID 종방향</td><td>차종별 튜닝</td></tr>
+                <tr><td><code>selfdrive/selfdrived</code></td><td>engage 상태머신·이벤트·경고</td><td>가장 활발한 영역</td></tr>
+                <tr><td><code>opendbc</code></td><td>차종별 CAN 신호 정의(DBC)</td><td>⭐3,535 · MIT</td></tr>
+                <tr><td><code>panda</code></td><td>CAN 보드 + safety 코드</td><td>⭐1,707 · C/STM32</td></tr>
+                <tr><td><code>cereal</code> / <code>msgq</code></td><td>프로세스 간 메시지 버스</td><td>Cap'n Proto 스키마</td></tr>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>유일하게 '실도로 대규모 배포'된 오픈소스 ADAS:</strong> 연구 데모가 아니라 수만 명이 자기 차에 달고 다니는 스택이다. 300+ 차종(Honda·Toyota/Lexus·Hyundai/Kia/Genesis·GM·Subaru·VW 등)을 지원하고, 오늘도 커밋이 올라온다. 학회 벤치마크가 아니라 <em>도로에서 검증된 코드</em>라는 점이 다른 어떤 저장소와도 구분되는 지점.</li>
+                <li><strong>MIT 라이선스:</strong> Waymo·Tesla 스택은 물론이고 상당수 연구 코드가 제한 라이선스인 반면, openpilot은 상업 사용까지 열려 있다. 그래서 <strong>sunnypilot</strong>(⭐2,162) 같은 커뮤니티 포크가 Hyundai/Kia 편의 기능을 얹어 독자 생태계를 만든다 — 국내 사용자층이 두꺼운 이유이기도 하다.</li>
+                <li><strong>데이터·도구 생태계:</strong> 초기 <code>comma2k19</code>(고속도로 33시간 주행)과 <code>comma10k</code>(분할 라벨 1만 장) 데이터셋, 그리고 주행 로그를 열어볼 수 있는 <code>tools/</code> 덕분에 "인지 → 제어" 전 구간을 한 저장소에서 따라갈 수 있다. 논문 한 편을 재현하는 것보다 <strong>파이프라인 전체를 읽는 훈련</strong>에 적합하다.</li>
+                <li><strong>아키텍처 논쟁의 실물 증거:</strong> "모듈러 vs end-to-end"는 자율주행 연구의 최대 논쟁인데, openpilot은 후자를 <em>이미 배포한</em> 사례다. 반대로 사고 원인 분석이 어렵고(블랙박스) 안전 경계를 하드웨어로 밀어낸다는 비판도 함께 따라온다. 양쪽 주장의 근거를 같은 코드베이스에서 확인할 수 있다.</li>
+                <li><strong>차량 CAN 리버싱 학습장:</strong> 자율주행을 목표로 하지 않더라도 <code>opendbc</code>만 떼어 쓰면 국산차 CAN 신호(조향 토크, 가속 페달, HDA 상태)를 해석하는 실습이 가능하다. KOREATECH 같은 연구실에서 실차 실험을 준비할 때 사실상의 표준 참조 구현.</li>
+            </ul>
+
+            <blockquote>
+                주의: openpilot은 <strong>Level 2 보조 시스템</strong>이다. 운전자 감시 카메라와 개입 요구(nag)가 전제이며, "핸들에서 손 떼기"를 허용하는 소프트웨어가 아니다. 저장소의 README도 "full self driving이 아니다"라고 명시한다. 오픈소스라고 해서 안전 인증이 면제되는 것도 아니다 — 한국 도로에서의 사용은 관련 법규와 보험 약관을 별도로 확인해야 한다.
+            </blockquote>
+
+            <h2>시사점 및 결론</h2>
+            <p>openpilot의 승부수는 알고리즘의 우아함이 아니라 <strong>배포 가능성</strong>이었다. 카메라 2장과 하나의 CNN, 그리고 하드웨어 안전 게이트라는 단순한 구성으로, "연구실에서 SOTA"와 "내 차에서 작동" 사이의 간극을 10년 가까이 메워왔다. 최근 저장소 설명을 "operating system for robotics"로 바꾼 것은 이 스택이 자동차를 넘어 소형 로봇(comma body)으로 일반화되려는 신호다.</p>
+            <p>연구 관점에서 배울 점은 세 가지다. 첫째, <strong>모듈 경계를 어디에 두느냐</strong>가 성능보다 중요하다 — openpilot은 인지/계획 경계를 없애고 제어와 안전 경계를 하드웨어에 두는 선택을 했다. 둘째, <strong>라이선스와 데이터 공개</strong>가 채택 속도를 결정한다. 셋째, <strong>실차 로그가 곧 벤치마크</strong>다. 논문용 데이터셋은 리더보드를 만들지만, 플릿 로그는 실제 실패 모드를 드러낸다. 자율주행 연구를 시작한다면 supercombo의 출력 정의와 panda의 safety 코드를 먼저 읽는 것이, 최신 논문 10편을 읽는 것보다 오래 남는 투자일 수 있다.</p>
+
+            <p>원문: <a href="https://github.com/commaai/openpilot" target="_blank">https://github.com/commaai/openpilot</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
