@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - SECOND / spconv (Chongqing University · TrunkTech, Sensors 2018): '복셀은 비어 있는데 커널은 전부 계산한다' — 희소 컨볼루션 하나로 KITTI 3D AP 89.16 · 1080Ti 25 FPS, 인용 4,178회 (⭐2,304 · Apache-2.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - SECOND / spconv (Chongqing University · TrunkTech, Sensors 2018): '복셀은 비어 있는데 커널은 전부 계산한다'</h1>
+            <p class="date">2026-11-28</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>SECOND: Sparsely Embedded Convolutional Detection</em> — Sensors 2018, 18(10):3337 (MDPI, 오픈액세스)</li>
+                    <li><strong>저자:</strong> Yan Yan, Yuxing Mao, Bo Li — Chongqing University (State Key Laboratory of Power Transmission Equipment and System Security) · TrunkTech Co., Ltd.</li>
+                    <li><strong>분야:</strong> 라이다 3D 객체 검출 (point cloud · LiDAR · inference · orientation estimation)</li>
+                    <li><strong>게시:</strong> 2018 (Sensors Vol.18, Issue 10)</li>
+                    <li><strong>인용:</strong> <span class="hl">4,178회</span> (OpenAlex 기준, 2026-11-28 조회)</li>
+                    <li><strong>참조 구현:</strong> <em>traveller59/second.pytorch</em> — KITTI·nuScenes 검출 (⭐1,777 · MIT · 최근 커밋 2022-10-14)</li>
+                    <li><strong>커널 라이브러리:</strong> <em>traveller59/spconv</em> — "Spatially Sparse Convolution Library" (⭐2,304 · 포크 430 · <strong>Apache-2.0</strong> · 최근 푸시 2024-12-15)</li>
+                    <li><strong>배포:</strong> PyPI <code>spconv</code>(CPU) / <code>spconv-cu102</code>~<code>spconv-cu120</code> · 최근 30일 다운로드 spconv 15,495 + spconv-cu118 26,197</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                2018년 VoxelNet은 라이다 점군을 <strong>복셀 격자</strong>로 접어 3D 컨볼루션을 돌리는 end-to-end 검출기를 보여줬지만, 두 가지가 발목을 잡았다.
+                추론이 느리고(빈 공간까지 전부 컨볼루션), 방향(yaw) 추정이 부정확했다. SECOND는 논문 초록에서 이 두 문제를 정면으로 지목한다.
+            </p>
+            <blockquote>
+                "복셀 기반 3D 컨볼루션 네트워크는 점군 정보 보존을 개선해 왔지만, <strong>느린 추론 속도</strong>와 <strong>낮은 방향 추정 성능</strong>이라는 문제가 남아 있다.
+                우리는 이런 네트워크를 위한 <strong>개선된 희소 컨볼루션</strong>을 연구해 학습·추론 속도를 크게 높이고, 새로운 형태의 <strong>각도 손실 회귀</strong>와
+                <strong>데이터 증강</strong>을 도입한다."
+            </blockquote>
+
+            <h3>① 희소 컨볼루션 — 빈 복셀은 계산하지 않는다</h3>
+            <p>
+                라이다 점군을 0.05~0.1 m 복셀로 접으면 격자의 절대다수가 빈칸인데, 밀집 3D 컨볼루션은 그 빈칸에도 커널을 곱한다.
+                SECOND는 점이 들어 있는 복셀만 <em>(인덱스, 특징)</em> 쌍으로 들고 다니는 희소 텐서로 바꾸고, 층마다
+                <strong>출력 위치를 미리 계산한 인덱스 규칙표(rulebook)</strong>를 만들어 활성 위치만 모아 GEMM을 돌린 뒤 되뿌린다
+                (gather → GEMM → scatter). 커널이 3×3×3이어도 계산량이 <em>점유 복셀 수</em>에 비례하게 된다.
+            </p>
+            <p>
+                여기에 <strong>submanifold convolution</strong>을 쓴다. 출력을 <em>이미 점유된 위치에서만</em> 계산하는 컨볼루션이라
+                층을 깊게 쌓아도 활성 위치가 옆으로 번지지 않는다. 희소 컨볼루션을 그냥 쓰면 한 층마다 점유 영역이 커져
+                몇 층 만에 밀집과 다를 바 없어지는데, 이 제약이 그 폭발을 막는다. 이 두 가지가 spconv의 정체다.
+            </p>
+
+            <h3>② sin/cos 각도 회귀 + 방향 분류 — 0°와 360°는 같은 상자인데</h3>
+            <p>
+                yaw를 스칼라로 직접 회귀하면 <strong>경계에서 손실이 폭발</strong>한다. 정답 359°를 1°로 예측해도 실제 오차는 2°인데
+                L1 손실은 358이 된다. SECOND는 각도를 <code>(sin θ, cos θ)</code> 두 값으로 회귀하고 추론 시 <code>atan2</code>로 되돌린다.
+                단위원 위에서는 359°와 1°가 가까우므로 손실도 연속이 된다.
+            </p>
+            <p>
+                남는 문제는 180° 뒤집힘(정면/후면 대칭 상자)이다. 이를 위해 <strong>방향 이진 분류기</strong>를 붙여
+                회귀된 각도를 뒤집을지 말지 판단한다. 지금은 거의 모든 3D 검출기 손실 함수에 이 형태가 그대로 남아 있다.
+            </p>
+
+            <h3>③ GT 샘플링 증강 — 정답 상자를 점군에 복사해 붙인다</h3>
+            <p>
+                논문이 함께 제안한 증강은 학습 점군에 <strong>다른 장면의 정답 객체를 그대로 복사해 넣는</strong> 방식이다(ground-truth sampling).
+                객체 수가 부족한 희귀 클래스의 밀도를 인위적으로 올려 수렴을 앞당긴다. 이후 OpenPCDet 설정 파일의
+                <code>gt_sampling</code> 증강이 이 계보다.
+            </p>
+
+            <h3>④ 결과 — KITTI val (50/50 split), 참조 구현 README 기준</h3>
+            <table>
+                <tr><th>설정</th><th>3D AP Easy</th><th>Moderate</th><th>Hard</th><th>속도 (1080Ti)</th></tr>
+                <tr><td>car.fhd · 160 epoch</td><td>88.84</td><td>78.43</td><td>76.88</td><td>25 FPS</td></tr>
+                <tr><td>car.fhd · 50 epoch + super converge (6.5 h)</td><td>88.62</td><td>78.31</td><td>76.62</td><td>25 FPS</td></tr>
+                <tr><td class="hl">car.fhd.onestage · 50 epoch + super converge</td><td class="hl">89.16</td><td class="hl">78.78</td><td class="hl">77.41</td><td class="hl">25 FPS</td></tr>
+            </table>
+            <p style="color:var(--muted-text); font-size:0.88rem;">
+                ※ 논문 원표가 아니라 저자 자신의 참조 구현(<em>second.pytorch</em> v1.6 README)이 보고한 KITTI validation 수치. 6.5시간 학습으로 이 성능이 나온다는 점이 실무적으로 더 인상적이다.
+            </p>
+            <p>그 사이 spconv 커널 자체는 2.x에서 텐서코어를 받아들였다(아래는 저장소 <code>docs/BENCHMARK.md</code> 실측, f16 forward, 밀리초):</p>
+            <table>
+                <tr><th>GPU</th><th>Basic (120k 복셀)</th><th>Large (900k 복셀)</th></tr>
+                <tr><td>A100</td><td>13.02 ms</td><td>19.85 ms</td></tr>
+                <tr><td>RTX 3090</td><td>11.84 ms</td><td>27.83 ms</td></tr>
+                <tr><td class="hl">RTX 4090</td><td class="hl">7.37 ms</td><td class="hl">13.93 ms</td></tr>
+                <tr><td>Tesla V100-16G</td><td>10.61 ms</td><td>38.65 ms</td></tr>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>학회 논문이 아닌데 인용 4,178회:</strong> CVPR/ICCV가 아니라 MDPI <em>Sensors</em>에 실린 논문이 3D 검출 인용 상위권에 올랐다. 이유는 아이디어의 신기함이 아니라 <em>모두가 쓰는 구현</em>이었기 때문이다.</li>
+                <li><strong>두 대형 툴박스가 설치를 지시하는 라이브러리:</strong> OpenPCDet <code>docs/INSTALL.md</code>는 spconv v1.0(특정 커밋)·v1.2·v2.x를 버전별로 명시하고, MMDetection3D 문서는 spconv 2.0을 설치하면 GPU 메모리를 덜 쓴다며 <code>pip install spconv-cuxxx</code>를 안내한다. 즉 라이다 검출 재현 환경의 <strong>공통 하드웨어</strong>다.</li>
+                <li><strong>실사용량:</strong> PyPI 최근 30일 다운로드가 spconv 15,495 · spconv-cu118 26,197. CUDA 10.2~12.0 프리빌드와 int8/fp16 커널, NVRTC 런타임 컴파일까지 갖춰 "논문 코드"가 아니라 <em>배포되는 라이브러리</em>로 남았다.</li>
+                <li><strong>저자의 이력:</strong> spconv README는 이 작업이 저자가 <strong>TuSimple</strong> 재직 중 이루어졌다고 밝힌다. SECOND의 참조 구현도 같은 저자(Yan Yan)가 공개했고, 지금도 KITTI·nuScenes 재현의 출발점으로 쓰인다.</li>
+                <li><strong>계보:</strong> CenterPoint·PV-RCNN·PartA²·VoxelNeXt 같은 복셀 기반 검출기들이 모두 이 커널 위에서 돈다. 반대로 pillar(PointPillars)·point(PointNet++)·query(BEVFormer·DETR3D·SparseDrive) 계열은 희소 컨볼루션을 우회한 갈래다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                SECOND의 승리는 알고리즘의 승리가 아니라 <strong>커널의 승리</strong>였다. 희소 텐서를 곱하는 아이디어는 새롭지 않았고,
+                새로웠던 것은 ①인덱스 규칙표를 만들어 GPU에서 낭비 없이 돌리는 구현, ②submanifold 제약으로 희소성을 유지하는 설계,
+                ③각도 손실과 증강이라는 학습 트릭의 <em>패키지</em>였다. 세 가지가 함께 있어야 "25 FPS on 1080Ti"라는 숫자가 나온다.
+            </p>
+            <p>
+                실무 교훈은 병목의 위치다. 인지 스택이 느릴 때 우리는 모델을 줄이거나 입력을 다운샘플링하는 쪽으로 손이 가지만,
+                이 사례에서 병목은 <strong>데이터 구조가 표현하는 희소성을 커널이 활용하지 못하는 것</strong>이었다. 같은 복셀, 같은 네트워크,
+                다른 메모리 레이아웃만으로 학습·추론 속도가 몇 배 갈린다.
+            </p>
+            <p>
+                한계도 분명하다. 복셀 양자화는 작은 물체의 형상을 뭉개고, 희소 컨볼루션은 점유 위치에서만 계산하므로
+                멀리 있는 보행자처럼 점이 몇 개뿐인 대상에 불리하다. 그래서 2020년대의 흐름은 복셀을 버리는 쪽으로 갔다 —
+                pillar, 원시 점, BEV 쿼리, 희소 인스턴스. 그럼에도 <em>복셀 위에서 무엇인가를 돌리는</em> 모든 코드는
+                여전히 <code>import spconv</code>로 시작한다. 8년 된 Sensors 논문 하나가 라이다 인지의 <strong>libc</strong>가 된 셈이다.
+            </p>
+
+            <p>원문: <a href="https://doi.org/10.3390/s18103337" target="_blank">https://doi.org/10.3390/s18103337</a><br>
+               코드: <a href="https://github.com/traveller59/spconv" target="_blank">https://github.com/traveller59/spconv</a> ·
+               <a href="https://github.com/traveller59/second.pytorch" target="_blank">https://github.com/traveller59/second.pytorch</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
