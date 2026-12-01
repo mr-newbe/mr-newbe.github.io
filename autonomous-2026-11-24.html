@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - MultiPath (Waymo, CoRL 2019): '궤적 하나를 회귀하지 말고 K개 앵커에 확률을 나눠라' — 고정 앵커 + 가우시안 혼합으로 모드 붕괴를 우회, minADE5 0.58 (Min-of-K 0.70 · 단일 회귀 1.17), 피인용 878회</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - MultiPath (Waymo, CoRL 2019): '궤적 하나를 회귀하지 말고 K개 앵커에 확률을 나눠라'</h1>
+            <p class="date">2026-11-24</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/1910.05449" target="_blank">MultiPath: Multiple Probabilistic Anchor Trajectory Hypotheses for Behavior Prediction</a></li>
+                    <li><strong>저자:</strong> Yuning Chai*, Benjamin Sapp*, Mayank Bansal, Dragomir Anguelov (* 동등 기여) — <strong>Waymo LLC</strong></li>
+                    <li><strong>발표:</strong> CoRL 2019 (3rd Conference on Robot Learning, Osaka, Japan)</li>
+                    <li><strong>분야:</strong> cs.LG / cs.RO — 행동 예측(behavior prediction), 다중 모드 궤적 분포</li>
+                    <li><strong>게시일:</strong> 2019-10-12 (arXiv v1) · 피인용 <strong>878회</strong>(OpenAlex 기준)</li>
+                    <li><strong>후속:</strong> MultiPath++ (ICRA 2022, arXiv 2111.14973 · 피인용 502회)</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                교차로에 차 한 대가 들어온다. 그 차는 좌회전할 수도, 직진할 수도, 우회전할 수도 있다.
+                2019년까지의 궤적 예측 모델 대부분은 이 셋을 <strong>하나의 평균 궤적으로 접었다</strong>.
+                회귀(regression) 손실은 정의상 정답들의 무게중심을 향하므로, 좌회전과 우회전의 중간 —
+                실제로는 아무도 지나가지 않는 차선 — 을 예측한다. 반대로 다양성을 얻으려고 CVAE로 K개를
+                샘플링하면, 학습이 <strong>모드 붕괴(mode collapse)</strong>로 무너져 K개가 전부 같은 궤적이 된다.
+                MultiPath는 이 두 실패를 <strong>출력 표현(output representation)</strong> 하나로 동시에 해결한 논문이다.
+            </p>
+
+            <h3>진단: “평균 회귀”와 “샘플링”은 같은 병의 양쪽 얼굴</h3>
+            <p>
+                논문은 3갈래 교차로 장난감 예제로 문제를 못 박는다. 같은 데이터에 대해
+                단일 회귀는 <code>LL 1.79 nat / ADE 3.3 m</code>, CVAE 64샘플은 <code>LL 1.77 / ADE 12.8 m</code>로
+                둘 다 처참하다. 회귀는 평균을 내서 틀리고, CVAE는 <strong>5회 학습 중 1회가 완전히 붕괴</strong>해
+                활성 모드가 1~2개만 남았다(논문 부록 A). 반면 <strong>K=3 앵커를 쓰는 MultiPath는 LL 4.89 / ADE 0.1 m</strong>.
+                데이터도 손실 함수도 바꾸지 않고, 출력을 “하나의 가우시안”에서 “앵커별 가우시안 혼합”으로
+                바꾼 것만으로 얻은 차이다.
+            </p>
+
+            <h3>해법: 불확실성을 두 층으로 쪼갠다</h3>
+            <ul>
+                <li><strong>의도 불확실성(intent uncertainty):</strong> “저 차가 무엇을 하려는가”를 <strong>K개 앵커 궤적에 대한 이산 확률분포</strong> <code>π(a_k | x)</code>로 표현한다. softmax 출력 하나면 끝난다.</li>
+                <li><strong>제어 불확실성(control uncertainty):</strong> “그 의도를 어떤 경로로 수행할 것인가”를 <strong>앵커로부터의 오프셋 + 시점별 이변량 가우시안</strong>으로 표현한다. 즉 <code>μ_x, μ_y, log σ_x, log σ_y, ρ</code> 5개 파라미터 × T시점 × K앵커.</li>
+                <li><strong>핵심:</strong> 앵커는 <strong>학습 대상이 아니라 사전에 고정</strong>한다. k-means(회전·평행이동 불변 정규 좌표계에서의 궤적 거리)로 뽑거나, 데이터가 편향된 경우 궤적 공간을 균일 샘플링해 만든다. 학습은 각 앵커에 확률을 배분하는 분류 문제 + 그 앵커 주변의 오프셋 회귀 문제로 분해된다.</li>
+                <li><strong>손실:</strong> 정답 궤적이 가장 가까운 앵커를 <code>1(k = k̂)</code>로 골라, 그 앵커의 로그확률과 가우시안 NLL을 동시에 최대화한다(식 3). 분류·회귀를 따로 튜닝할 필요가 없다.</li>
+            </ul>
+            <p>
+                결과적으로 출력이 <strong>파라메트릭</strong>해진다. K개 궤적을 그대로 뱉는 게 아니라
+                “1번 앵커 51%, 2번 29%, 3번 20%”처럼 압축된 분포를 주므로, 플래너가
+                <code>기대 충돌 위험</code>이나 <code>양보/추종 판단</code> 같은 해석적 질의를 바로 계산할 수 있다.
+                K개 샘플을 뿌리는 방식은 같은 정보를 전달하려면 훨씬 많은 궤적이 필요하다.
+            </p>
+
+            <h3>구조: 조감도 한 장 → 에이전트 중심 크롭 → K×T×5</h3>
+            <ul>
+                <li><strong>입력:</strong> 80 m × 80 m를 400 × 400 px로 렌더링한 조감도. <strong>15채널</strong> = 도로 의미론 3 + 지도 1 + 제한속도 1 + 과거 5스텝(1초) 신호등 상태 5 + 과거 5스텝 차량 점유 5. 시간 해상도 <strong>5 Hz(0.2 s)</strong>, 예측 지평 <strong>30프레임 = 6초</strong>.</li>
+                <li><strong>1단계(장면):</strong> ResNet50을 depth multiplier 25%로 줄인 백본. 400×400 → 200×200 특징맵.</li>
+                <li><strong>2단계(에이전트):</strong> 각 에이전트 위치에서 11×11 패치를 <strong>헤딩 방향으로 회전시켜</strong> 잘라낸다(미분 가능한 bilinear warp). 이 헤딩 정규화는 부록 B.3에서 세 지표 모두 개선되는 것으로 확인된다 — 차는 임의 방향으로 움직이지 않으므로, 회전 불변 표현이 앵커의 의미를 살린다.</li>
+                <li><strong>3단계(헤드):</strong> 커널 3, 채널 8~16의 conv 4층 → 에이전트당 <code>K × T × 5</code> 파라미터. 학습은 500k 스텝, 배치 32, 워럼업 + 코사인 감쇠.</li>
+            </ul>
+
+            <h3>숫자: 다양성이 곧 정확도였다</h3>
+            <p>
+                Waymo 내부 주행 데이터(약 <strong>200시간</strong>, 북미) 기준 비교. 인용된 표에서 가장 중요한 줄은
+                <code>MultiPath μ</code>와 <code>Regression μ</code>의 ADE가 <strong>똑같이 1.17</strong>이라는 점이다.
+                단일 궤적의 정확도는 이미 포화였고, 갈린 것은 <strong>K개 중 가장 가까운 궤적</strong>이었다.
+            </p>
+            <table>
+                <tr><th>방법</th><th>LL ↑</th><th>ADE ↓</th><th>minADE5 ↓</th><th>minADE10 ↓</th></tr>
+                <tr><td>Linear (등속)</td><td>–</td><td>3.26</td><td>(3.26)</td><td>(3.26)</td></tr>
+                <tr><td>Regression μ</td><td>–</td><td>1.17</td><td>(1.17)</td><td>(1.17)</td></tr>
+                <tr><td>Regression μ, Σ</td><td>3.64</td><td>1.41</td><td>(1.41)</td><td>(1.41)</td></tr>
+                <tr><td>CVAE (5회 평균, 1회 붕괴)</td><td>–</td><td>2.16 ± 2.15</td><td>1.82 ± 2.35</td><td>1.74 ± 2.39</td></tr>
+                <tr><td>CVAE (붕괴 run 제외)</td><td>–</td><td>1.20</td><td>0.77</td><td>0.67</td></tr>
+                <tr><td>Min-Of-K μ, Σ</td><td>4.26</td><td>1.23</td><td>0.70</td><td>0.70</td></tr>
+                <tr><td><strong>MultiPath μ</strong></td><td>–</td><td class="hl">1.17</td><td class="hl">0.58</td><td class="hl">0.48</td></tr>
+                <tr><td><strong>MultiPath μ, Σ</strong></td><td class="hl">4.37</td><td>1.25</td><td>0.63</td><td>0.61</td></tr>
+            </table>
+            <p>
+                <code>MultiPath μ</code>는 16개 앵커로 minADE5 <strong>0.58</strong> — 같은 K를 쓰는 Min-of-K
+                베이스라인(0.70)보다 17% 낮고, 단일 회귀(1.17)의 절반이다. 로그확률도 4.37 nat로
+                회귀(3.64)보다 0.73 nat 높다. 논문은 “이 과제의 LL이 대개 3~4.2 nat에 분포하므로 0.2 nat 차이도 유의하다”고
+                덧붙인다.
+            </p>
+
+            <h3>공개 데이터셋에서도: Stanford Drone · CARLA</h3>
+            <table>
+                <tr><th>데이터셋 / 지표</th><th>MultiPath</th><th>최고 베이스라인</th></tr>
+                <tr><td>SDD (2.5 Hz, 4.8 s 예측) minADE5 ↓</td><td class="hl">17.51 px</td><td>CVAE 26.29 / DESIRE 30.78</td></tr>
+                <tr><td>SDD ADE ↓</td><td>28.32 px</td><td>CAR-Net 25.72</td></tr>
+                <tr><td>CARLA Town01 minMSD12 ↓</td><td class="hl">0.68</td><td>ESP 0.72</td></tr>
+                <tr><td>CARLA Town02 minMSD12 ↓</td><td>0.69</td><td>ESP 0.68</td></tr>
+            </table>
+            <p>
+                정직하게 읽어야 할 부분이다. MultiPath는 <strong>“K개 중 최선” 지표에서는 압도</strong>했지만,
+                <strong>최선 하나의 평균 오차(ADE)에서는 CAR-Net에 밀렸고 Town02에서는 ESP와 동률</strong>이었다.
+                즉 이 논문이 산 것은 정확도 자체가 아니라 <strong>정확도를 유지한 채 분포를 갖는 것</strong>이다.
+            </p>
+            <p>
+                부록 B.4의 문맥 절제 실험도 눈여겨볼 만하다. 도로 의미론·신호등을 <strong>넣은</strong> 모델은
+                <code>LL 4.37 / ADE 1.25</code>, <strong>뺀</strong> 모델은 <code>LL 4.32 / ADE 1.45</code>.
+                확률 품질(LL)은 0.05 nat밖에 안 변하는데 ADE는 14% 좋아진다 —
+                문맥은 “그럴듯한 궤적을 만드는” 데 쓰이는 게 아니라 <strong>불가능한 궤적을 걸러내는</strong> 데 쓰인다는 해석이 붙는다.
+            </p>
+            <p>
+                앵커 개수 K는 부록 B.1에서 1~128까지 스윕된다. 로그확률은 K를 늘릴수록 오르지만
+                이득이 완만해지고, minADE는 K=64 부근에서 포화된다(그래서 최종 설정은 확률 출력 <code>μ, Σ</code>에
+                K=16, 결정론적 출력 <code>μ</code>에 K=64). 부록 C는 K=1, 8, 16, 32의 앵커를 그림으로 보여주는데,
+                북미 데이터라 <strong>좌회전 앵커의 곡률이 우회전보다 크고 U턴이 좌측에 몰리는</strong> 식으로
+                앵커가 데이터의 물리적 편향을 그대로 흡수한다. 이것이 앵커 방식의 장점이자 한계다.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>“다중 모드”를 공학 문제로 정리했다:</strong> 그 전까지 다중 모드 예측은 GAN/CVAE 계열의 학습 안정성 문제였다. MultiPath는 <strong>모드 자체를 사전에 고정</strong>하고 학습은 배분만 시키는 방식으로, 모드 붕괴를 구조적으로 제거했다. 이후 앵커·클러스터·쿼리 기반 다중 모드 헤드는 예측 모델의 기본 부품이 됐다.</li>
+                <li><strong>파라메트릭 출력이라는 인터페이스:</strong> 플래너가 필요로 하는 것은 궤적 목록이 아니라 <strong>확률 질의 가능한 분포</strong>다. “이 공간-시간 영역의 기대 충돌 위험”을 닫힌 형태로 계산할 수 있다는 점을 전면에 세웠고, 이는 예측과 계획을 잇는 표준 인터페이스가 됐다.</li>
+                <li><strong>Waymo 예측 계보의 한 축:</strong> 같은 팀의 <a href="autonomous-2026-09-08.html">ChauffeurNet</a>(2018, 폐루프 모방 학습)과 <a href="autonomous-2026-09-02.html">VectorNet</a>(2020, 벡터 표현 인코딩) 사이에 놓인다. ChauffeurNet이 “정책을 어떻게 학습하나”, VectorNet이 “장면을 어떻게 표현하나”였다면, MultiPath는 <strong>“미래를 어떤 형태로 출력하나”</strong>의 답이다. 세 편을 합치면 Waymo 예측 스택의 표현·정책·출력이 모두 채워진다.</li>
+                <li><strong>직접 반박당하며 진화한 드문 사례:</strong> 후속 <strong>MultiPath++</strong>(ICRA 2022, 피인용 502회)는 이 논문의 두 결정을 정면으로 뒤집는다. 조감도 이미지 인코딩을 <strong>폴리라인 희소 표현</strong>으로, 사전 고정 앵커를 <strong>end-to-end로 학습되는 잠재 앵커 임베딩</strong>으로 바꾸고, Argoverse 모션 예측 대회와 Waymo Open Dataset 예측 챌린지에서 SOTA를 기록했다. 즉 “앵커는 좋지만 데이터에 고정된 앵커는 최적이 아니다”가 3년 만에 실증됐다.</li>
+                <li><strong>이 블로그의 최근 글과 정확히 맞물린다:</strong> <a href="autonomous-2026-11-22.html">MTR(11-22)</a>은 예측 모델을 “잠재 특징 디코딩(MultiPath 계보) vs 조밀 목적지 후보”로 나누고 전자의 벽을 모드 붕괴로 지목했다. 원문을 읽으면 <strong>모드 붕괴를 없애려고 도입한 장치가 바로 앵커</strong>였고, MTR이 실제로 넘은 벽은 “고정 앵커가 학습되지 않는다”는 쪽이다. 두 글을 나란히 읽으면 예측 연구 3년의 논쟁 축이 선명해진다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                MultiPath의 교훈은 “모델을 키워라”가 아니다. 같은 ResNet, 같은 데이터, 같은 NLL 손실에서
+                <strong>출력의 매개화만 바꿨을 때 minADE5가 1.17에서 0.58로 떨어졌다</strong>. 불확실성을
+                “하나의 분산”으로 뭉개면 평균이 나오고, “이산 의도 × 연속 제어”로 쪼개면 분포가 나온다.
+                이 분해는 2019년 이후 확률적 예측의 문법이 됐고, 지금의 앵커·쿼리·목적지 기반 모델들도
+                뼈대는 같은 계층 구조를 쓴다.
+            </p>
+            <ul>
+                <li><strong>실무 관점:</strong> 예측 모듈을 붙일 때 “K개 궤적을 준다”로 끝내지 말고 <strong>모드 확률 + 시점별 공분산</strong>까지 노출하라. 플래너의 위험 계산과 폴백 판단이 그 두 값에 의존한다.</li>
+                <li><strong>한계 1 — 앵커의 분포 의존성:</strong> 앵커는 학습 데이터의 주행 패턴을 k-means로 요약한 것이다. 북미 데이터의 좌회전 편향이 앵커에 그대로 새겨지므로, 좌측통행·비정형 교차로에서는 앵커 집합 자체가 틀린 사전지식이 된다. MultiPath++가 앵커를 학습 가능한 임베딩으로 바꾼 이유가 여기 있다.</li>
+                <li><strong>한계 2 — 재현성:</strong> 주 실험은 약 200시간의 Waymo 내부 데이터다. 공개 벤치마크(Argoverse·nuScenes·Waymo OD)와 직접 수치 비교가 불가능하고, 코드도 공개되지 않았다. 같은 해 공개된 Argoverse가 예측 리더보드의 표준이 된 뒤로는, 이 논문의 수치는 “내부 데이터에서의 존재 증명”으로 읽어야 한다.</li>
+                <li><strong>한계 3 — 지평:</strong> 6초 · 5 Hz는 도심 예측의 표준이지만, 고속도로 합류나 비보호 좌회전처럼 상호작용이 긴 시나리오에는 짧다. 이후 연구가 8초 이상 지평과 인터랙션 항을 덧붙인 출발점이 여기다.</li>
+            </ul>
+            <blockquote>
+                정리: MultiPath는 “미래는 하나가 아니다”라는 자명한 사실을 <strong>학습 가능한 형태</strong>로
+                바꾼 논문이다. 앵커를 고정해 모드 붕괴를 없애고, 오프셋·공분산을 회귀해 분포를 남겼다.
+                3년 뒤 자기 후속작이 그 앵커를 학습 대상으로 되돌려 SOTA를 갱신했지만,
+                <strong>“의도는 이산, 제어는 연속”이라는 분해 자체는 살아남았다</strong>.
+            </blockquote>
+
+            <p>원문: <a href="https://arxiv.org/abs/1910.05449" target="_blank">https://arxiv.org/abs/1910.05449</a></p>
+            <p>후속: <a href="https://arxiv.org/abs/2111.14973" target="_blank">https://arxiv.org/abs/2111.14973</a> (MultiPath++, ICRA 2022)</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
