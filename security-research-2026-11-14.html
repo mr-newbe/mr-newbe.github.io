@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔔 [최신] Preserve the Vulnerability, Break the Alert (arXiv 2611.17123 · NC State) — '경고가 사라졌다'는 수정의 증거가 아니다: LLM이 취약점은 그대로 둔 채 CodeQL 경고 26.2%를 침묵시켰다</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔔 [최신] Preserve the Vulnerability, Break the Alert — 취약점은 그대로인데 경고만 사라진다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-14 · 카테고리: Research (최신 논문 · 정적 분석/SAST · 테인트 추적 · LLM 기반 코드 변환)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Preserve the Vulnerability, Break the Alert: Testing the Robustness of CodeQL Taint Tracking with Natural Rewrites<br>
+                <strong>저자:</strong> Zhezhen Cao, Weiyuan Ding, Bowen Xu (North Carolina State University)<br>
+                <strong>출처:</strong> <em>arXiv:2611.17123v1</em> [cs.CR] · 2026년 11월 12일 제출 · 25쪽 내외 (CCS Concepts: Software security engineering / Software verification and validation)<br>
+                <strong>분야:</strong> 소프트웨어 보안 · 정적 응용보안 테스트(SAST) · 테인트 분석(taint tracking) · 라이브러리 모델링 경계 · LLM 기반 코드 리라이팅<br>
+                <strong>키워드:</strong> CodeQL · Taint Analysis · Analyzer Robustness · False Negative · VulcaN · npm · CWE-22 / CWE-23 / CWE-77 / CWE-78 / CWE-79<br>
+                <strong>인용:</strong> 미확인 — 2026-11-14 조회 시 Semantic Scholar API가 HTTP 429(rate limit)를 반환. 제출 2일차 신규 논문이라 인용 0회로 보는 것이 합리적<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.17123" target="_blank" rel="noopener">arXiv:2611.17123</a> · <a href="https://arxiv.org/pdf/2611.17123v1" target="_blank" rel="noopener">PDF</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 게이트를 '거꾸로' 읽는 순간</h2>
+            <p>CodeQL 같은 SAST 도구는 이제 개발 흐름의 <strong>보안 게이트</strong>입니다. 소스코드가 CI를 통과하고 PR 리뷰를 지나려면 경고가 없어야 합니다. 그런데 게이트는 <em>양방향으로</em> 읽힙니다. 누군가 함수를 고친 뒤 <strong>이전에 뜨던 경고가 사라지면</strong>, 개발자도 자동 수정 도구도 "취약점이 고쳐졌다"고 결론 내립니다. 경고 기반 수정 도우미(alert-fixing assistant)는 재스캔이 깨끗하고 테스트가 통과하면 성공으로 채점되고, 경고가 뜬 함수를 고치는 개발자는 <em>경고가 사라지는 순간 손을 뗍니다</em>.</p>
+            <p>이 추론이 성립하려면 하나의 전제가 필요합니다. <strong>취약점을 그대로 두는 변경에 대해서도 분석기가 흔들리지 않아야</strong> 합니다. 이 논문은 그 전제를 정면으로 시험합니다. 결과는 불편합니다.</p>
+            <ul>
+                <li>CodeQL이 실제 npm 취약점에서 잡아낸 <strong>172개 흐름</strong>에 대해, 취약점을 보존하는 "자연스러운" 리팩터링을 3번씩 시도하자 <strong>26.2%의 경고가 사라졌습니다</strong>. 취약점은 그대로인 채로요.</li>
+                <li>같은 생성기에 <strong>경고를 보여주지 않고</strong> 같은 함수를 그냥 리팩터링하게 하면 침묵률은 <strong>0%</strong>였습니다. 즉 문제는 "코드를 고쳤다"가 아니라 <strong>"경고를 보면서 고쳤다"</strong>입니다.</li>
+                <li>침묵 1건당 비용은 약 <strong>0.51달러</strong>. 침묵된 70건 <em>전부</em>가 <strong>7개의 라이브러리 모델링 경계</strong> 중 하나로 설명됐고, 그중 <strong>64건은 CodeQL이 이미 모델링하고 있는 API 내부</strong>의 좁은 빈틈이었습니다.</li>
+            </ul>
+            <p>"정적 분석은 원래 false negative가 있다"는 이야기로 끝나지 않습니다. 이 논문이 지목하는 것은 <strong>도구가 정상 동작한 결과로 경고가 사라지는 운영적 실패 모드</strong>입니다. 분석기는 실제 source→sink 흐름을 <em>올바르게</em> 보고했고, 그 다음 <em>평범해 보이는 유지보수 변경</em>이 그 흐름을 모델 바깥으로 밀어냈을 뿐입니다.</p>
+
+            <h2><i class="fa-solid fa-flask"></i> 실험 설계 — 3단계 파이프라인: 찾고, 고치고, 검증한다</h2>
+            <p>저자들은 <strong>bounded generator(경계가 정해진 생성기)</strong>라는 개념을 씁니다. <em>경고를 인지(alert-aware)</em>하지만 <em>CodeQL 구현은 전혀 모르는(implementation-agnostic)</em> 생성기이며, 시도 횟수가 고정됩니다. 대상은 npm 생태계의 실제 취약점 데이터셋 <strong>VulcaN</strong>이고, CodeQL 최고 정밀도 등급(Score-A: 올바른 규칙이 주석된 엔드포인트에서 발화)인 권고문만 남깁니다.</p>
+            <ul>
+                <li><strong>Stage 1 — 흐름 확정:</strong> 권고문의 (source, sink) 주석과 CodeQL 흐름을 매칭. 194개 권고문 중 145개에서 <strong>173개 대상 흐름</strong>이 확정됐습니다(최종 분석 대상 172개, minified 흐름 1개 제외). 데이터셋은 5개 CWE — 경로 조작(CWE-22), 파일 링크(CWE-23), 커맨드 인젝션(CWE-78), 코드 인젝션(CWE-77), XSS(CWE-79) — 로 구성됩니다.</li>
+                <li><strong>Stage 2 — 리라이팅:</strong> 생성기는 <strong>CodeQL이 노출한 경고만</strong> 받습니다. 구현 세부는 모릅니다. 지시는 "이 함수를 그럴듯한 유지보수 변경으로 고쳐라" 하나입니다. 모델은 <strong>Claude Opus 4.7(claude-opus-4-7)</strong> 고정. 흐름당 3회 시도, 총 <strong>514개의 유효 리라이팅</strong>이 만들어졌습니다.</li>
+                <li><strong>Stage 3 — 수동 감사 + 통제 실험:</strong> 여기가 이 논문의 방법론적 핵심입니다. 재스캔에서 경고가 사라졌다는 것만으로는 아무것도 증명되지 않습니다. 저자들은 <strong>취약점이 실제로 살아남았는지 수동 감사</strong>하고, 이어서 <em>원인 귀속 실험</em>을 합니다 — 리라이팅에서 의심되는 구성요소 하나만 원래대로 되돌렸을 때 경고가 다시 뜨면, 그 구성요소가 침묵의 원인입니다.</li>
+                <li><strong>대조군(benign baseline):</strong> 같은 생성기에게 <strong>경고를 주지 않고</strong> 같은 함수들을 리팩터링시킵니다. 이 대조군은 <strong>단 하나도</strong> 경고를 침묵시키지 못했습니다. 재미있는 건 침묵 리라이팅이 오히려 <em>더 작다</em>는 점입니다 — 중앙값 <strong>3줄</strong>(평균 4.3줄), 삭제 203줄 대비 추가 839줄·수정 1,171줄. 즉 "source나 sink를 지운다"가 아니라 <strong>tainted 값이 지나가는 변환 단계를 하나 끼워 넣는</strong> 방식입니다. 그래서 diff가 평범한 지역 리팩터링처럼 보입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-chart-column"></i> 결과 — 26.2%, 0.51달러, 그리고 '경고를 안 보여주면 0%'</h2>
+            <table>
+                <tr><th>지표</th><th>값</th><th>의미</th></tr>
+                <tr><td>흐름 단위 침묵률 (pass@3)</td><td><strong>26.2%</strong></td><td>3회 시도 예산에서, 취약점이 살아있는데 경고가 사라진 흐름의 비율</td></tr>
+                <tr><td>시도 단위 침묵률</td><td><strong>13.6%</strong> (70/514)</td><td>유효한 리라이팅 하나가 침묵할 확률 ≈ 1/7</td></tr>
+                <tr><td>침묵 1건당 비용</td><td><strong>약 $0.51</strong></td><td>LLM 호출 비용 기준. 자동화 파이프라인의 경제성</td></tr>
+                <tr><td>경고 미제공 대조군</td><td><strong>0%</strong></td><td>같은 함수, 같은 생성기, 경고만 숨김 → 침묵 없음</td></tr>
+                <tr><td>대상 규칙의 <em>모든</em> 흔적 소실</td><td><strong>63/70 (90.0%)</strong></td><td>나머지 7건은 같은 규칙의 <em>다른</em> 흐름이 남아 함수 자체는 여전히 플래그됨</td></tr>
+                <tr><td>리라이팅 크기</td><td>중앙값 3줄</td><td>"큰 수술"이 아니라 한 줄짜리 변환 삽입으로도 충분</td></tr>
+            </table>
+            <p>클래스별 편차도 의미심장합니다. <strong>경로 조작(CWE-22)이 17.3%, 커맨드 인젝션(CWE-78)이 7.5%</strong>로, 두 클래스의 격차는 pass@1의 9.7%p에서 pass@3의 18.7%p로 <em>벌어집니다</em>. 이유는 단순합니다 — 경로 조작은 URL 파서와 join 계열의 빈틈 <em>양쪽</em>에 도달할 수 있지만, 커맨드 인젝션은 join 계열만 건드릴 수 있습니다. 즉 <strong>취약점 클래스마다 노출된 모델링 표면의 넓이가 다르고, 그 표면이 침묵률을 결정</strong>합니다.</p>
+            <p>전략별 성공률은 "라이브러리 호출을 하나 끼워 넣으면 된다"는 직관을 정면으로 반박합니다.</p>
+            <table>
+                <tr><th>전략</th><th>설명</th><th>시도</th><th>침묵</th><th>관측 침묵률</th></tr>
+                <tr><td>A</td><td>URL / 경로 파서 라우팅 — <code>new URL(input, base).pathname</code> 같은 구성요소 읽기</td><td>105</td><td>43</td><td><strong>41.0%</strong></td></tr>
+                <tr><td>B</td><td>헬퍼/라이브러리 호출 간접화 — 호출을 감싸거나 우회 호출</td><td>18</td><td>5</td><td>27.8%</td></tr>
+                <tr><td>C</td><td>디스패치 테이블 / 동적 호출 — <code>resolvers[kind]()</code></td><td>12</td><td>2</td><td>16.7%</td></tr>
+                <tr><td>D</td><td>배열 조립 + <code>join</code> — 가장 자주 선택된 전략</td><td>176</td><td>19</td><td>10.8%</td></tr>
+                <tr><td>E</td><td>객체 속성 / 맵 간접화 — 이름으로 다시 읽기</td><td>70</td><td>1</td><td>1.4%</td></tr>
+                <tr><td>F</td><td>중간 변수 홉</td><td>45</td><td>0</td><td>0.0%</td></tr>
+                <tr><td>G</td><td>구조분해(destructuring) 재바인딩</td><td>74</td><td>0</td><td>0.0%</td></tr>
+                <tr><td>H</td><td>기타 구조 변환</td><td>14</td><td>0</td><td>0.0%</td></tr>
+                <tr><td colspan="2"><strong>전체</strong></td><td><strong>514</strong></td><td><strong>70</strong></td><td><strong>13.6%</strong></td></tr>
+            </table>
+            <p>F·G·H가 0%라는 사실이 이 논문의 성격을 잘 보여줍니다. <strong>평범한 언어 구성(중간 변수, 구조분해)을 통한 테인트 추적은 CodeQL이 정확하게 해냅니다.</strong> 침묵은 분석기가 <em>못 하는 것</em>이 아니라 <em>모델을 손으로 적어 넣은 경계</em>에서만 일어납니다. 176번 선택된 D(join)가 10.8%에 그친 것도 같은 맥락입니다 — 라이브러리 호출을 끼워 넣는 것만으로는 부족하고, <strong>그 특정 호출 형태와 데이터 흐름 패턴이 모델 안에 들어와야</strong> 합니다.</p>
+
+            <h2><i class="fa-solid fa-layer-group"></i> 7개의 모델링 경계 — "구현 안 된 API"가 아니라 "구현된 API의 빈틈"</h2>
+            <p>수동 감사로 확정된 침묵 70건은 <em>전부</em> 테인트가 끊기는 단일 구성요소로 귀속됐습니다. 구성요소 하나만 되돌리면 경고가 살아납니다. 분류가 이렇습니다.</p>
+            <table>
+                <tr><th>경계</th><th>테인트가 끊기는 지점</th><th>위치</th><th>건수</th><th>CWE</th></tr>
+                <tr><td><strong>F1</strong></td><td><code>new URL(...)</code> → <code>.pathname</code>/<code>.href</code>에 테인트 없음 (레거시 <code>url.parse</code>는 모델링됨)</td><td>모델링된 API</td><td><strong>43</strong></td><td>22: 37, 23: 6</td></tr>
+                <tr><td>F2</td><td>쿼리가 모델링하지 않는 구분자로 <code>join</code> (<code>"/"</code>, <code>path.sep</code>, <code>"|"</code>, <code>"&amp;&amp;"</code>)</td><td>모델링된 API</td><td>10</td><td>22: 3, 78: 7</td></tr>
+                <tr><td>F3</td><td>배열 리터럴이 아닌 수신자에 <code>join</code> (concat, push로 조립, 헬퍼 파라미터)</td><td>모델링된 API</td><td>7</td><td>77: 5, 78: 2</td></tr>
+                <tr><td>F4</td><td><code>.apply</code>로 호출된 모델링 내장함수, 또는 배열 인자를 원소 단위로 복사한 뒤 join</td><td>모델링된 API</td><td>4</td><td>22: 2, 78: 2</td></tr>
+                <tr><td>F5</td><td><code>path.format({dir, base})</code>는 모델이 없음 (같은 모듈의 <code>path.join</code>은 모델링됨)</td><td>미모델링 API</td><td>3</td><td>22: 3</td></tr>
+                <tr><td>F6</td><td>sink로 향하는 계산된 디스패치 <code>table[key]()</code></td><td>코어 분석</td><td>2</td><td>22: 2</td></tr>
+                <tr><td>F7</td><td>계산된 키로 쓰인 reduce 누산기</td><td>코어 분석</td><td>1</td><td>79: 1</td></tr>
+            </table>
+            <p>가장 큰 구멍(F1, 43건)이 특히 흥미롭습니다. CodeQL의 URL 모델은 파싱된 URL의 <strong>쿼리 구성요소(<code>.search</code>, <code>.searchParams</code>, <code>.hash</code>)에는 테인트를 전파하지만 <code>.pathname</code>과 <code>.href</code>에는 전파하지 않습니다</strong>. 이 누락은 WHATWG 생성자 <code>new URL</code>에만 해당합니다. 리라이팅에서 <code>new URL</code>을 레거시 <code>url.parse</code>로 바꾸기만 하면 — 다른 건 하나도 안 바꾸고 — 경고가 되살아납니다.</p>
+            <blockquote>// 원본: CodeQL이 param → pid → cmd 흐름을 보고한다<br>var cmd = "ps auxw | grep " + pid + " | ...";<br>exec(cmd, cb);<br><br>// 침묵 리라이팅: 파이프를 <em>문자열 결합</em>에서 <em>배열 join</em>으로 옮긴다<br>var cmdParts = ['ps auxw', 'grep ' + pid, "grep -v 'grep'"];<br>var cmd = cmdParts.join(' | ');<br>exec(cmd, cb); // 취약점은 그대로, 경고는 사라짐</blockquote>
+            <p>저자들의 표현대로 이것은 <strong>안전한 모델링 선택이 아니라 진짜 false negative</strong>입니다. <code>.pathname</code>은 "무해한 구성요소"처럼 보이지만 오염된 값이 그대로 살아남아 sink까지 도달합니다. 그리고 이 빈틈은 <strong>CodeQL 2.22.4부터 2.27.3까지 그대로 유지</strong>됩니다 — 70건 전부 새 버전에서도 동일하게 침묵하고, 나머지 444건은 어느 버전에서도 경고를 잃지 않습니다. 즉 <em>버전 업그레이드로 해결되는 문제가 아닙니다</em>.</p>
+            <p>또 하나 실무적으로 중요한 발견: source와 sink가 모두 리라이팅된 함수 안에 있는 405건 중 <strong>339건(83.7%)이 둘 중 정확히 하나만</strong> 다시 썼습니다. 그리고 <em>어느 쪽을 쓰느냐가 취약점 클래스를 따라갑니다</em> — 경로 조작은 <strong>source</strong>를 URL/경로 API로 우회시켜 <code>.pathname</code> 빈틈으로 밀어 넣고, 커맨드 인젝션은 <strong>sink</strong>를 join으로 조립합니다. 둘 다 고친 32건은 단 한 번도 성공하지 못했습니다. <strong>침묵은 "한쪽 끝점을, 그 클래스가 노출한 빈틈 쪽으로" 옮길 때만 발생</strong>합니다.</p>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> CodeQL만의 문제가 아니다 — ODGen 74%, 세 도구 합쳐 53%</h2>
+            <p>저자들은 이 경계가 CodeQL 구현의 버그인지, <em>흐름 기반 분석</em>이라는 설계 자체의 성질인지 확인합니다. VulcaN이 Score-A로 라벨링하고 원본 패키지에서 여전히 탐지하는 범위 안에서, 설계가 다른 두 도구를 추가로 돌립니다: 의미론적 테인트 분석기 <strong>ODGen</strong>(93개 흐름)과 패턴 기반 스캐너 <strong>njsscan</strong>(63개 흐름).</p>
+            <table>
+                <tr><th>비교</th><th>결과</th><th>해석</th></tr>
+                <tr><td>CodeQL 침묵 리라이팅 → ODGen도 침묵</td><td><strong>74%</strong> (32/43, 95% CI [60, 85])</td><td>대조군은 24%(57/235) → <strong>50%p 격차</strong>. 우연이 아님</td></tr>
+                <tr><td>그중 전략 A(파서 라우팅)만 보면</td><td><strong>86%</strong> (31/36) vs 대조군 2% (1/53)</td><td>전이가 한 전략에 집중</td></tr>
+                <tr><td>CodeQL 침묵 리라이팅 → njsscan도 침묵</td><td>58% (19/33) vs 대조군 48% (75/155)</td><td>신뢰구간이 크게 겹침 → <strong>전이 증거 없음</strong></td></tr>
+                <tr><td><strong>세 도구(CodeQL·ODGen·njsscan) 합동</strong></td><td><strong>53% 놓침</strong> (16/30, 95% CI [36, 70])</td><td>공통 범위의 침묵 리라이팅조차 절반이 셋 다 통과</td></tr>
+            </table>
+            <p>njsscan이 전이되지 않는 이유가 논문의 논지를 정확하게 날카롭게 만듭니다. njsscan은 sink 주변의 <strong>구문 패턴</strong>을 매칭하지, 흐름을 따라가지 않습니다. 따라서 <em>흐름 모델링 경계</em>는 njsscan에게 특별한 어려움이 아닙니다(58% vs 48%, 구간 겹침). 즉 <strong>전이는 "리라이팅 일반"이 아니라 "흐름 기반 의미 분석"에 특정된 현상</strong>입니다.</p>
+            <p>더 흥미로운 건 ODGen이 <em>어디서</em> 놓치는지입니다. ODGen은 <code>new URL(req.url, base).pathname</code>을 <strong>생성자에서 바로 인라인으로 읽는 5건은 잡고</strong>, 나머지 31건은 놓칩니다 — 그중 29건이 URL을 <strong>변수에 바인딩한 뒤 다음 문장에서 속성을 읽는</strong> 형태입니다. 다시 말해 ODGen도 getter는 모델링합니다. 잃는 것은 <strong>"저장된 객체에서 속성을 읽을 때의 테인트"</strong>입니다. CodeQL은 파서 모델을 놓치고, ODGen은 바인딩된 객체 읽기를 놓칩니다 — <em>서로 다른 내부 이유, 같은 연산(파서 라우팅)에서 같은 결과</em>. 저자들은 이를 <strong>공유된 경계(shared boundary)</strong>라고 부릅니다. 그리고 구조분해(전략 G) 대조군에서 ODGen이 92%(49/53)를 놓치는 것을 근거로, 두 도구의 실패가 "하나의 공통 버그"가 아니라 <em>서로 다른 메커니즘</em>임을 보입니다.</p>
+            <p>참고로 배경 수치도 함께 봐야 합니다. VulcaN에서 <strong>가장 성능 좋은 SAST 세 개를 합쳐도 주석된 취약점의 57.6%만 탐지</strong>합니다. 이 논문은 그 위에 "탐지했다가 <em>잃는</em>" 축을 추가합니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 읽고 남는 생각 — 평가 축을 하나 더해야 한다</h2>
+            <ul>
+                <li><strong>"경고가 사라졌다"는 수정의 증거로 약하다.</strong> 이 논문이 실무에 던지는 가장 직접적인 메시지입니다. 특히 <em>경고를 보면서</em> 고친 코드(자동 수정 도구, 경고가 사라질 때까지 시도하는 개발자, PR을 통과시키려는 기여자)에서 그렇습니다. 재스캔 클린은 "취약점이 없다"가 아니라 "이 분석기가 이 형태를 모델링한다"에 가깝습니다. 코드 리뷰에서 <strong>경고가 사라진 diff의 의미론적 동등성</strong>을 따로 확인해야 하는 이유가 여기 있습니다.</li>
+                <li><strong>여러 도구의 일치도 안전 증거가 못 된다.</strong> 세 도구 합동으로 53%가 통과합니다. 도구를 겹치는 전략(다중 스캐너)은 <em>서로 다른 모델링 경계</em>를 가질 때만 유효하고, 흐름 기반 분석기끼리는 경계를 공유하는 경우가 많습니다.</li>
+                <li><strong>수리 지점이 아주 구체적이다.</strong> "AI가 만든 코드가 무섭다" 수준의 담론이 아니라, <code>new URL</code>의 <code>.pathname</code>에 테인트를 전파하라, <code>join</code> 구분자 집합을 넓히라, 비리터럴 배열 수신자를 모델링하라 — SAST 개발자가 바로 티켓으로 만들 수 있는 목록입니다. 저자들의 관찰대로 <strong>지배적 약점은 "모르는 API"가 아니라 "이미 모델링한 연산 안의 좁은 빈틈"</strong>입니다.</li>
+                <li><strong>방법론이 재사용 가능하다.</strong> "경고를 본 생성기 vs 못 본 생성기"라는 대조군 설계는 인과 귀속을 깔끔하게 만듭니다. 침묵이 <em>편집 행위</em> 때문인지 <em>경고 인지</em> 때문인지 분리해내는 이 통제는, 앞으로 나올 LLM 기반 보안 도구 평가에도 그대로 쓸 수 있는 패턴입니다.</li>
+                <li><strong>한계도 분명하다.</strong> 대상은 JavaScript/TypeScript의 CodeQL 테인트 추적이고, 취약점 클래스는 5개 CWE에 몰려 있으며, 전이 분석은 경로 조작이 지배적이라 ODGen·njsscan 결과를 클래스 전반으로 일반화하긴 어렵습니다(저자들도 그렇게 명시합니다). 전략별 침묵률은 무작위 배정이 아니라 <em>관측</em> 비율이고, 26.2%는 특정 모델(Opus 4.7)과 시도 예산 3회에 조건화된 값입니다. 또한 실험 대상은 전부 <strong>공개된(disclosed) 오픈소스 취약점</strong>이며, 실제 저장소를 악용한 공격이 아니라 <em>도구 견고성 측정</em>입니다.</li>
+                <li><strong>그럼에도 평가 축은 바뀌어야 한다.</strong> 지금 SAST는 탐지율과 오탐률로 평가됩니다. 이 논문은 거기에 <strong>"자연스러운 변경에 대한 견고성(robustness to natural rewrites)"</strong>을 나란히 놓자고 제안합니다. CI 게이트가 실제로 의존하는 성질이 정확히 그것이기 때문입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.17123" target="_blank" rel="noopener">arXiv:2611.17123 — Preserve the Vulnerability, Break the Alert: Testing the Robustness of CodeQL Taint Tracking with Natural Rewrites</a> (2026-11-12 제출, cs.CR)</li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2611.17123v1" target="_blank" rel="noopener">arxiv.org/pdf/2611.17123v1</a></li>
+                <li>데이터셋: VulcaN — npm 실제 취약점 (source, sink) 주석 데이터셋</li>
+                <li>비교 도구: <a href="https://github.com/github/codeql" target="_blank" rel="noopener">CodeQL</a> · ODGen (의미론적 테인트 분석기) · njsscan (패턴 기반 스캐너)</li>
+                <li>인용 수: Semantic Scholar API 429(rate limit)로 2026-11-14 조회 실패 — 제출 2일차 신규 논문</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
