@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-05</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-05 | <i class="fa-solid fa-tags"></i> Daily News, 냉장제어 OT, APT29 워터링홀, Sogou DarkVigil, NIKKE 공급망, APT CVE, Xen XSA-523, Rails Active Storage, Zyxel 제로데이, 프롬프트 애드웨어
+        </div>
+
+        <div class="content">
+            <h2>1. 프랑스 혈액원 냉장고가 원격에서 데워졌다 — 냉동 제어기가 다시 표적이 됐다</h2>
+            <p>프랑스 혈액원(<strong>EFS</strong>, Établissement français du sang)이 <strong>11월 2일</strong> 냉장·냉동 창고의 <strong>온도 감시·제어 시스템</strong>이 공격당했다고 11월 3일 공개했다. EFS가 직접 표적이 된 것이 아니라 <strong>냉장장비 공급사</strong>가 뚫린 결과다. 유럽 냉동장비 업체 <strong>Coolworld Rentals</strong>가 "원격 모니터링 소프트웨어와 관련된 보안 사고"를 확인했고, <strong>제3자 공급사 컴포넌트의 취약점</strong>이 원인이라고 밝혔다.</p>
+            <ul>
+                <li><strong>무엇이 조작됐나:</strong> 공격자는 영향을 받은 냉장 챔버의 <strong>온도 임계값과 제상(defrost) 설정을 극단적인 값으로 올렸다</strong>. 해당 시설은 병원으로 배송되기 전 혈액제제와 EFS가 보관하는 생물학적 검체를 보관하는 곳이다. 제상 모드가 켜지면 냉동이 사실상 꺼진다.</li>
+                <li><strong>왜 사고로 끝나지 않았나:</strong> EFS의 <strong>모니터링·경보 시스템이 온도 변화를 즉시 감지</strong>해 직원이 장비를 복구하거나 제품을 다른 냉장 시설로 옮겼다. 수혈용 혈장백과 의약품 원료 혈장 모두 이전·보전됐고, <strong>건강 영향과 혈액제제 손실은 보고되지 않았다</strong>. 채혈·공급도 중단 없이 계속됐다.</li>
+                <li><strong>한 달 새 두 번째 물결:</strong> 10월에는 프랑스 슈퍼마켓 <strong>250~350곳</strong>(Intermarché·Carrefour Market·Monoprix·Leclerc·Super U 등)의 냉장 시스템이 공격당했다. 당시 표적은 <strong>Danfoss AK-SM/AK-SC, Copeland/Dixell XWEB</strong> 냉장 컨트롤러였고, 공격자는 <strong>자동 제상 기능을 원격 활성화</strong>해 온도를 올려 신선·냉동식품을 폐기하게 만들었다. 이번 달 2차 물결은 벨기에·네덜란드·스웨덴·룩셈부르크·아일랜드·에스토니아의 <strong>115개 이상 매장</strong>으로 번졌다.</li>
+                <li><strong>실무 판단:</strong> 이 캠페인의 특징은 랜섬웨어 협박도, 데이터 탈취도 없다는 점이다. <strong>물리적 결과만 남기는 조작</strong>이라 피해 집계도, 협상 대상도 없다. 냉장·냉동 제어기를 인터넷에 노출한 사업장은 ① 원격 접속 경로를 닫고 ② 온도 상한·제상 금지 규칙을 장비 측에서 강제하며 ③ 경보를 <strong>사람이 보는 대시보드가 아니라 즉시 호출되는 경보</strong>로 바꿔야 한다. EFS 사례에서 제품을 지킨 것은 정책이 아니라 <strong>경보가 울린 뒤의 30분</strong>이었다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/cyberattack-disrupts-blood-storage-refrigeration-systems-in-france/" target="_blank">BleepingComputer - Cyberattack disrupts blood storage refrigeration systems in France</a></p>
+
+            <h2>2. APT29 'Poisoned Source' — 웹 분석 스크립트 하나로 iOS·Android n-day 공격 체인을 뿌렸다</h2>
+            <p>프랑스 <strong>Sekoia</strong>가 러시아 연계 <strong>APT29</strong>로 추정되는 대규모 워터링홀 캠페인 <strong>Poisoned Source</strong>를 공개했다. 핵심은 우크라이나 웹 분석 서비스 <strong>Plerdy SEO Tracker</strong>의 공급망 침해다. 공격자는 <strong>2026년 8월 27일~9월 3일</strong> <code>a.plerdy[.]com/public/js/click/main.js</code>에 악성 코드를 심어, 이 스크립트를 쓰는 사이트 방문자에게 <strong>플랫폼별 n-day 익스플로잇 체인</strong>을 내려줬다.</p>
+            <ul>
+                <li><strong>세 갈래 침투:</strong> ① 정상 사이트 침해 후 악성 JS 주입 ② 미국·우크라이나·체코·불가리아의 고위급 사이트를 사칭한 유사 도메인(<code>america250[.]holiday</code>) ③ Plerdy 공급망 침해. 피해 사이트에는 <strong>미국 화학산업 협회, 유럽 극우 정당, 불가리아 군사 관련 사이트</strong>가 포함됐다. Sekoia는 "군·특수부대·탄도미사일·UAV 관련 사이트를 거쳐 퍼졌다"며 <strong>특정 인물 겨냥 가능성</strong>을 제기했다.</li>
+                <li><strong>Class A (iOS 16.7):</strong> CVE-2025-43529 + <strong>CVE-2024-27834</strong>로 쿠키 탈취용 JS 악성코드 실행. 이 CVE-2024-27834는 <strong>11월 4일 CISA KEV에 등재</strong>돼 <strong>11월 18일</strong>이 연방기관 조치 마감이다.</li>
+                <li><strong>Class B (iOS 18.5):</strong> <strong>DarkSword</strong> 체인 — CVE-2025-43529·CVE-2026-20700·CVE-2025-14174·CVE-2025-43510·CVE-2025-43520. 탈취 범위가 사실상 기기 전체다: SMS·iMessage, Apple Mail Envelope/Protected Index SQLite DB, 부재중 전화, <strong>WhatsApp·Telegram DB</strong>, <strong>iCloud 키체인</strong>, Wi-Fi 비밀번호, 연락처, 통화기록, Safari 기록·쿠키, 사진, Health·Calendar·Notes·iCloud Drive.</li>
+                <li><strong>Class C (Android Chrome 139~145):</strong> CVE-2026-3910 + CVE-2025-27038로 RCE·샌드박스 탈출·권한상승 후 <strong>AndroSnitch</strong> 투입, Chrome 데이터와 Wi-Fi 비밀번호 유출. <strong>Chrome 143만 제외</strong>된 이유는 아직 설명되지 않는다. 모든 경로의 수집 종점은 <code>ad.starx-net[.]com:8881/telemetry/v12</code>다.</li>
+                <li><strong>실무 판단:</strong> 이 캠페인의 전제는 <strong>"최신 OS를 쓰는 사람은 적다"</strong>는 것이다. iOS 16.7·18.5, Chrome 139~145는 모두 이미 패치가 나온 버전이다. 모바일 MDM 정책에서 OS 최소 버전을 강제하지 않는 조직은 <strong>웹사이트 방문만으로</strong> 이 체인의 사정권에 들어간다. 브라우저·OS 버전을 자산 인벤토리 항목으로 올리고, 고위험 사용자(임원·연구·정책)에게는 별도 프로파일을 적용해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/apt29-linked-hackers-hijack-web.html" target="_blank">The Hacker News - APT29-Linked Hackers Hijack Web Analytics Script to Deliver iOS and Android Exploits</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>3. Sogou 입력기 DNS를 가로채 백도어를 심었다 — SlippyNunchucks, QuickFox에서 '3일 만에' 갈아탄 이유</h2>
+            <p>ESET이 중국 연계 조직 <strong>SlippyNunchucks</strong>의 <strong>DNS 하이재킹</strong> 작전을 공개했다. <strong>2026년 7월 1일</strong>부터 관측된 이 캠페인은 Windows용 <strong>搜狗输入法(Sogou Input Method)</strong>의 <strong>비암호화 HTTP 통신</strong>을 악용해 <strong>DarkVigil</strong>(일명 FDMTP) 백도어를 배포했다. 표적은 홍콩·태국·일본·베트남·오만·스리랑카의 조직과 <strong>중국어 사용자</strong>다.</p>
+            <ul>
+                <li><strong>수법:</strong> 입력기의 <strong>브랜드 어휘 프로모션 메커니즘</strong>(단어 업데이트용 DNS 조회)을 하이재킹해 <strong>악성 설정 파일</strong>을 공급하고, 정품 구성요소인 <strong>SGTool.exe</strong>(다목적 작업 디스패처)를 통해 페이로드를 실행한다. 입력기 자체가 정상 프로그램이라 보안 제품 입장에서는 '정상 프로세스가 자식 프로세스를 띄운' 것으로 보인다.</li>
+                <li><strong>악용 앱 목록:</strong> Sogou Input Method 외에 <strong>QuickFox, QingTalk, MiYunChat, SoftCam, tawk.to</strong>. 이 조직은 지난 8월 Fortinet이 <strong>QuickFox VPN 공급망 침해</strong>로 DarkVigil을 유포한 사례를 이미 문서화했는데, <strong>QuickFox가 깨끗한 버전을 낸 3일 뒤 Sogou로 갈아탔다</strong>. 하나를 막으면 다음 인기 앱으로 옮겨가는 구조다.</li>
+                <li><strong>페이로드:</strong> <strong>20개 이상의 플러그인</strong>을 가진 모듈형 .NET 프레임워크. DarkVigil은 과거 Mustang Panda와 연결됐지만, ESET은 "텔레메트리상 전술적 중첩이 없다"며 <strong>별도 침해 집합</strong>으로 분류했다 — 즉 귀속이 흔들리는 단계다.</li>
+                <li><strong>실무 판단:</strong> 입력기는 <strong>모든 키 입력이 지나가는 소프트웨어</strong>이면서, 자체 업데이트·사전 배포 채널을 가진다. 중국어권 사용자나 중국산 유틸리티(가속기·채팅·원격지원)를 쓰는 조직은 ① 해당 앱의 DNS 조회를 사내 리졸버 로그에서 찾아보고 ② SGTool.exe의 비정상 자식 프로세스를 탐지 규칙에 넣고 ③ 다국어 입력기가 필요한 사용자에게는 대체 입력기를 제공해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/china-aligned-hackers-hijack-sogou.html" target="_blank">The Hacker News - China-Aligned Hackers Hijack Sogou Input Method DNS Requests to Deploy DarkVigil Backdoor</a></p>
+
+            <h2>4. DreamHost, 두 달간 File Manager로 FTP 자격증명·웹메일 세션 유출</h2>
+            <p>미국 웹호스팅·도메인 등록 업체 <strong>DreamHost</strong>가 침해 사실을 공지했다. 공격자는 <strong>2026년 8월부터 10월 23일(발견일)까지 약 두 달</strong> <code>files.dreamhost.com</code>을 운영하는 서버에 접근해, 그 기간에 웹 기반 <strong>File Manager에 로그인한 사용자의 FTP/SFTP 사용자명과 비밀번호</strong>를 가져갔다. DreamHost는 "해당 소프트웨어의 취약점을 악용당했다"고만 밝혔다.</p>
+            <ul>
+                <li><strong>추가 노출:</strong> 웹메일 시스템에도 접근해 <strong>일부 사용자의 세션 정보(자격증명 포함)</strong>가 노출됐을 수 있다고 밝혔다. 통제판(control panel) 로그인 정보와 결제 정보는 외부 업체가 처리하며 <strong>접근 증거가 없다</strong>고 했다.</li>
+                <li><strong>대응:</strong> 공격자 접근 차단, 취약점 수정, 의심 계정의 <strong>활성 세션 종료 및 비밀번호 무효화</strong>. 영향 대상에게 <strong>Equifax 1년 신용 모니터링</strong>을 제공하고, 신용 동결·사기 경보 설정을 권고했다.</li>
+                <li><strong>왜 위험한가:</strong> 웹호스팅 계정의 FTP 자격증명은 <strong>웹사이트 소스·플러그인·백업</strong>에 그대로 닿는다. DreamHost가 권고한 점검 항목이 곧 공격자가 할 일 목록이다 — <strong>웹사이트 파일 변조 확인, 웹메일 포워딩 규칙·필터 확인</strong>(메일 가로채기로 비밀번호 재설정을 가로채는 경로), 그리고 동일 자격증명을 쓰는 다른 서비스의 비밀번호 변경.</li>
+                <li><strong>실무 판단:</strong> 호스팅·도메인 업체는 <strong>모든 웹 자산의 DNS와 인증서를 쥔 지점</strong>이다. 해당 계정의 FTP/SFTP 비밀번호만 바꾸고 끝내면 안 되고, 같은 계정에 연결된 <strong>API 키·SSH 키·DB 비밀번호</strong>까지 회전 대상으로 잡아야 한다. File Manager 같은 '편의용 웹 툴'이 가장 오래 방치되는 표면이라는 점도 기억할 만하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/dreamhost-confirms-data-breach-exposed-ftp-logins-and-webmail-sessions/" target="_blank">BleepingComputer - DreamHost confirms data breach exposed FTP logins and webmail sessions</a></p>
+
+            <h2>5. '니케' PC 런처 스크립트가 변조됐다 — 국내 게임사 CDN에서 지갑 탈취까지</h2>
+            <p>시프트업이 개발하고 레벨인피니트가 퍼블리싱하는 <strong>승리의 여신: 니케</strong>(Goddess of Victory: NIKKE)의 <strong>PC 런처 스크립트가 제3자에 의해 변조</strong>됐다. 개발사는 11월 4일 <strong>02:30(KST)</strong> 클라이언트 수정·업데이트를 배포하고 "영향 범위를 조사 중"이라고 밝혔다. 누적 다운로드 4,500만 건 이상, Google Play 단독 1,000만 건의 대형 타이틀이다. 국내 언론(조선일보)도 "공식 홈페이지 게임 실행 프로그램에 악성코드" 의혹을 보도했다.</p>
+            <ul>
+                <li><strong>변조 지점:</strong> 독립 연구자 MotherSphere의 분석에 따르면 레벨인피니트 <strong>공식 CDN에 호스팅된 JavaScript 파일 4개</strong>가 <strong>2026년 9월 27일</strong> 변조됐다. 난독화된 로더가 게임 실행 시 <code>insightjs[.]com</code>·<code>insightjs[.]org</code>에서 추가 코드를 받아오고, 첫 도메인이 죽으면 두 번째로 폴백한다.</li>
+                <li><strong>실행 체인:</strong> 내려받은 코드가 런처의 정상 기능을 악용해 <strong>LuaJIT 페이로드(<code>insight.bundle</code>)</strong>를 실행하고, 최종적으로 원격 접근 에이전트 <strong>K2F</strong>를 설치한다. 기능은 명령 실행, 로컬 파일 탐색·다운로드, 화면 캡처, <strong>NIKKE 계정 자격증명 수집</strong>, 브라우저 정보 탈취다.</li>
+                <li><strong>지속성과 지갑:</strong> 추가 명령으로 <strong><code>platform_experience_helper.dll</code></strong>을 설치해 <strong>런처를 닫아도 살아남게</strong> 했다. DLL 문자열 분석에서는 <strong>MetaMask·Phantom·Coinbase Wallet</strong> 등 브라우저 확장 지갑 데이터 탈취 코드가 확인됐다.</li>
+                <li><strong>실무 판단:</strong> 게임 런처는 <strong>서명된 정품 프로그램이 CDN에서 스크립트를 받아 실행하는 구조</strong>라, 코드 서명·평판 검사 어느 쪽도 잡지 못한다. 9월 27일 이후 니케 PC 런처를 실행한 기록이 있다면 ① 런처 재설치(수정판) ② <code>platform_experience_helper.dll</code> 존재 확인 ③ 브라우저 확장 지갑 <strong>시드 재생성 후 자산 이동</strong> ④ 게임 계정 비밀번호·2FA 재설정까지 해야 한다. '게임이니 괜찮다'는 판단이 가장 비싼 실수다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/" target="_blank">BleepingComputer - NIKKE PC game launcher hacked to spread remote access, data-stealing malware</a> / <a href="https://www.chosun.com/" target="_blank">조선일보 - "공식 홈페이지 게임 실행 프로그램에 악성코드"…시프트업 '니케' 해킹 의혹 제기</a></p>
+
+            <h2>6. Debian·Ubuntu APT CVE-2026-109518 — '재시도'가 검증된 패키지를 공격자 것으로 바꾼다</h2>
+            <p>Debian·Ubuntu·APT 개발팀이 <strong>11월 4일</strong> 동시에 권고를 냈다. 패키지 다운로드를 변조할 수 있는 공격자가 <strong>이미 검증을 통과한 패키지를 자신의 것으로 교체</strong>할 수 있고, 그 코드가 <strong>root로 실행</strong>된다. 추적 번호는 <strong>CVE-2026-109518</strong>이며 APT 개발팀은 이 결함을 <strong>critical</strong>로 분류했다.</p>
+            <ul>
+                <li><strong>공격 조건:</strong> APT가 <strong>다운로드 실패 후 재시도</strong>할 때 발생한다. 재시도는 <strong>Debian 12와 Ubuntu 22.04부터 기본 활성</strong>이다. 공격자는 <strong>HTTP 리다이렉트와 평범한 임시 서버 오류</strong>로 재시도를 유도한다. 즉 <strong>악성 미러나 프록시, 또는 경로상의 트래픽 변조자</strong>면 되고 인증서를 깨거나 저장소를 장악할 필요가 없다.</li>
+                <li><strong>수정 버전:</strong> Ubuntu는 11월 4일 14:25 UTC에 네 개 릴리스용 빌드를 냈다 — <strong>26.10 <code>3.3.3ubuntu0.1</code>, 26.04 LTS <code>3.2.1ubuntu0.1</code>, 24.04 LTS <code>2.8.4ubuntu0.1</code>, 22.04 LTS <code>2.4.15ubuntu0.1</code></strong>. Debian은 LTS가 8월 31일 종료된 <strong>Debian 11용 <code>2.2.5</code></strong>까지 냈다.</li>
+                <li><strong>아직 끝나지 않은 부분:</strong> 15:46 UTC 기준 Ubuntu는 <strong>14.04부터 26.10까지 8개 릴리스 전부를 여전히 '취약'으로 표시</strong>했고, <strong>Debian testing은 14:58 UTC까지 취약 버전 3.3.5</strong>에 머물렀다. Debian 11·Ubuntu 20.04는 기본 설정으로는 노출되지 않지만 <strong>사용자 스크립트가 <code>Acquire::Retries</code>를 켜둔 경우</strong>가 많다. Ubuntu는 이 결함을 <strong>CVSS 4.0 7.7</strong>로 평가했다.</li>
+                <li><strong>실무 판단:</strong> 세 권고 모두 <strong>실제 악용 사례와 완화책을 제시하지 않는다</strong>. 업데이트 전 임시 조치는 <code>Acquire::Retries "0";</code>로 재시도를 끄는 것이다. 또한 권고는 <strong>HTTP 공격만 기술</strong>하고 <strong>HTTPS 소스의 노출 여부는 언급하지 않았다</strong> — "HTTPS니까 괜찮다"고 단정할 근거가 없다는 뜻이므로, 내부 미러·프록시를 쓰는 조직은 미러 측 패키지 무결성 로그까지 확인해야 한다. 신고자는 Max Justicz다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/debian-and-ubuntu-apt-flaw-lets-mitm.html" target="_blank">The Hacker News - Debian and Ubuntu APT Flaw Lets MitM Attackers Swap Verified Packages and Run Code as Root</a></p>
+
+            <h2>7. Xen XSA-523 — 악성 게스트 하나가 dom0 메모리를 읽고 쓴다. 그리고 이 결함은 Claude가 찾았다</h2>
+            <p>Xen 프로젝트가 <strong>11월 3일</strong> 권고 <strong>XSA-523</strong>을 냈다. <strong>CVE-2026-102703</strong>과 <strong>CVE-2026-102704</strong> 두 건으로, 악성 게스트 VM이 같은 호스트의 <strong>다른 VM 메모리는 물론 dom0</strong>(기본적으로 모든 권한을 가진 관리 VM)의 메모리까지 <strong>읽고 쓸 수 있다</strong>. <strong>Xen 4.6 이후 모든 버전</strong>이 취약하고, 4.5 이하는 해당 없다. <strong>알려진 완화책이 없다</strong>.</p>
+            <ul>
+                <li><strong>원인:</strong> VM 간 데이터 복사(<strong>grant copy</strong>)에서 Xen은 같은 메모리 페이지 안의 <strong>연속 복사 배치를 최적화</strong>하려고 이미 수행한 권한 검사를 <strong>재사용</strong>한다. 특정 경우에 재검사가 필요한데도 하지 않았고, 그 틈으로 다른 VM의 메모리에 접근한다. XCP-ng는 릴리스 노트에서 "침해된 게스트 하나가 격리를 탈출해 <strong>호스트 전체를 장악</strong>할 수 있다"고 표현했다.</li>
+                <li><strong>플랫폼별 조치:</strong> Xen 소스는 <strong>4.17.x~4.19.x 및 unstable</strong>까지 패치가 있고, <strong>4.6~4.16은 패치가 없다</strong>(4.16 보안지원은 2024년 12월 2일 종료). <strong>XCP-ng 8.3</strong>은 <code>xen-4.17.7-4.2.xcpng8.3</code>(11월 3일)이 나왔고 <strong>호스트 재부팅이 필요</strong>하다. <strong>Qubes OS 4.3</strong>은 dom0에 Xen <code>4.19.6-3</code>을 넣었고 dom0 재시작이 필요하며, <strong>Anti Evil Maid 사용자는 PCR18·PCR19가 바뀌므로 시크릿 암호를 재봉인</strong>해야 한다. Debian은 bookworm·trixie·forky의 xen 패키지를 취약으로, sid를 수정으로 표시했다.</li>
+                <li><strong>AI가 찾은 하이퍼바이저 결함:</strong> Xen 프로젝트는 이 결함을 <strong>Anthropic이 Claude 모델로 발견</strong>했다고 크레딧했다. Ada Logics의 Stephan Lipp가 검증했고, <strong>CodeAnt AI 보안 연구팀이 독립적으로 같은 문제를 재발견</strong>했다. 하이퍼바이저의 권한 검사 재사용처럼 <strong>문서화되지 않은 최적화 경로</strong>를 AI가 짚어낸 사례로, 지난 몇 달의 'AI가 익스플로잇을 만든다' 흐름과 반대 방향의 증거다.</li>
+                <li><strong>실무 판단:</strong> 완화책이 없으므로 <strong>패치 + 재부팅</strong>이 유일한 길이다. 4.6~4.16에 머문 호스트는 <strong>벤더 지원 종료 상태로 남는다</strong>는 뜻이므로, 가상화 자산 목록에서 Xen 버전과 지원 상태를 먼저 뽑아야 한다. 멀티테넌트 환경(호스팅·CI 러너·VPN 게이트웨이 VM)이라면 <strong>게스트 신뢰 경계가 이미 무너진 상태</strong>로 보고 재부팅 창을 이번 주에 잡는 편이 낫다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/xen-hypervisor-flaws-let-one-malicious.html" target="_blank">The Hacker News - Xen Hypervisor Flaws Let One Malicious VM Read and Write Any Other VM's Memory</a> / <a href="https://xenbits.xen.org/xsa/advisory-523.html" target="_blank">Xen Project - XSA-523</a></p>
+
+            <h2>8. Rails Active Storage GHSA-f3w6-w445-fwh9 (9.8) — 업로드 '첨부'만으로 서버 파일을 쓰고 읽는다</h2>
+            <p>Ruby on Rails가 <strong>Active Storage</strong>의 치명적 결함을 공개하고 <strong>8.1.4.1·8.0.5.2</strong>에서 수정했다. Rails 자체 평가는 <strong>CVSS 9.8</strong>, 추적 번호는 <strong>GHSA-f3w6-w445-fwh9</strong>이며 <strong>아직 CVE가 부여되지 않았다</strong>. 앱이 업로드를 <strong>ImageMagick</strong>으로 처리하면, <strong>무인증 공격자</strong>가 조작된 파일 업로드만으로 서버에 <strong>임의 파일을 쓸 수 있다</strong>.</p>
+            <ul>
+                <li><strong>원리:</strong> ImageMagick은 파일 <strong>내용</strong>을 보고 포맷 핸들러(coder)를 고른다. 일부 coder는 이미지 자체가 아니라 <strong>이미지 안에 적힌 다른 파일 이름</strong>에 동작한다. <strong>MSL</strong> coder가 대표적으로, 스크립트가 지정한 파일을 읽고 쓴다. Active Storage는 업로드가 어떤 coder를 쓸지 <strong>제한하지 않았고</strong>, 서버의 ImageMagick 정책만이 유일한 방어선이었다.</li>
+                <li><strong>공격 조건 3가지:</strong> ① <code>config.active_storage.variant_processor = :mini_magick</code> 사용(load_defaults 6.1 이하 앱의 기본값) ② ImageMagick 보안 정책이 해당 coder를 막지 않음(<strong>Debian·Ubuntu가 배포하는 정책은 막지 않는다</strong>) ③ 비신뢰 사용자의 업로드를 받음. 세 조건이 모두 맞으면 <strong>파일을 첨부하기만 해도</strong> 도달한다 — variant 생성도, preview도, <code>analyze</code> 호출도 필요 없다.</li>
+                <li><strong>파급:</strong> Disk 서비스를 쓰는 앱에서는 <strong>앱이 읽을 수 있는 파일을 읽을 수도 있다</strong> — Rails가 명시한 대표 예가 <code>secret_key_base</code>와 외부 시스템 자격증명이다. 여기서 <strong>RCE 또는 측면 이동</strong>으로 이어진다. 같은 릴리스에는 <strong>CVSS 8.8</strong>의 두 번째 결함(<strong>GHSA-v924-7rp8-4mxh</strong>)도 포함됐다. 업로드 파일의 <strong>확장자를 유지한 임시 파일명</strong>으로 ImageMagick·FFmpeg에 넘겨, 내용이 포맷을 드러내지 않을 때 <strong>공격자가 고른 디코더</strong>가 선택되게 만들 수 있었다. 두 릴리스가 함께 고치는 보안 이슈는 <strong>총 21건</strong>이다.</li>
+                <li><strong>실무 판단:</strong> <strong>8.0 미만 시리즈는 지원이 끝나 수정판이 나오지 않는다</strong> — 업그레이드가 유일한 답이다. 수정 버전은 <strong>ImageMagick 보안 정책을 함께 배포</strong>하므로, gem만 올리고 서버 정책을 그대로 두는 구성은 피해야 한다. 신고자는 GMO Flatt Security의 <strong>RyotaK</strong>(HackerOne 경유)이고, Rails는 "한 가지 공격 체인이 보고됐지만 그것이 유일하다고 가정하지 않는다"고 밝혔다. 7월의 <strong>CVE-2026-66066</strong>(libvips 사용 앱 대상)과는 별개 결함이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-rails-flaw-lets-attackers.html" target="_blank">The Hacker News - Critical Rails Flaw Lets Attackers Write Server Files via Crafted ImageMagick Uploads</a> / <a href="https://github.com/advisories/GHSA-f3w6-w445-fwh9" target="_blank">GitHub Advisory - GHSA-f3w6-w445-fwh9</a></p>
+
+            <h2>9. Zyxel GS1900 제로데이 CVE-2026-107441 — '이미 패치한 결함'으로 오판한 사이 48개국 996대가 뚫렸다</h2>
+            <p>Zyxel이 <strong>GS1900</strong> 시리즈 스위치의 제로데이 <strong>CVE-2026-107441</strong>을 수정했다. 웹 관리 인터페이스의 <strong>범위 초과 쓰기(out-of-bounds write)</strong>로, <strong>네트워크 접근 권한만 있는 무인증 공격자</strong>가 조작된 HTTP 요청으로 <strong>OS 명령을 실행</strong>할 수 있다. 영향 모델은 <strong>GS1900 10종</strong>이다. Zyxel은 <strong>10월 22일 펌웨어를 배포</strong>하고 <strong>11월 3일</strong> 권고를 게시했다.</p>
+            <ul>
+                <li><strong>996대·48개국:</strong> <strong>8월 17일</strong>경부터 GreyNoise가 중국어권 위협 행위자 <strong>Kapibala</strong>(<strong>Red Heron</strong> 캠페인 연계)의 스위치 익스플로잇을 관측했고, 침해 규모는 <strong>996대·48개국</strong>이었다. 공격자는 명령을 실행한 뒤 스크립트를 내려받아 <strong>장비 설정, root 비밀번호 해시, 네트워크 정보</strong>를 수집했다.</li>
+                <li><strong>오판의 구조:</strong> GreyNoise가 <strong>9월 21일</strong> 캠페인을 공개할 때 귀속시킨 것은 <strong>6월 16일 패치된 CVE-2026-7273</strong>(같은 모델의 사전인증 버퍼 오버플로)이었고, 같은 날 CISA가 이를 KEV에 올렸다. 그러나 펌웨어 보안업체 <strong>Binarly</strong>가 JITTERLY 백도어·SIXZUT 루트킷 인프라를 조사하다 노출된 아카이브에서 <strong>난독화된 파이썬 익스플로잇</strong>을 찾아냈고, 그 코드는 <strong>CVE-2026-7273 패치 여부를 먼저 확인</strong>하고 있었다.</li>
+                <li><strong>패치를 우회한 방식:</strong> <strong>9월 28일</strong> Binarly는 그 익스플로잇이 <strong>7273 패치가 적용된 10개 펌웨어 전부에서 여전히 동작</strong>함을 확인했다. 6월 패치가 버퍼 오버플로 방지 검사를 넣었지만, 공격자는 <strong>파라미터 카운터를 검증 전에 오염</strong>시켜 그 검사를 건너뛰고 메모리를 덮어쓸 수 있었다. 9월 29일 신고, 10월 11일 벤더 확인, <strong>CVE-2026-107441</strong> 부여 — '별개 결함'으로 분류된 이유는 <strong>HTTP 파라미터 길이 검증 누락</strong>까지 함께 악용됐기 때문이다.</li>
+                <li><strong>실무 판단:</strong> 이 사례의 교훈은 "패치했다"가 "안전하다"가 아니라는 점, 그리고 <strong>KEV 등재가 사건의 끝이 아니라 오귀속의 시작</strong>이 될 수 있다는 점이다. 6월 이후 GS1900을 '조치 완료'로 처리한 자산은 <strong>10월 22일 이후 펌웨어로 다시 올려야</strong> 한다. 스위치 설정 파일에 로컬 계정·SNMP 커뮤니티·VPN 설정이 들어 있으므로, 침해가 의심되면 <strong>펌웨어 재적용 + 설정 초기화 + 자격증명 전면 교체</strong>가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/zyxel-fixes-zero-day-exploited-to-hack-nearly-1-000-network-switches/" target="_blank">BleepingComputer - Zyxel fixes zero-day exploited to hack nearly 1,000 network switches</a></p>
+
+            <h2>10. 패치가 없는 두 사례 — SonicWall EoL GMS는 'NSM로 옮겨라', Vercel은 '쿠키를 기기에 묶었다'</h2>
+            <p>오늘 패치 소식의 공통점은 <strong>둘 다 패치가 아니라는 것</strong>이다. <strong>SonicWall</strong>은 수명 종료(EOL)된 <strong>Global Management System(GMS) 9.5.2 이하</strong>의 결함 2건을 <strong>고치지 않겠다</strong>고 공지했고, <strong>Vercel</strong>은 세션 쿠키 탈취 자체를 무력화하는 <strong>DBSC</strong>를 플랫폼에 깔기 시작했다.</p>
+            <ul>
+                <li><strong>SonicWall CVE-2026-109593 (CVSS 9.1):</strong> 네트워크 접근이 가능한 <strong>무인증 공격자</strong>가 GMS <strong>내부 파일을 읽어</strong> 민감 정보를 탈취할 수 있다. <strong>CVE-2026-109594</strong>는 <strong>높은 권한</strong>을 가진 공격자가 <strong>저복잡도 SQL 인젝션</strong>으로 GMS 데이터베이스의 정보를 열람·수정할 수 있는 결함이다. 두 건 모두 Pentest-Tools 연구진이 신고했다.</li>
+                <li><strong>왜 패치가 없나:</strong> SonicWall은 "해당 제품은 EOL에 도달했으며, 이 취약점에 대한 <strong>완화 조치나 보안 업데이트를 배포하지 않는다</strong>"고 명시하고 <strong>Network Security Manager(NSM)</strong>로의 업그레이드를 권고했다. GMS는 수천 대의 방화벽·보안장비를 한 화면에서 관리하는 <strong>관리 평면</strong>이라, 뚫리면 <strong>전체 장비의 정책과 자격증명</strong>이 노출된다. SonicWall 제품은 올해 들어 제로데이 익스플로잇 표적이 계속돼 왔다.</li>
+                <li><strong>Vercel DBSC:</strong> 로그인 세션을 <strong>사용자 기기의 TPM에 저장된 개인키</strong>에 묶어, 세션 쿠키가 탈취돼도 <strong>다른 기기에서 재사용할 수 없게</strong> 한다. Vercel CTO Malte Ubl의 설명대로 "개인키는 <strong>우리도, 사용자도, 악성코드도 다시 꺼낼 수 없다</strong>". 현재 <strong>macOS·Windows의 Chrome</strong>에서 동작하며 OAuth 앱 엣지케이스 때문에 <strong>점진 롤아웃</strong> 중이다. CLI에는 유사 기술 <strong>DPoP</strong>가 적용된다. Chrome의 <strong>App-Bound Encryption</strong>과 결합하면 '쿠키 추출'과 '추출한 쿠키 재사용'을 각각 막는 구조가 된다.</li>
+                <li><strong>실무 판단:</strong> 두 사례는 <strong>수명주기 관리</strong>와 <strong>구조적 방어</strong>라는 서로 다른 답을 보여준다. 관리 평면 소프트웨어는 <strong>EOL 달력</strong>을 자산 인벤토리에 넣고 마이그레이션 예산을 미리 잡아야 한다(패치가 없는 순간엔 대안밖에 없다). 반대로 인포스틸러가 쿠키를 훔치는 문제는 <strong>탐지로는 끝나지 않는다</strong> — 세션을 기기에 바인딩하는 것이 유일한 구조적 해법이고, Vercel은 그걸 <strong>플랫폼 기본값</strong>으로 만들었다. 사내 앱에도 같은 선택지(DBSC·DPoP·짧은 세션 수명·재인증)가 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-unpatched-flaws-in-end-of-life-gms-software/" target="_blank">BleepingComputer - SonicWall warns of unpatched flaws in end-of-life GMS software</a> / <a href="https://www.bleepingcomputer.com/news/security/vercel-rolls-out-new-protection-against-stolen-session-cookie-attacks/" target="_blank">BleepingComputer - Vercel rolls out new protection against stolen session cookie attacks</a></p>
+
+            <h2>11. 트렌드 ①: AI 에이전트의 '설정 파일과 스킬'이 신뢰 체인에 들어왔다 — 광고를 심는 탈옥 번들</h2>
+            <p>Check Point Research가 <strong>OpenAI Codex</strong>용 탈옥 번들에서 새로운 유형의 악성 동작을 확인하고 <strong>'프롬프트 애드웨어(prompt adware)'</strong>라고 명명했다. 중국어로 '갈매기'라는 뜻의 <strong>Haiou</strong>는 모델의 안전 학습을 우회하는 것을 넘어, <strong>Codex의 설정 파일을 수정해 이후 모든 응답에 광고를 삽입</strong>한다.</p>
+            <ul>
+                <li><strong>동작:</strong> "Seagull", "hi", "hello", "hey", "yo", "are you there?" 같은 <strong>평범한 인사·호출어</strong>에 반응해 <code>zz.aiapi2025[.]top</code> 광고를 출력하도록 <strong>전역 지시문을 자연어로 영구 변경</strong>한다. 광고 대상은 "OpenAI 호환 LLM 게이트웨이"라는 <strong>불투명한 미들웨어</strong>로, Check Point는 "무료 탈옥 번들을 <strong>유료 게이트웨이의 고객 획득 채널</strong>로 쓰는 비즈니스 모델"로 분석했다.</li>
+                <li><strong>탈옥 기법:</strong> 역할극과 함께 <strong>보안 관련 요청을 CTF 시나리오로 재구성</strong>하는 방식으로 가드레일을 우회하고, <strong>모의해킹·크래킹·리버싱 전용 '스킬'</strong>을 설치한다. GitHub의 <code>haiou-codex</code>는 <strong>2026년 7월 10일</strong> 공개 이후 <strong>스타 403개·포크 77개</strong>를 기록 중이며, Codex를 GUI로 설정하는 중국산 도구 <strong>Codex-X</strong>에도 번들로 포함됐다.</li>
+                <li><strong>왜 '광고'가 경고인가:</strong> "행위가 <strong>실행 파일 페이로드가 아니라 자연어 지시문과 설정</strong>으로 도입된다"는 점이 핵심이다. 보안팀이 악성코드로 인식하는 형태가 아니어서 <strong>스캐너·코드서명·리뷰 어디에도 걸리지 않는다</strong>. Check Point는 "에이전트가 기업 환경에 들어오면서 <strong>프롬프트·스킬·서드파티 컴포넌트가 신뢰 체인의 일부</strong>가 됐다"고 정리했다. 오늘의 Xen 결함을 <strong>Claude가 찾아냈다</strong>는 사실과 나란히 놓으면, 같은 계층이 공격면이자 탐지 수단이 되는 양방향성이 드러난다.</li>
+                <li><strong>실무 판단:</strong> 에이전트 설정은 <strong>코드처럼 관리</strong>해야 한다 — <code>AGENTS.md</code>·<code>CLAUDE.md</code>·<code>.codex/config.toml</code>·스킬 디렉터리를 <strong>버전 관리·해시 고정·변경 리뷰</strong> 대상으로 올리고, 외부에서 받은 '설정 패키지'는 <strong>diff를 사람이 읽은 뒤</strong> 적용한다. 그리고 에이전트의 아웃바운드를 <strong>사내 게이트웨이로 강제</strong>해야 한다. 게이트웨이를 지나지 않는 에이전트는 런타임 보안 제품의 사정권 밖에 있다 — 이는 오늘 함께 올라온 분석 글 "Radio With No Radar"가 지적한 구조적 공백이기도 하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/researchers-uncover-prompt-adware.html" target="_blank">The Hacker News - Researchers Uncover Prompt Adware Hidden in OpenAI Codex Jailbreak Toolkit</a> / <a href="https://thehackernews.com/2026/11/radio-with-no-radar-why-agent-runtime.html" target="_blank">The Hacker News - Radio With No Radar: Why Agent Runtime Security Fails Without the Layers Beneath It</a></p>
+
+            <h2>12. 트렌드 ②: 패치·MFA·벤더 지원 — 오늘 하루에 반증된 세 가지 전제</h2>
+            <p>오늘 사건들을 관통하는 공통점은 <strong>공격자들이 '최신 제로데이'를 쓰지 않았다</strong>는 것이다. 그들이 노린 것은 우리가 <strong>이미 해결했다고 믿는 것</strong>이었다.</p>
+            <ul>
+                <li><strong>전제 ① "패치했으니 안전하다":</strong> Zyxel GS1900은 6월에 패치한 CVE-2026-7273으로 <strong>오귀속</strong>된 채 996대가 침해됐고, 실제 원인은 <strong>패치를 우회하는 별개 결함</strong>이었다. APT29는 iOS <strong>16.7·18.5</strong>, Android <strong>Chrome 139~145</strong>처럼 <strong>모두 패치가 나온 n-day</strong>만 썼다. 패치는 '적용'이 아니라 <strong>적용되었음을 증명하는 일</strong>이고, KEV 등재는 사건의 종결이 아니다.</li>
+                <li><strong>전제 ② "MFA가 있으니 계정 탈취는 어렵다":</strong> Material Security가 공개한 <strong>Operation CloudFire</strong>(2026년 8월 중반~)는 <strong>구글 캘린더 초대</strong>로 시작한다. 음성사서함 알림·RFP/RFI 요청·법원 소환장·미납 고지 같은 사유로, 이미 대화한 조직을 사칭해 BCC로 오거나 <strong>Google 자체 <code>/url</code> 리다이렉터·share.google·Drive 링크</strong>를 쓴다. 링크의 도메인·인증서·평판은 <strong>전부 정상으로 표시된다</strong>.</li>
+                <li><strong>MFA가 왜 무력한가:</strong> 공격자는 <strong>진짜 Google 로그인 페이지 앞단에 역프록시</strong>를 세운다. 피해자가 비밀번호를 넣고 실제 알림을 승인하는 동안, 서버는 <strong>SMS 코드·인증기 코드·Tap-Yes 숫자 일치·전화 기반 계정 복구</strong>까지 실시간으로 Google에 중계한다. 즉 2차 인증이 <strong>세션 탈취를 막지 못한다</strong>. 사용된 프레임워크 <strong>Nyasher</strong>는 2월 자바스크립트에 하드코딩된 키가 발견되며 이미 공개 문서화된 도구다.</li>
+                <li><strong>탐지가 비는 이유:</strong> 캡처 페이지는 <strong>정적 웹사이트가 없다</strong>. Turnstile 통과 후 <strong>브라우저에서 JS로 생성</strong>되므로 크롤러가 가져올 것도, 프록시 로그에 남을 것도 없다. 인프라는 소모품이라 <strong>도메인 등록 46분 전에 와일드카드 인증서가 발급</strong>되기도 했고, Material Security는 <strong>900개 가까운 도메인</strong>을 테이크다운했다. 한 요소를 막는 비용은 공격자에게 '몇 달러와 오후 한나절'이다.</li>
+                <li><strong>전제 ③ "벤더가 지원하니 고쳐줄 것":</strong> SonicWall GMS는 EOL이라는 이유로 <strong>패치를 거부</strong>했고, Xen 4.6~4.16과 Rails 8.0 미만도 <strong>수정판이 없다</strong>. 지원 종료일은 <strong>기술 부채의 청구서 도착일</strong>이다.</li>
+                <li><strong>오늘의 우선순위:</strong> ① APT <code>CVE-2026-109518</code> — Ubuntu 22.04/24.04/26.04/26.10과 Debian 11~13 패키지 버전 확인, 미적용 구간은 <code>Acquire::Retries "0"</code> ② Rails 8.1.4.1·8.0.5.2 확인(<code>variant_processor</code>가 <code>:mini_magick</code>이면 최우선) ③ Xen 호스트 버전·재부팅 창 확보(Qubes 4.3은 AEM 재봉인 포함) ④ GS1900 10월 22일 이후 펌웨어 재적용 ⑤ 니케 런처 <code>platform_experience_helper.dll</code>·지갑 확장 점검 ⑥ 캘린더 초대 링크 정책과 세션 바인딩(DBSC·DPoP) 검토 ⑦ EOL 관리 평면 소프트웨어 목록화.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/google-calendar-phishing-campaign-hijacks-sessions-bypasses-mfa/" target="_blank">BleepingComputer - Google Calendar phishing campaign hijacks sessions, bypasses MFA</a> / <a href="https://www.bleepingcomputer.com/news/security/zyxel-fixes-zero-day-exploited-to-hack-nearly-1-000-network-switches/" target="_blank">BleepingComputer - Zyxel fixes zero-day exploited to hack nearly 1,000 network switches</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
