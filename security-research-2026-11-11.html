@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ [클래식] An Attack on the Needham-Schroeder Public-Key Authentication Protocol (Lowe, IPL 1995) — '17년간 아무도 못 본 6줄의 대화': 남의 세션 암호문 하나로 A인 척 B를 속인 중간자 공격</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    
+</style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ [클래식] An Attack on the Needham-Schroeder Public-Key Authentication Protocol — 암호는 멀쩡했고, 세션 구분이 없었다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-11 · 카테고리: Research (클래식 논문 · 인증 프로토콜 · 형식 검증 · 응용 암호)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-file-lines"></i> 논문 정보</h2>
+            <ul>
+                <li><strong>제목:</strong> An Attack on the Needham-Schroeder Public-Key Authentication Protocol</li>
+                <li><strong>저자:</strong> Gavin Lowe (Oxford University Computing Laboratory)</li>
+                <li><strong>발표:</strong> <em>Information Processing Letters</em> 56(3):131–136, 1995년 11월 (원고 1995-08-22)</li>
+                <li><strong>분야:</strong> 인증 프로토콜 · 응용 암호 · 형식 검증 (모델 체킹)</li>
+                <li><strong>인용:</strong> 672회 (OpenAlex, 2026-11-11 조회) — 후속 FDR 논문 934회</li>
+                <li><strong>한 줄:</strong> 1978년 프로토콜의 6줄짜리 중간자 공격과, 이름 세 글자로 끝나는 수정.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-quote-left"></i> 한 문장으로</h2>
+            <p>1978년에 나와 17년 동안 "교과서적으로 안전한" 프로토콜로 인용되던 <strong>Needham–Schroeder 공개키 인증 프로토콜</strong>에는, 정상 사용자 A가 공격자 I와 <em>한 번 정상적으로 대화하기만 하면</em> I가 A를 사칭해 B와 세션을 맺을 수 있는 구멍이 있었다. Gavin Lowe는 1995년 <em>Information Processing Letters</em> 6쪽짜리 논문으로 이 공격을 공개했고, 수정은 6번 메시지에 <strong>응답자의 이름 세 글자를 넣는 것</strong>이었다. 암호는 한 번도 뚫리지 않았다. 뚫린 것은 "이 메시지가 어느 세션에 속하는가"라는 문맥이었다.</p>
+
+            <h2><i class="fa-solid fa-circle-info"></i> 왜 이 논문인가</h2>
+            <ul>
+                <li><strong>공격면이 코드가 아니라 '대화의 순서'다.</strong> 버퍼 오버플로우도, 메모리 안전도, 암호 알고리즘도 아닌 곳에서 인증이 무너지는 사례 — 지금이라도 프로토콜·API·토큰 설계를 하는 사람에게 가장 값싼 교과서다.</li>
+                <li><strong>형식 검증(model checking)이 실제 결함을 찾아낸 대표적 첫 사례.</strong> 손으로 따져보는 검증이 왜 부족한지, 기계적 탐색이 무엇을 더 보는지를 6쪽으로 보여준다.</li>
+                <li><strong>수정판(NSL)이 이후 30년간 표준 벤치마크가 됐다.</strong> ProVerif·Tamarin·AVISPA 같은 도구는 새 프로토콜을 검증하기 전에 NSL에서 먼저 시험받는다.</li>
+                <li><strong>인용 672회</strong>(OpenAlex, 2026-11-11 조회). 후속 FDR 논문은 934회. 6쪽짜리 논문이 프로토콜 검증이라는 분야를 사실상 열었다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> 무대: 1978년의 7단계, 그중 3줄</h2>
+            <p>원본 <a href="https://doi.org/10.1145/359657.359659" target="_blank" rel="noopener">Needham–Schroeder(1978)</a>는 신뢰하는 키 서버 S를 끼고 공개키를 받아오는 단계까지 포함해 7개 메시지로 되어 있다. 각 주체 A는 공개키 <code>Ka</code>와 비밀키를 갖고, <code>{m}K</code>는 메시지 m을 키 K로 암호화한 것을 뜻한다.</p>
+            <table>
+                <thead>
+                    <tr><th>단계</th><th>메시지</th><th>역할</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1–2</td><td><code>A→S: A,B</code> / <code>S→A: {Kb,B}Ks</code></td><td>A가 B의 공개키를 받아온다</td></tr>
+                    <tr><td>3</td><td><code>A→B: {Na, A}Kb</code></td><td>A가 논스 Na와 자기 이름을 B에게 보낸다</td></tr>
+                    <tr><td>4–5</td><td><code>B→S: B,A</code> / <code>S→B: {Ka,A}Ks</code></td><td>B가 A의 공개키를 받아온다</td></tr>
+                    <tr><td>6</td><td><code>B→A: {Na, Nb}Ka</code></td><td>B가 Na를 돌려주고 새 논스 Nb를 얹는다</td></tr>
+                    <tr><td>7</td><td><code>A→B: {Nb}Kb</code></td><td>A가 Nb를 돌려주며 상호 인증 완료</td></tr>
+                </tbody>
+            </table>
+            <p>Lowe는 1·2·4·5(키 배포)를 논외로 두고 인증 부분인 <strong>3·6·7 세 줄만</strong> 다룬다. 원본의 키 배포에는 "받은 키가 최신인지 보장이 없다"는 별도 문제가 있는데(Denning–Sacco 1981이 지적), 이 논문은 "각 주체가 상대의 공개키를 이미 알고 있다"고 가정해 그 문제를 분리한다. 즉 이 논문이 증명하는 것은 <em>키 배포를 완벽히 해결해도 인증은 여전히 깨진다</em>는 사실이다.</p>
+            <p>이 3줄의 논리는 단순하다. B는 3번에서 받은 Na를 7번에서 돌려받으면 "Na를 아는 것은 나와 A뿐이니 상대는 A"라고 결론짓는다. A도 6번에서 자기 Na가 돌아왔으니 "상대는 B"라고 결론짓는다. 이 국소적 추론은 <strong>한 번의 세션 안에서만</strong> 옳다.</p>
+
+            <h2><i class="fa-solid fa-mask"></i> 공격: 세션 두 개를 겹쳐놓으면</h2>
+            <p>공격자 I는 네트워크의 정상 사용자다. 다른 주체와 정상 세션을 맺을 수 있고, 다른 주체가 I와 세션을 맺으려 할 수도 있다. I는 메시지를 가로채고 새 메시지를 주입할 수 있지만, 자기 키로 암호화되지 않은 암호문의 내용(특히 논스)은 알 수 없다. 이 가정 아래에서 공격은 <strong>두 개의 실행(run)을 교차</strong>시킨다 — run 1은 A가 I와 맺는 정상 세션, run 2는 I가 A를 사칭해 B와 맺는 가짜 세션이다.</p>
+            <pre>1.3   A   → I      : {Na, A}Ki        ← A가 I와 정상 세션 시작
+2.3   I(A)→ B      : {Na, A}Kb        ← 같은 Na를 B에게 재사용
+2.6   B   → I(A)   : {Na, Nb}Ka       ← A의 키로 암호화, I는 못 연다
+1.6   I   → A      : {Na, Nb}Ka       ← 그 암호문을 '그대로' A에게 전달
+1.7   A   → I      : {Nb}Ki           ← A가 복호화해 Nb를 돌려줌
+2.7   I(A)→ B      : {Nb}Kb           ← I가 Nb를 얻어 B에게 마무리</pre>
+            <p>핵심은 2.6 → 1.6이다. B가 보낸 2.6은 A의 공개키로 암호화되어 있어 I는 열 수 없다. 대신 I는 그 암호문을 <strong>한 글자도 바꾸지 않고</strong> A에게 1.6으로 전달한다. A 입장에서 이 메시지는 자기가 I와 시작한 세션의 6번째 메시지와 형식이 정확히 일치한다 — <code>{Na, Nb}Ka</code>에서 Na는 자기가 만든 값이고, 나머지 Nb는 상대가 새로 만든 논스일 뿐이다. A는 Nb를 꺼내 Ki로 암호화해 돌려주고(1.7), I는 그것을 복호화해 Nb를 얻는다. 이제 I는 B에게 2.7로 Nb를 보낼 수 있고, B는 "A만이 2.6을 열 수 있으므로 상대는 A"라고 확신한다.</p>
+            <blockquote>B는 A와 대화하고 있다고 믿고, A는 I와 대화하고 있다고 믿는다. 두 사람 모두 <em>자기 기준으로는</em> 모든 검사를 통과했다.</blockquote>
+            <p>이게 끝이 아니다. I는 이제 Na와 Nb를 알고 있으므로, 그 두 논스를 "우리 세션의 비밀"로 취급하는 후속 메시지를 A 명의로 B에게 보낼 수 있다. 논문이 직접 든 예시가 은행이다 — B가 은행이라면 I는 <code>I(A)→B: {Na, Nb, "내 계좌에서 I에게 1000달러를 이체하라"}Kb</code>를 보낼 수 있고, B는 그것이 A의 지시라고 믿는다. 인증 실패가 곧 <strong>인가 실패</strong>로 이어지는 지점이다.</p>
+
+            <h2><i class="fa-solid fa-magnifying-glass"></i> 왜 17년 동안 아무도 못 봤나</h2>
+            <ul>
+                <li><strong>각 줄은 국소적으로 옳다.</strong> 3·6·7 각각은 "이 메시지를 만들 수 있는 사람은 누구인가"라는 질문에 올바르게 답한다. 결함은 메시지의 내용이 아니라 <em>다른 세션의 메시지와 구별되지 않는다</em>는 데 있다.</li>
+                <li><strong>손으로 따지는 검증은 단일 세션을 가정하기 쉽다.</strong> "A와 B 둘만 있을 때"를 그려보면 프로토콜은 완벽하다. 공격자는 그 밖에 있으며, 정상 세션을 <em>부품으로</em> 쓴다.</li>
+                <li><strong>당시의 인증 논리로는 잡히지 않았다.</strong> BAN logic(1989) 같은 도구는 "이 주체가 무엇을 신뢰하게 되는가"를 다루지만, 공격자가 병렬 세션을 얼마든지 열 수 있다는 실행 모델을 다루지 않는다. Lowe가 지적한 것이 바로 이 간극이다.</li>
+                <li><strong>기계적 탐색이 필요했다.</strong> Lowe는 후속 논문(FME'96)에서 프로토콜과 Dolev–Yao 침입자를 CSP로 모델링하고, FDR 정교화 검사기로 가능한 모든 추적을 탐색해 공격을 찾아내고 수정판이 안전함을 확인했다. 상태 폭발을 사람이 눈으로 대체할 수 없다는 것을 보여준 사례다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 수정: 이름 세 글자</h2>
+            <p>6번 메시지에 응답자 자신의 이름을 넣는다.</p>
+            <pre>6.  B → A : {B, Na, Nb}Ka        ← 수정: '나(B)와 대화 중'이라고 명시</pre>
+            <p>그러면 공격의 2.6은 <code>{B, Na, Nb}Ka</code>가 되고, I가 이 암호문을 A에게 1.6으로 전달해도 A는 "나는 I와 대화 중인데 왜 B의 이름이 들어있나"라며 거부한다. A가 기대하는 메시지에는 I의 이름이 들어 있어야 하므로, B가 만든 암호문은 A의 세션에 끼워 넣을 수 없다. <strong>세션과 신원을 메시지 안에서 묶었기 때문에</strong> 암호문의 재사용이 의미를 잃는다.</p>
+            <p>Lowe는 이 수정을 Abadi–Needham의 "Prudent Engineering Practice" 원칙 3 — <em>"주체의 신원이 메시지의 의미에 본질적이라면, 그 이름을 메시지에 명시하라"</em> — 의 한 사례로 제시한다. 그리고 논문은 정직하게 끝난다. 수정판이 안전하다고 <strong>추측</strong>하지만, 형식적 증명은 "현재 진행 중인 연구"라고 남겨둔다. 그 숙제를 푼 것이 1996년 FDR 논문이고, 이 수정판이 오늘날 <strong>NSL(Needham–Schroeder–Lowe)</strong>로 불리는 프로토콜이다.</p>
+
+            <h2><i class="fa-solid fa-tower-broadcast"></i> 30년 뒤, 어디에 남아 있나</h2>
+            <ul>
+                <li><strong>프로토콜 검증 도구의 표준 시험대.</strong> ProVerif·Tamarin·AVISPA·Scyther 같은 도구의 논문은 예제로 NSL을 먼저 돌린다. "NSL에서 공격을 찾는가/못 찾는가"가 도구의 최소 자격 요건처럼 쓰인다.</li>
+                <li><strong>교훈 1 — 세션 바인딩(session binding).</strong> 현대 프로토콜은 신원과 세션을 핸드셰이크 전체에 묶는다. TLS 1.3은 핸드셰이크 메시지 전체의 transcript hash를 Finished MAC에 넣어, 중간자가 메시지를 다른 세션으로 옮겨 붙이면 키 확인 단계에서 깨지게 한다. Signal의 X3DH는 associated data로 신원 정보를 키 유도에 결속한다. NSL의 "{B, Na, Nb}"가 이 계보의 출발점이다.</li>
+                <li><strong>교훈 2 — 병렬 세션을 가정하라.</strong> 인증 설계를 검토할 때 "정상 흐름도"만 그리면 이 결함이 보이지 않는다. 공격자에게 세션을 <em>여러 개</em> 열어주고, 내 메시지가 다른 세션의 메시지와 구별되는지를 물어야 한다. 오늘날엔 이 질문을 ProVerif/Tamarin에 맡길 수 있다.</li>
+                <li><strong>교훈 3 — 암호가 안전하다는 것과 프로토콜이 안전하다는 것은 다르다.</strong> 이 공격은 RSA도, 난수 생성기도, 암호 알고리즘도 건드리지 않는다. 2026년에도 같은 형태의 결함은 계속 나온다 — 토큰을 다른 컨텍스트에서 재사용할 수 있는지, 서명 대상에 대상자·용도·만료가 들어있는지, 리플레이 방지 논스가 세션에 묶여 있는지.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 반론</h2>
+            <ul>
+                <li><strong>공격 조건이 있다.</strong> A가 I를 상대로 인증을 시작해야 하고(I와 정상 세션이 열려야 하고), I가 그 논스를 B에게 재사용할 수 있어야 한다. "아무나 즉시 뚫린다"는 뜻은 아니며, 논문도 이 가정을 명시한다. 다만 공격자는 정상 사용자 자격만 있으면 되므로 문턱은 낮다.</li>
+                <li><strong>원 프로토콜 전체의 결함 목록은 아니다.</strong> 키 배포의 신선도 문제는 논외로 두었다. 이 논문은 "키를 완벽히 나눠줘도 인증은 깨진다"는 분리된 명제를 증명한 것이다.</li>
+                <li><strong>수정판의 안전성은 이 논문에서 증명되지 않았다.</strong> 논문은 추측으로 끝나고, 기계적 검증은 후속 FDR 논문의 몫이다. "공격을 찾은 논문"과 "고친 프로토콜을 증명한 논문"을 구분해서 읽어야 한다.</li>
+                <li><strong>인용 수는 조회 시점·DB에 따라 다르다.</strong> OpenAlex 672회(2026-11-11), Google Scholar는 보통 더 높게 집계한다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 읽고 나서 남는 것</h2>
+            <p>이 논문이 무서운 이유는 공격이 <em>영리해서</em>가 아니라 <em>평범해서</em>다. 암호를 깨지도, 구현을 속이지도, 메모리를 건드리지도 않는다. 그저 남이 준 암호문을 다른 대화에 그대로 갖다 놓을 뿐이다. 1995년에 이 6줄을 찾아낸 것은 사람의 통찰이었지만, 2026년이라면 같은 실수를 <strong>설계 단계에서 기계로</strong> 잡을 수 있다. 인증 로직을 만든다면 오늘 당장 물어야 할 질문은 하나다 — <strong>"이 메시지가 다른 세션에서 재생되면 무엇이 깨지는가?"</strong></p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://doi.org/10.1016/0020-0190(95)00144-2" target="_blank" rel="noopener">An Attack on the Needham-Schroeder Public-Key Authentication Protocol</a> — Gavin Lowe, <em>Information Processing Letters</em> 56(3):131–136, 1995-11 (DOI: 10.1016/0020-0190(95)00144-2)</li>
+                <li>저자 공개 원고(1995-08-22 프리프린트): <a href="https://www.cs.ox.ac.uk/people/gavin.lowe/Security/Papers/NSPKP.ps" target="_blank" rel="noopener">cs.ox.ac.uk/…/NSPKP.ps</a> — 본문의 프로토콜 3단계·공격 6단계 추적·은행 예시·수정 문구는 이 원고에서 그대로 확인</li>
+                <li>원 프로토콜: <a href="https://doi.org/10.1145/359657.359659" target="_blank" rel="noopener">Using Encryption for Authentication in Large Networks of Computers</a> — Needham &amp; Schroeder, <em>CACM</em> 21(12):993–999, 1978 (OpenAlex 인용 2,411회)</li>
+                <li>후속 검증: <a href="https://doi.org/10.1007/3-540-61042-1_43" target="_blank" rel="noopener">Breaking and Fixing the Needham-Schroeder Public-Key Protocol using FDR</a> — Lowe, FME'96, LNCS 1046 (OpenAlex 인용 934회)</li>
+                <li>인용 수: OpenAlex 기준 672회 (2026-11-11 조회)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
