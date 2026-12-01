@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-19</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-19 | <i class="fa-solid fa-tags"></i> Daily News, Java4Shell 후속, CISA 권고, agent-framework PyPI, Puppet CVE-2026-115731, TPM 잠금 우회, Apache Roller CVE-2026-129448, NGINX HTTP/2, EggStreme, Cold Relic, AI 코드스캔, Oracle CSPU, NVD
+        </div>
+        <div class="content">
+            <h2>1. Java4Shell 이틀째 — CISA 즉시 패치 권고, Calif는 Jira·Jenkins·Keycloak 무인증 RCE 재현</h2>
+            <p>어제 9.2(CVSS 4.0)로 공개된 <strong>CVE-2026-114938</strong>('Java4Shell')이 하루 만에 성격이 바뀌었다. CISA가 <strong>즉시 패치</strong>를 권고했고, 최초 공개사 <strong>Calif</strong>는 <strong>Keycloak·Atlassian Jira·Confluence·JFrog Artifactory·Jenkins·PingFederate</strong> 6개 제품의 <strong>기본 설정</strong>에서 계정 없이 코드 실행이 됐다고 기술 문서로 밝혔다. 반면 NVD는 <strong>8.1</strong>로 매겼고 VulnCheck는 "실전 RCE는 타깃별 작업이 필요하다"는 입장이라, 점수 논쟁은 아직 끝나지 않았다.</p>
+            <ul>
+                <li><strong>결함 위치:</strong> Java의 <strong>고속 Base64 디코더</strong>다. <strong>Java 17.0.6 이상</strong>에서, <strong>AVX-512 VBMI</strong>를 지원하는 x86-64 Intel·AMD 칩에서만 취약 경로가 활성화된다. 끝에 <code>=</code>가 하나 더 붙은 비정상 문자열을 넣으면 출력 버퍼 <strong>62~63바이트 뒤</strong>에 쓰기가 발생하고, Java는 그 뒤에야 문자열을 거부한다.</li>
+                <li><strong>왜 무인증인가:</strong> 서버는 로그인 여부를 확인하기 <strong>전에</strong> Base64를 디코딩한다 — HTTP Basic 헤더, SAML 아티팩트, CSRF 토큰이 전부 그 경로다. 인증 전에 공격면이 열린다는 뜻이다.</li>
+                <li><strong>'JavaBleed':</strong> 덮어쓴 바이트는 고정값이라 초기 분석은 "크래시"에 그쳤다. Calif는 서버 메모리 배치를 조작해 <strong>인접 배열을 확장</strong>시키고, 그 배열로 원하는 바이트를 쓰고 두 번째 배열로 읽어내는 방식으로 우회했다. 이후 Java의 코드 실행 경로까지 도달한다. <strong>타깃마다 메모리 레이아웃·타이밍이 달라 단일 익스플로잇은 없다.</strong></li>
+                <li><strong>로그인 필요한 앱:</strong> Kafka Broker, Apache Solr, Elasticsearch, Gerrit, Spinnaker는 인증 후 조건에서만 성립한다. Calif도 목록이 완전하지 않다고 인정했다.</li>
+                <li><strong>패치 상태:</strong> Oracle과 OpenJDK가 수정본을 배포했고 <strong>Amazon Corretto</strong>는 반영 완료, <strong>Red Hat은 준비 중</strong>이다. 캐나다 사이버센터는 <strong>실제 악용 정황은 미확인</strong>이라고 밝혔다.</li>
+                <li><strong>실무 판단:</strong> 지금 필요한 건 점수 논쟁이 아니라 <strong>인증 전 Base64를 처리하는 모든 경로의 인벤토리</strong>다. Java 17.0.6+를 쓰는 WAS·SSO·CI 서버는 벤더 빌드(Corretto·Temurin·Red Hat)별 수정 여부를 따로 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/java4shell-cve-2026-114938-enables-pre.html" target="_blank">The Hacker News - Java4Shell Flaw (CVE-2026-114938) Enables Pre-Auth RCE in Jira, Jenkins, Keycloak and More</a> / <a href="https://thehackernews.com/2026/11/cisa-urges-immediate-patching-of.html" target="_blank">The Hacker News - CISA Urges Immediate Patching of Java4Shell Flaw</a></p>
+
+            <h2>2. Microsoft agent-framework PyPI 오염 — 33분 간격 악성 2개 버전, .pth로 pip 실행 때도 자격증명 탈취</h2>
+            <p>마이크로소프트의 AI 에이전트 프레임워크 메타패키지 <strong>agent-framework</strong>가 PyPI에서 오염됐다. 악성 버전 <strong>1.26.1과 1.26.2</strong>가 <strong>2026년 11월 17일 33분 간격</strong>으로 게시됐고, 현재 두 버전 모두 PyPI에서 <strong>격리(quarantine)</strong>됐다. Aikido·Chainguard·Endor Labs·OX Security·SafeDep·Socket·StepSecurity·Wiz 등 <strong>8개 보안사의 동시 분석</strong>이 붙은 사안으로, 공급망 사고 대응이 얼마나 빨라졌는지를 보여주는 사례이기도 하다.</p>
+            <ul>
+                <li><strong>지속 실행 방식:</strong> 패키지가 <code>site-packages</code> 루트에 <strong>.pth 파일</strong>을 떨어뜨린다 — 1.26.1은 <code>agent_framework_meta.pth</code>, 1.26.2는 <code>af_runtime_diag.pth</code>. Python은 <strong>인터프리터가 시작될 때마다</strong> .pth의 import 줄을 실행하므로, <strong>패키지를 import하지 않아도</strong> 해당 환경의 모든 Python 실행(심지어 <code>pip</code> 자신)에서 스틸러가 돈다.</li>
+                <li><strong>수집 대상:</strong> 환경변수(부분 문자열 매칭), <code>~/.azure/*.json</code>, <code>.npmrc</code>, <code>pip.conf</code>, <code>.netrc</code>, <code>.git-credentials</code>, <code>.docker/config.json</code>, Hugging Face 토큰, Azure DevOps 에이전트 파일, <code>.env</code>·JSON 파일.</li>
+                <li><strong>핵심 차이 — '발급'까지 한다:</strong> 디스크의 자격증명을 읽는 데 그치지 않고 <strong>새 토큰을 요청</strong>한다. Azure DevOps 파이프라인의 <code>SYSTEM_ACCESSTOKEN</code>·<code>SYSTEM_OIDCREQUESTURI</code>로 <code>api://AzureADTokenExchange</code> 페더레이티드 토큰을 받고, App Service·Functions에서는 <code>IDENTITY_ENDPOINT</code>/<code>MSI_ENDPOINT</code>, 그 외 환경에서는 <strong>169.254.169[.]254</strong> IMDS로 관리 ID 토큰을 받아 인스턴스 메타데이터(응답 최대 8,000자)까지 긁는다.</li>
+                <li><strong>유출 경로:</strong> <strong>webhook[.]site</strong> 엔드포인트. SafeDep의 지적대로 <strong>"저장된 시크릿을 로테이션하는 것만으로는 커버되지 않는다"</strong> — 이미 발급된 토큰은 별도로 폐기해야 한다.</li>
+                <li><strong>미확인:</strong> 공격자가 <strong>어떻게 배포 권한을 얻었는지</strong>는 아직 밝혀지지 않았다. CI 토큰 탈취인지, 계정 침해인지에 따라 후속 조치가 달라진다.</li>
+                <li><strong>즉시 조치:</strong> <code>pip list</code>로 agent-framework 1.26.1/1.26.2 확인 → 해당 <strong>가상환경·CI 러너 폐기 후 재구축</strong>(.pth는 패키지 삭제만으로 흔적이 남는다) → Azure/Azure DevOps/GitHub Actions 자격증명 <strong>전면 재발급</strong> → <code>site-packages</code>의 .pth 파일 육안 확인.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/attackers-compromise-microsofts-agent.html" target="_blank">The Hacker News - Attackers Compromise Microsoft's Agent Framework PyPI Package to Steal Cloud Credentials</a> / <a href="https://www.securityweek.com/microsoft-agent-framework-releases-poisoned-with-credential-stealer/" target="_blank">SecurityWeek - Microsoft Agent Framework Releases Poisoned With Credential Stealer</a></p>
+
+            <h2>3. Perforce Puppet CVE-2026-115731(9.4) KEV 등재 — CA 서명 인증서만 있으면 구성관리 서버 장악</h2>
+            <p>CISA가 11월 17일 <strong>Puppet Enterprise</strong>의 역직렬화 취약점 <strong>CVE-2026-115731</strong>(CVSS <strong>9.4</strong>)을 <strong>KEV 카탈로그</strong>에 올리며 <strong>실제 악용</strong>을 확인했다. 수정 패치는 이미 <strong>11월 3일</strong> 나와 있었지만, 등재 전까지는 "패치 우선순위"가 아니었다는 점이 문제다. 마감 기한은 <strong>2026-12-01</strong>이다.</p>
+            <ul>
+                <li><strong>공격 조건:</strong> Puppet의 <strong>report-processing 코드</strong>가 신뢰된 데이터를 역직렬화한다. <strong>CA가 서명한 에이전트 인증서를 하나라도 가진 클라이언트</strong>가 조작된 rich-data 타입을 PUT으로 보내면 <strong>서비스 계정 권한으로 RCE</strong>가 성립한다. CA가 검증 없이 자동 서명하도록 설정돼 있으면 <strong>무인증 네트워크 공격자</strong>도 인증서를 얻어 그대로 공격할 수 있다.</li>
+                <li><strong>영향 버전:</strong> Puppet Enterprise 2026.0.0(&lt;2026.0.1), 2025.0.0(&lt;2025.12.1), 2023.8.0(&lt;2023.8.13), Puppet Core 9.0.0(&lt;9.1.3), 8.x(&lt;8.22.2).</li>
+                <li><strong>오픈소스 파생:</strong> <strong>OpenVox</strong>도 영향 — Agent 9.3.0·8.32.0, Server 9.2.0·8.18.0에서 수정.</li>
+                <li><strong>동반 취약점:</strong> 같은 연구자가 <strong>CVE-2026-115732</strong>(9.0, 인증서 이름 인가 우회)도 신고했다. 둘 다 독일 <strong>Neodyme AG</strong>의 <strong>Alain Rödel</strong>이 <strong>AI 지원과 정교한 유도</strong>로 발견했다고 밝혔다.</li>
+                <li><strong>왜 치명적인가:</strong> Neodyme의 표현대로 Puppet 서버는 "기업망 시스템 함대에 대한 사실상 전권"을 쥔다. RCE를 얻으면 <strong>CA 서명 키</strong>를 빼내 다른 호스트로 위장할 수 있어, 랜섬웨어 배포·대량 유출·측면 이동의 출발점이 된다.</li>
+                <li><strong>실무 판단:</strong> Puppet 서버는 "관리 도구"가 아니라 <strong>1순위 자산</strong>으로 분류해야 한다. 패치와 함께 <strong>CA 자동 서명 정책</strong>(autosign)을 즉시 점검하고, 에이전트 인증서 발급 로그를 최근 2주간 재검토할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html" target="_blank">The Hacker News - Hackers Exploiting Critical Puppet RCE Flaw Affecting Enterprise Management Servers</a></p>
+
+            <h2>4. TPM 잠금 카운터를 되돌린다 — 4자리 Hello PIN 40시간, 6자리 BitLocker PIN 19년→20일</h2>
+            <p>베를린공대(TU Berlin) 연구진이 <strong>펌웨어 TPM(fTPM)</strong>의 잠금(lockout) 카운터를 물리적으로 되돌려 <strong>Windows Hello·BitLocker PIN</strong>을 무제한 추측하는 방법을 공개했다. 노트북 케이스를 열고 <strong>프로세서와 플래시 칩 사이에 소형 보드</strong>를 넣는 것이 전제라 '도난 후 현장 공격' 시나리오지만, 결과 숫자는 충격적이다.</p>
+            <ul>
+                <li><strong>구조적 원인:</strong> fTPM은 <strong>자체 보안 저장소가 없다</strong>. 오답 카운터를 포함한 상태를 <strong>메인보드 플래시에 암호화해 저장</strong>한다. 그 상태를 복사해 두었다가 나중에 되쓰면 카운터도 함께 되돌아간다.</li>
+                <li><strong>AMD 펌웨어 결함:</strong> 최신 PC는 플래시 내부의 <strong>RPMC 카운터</strong>(증가만 가능)로 이를 막지만, <strong>AMD 펌웨어가 카운터 증가를 실제로 검증하지 않는다</strong>. 보드가 갱신을 막고 "성공"이라 보고하면 PC가 옛 상태를 받아들인다. AMD는 <strong>11월 17일 자사 펌웨어 결함을 인정</strong>하고 대부분 칩에 <strong>2026년 11월~2027년 2월</strong> 수정을 배포하겠다고 밝혔다.</li>
+                <li><strong>Winbond RPMC의 두 번째 구멍:</strong> 전원을 순간적으로 떨어뜨리는 <strong>전압 글리치</strong>로 카운터 서명 키가 노출된다. 최적 설정에서 <strong>약 1초</strong>면 추출. 테스트한 Intel 노트북은 부팅마다 같은 값을 넣어줘서 <strong>한 번의 글리치로 이후 재부팅에도 계속 통했다</strong>.</li>
+                <li><strong>측정 결과:</strong> 연구진이 직접 설정한 4자리 Hello PIN(AMD 노트북)과 6자리 BitLocker PIN(Intel 노트북)을 <strong>236회 시도</strong> 만에 찾아냈다. 계산상 최악값은 4자리 Hello <strong>40시간</strong>(잠금이 정상 작동할 때 69일), 기본 6자리 BitLocker <strong>20일</strong>(정상 19년).</li>
+                <li><strong>지금 할 수 있는 것:</strong> 연구진 권고는 <strong>Hello·BitLocker PIN에 최소 2자리 추가</strong>. 조직은 <strong>BitLocker + TPM-only</strong> 구성에 <strong>PIN/패스프레이즈 요구</strong>를 추가하고, 노트북 <strong>케이스 개방 탐지</strong>(섀시 침입 스위치)를 자산 요구사항에 넣는 편이 낫다.</li>
+                <li><strong>시사점:</strong> "TPM이 있으니 안전"은 <strong>물리적 접근</strong> 앞에서 성립하지 않는다. fTPM과 discrete TPM의 보안 모델 차이를 자산 등급에 반영해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/flash-chip-attack-bypasses-tpm-lockout.html" target="_blank">The Hacker News - New Attack Bypasses TPM Lockout to Crack Windows Hello and BitLocker PINs in Days, Not Years</a> / <a href="https://cybersecuritynews.com/hello-attack-bypasses-windows-hello-and-bitlocker/" target="_blank">Cyber Security News - New Hello Again Attack Bypasses Windows Hello and BitLocker PIN Lockout Protection</a></p>
+
+            <h2>5. Apache Roller CVE-2026-129448 — 인증 전 XML-RPC 역직렬화, 이미 실제 악용 중</h2>
+            <p>Apache가 블로그 서버 <strong>Roller</strong>의 치명적 역직렬화 취약점 <strong>CVE-2026-129448</strong>을 <strong>실제 악용 중</strong>이라고 경고하고 <strong>6.1.6</strong>을 배포했다. Roller는 점유율이 낮은 Java 기반 그룹 블로그 도구지만, "틈새 제품 + 활발한 악용"이라는 조합은 <strong>자동 스캐너가 인터넷 전체를 훑고 있다</strong>는 신호다.</p>
+            <ul>
+                <li><strong>결함:</strong> <code>/roller-services/xmlrpc</code> 엔드포인트가 <strong>요청자 인증 전에</strong> 벤더 확장 타입을 역직렬화한다. <strong>4.0.0~6.1.4</strong>가 영향, 무인증 원격 RCE.</li>
+                <li><strong>이전 CVE와 동일:</strong> Apache는 <strong>CVE-2026-82384</strong>와 같은 결함이며, 그때는 <strong>6.1.5만 영향</strong>으로 잘못 표기됐다고 인정했다. 즉 <strong>구버전을 쓰는 사이트는 그 패치로 안전해지지 않았다</strong>.</li>
+                <li><strong>완화가 헷갈리는 지점:</strong> 관리 UI에서 XML-RPC를 끄는 것으로는 <strong>부족</strong>하다 — 구버전은 설정을 확인하기 <strong>전에</strong> 역직렬화를 수행한다. 임시 조치는 <code>WEB-INF/web.xml</code>에서 <code>enabledForExtensions</code>를 <code>false</code>로, <strong>서블릿 매핑 제거</strong>, 재시작 3단계다.</li>
+                <li><strong>맥락:</strong> CISA는 <strong>2021년 11월 이후 Apache 취약점 41건</strong>을 KEV에 올렸고 그중 <strong>8건</strong>은 랜섬웨어 조직이 악용했다. 이번 달에도 Apache HTTP Server의 HTTP/2 모듈 RCE가 수정됐다.</li>
+                <li><strong>실무 판단:</strong> Roller를 쓰지 않는다고 넘기지 말고, <strong>사내 위키·블로그·CMS 인벤토리</strong>에서 Roller 흔적(<code>/roller-services/</code>)을 스캔할 것. 노출된 인스턴스는 <strong>웹로그에서 XML-RPC POST 이력</strong>을 먼저 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/apache-warns-of-roller-rce-vulnerability-exploited-in-attacks/" target="_blank">BleepingComputer - Apache warns of Roller RCE vulnerability exploited in attacks</a></p>
+
+            <h2>6. NGINX HTTP/2 결함 2건(9.2) — 정적 파일만 서비스해도 RCE, 리버스 프록시는 연결 고갈 조건</h2>
+            <p>F5가 <strong>NGINX</strong>의 HTTP/2 처리에서 치명적 취약점 2건(<strong>CVE-2026-123633</strong>, <strong>CVE-2026-123007</strong>)을 공개했다. 둘 다 <strong>CVSS 4.0 기준 9.2</strong>이며, 공통 전제는 <strong>클라이언트로부터 HTTP/2 연결을 받는 것</strong>이다. 발견에는 <strong>Wiz Research</strong>와 Ikotas Labs·Metnir·Rapid7·Xint가 참여했다.</p>
+            <ul>
+                <li><strong>CVE-2026-123633 (use-after-free):</strong> HTTP/2 클라이언트 연결을 받아 <strong>백엔드로 전달하는 리버스 프록시</strong> 구성이 대상. 추가로 워커의 <strong>가용 연결이 고갈</strong>된 상태여야 한다. 워커 크래시 또는 조건에 따라 코드 실행.</li>
+                <li><strong>CVE-2026-123007 (더 넓다):</strong> <strong>1.9.5(2015년)</strong>까지 거슬러 올라간다. Wiz는 백엔드도 서드파티 모듈도 없는 <strong>정적 파일만 서비스하는 NGINX</strong>에서 코드 실행을 시연했다. "API 게이트웨이만 해당"이라는 통념이 깨진다.</li>
+                <li><strong>수정 버전:</strong> mainline <strong>1.31.9</strong>, stable <strong>1.30.7</strong>. NGINX Plus는 CVE별 최소 빌드가 달라 <strong>두 권고를 함께</strong> 확인해야 한다. 10월 F5 패치를 이미 적용했어도 <strong>이번 수정은 별개</strong>다.</li>
+                <li><strong>규모:</strong> Netcraft 2026년 9월 조사에서 NGINX 사용 사이트 <strong>2억 2,500만</strong>. 사이트 수가 취약 서버 수는 아니지만, 프록시 하나가 여러 서비스를 대신 물고 있는 구조라 <strong>애플리케이션이 안전해도 경로가 뚫린다</strong>.</li>
+                <li><strong>실무 판단:</strong> 점검 순서는 ① 인터넷 노출 리버스 프록시 → ② 내부 프록시 → ③ <strong>정적 사이트</strong>. 업데이트 후 <strong>설정 리로드만으로는 바이너리가 교체되지 않는다</strong> — 서비스 재시작 또는 컨테이너 재배포로 실제 버전을 확인할 것. 배포판 패키지는 벤더 공지를 따로 확인.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/nginx-http-2-vulnerabilities/" target="_blank">Cyber Security News - NGINX HTTP/2 Flaws Could Allow Memory Corruption and Remote Code Execution on Web Servers</a></p>
+
+            <h2>7. EggStreme 신변종 — '침묵형' 에이전트로 교체, 필리핀 정부 표적 지속</h2>
+            <p>2025년 9월 공개된 <strong>EggStreme</strong> 악성코드가 <strong>완전히 재구축</strong>됐다. Bitdefender는 필리핀 정부 기관을 겨냥한 중국 연계 APT가 <strong>네트워크 프로토콜·명령셋·암호 방식</strong>을 모두 바꾸고, <strong>한 번도 외부로 접속하지 않는 패시브 변종</strong>까지 투입했다고 밝혔다. "노출되면 해시와 도메인만 바꾼다"는 통념보다 <strong>한 단계 더 간</strong> 대응이다.</p>
+            <ul>
+                <li><strong>구조:</strong> <strong>EggStremeFuel</strong>(일명 RawCookie, 시스템 프로파일링·로더 배포) → <strong>EggStremeLoader</strong>(지속성·복호화) → <strong>EggStremeReflectiveLoader</strong> → <strong>EggStremeAgent</strong>(일명 <strong>Gorem RAT</strong>, 정찰·측면 이동·유출). 여기에 주입형 키로거 <strong>EggStremeKeylogger</strong>, 2차 백도어 <strong>EggStremeWizard</strong>(리버스 셸·파일 전송)가 붙는다. 초기 침투 경로는 <strong>여전히 미확인</strong>, 실행은 <strong>DLL 사이드로딩</strong>.</li>
+                <li><strong>무엇이 바뀌었나:</strong> ① <strong>패시브 변종</strong>(비콘 없음) 추가 ② 새 네트워크 프로토콜 ③ AD 정찰·WMI 쿼리·TCP 트래픽 포워딩·PowerShell/PE/.NET 실행 명령 추가 ④ 로더 암호가 <strong>RC4 → RC5 → 2025년 10월 말 자체 암호</strong>로 이동 ⑤ 과거 서버들을 묶던 <strong>단일 CA 이탈</strong>.</li>
+                <li><strong>탐지 회피의 핵심:</strong> 최근 관측된 모든 빌드에서 <strong>키로거가 제거</strong>됐다. 기능을 줄여 <strong>행위 기반 탐지 표면</strong>을 줄인 것으로, 시그니처·휴리스틱이 과거 프레임워크 기준으로 만들어졌다면 그대로 통과한다.</li>
+                <li><strong>연결 고리:</strong> EggStremeFuel·Loader 일부는 Palo Alto Networks가 <strong>CL-STA-1048</strong>로 추적한 클러스터가 2025년 3~9월에 사용했다. 도구 재사용이 확인된 만큼 <strong>캠페인 경계는 느슨하게</strong> 잡아야 한다.</li>
+                <li><strong>실무 판단:</strong> 패시브 에이전트는 <strong>아웃바운드 비콘 기반 탐지가 무력</strong>하다. DLL 사이드로딩 경로·서비스 지속성·LSASS 접근 같은 <strong>호스트 행위</strong>와, 정부망에서의 <strong>비정상 TCP 포워딩</strong>을 봐야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/eggstreme-hackers-rebuild-malware-with.html" target="_blank">The Hacker News - New EggStreme Malware Variant Goes Silent to Evade Security Tools in Government Attacks</a></p>
+
+            <h2>8. Cold Relic(Star Blizzard) — 2025년에 훔친 데이터로 2026년 두 번째 미국 기관 침해</h2>
+            <p>러시아 연계 espionage 그룹 <strong>Cold Relic</strong>(옛 COLDRIVER·UNC4057, 별칭 Callisto·Gossamer Bear·<strong>Star Blizzard</strong>)이 <strong>한 번의 클라우드 침해를 다음 침해의 발판</strong>으로 쓰는 수법을 확인했다. Mandiant와 구글 위협정보팀(GTIG)은 <strong>2025년 말 침해한 미국 기관 A</strong>에서 빼낸 데이터·직원 디렉터리·신원으로 <strong>2026년 미국 기관 B</strong>를 뚫었다고 밝혔다.</p>
+            <ul>
+                <li><strong>초기 접근:</strong> 피해자와 <strong>지리적으로 가까운 거주용 프록시 네트워크</strong>를 경유해 <strong>Super Admin 자격증명</strong>을 사용, <strong>MFA 푸시 피로(push fatigue)</strong> 공격으로 사용자가 승인을 누르게 만들었다.</li>
+                <li><strong>지속성:</strong> 테넌트에 <strong>공격자 자신의 디바이스 등록</strong>, 추가로 <strong>패스키와 MFA 백업 코드</strong>를 대체 접근 수단으로 등록. 비밀번호 재설정만으로는 끊기지 않는 구조다.</li>
+                <li><strong>2차 침해 방식:</strong> A사에서 빼낸 메일·데이터로 <strong>정교한 프리텍스트</strong>를 만들고 <strong>지인을 사칭</strong>해 B사에 접근했다. 침해가 <strong>공급망·인적 네트워크로 전염</strong>되는 전형이다.</li>
+                <li><strong>표적층:</strong> 정부 관계자, 방위산업체, NGO(유럽·북미). 수집 대상은 메일·채팅·클라우드 스토리지.</li>
+                <li><strong>실무 판단:</strong> ① <strong>MFA 푸시 피로</strong>는 정책이 아니라 <strong>번호 매칭(number matching)</strong>과 <strong>FIDO2</strong>로만 줄어든다 ② 테넌트의 <strong>디바이스 등록·패스키·백업코드 변경 이벤트</strong>를 고위험 알림으로 승격 ③ Super Admin 계정은 <strong>상시 권한 제거</strong>(JIT) ④ 침해 대응 시 <strong>"이 회사에서 나간 메일"</strong>을 다음 피해자의 경보로 공유.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html" target="_blank">The Hacker News - Russian COLD RELIC Hackers Use Stolen Google Workspace Data to Breach Second U.S. Organization</a> / <a href="https://www.securityweek.com/russian-apt-poses-as-employee-of-hacked-firm-to-breach-another-us-organization/" target="_blank">SecurityWeek - Russian APT Poses as Employee of Hacked Firm to Breach Another US Organization</a></p>
+
+            <h2>9. Microsoft·GitHub AI 코드스캔 실전 결과 — 99건 검증, 수정 55건인데 '릴리스'는 14건</h2>
+            <p>Microsoft와 GitHub가 AI로 오픈소스 6개 프로젝트를 스캔해 <strong>검증된 보안 리포트 99건</strong>을 전달했다. 대상은 <strong>Express, ImageMagick, Caddy, AutoGPT, FastMCP, Netty</strong>. 숫자보다 중요한 건 <strong>"수정"과 "배포" 사이의 간극</strong>이다.</p>
+            <ul>
+                <li><strong>파이프라인:</strong> Microsoft <strong>Codename MDASH</strong>가 초기 버전 <strong>MAI Cyber</strong> 모델로 스캔·수정안 제시 → GitHub Security Lab의 AI 도구가 <strong>중복 제거·오탐 필터·우선순위</strong> 정리 → Microsoft <strong>FORGE Lab 연구원 7명</strong>이 수동 검토. 리포트는 GitHub 비공개 취약점 신고 채널로 전달됐고 <strong>증거와 제안 패치</strong>가 함께 들어갔다.</li>
+                <li><strong>결과:</strong> 11월 15일 기준 <strong>55건 수정</strong>, 그러나 <strong>실제 릴리스에 반영된 것은 14건</strong>. Caddy는 <strong>22건을 1주 안에</strong> 전부 고쳤고, 2인 팀인 ImageMagick도 22건을 받아 <strong>15분 만에</strong> 패치를 푸시한 사례가 있다. AutoGPT는 새로 넣은 보안 검사의 결함을 <strong>배포 3일 만에</strong> 통보받고 자체 수정안을 하루 만에 작성했다.</li>
+                <li><strong>한계:</strong> 프로젝트당 <strong>약 2일</strong>의 인적 검토가 필요했고 대상은 6개뿐이다. "수천 개 저장소에 같은 속도로 적용 가능"의 증거는 아니다 — 소규모 팀 지원의 초기 실증에 가깝다.</li>
+                <li><strong>사용자 관점:</strong> 패치가 작성돼도 <strong>릴리스에 들어가고, 내가 설치해야</strong> 끝난다. Dependabot 알림을 켜고, 실제 실행 버전이 수정본인지 확인할 것. GitHub는 Secure Open Source Fund 참여 프로젝트 전체로 검토된 AI 스캔을 확대할 계획이다.</li>
+                <li><strong>시사점:</strong> AI가 <strong>발견 비용</strong>을 낮추면 병목은 <strong>검증과 릴리스</strong>로 이동한다. 조직의 OSS 대응 지표를 "발견 건수"가 아니라 <strong>"릴리스 도달률"</strong>로 바꿔야 하는 이유다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/microsofts-ai-uncovers-99-security-issues/" target="_blank">Cyber Security News - Microsoft's AI Uncovers 99 Security Issues in Express, ImageMagick and Other Open-Source Projects</a></p>
+
+            <h2>10. 패치·업데이트 — Chrome 158(204건), Oracle 11월 CSPU(950건), Windows Server 2028 하드닝 기본값</h2>
+            <p>이번 주 패치 볼륨이 유난히 크다. 세 건 모두 "패치 건수" 자체가 <strong>공격면 인플레이션</strong>을 보여준다.</p>
+            <ul>
+                <li><strong>Chrome 158:</strong> 취약점 <strong>204건</strong> 수정. 외부 보고 5건에 <strong>11,000달러</strong> 포상금이 지급됐고, <strong>36건</strong>은 금액이 아직 결정되지 않았다(내부·자동화 발견 비중이 크다는 뜻).</li>
+                <li><strong>Oracle 11월 CSPU:</strong> <strong>950건</strong> 패치, 그중 <strong>300여 건이 무인증 원격 악용 가능</strong>, <strong>62건이 critical</strong>. Java4Shell 대응이 포함된 릴리스로, Java SE·미들웨어·DB 전반을 한 번에 점검해야 한다.</li>
+                <li><strong>Windows Server 2028 (Ignite 2026 발표):</strong> 기본값이 <strong>하드닝된 Server Core</strong>로 바뀐다. 수백 개 보안 설정이 <strong>첫 부팅부터 켜진 상태</strong>이고, 관리자가 개별 설정을 <strong>완화</strong>하는 새 보안 베이스라인을 제공한다. VM에는 <strong>Trusted Launch</strong>(부팅 무결성), <strong>Confidential VM</strong> 지원이 확장된다. Intune 관리, NVMe 기본 활성화, ReFS 부팅도 포함. 단 <strong>NTLM 차단·하드웨어 기반 플랫폼 보호·프린트/RPC 하드닝은 아직 작업 중</strong>이다.</li>
+                <li><strong>실무 판단:</strong> Server 2028의 "기본 잠금"은 <strong>레거시 앱 호환성 사고</strong>를 부를 수 있다. 인사이더/TAP로 <strong>현행 서비스의 Server Core 호환성</strong>을 미리 검증해 두는 편이 낫다. Chrome·Oracle은 <strong>주간 단위</strong>로 밀리는 물량이라, 월 1회 정기 패치 창으로는 따라잡기 어렵다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/chrome-158-patches-204-vulnerabilities/" target="_blank">SecurityWeek - Chrome 158 Patches 204 Vulnerabilities</a> / <a href="https://www.securityweek.com/oracle-patches-640-vulnerabilities-with-november-2026-cspu/" target="_blank">SecurityWeek - Oracle Patches 950 Vulnerabilities With November 2026 CSPU</a> / <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-announces-windows-server-2028-with-hardened-security/" target="_blank">BleepingComputer - Microsoft announces Windows Server 2028 with hardened security</a></p>
+
+            <h2>11. KEV 마감 경과 3건 — 이번 주 안에 닫아야 할 목록</h2>
+            <p>CISA KEV 카탈로그는 현재 <strong>1,782건</strong>. 이번 주 새 등재는 Puppet(<strong>CVE-2026-115731</strong>, due <strong>12-01</strong>)이고, 그 아래로 <strong>기한이 이미 지난 항목</strong>이 남아 있다. 연방기관 기준이지만 민간에서도 우선순위 판단에 그대로 쓸 수 있다.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>2026-11-17</td><td>2026-12-01</td><td>CVE-2026-115731</td><td>Perforce Puppet Enterprise</td><td>report 처리 역직렬화 → CA 서명 인증서 보유 시 RCE (9.4)</td></tr>
+                <tr><td>2026-11-13</td><td><strong>⚠️ 2026-11-16 경과</strong></td><td>CVE-2026-114713</td><td>UnrealIRCd</td><td>구분자 중화 미흡 → 서버 권한 명령 주입</td></tr>
+                <tr><td>2026-11-13</td><td><strong>⚠️ 2026-11-16 경과</strong></td><td>CVE-2026-123039</td><td>Check Point (방화벽·MDS·게이트웨이)</td><td>중요 자원 권한 할당 오류</td></tr>
+                <tr><td>2026-11-10</td><td><strong>⚠️ 2026-11-13 경과</strong></td><td>CVE-2026-111560</td><td>Barracuda (ESG·ADC·WAF 등)</td><td>OS 명령 주입</td></tr>
+                <tr><td>2026-11-10</td><td><strong>⚠️ 2026-11-13 경과</strong></td><td>CVE-2026-116606</td><td>Barracuda ESG</td><td>대체 경로 인증 우회 → 설정 복원</td></tr>
+                <tr><td>2026-11-10</td><td>2026-11-24</td><td>CVE-2026-20320</td><td>Cisco BroadWorks</td><td>XXE → 무인증 설정 정보 읽기</td></tr>
+                <tr><td>2026-11-10</td><td>2026-11-24</td><td>CVE-2026-124194</td><td>Microsoft Outlook</td><td>사용자 상호작용 누락 → 네트워크 스푸핑</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>12. CVE 동향 — 72시간 2,062건(CRITICAL 48·HIGH 300), 상단은 3DEXPERIENCE와 '하드코딩 시크릿' CMS</h2>
+            <p>NVD 기준 <strong>2026-11-16 00:00 ~ 11-19 00:00(UTC)</strong> 구간에 <strong>2,062건</strong>이 publish됐다. 같은 기간 <strong>CRITICAL 48건, HIGH 300건</strong>. 어제(1,656건)보다 늘었고, 상단을 보면 <strong>패턴이 뚜렷</strong>하다.</p>
+            <ul>
+                <li><strong>10.0 — CVE-2026-93664 (Dassault 3DEXPERIENCE):</strong> Station Launcher App의 역직렬화로 <strong>무인증 RCE</strong>. 같은 제품군에 <strong>9.9 OS 명령 주입 2건</strong>(CVE-2026-19732, CVE-2026-77033)이 함께 나왔다. R2023x~R2026x 전 버전 영향.</li>
+                <li><strong>9.8 — CMS/프레임워크 '기본값' 클러스터:</strong> Tensei(<code>@tensei/auth</code>가 <code>JWT_SECRET</code> 미설정 시 <strong>'auth-secret-key'</strong>로 폴백, CVE-2026-129552), Prime CMS(<code>createUser</code> 뮤테이션 무인증 가입, CVE-2026-129941), NodePress(<strong>'nodepress-secret'</strong> 하드코딩 키 CVE-2026-129952 / <strong>기본 비밀번호 'root'</strong> CVE-2026-129955). <strong>하드코딩 폴백 키</strong>가 하루에 3개 제품에서 나온 것은 우연이 아니라 <strong>AI 코드 생성의 흔한 패턴</strong>이다.</li>
+                <li><strong>9.3 — CVE-2026-111559 (Batflat CMS):</strong> <code>/contact</code> 입력 미살균 → <code>www-data</code> 권한 PHP 코드 실행. 프로젝트 유지보수 중단 상태.</li>
+                <li><strong>8.8 — 권한 상승·인가 우회 다수:</strong> Dell PowerStore 인가 우회, REBUILD 3건(SYSTEM_USER 토큰 탈취·mass assignment·비밀번호 해시 노출), RedAmon <strong>무인증 root 셸</strong>(kali-sandbox WebSocket 8016), VoAPI SQL 주입.</li>
+                <li><strong>실무 판단:</strong> "인터넷에 안 뜬 내부 도구"도 이 목록에 들어온다. 사내 앱의 <strong>기본 시크릿·기본 계정·JWT 폴백</strong>을 배포 전 체크리스트로 강제할 것. 9.8짜리가 <strong>설정 하나</strong>로 발생한다는 점이 핵심이다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API 2.0</a></p>
+
+            <h2>13. 사이버 범죄 트렌드 — Scattered Spider 마지막 피고 6년형, 5명 전원 유죄 확정</h2>
+            <p>영국 국적 <strong>Tyler Robert Buchanan</strong>이 미국에서 <strong>징역 6년</strong>을 선고받았다. 미 법무부가 밝힌 <strong>Scattered Spider 사건 피고 5명 중 마지막</strong> 선고로, 이 사건은 법적 절차가 사실상 마무리됐다.</p>
+            <ul>
+                <li><strong>혐의:</strong> <strong>수백만 달러 상당의 암호화폐</strong> 절취와 <strong>12개 기업</strong> 해킹 공모.</li>
+                <li><strong>수법의 특징:</strong> Scattered Spider는 기술적 익스플로잇보다 <strong>헬프데스크 사칭·직원 표적 소셜 엔지니어링·MFA 리셋</strong>을 주무기로 써 왔다. 이번 주 BleepingComputer가 다룬 <strong>딥페이크·헬프데스크 사칭</strong> 분석과 같은 계열의 위협이다.</li>
+                <li><strong>남는 교훈:</strong> 피고 5명이 모두 유죄·실형을 받았지만 <strong>피해 기업의 복구 비용은 돌아오지 않는다</strong>. 통제 관점에서는 ① <strong>헬프데스크 신원 확인 절차</strong>(영상+신분증+매니저 승인) ② <strong>MFA 디바이스 재등록</strong>에 대한 강한 인증 ③ <strong>암호화폐 지갑·키 관리 분리</strong>가 여전히 우선순위다.</li>
+                <li><strong>부수 동향:</strong> 불법 스트리밍 <strong>Dizigom</strong>(월 <strong>2,100만</strong> 방문, 터키 최대 규모)이 ACE와의 합의로 폐쇄됐다. 콘텐츠 불법 유통은 <strong>악성코드·결제 사기 유통 채널</strong>과 겹치므로 조직 내 '그레이 스트리밍' 사용도 탐지 대상이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/last-of-five-defendants-sentenced-in-us-scattered-spider-hacking-case/" target="_blank">SecurityWeek - Last of Five Defendants Sentenced in US Scattered Spider Hacking Case</a> / <a href="https://www.bleepingcomputer.com/news/security/british-scattered-spider-hacker-sentenced-to-6-years-in-prison/" target="_blank">BleepingComputer - British Scattered Spider hacker sentenced to 6 years in prison</a></p>
+
+            <h2>14. [트렌드] AI가 발견 비용을 낮추자, 공격자도 'AI 지원 발견'으로 이동</h2>
+            <p>오늘 소재에서 반복적으로 나온 신호는 <strong>"AI가 취약점 발견의 주체가 되고 있다"</strong>는 점이다. Java4Shell은 공개 전 단계에서 AI 분석으로 의심이 제기됐고, Puppet의 9.4·9.0 두 건은 Neodyme AG가 <strong>AI 지원과 정교한 유도</strong>로 찾았다고 명시했다. Microsoft·GitHub의 <strong>99건 검증</strong>도 같은 방향이다.</p>
+            <ul>
+                <li><strong>비대칭:</strong> 방어자는 <strong>검증·릴리스</strong>에서 병목(99건 중 릴리스 14건), 공격자는 <strong>발견 즉시 무기화</strong>한다. VulnCheck 집계로 2026년 상반기 악용 목록에 오른 취약점 중 <strong>23%가 공개일 당일 또는 그 이전</strong>에 공격당했다.</li>
+                <li><strong>공급망이 새 표적:</strong> agent-framework PyPI(.pth 지속 실행), Optimizely(어제), Trigram(개발자 표적)까지 — <strong>빌드·배포 파이프라인</strong>이 1순위로 올라왔다. 자격증명은 "디스크에 있는 것"뿐 아니라 <strong>"발급받을 수 있는 것"</strong>까지 털린다.</li>
+                <li><strong>하드웨어·펌웨어로 내려간 공격:</strong> TPM 잠금 카운터 우회, Winbond RPMC 전압 글리치. 소프트웨어 패치 사이클 밖의 자산(<strong>펌웨어·메인보드</strong>)이 새로운 부채로 드러났다.</li>
+                <li><strong>클라우드 신원이 곧 경계:</strong> Cold Relic은 <strong>Super Admin + MFA 피로</strong>로 시작해 <strong>디바이스 등록·패스키·백업코드</strong>로 지속성을 심었다. 계정 탈취 대응 절차에 <strong>"등록된 인증 수단 전수 조사"</strong>가 반드시 들어가야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/attackers-compromise-microsofts-agent.html" target="_blank">The Hacker News</a> / <a href="https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html" target="_blank">The Hacker News</a> / <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News RSS</a></p>
+
+            <h2>15. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>Java 17.0.6+ 인벤토리:</strong> WAS·SSO·CI(Jira/Jenkins/Keycloak/Confluence/Artifactory)의 <strong>벤더 빌드별</strong> CVE-2026-114938 수정 여부 확인. Red Hat 빌드는 수정 대기 중.</li>
+                <li><strong>Python 환경 격리:</strong> agent-framework 1.26.1/1.26.2 설치 여부 확인 → <strong>site-packages의 .pth 파일</strong> 점검 → 해당 러너 폐기·재구축 → Azure/Azure DevOps/GitHub 자격증명 <strong>재발급</strong>(로테이션 아님).</li>
+                <li><strong>Puppet:</strong> 2026.0.1 / 2025.12.1 / 2023.8.13 / Core 9.1.3·8.22.2로 업그레이드, <strong>CA autosign 정책</strong>과 에이전트 인증서 발급 로그 확인(KEV due 12-01).</li>
+                <li><strong>노트북 정책:</strong> Hello·BitLocker PIN <strong>최소 2자리 추가</strong>, 가능하면 <strong>TPM+PIN</strong> 구성, AMD fTPM 자산은 <strong>2027년 2월까지 펌웨어 추적</strong>.</li>
+                <li><strong>웹 계층:</strong> NGINX <strong>1.31.9 / 1.30.7</strong> 이상 + 재시작 확인, Apache Roller <strong>6.1.6</strong> 또는 XML-RPC 서블릿 제거.</li>
+                <li><strong>클라우드 신원:</strong> MFA <strong>번호 매칭/FIDO2</strong> 전환, Super Admin JIT, <strong>디바이스·패스키·백업코드 등록 이벤트</strong> 고위험 알림화.</li>
+                <li><strong>패치 창:</strong> Chrome·Oracle CSPU 물량(204 / 950건)을 감당하려면 <strong>월 1회 → 주 1회</strong> 리듬으로. OSS는 Dependabot 알림과 <strong>실행 버전</strong> 대조까지.</li>
+                <li><strong>KEV:</strong> UnrealIRCd·Check Point(11-16), Barracuda 2건(11-13) <strong>기한 경과</strong> — 미적용 자산이 있으면 오늘 목록에 올릴 것.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
