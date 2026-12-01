@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Argoverse (Argo AI·CMU·Georgia Tech, CVPR 2019): '벤치마크를 만든 회사는 사라졌지만, 벤치마크는 남았다' — 324,557개 5초 시나리오·290km HD 맵으로 궤적 예측을 리더보드 경쟁으로 바꾼 데이터셋 (피인용 1,977 · ⭐936 · 코드 MIT / 데이터 CC BY-NC-SA 4.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Argoverse (Argo AI·CMU·Georgia Tech, CVPR 2019): '벤치마크를 만든 회사는 사라졌지만, 벤치마크는 남았다'</h1>
+            <p class="date">2026-11-19</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/1911.02620" target="_blank">Argoverse: 3D Tracking and Forecasting with Rich Maps</a> (CVPR 2019) · 후속 <a href="https://arxiv.org/abs/2301.00493" target="_blank">Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting</a> (NeurIPS 2021 Datasets &amp; Benchmarks)</li>
+                    <li><strong>저자:</strong> Ming-Fang Chang, John Lambert, Patsorn Sangkloy, Jagjeet Singh, Slawomir Bak, Andrew Hartnett, De Wang, Peter Carr, Simon Lucey, Deva Ramanan, James Hays (11명) — <strong>Argo AI</strong>(피츠버그) 주도, CMU·Georgia Tech 연구진 공저</li>
+                    <li><strong>발표:</strong> CVPR 2019 · arXiv 1911.02620 v1 <strong>2019-11-06</strong> · 분야 cs.CV / cs.RO</li>
+                    <li><strong>피인용:</strong> Argoverse <strong>1,977회</strong> · Argoverse 2 <strong>789회</strong> (OpenAlex, 2026-11-19 조회)</li>
+                    <li><strong>저장소:</strong> <a href="https://github.com/argoverse/argoverse-api" target="_blank">argoverse/argoverse-api</a> — <span class="hl">⭐936</span> · <strong>코드 MIT</strong> · 최종 푸시 <strong>2026-10-14</strong> / <a href="https://github.com/argoverse/av2-api" target="_blank">argoverse/av2-api</a> — <strong>⭐419</strong> · MIT · 푸시 <strong>2026-02-19</strong></li>
+                    <li><strong>데이터 라이선스:</strong> <strong>CC BY-NC-SA 4.0</strong> — <em>비상업</em>. 코드(MIT)와 데이터(CC)의 라이선스가 분리되어 있다</li>
+                    <li><strong>규모:</strong> 3D 추적 <strong>113 씬</strong> · 모션 예측 <strong>324,557 시나리오</strong>(5초) · HD 맵 <strong>290 km</strong> 차선(기하+의미) · 도시 2곳</li>
+                    <li><strong>확장(AV2):</strong> 센서 <strong>1,000 시퀀스</strong>(7 ring + 2 stereo, 26 카테고리) · 라이다 <strong>20,000 시퀀스</strong>(약 600만 프레임) · 예측 <strong>250,000 시나리오</strong> · 맵 변화 1,000 · <strong>6개 도시</strong></li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                2019년 이전의 자율주행 데이터셋은 <strong>인지(perception)</strong>를 위한 것이었다. KITTI는 카메라·라이다로 차와 보행자를 검출하는 시험대였고, 그 위에서 3D 검출 리더보드가 돌았다.
+                그런데 자율주행 스택에서 <strong>“다음 3초에 저 차가 어디로 갈 것인가”</strong>를 맞히는 <strong>모션 예측(motion forecasting)</strong>은 채점표가 없었다. 논문마다 데이터가 다르고, 지표가 다르고, 전처리가 달라서 <strong>숫자를 나란히 놓을 수가 없었다</strong>.
+                Argoverse의 기여는 새 모델이 아니라 <strong>그 채점표를 만든 것</strong>이다.
+            </p>
+            <p>
+                두 번째 기여는 <strong>HD 맵을 데이터셋의 1급 시민으로 승격</strong>시킨 것이다. Argoverse는 “HD 맵을 포함한 최초의 자율주행 데이터셋”을 표방하며, 290 km 구간의 차선을 <strong>래스터 이미지가 아니라 기하·의미 메타데이터</strong>로 배포했다 — 차선 방향, 주행 가능 영역, 지면 높이까지 붙어 있다.
+                이 선택이 이후 3년의 연구 방향을 사실상 결정했다. 맵이 “그림”이 아니라 <strong>쿼리 가능한 그래프</strong>가 되면서, 2026-11-18에 다룬 <a href="autonomous-2026-11-18.html">LaneGCN</a>처럼 차선 중심선을 노드로 삼는 모델이 태어날 수 있었다. 래스터만 있었다면 그런 모델은 존재하지 않았을 것이다.
+            </p>
+
+            <h3>무엇이 들어 있나 — Argoverse 1 vs Argoverse 2</h3>
+            <table>
+                <thead>
+                    <tr><th>항목</th><th>Argoverse 1 (CVPR 2019)</th><th>Argoverse 2 (NeurIPS 2021 D&amp;B)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>3D 주석</td><td>113 씬 (추적)</td><td>1,000 시퀀스 (센서) · 26 카테고리</td></tr>
+                    <tr><td>카메라</td><td>360° <span class="hl">7대</span> + 전방 스테레오</td><td>7 ring + 2 stereo</td></tr>
+                    <tr><td>라이다</td><td>장거리 라이다 점군 · 6-DOF pose</td><td>20,000 시퀀스 · 약 600만 프레임(무주석)</td></tr>
+                    <tr><td>예측 시나리오</td><td><span class="hl">324,557</span> (5초)</td><td><span class="hl">250,000</span> (상호작용 중심 채굴)</td></tr>
+                    <tr><td>도시</td><td>2 (피츠버그·마이애미)</td><td><span class="hl">6</span></td></tr>
+                    <tr><td>HD 맵</td><td>290 km 차선 (기하·의미)</td><td>3D 차선·횡단보도 형상 + 맵 변화 1,000 씬</td></tr>
+                    <tr><td>라이선스</td><td>Creative Commons</td><td>CC BY-NC-SA 4.0 (비상업)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>채점 규약이 곧 발명이다</h3>
+            <ul>
+                <li><strong>5초 윈도우:</strong> 시나리오를 5초로 자르고 <strong>앞 2초는 관측, 뒤 3초는 예측</strong>으로 나눈다. 모든 논문이 같은 입력 길이에서 출발하게 만든 규약이다. 이 2초/3초 분할은 이후 Waymo Open Motion·Argoverse 2·nuScenes 예측 태스크로 그대로 복사됐다.</li>
+                <li><strong>멀티모달 지표:</strong> 미래는 하나가 아니므로 <strong>K=6개 궤적</strong>을 내고 그중 가장 잘 맞은 것을 채점한다 — <code>minADE</code>(평균 변위), <code>minFDE</code>(종점 변위), <code>MR</code>(miss rate, minFDE가 2 m를 넘긴 장면의 비율). “평균적으로 그럴듯한 하나”를 내는 모델보다 <strong>“가능한 미래 6개를 정확히 던지는”</strong> 모델이 이기도록 설계된 지표다.</li>
+                <li><strong>맵 조건부 과제:</strong> 시나리오마다 자기 HD 맵을 함께 준다. 즉 모델은 “차만 보고” 예측하는 게 아니라 <strong>차선 토폴로지를 읽고</strong> 예측해야 한다. 맵을 쓰는 것이 선택이 아니라 전제가 된 순간이다.</li>
+                <li><strong>스테레오를 남긴 마지막 대규모 데이터셋:</strong> 논문은 “전방 스테레오 영상을 제공하는 유일한 현대 AV 데이터셋”이라고 명시한다. 깊이 지도학습(supervised depth) 연구가 지금도 Argoverse를 인용하는 이유다.</li>
+                <li><strong>Argoverse 2의 세 갈래:</strong> 센서(주석) · 라이다(무주석 20,000) · 예측(250,000)으로 쪼개고, <strong>포인트 클라우드 예측(point cloud forecasting)</strong>과 <strong>맵 변화 감지</strong>라는 새 태스크를 얹었다. “인지”와 “예측” 사이의 빈칸을 스스로 메운 확장이다.</li>
+                <li><strong>코드와 데이터의 라이선스 분리:</strong> API 코드는 MIT지만 데이터는 <strong>CC BY-NC-SA 4.0</strong>이다. 연구실에서는 자유롭지만 제품에 넣는 순간 별도 협의가 필요하다 — 이 구분을 놓쳐 나중에 문제가 되는 팀이 매년 나온다.</li>
+            </ul>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>궤적 예측 논문의 공용 성적표가 됐다:</strong> 게재 7년 차에 피인용 <strong>1,977회</strong>. 2019~2022년 모션 예측 논문의 비교표는 거의 예외 없이 Argoverse 수치를 싣는다. VectorNet(Waymo), LaneGCN(Uber ATG), HiVT, QCNet 계보가 모두 이 리더보드 위에서 순위를 다퉜고, 이 블로그에서 다룬 <a href="autonomous-2026-11-18.html">LaneGCN</a>도 “Argoverse 1위, minFDE 1.36”을 성과로 내세웠다. <strong>모델 논문의 절반은 이 데이터셋의 부속품</strong>인 셈이다.</li>
+                <li><strong>회사가 사라진 뒤에도 살아남았다:</strong> Argo AI는 2022년 10월 해체됐다 — 3분기 순손실 8억 2,700만 달러, 포드의 27억 달러 회계 손상차손, 폭스바겐의 19억 유로 상각. 인력과 자산은 포드 <strong>Latitude AI</strong>와 폭스바겐 <strong>CARIAD</strong>로 흩어졌다. 그런데 데이터셋은 죽지 않았다. GitHub 조직은 <code>argoai</code>에서 <code>argoverse</code>로 옮겨졌고(기존 URL은 리다이렉트로 살아 있음), 두 API 저장소는 <strong>2026년에도 푸시가 이어지고 있다</strong>. 벤치마크의 수명이 회사의 수명보다 길다는 사실을 가장 선명하게 보여주는 사례다.</li>
+                <li><strong>경진대회가 계속 돌아간다:</strong> 2023년 CVPR Workshop on Autonomous Driving(WAD)에서 Argoverse Challenges가 열렸고(통합 감지·추적·예측, 4D 점유 예측 트랙), <strong>2026년 CVPR에서도 Argoverse 2 Scenario Mining Challenge</strong> 제출 논문이 나왔다. 7년 된 데이터셋이 여전히 새 태스크를 붙이며 쓰인다는 뜻이다.</li>
+                <li><strong>실무 활용:</strong> <code>argoverse-api</code>는 맵 렌더링·좌표 변환·평가 스크립트를 한 번에 제공하고, <code>av2-api</code>는 AV2의 센서·라이다·예측 로더를 담는다. 예측 모델을 처음부터 학습할 때 <strong>데이터 파이프라인을 직접 짜지 않아도 되는</strong> 것이 이 저장소들의 실제 가치다. 베이스라인으로는 HiVT·QCNet 구현이 사실상 표준 출발점이다.</li>
+                <li><strong>한국 연구 맥락:</strong> 국내 대학·기업의 궤적 예측 연구도 Argoverse를 1차 벤치마크로 쓰는 경우가 많다. 다만 비상업 라이선스라 <strong>양산 과제와 연구 과제를 같은 데이터로 돌리면 안 된다</strong> — 이 경계를 초기에 정해두는 것이 실무적으로 중요하다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <h3>한계와 반론</h3>
+            <p>
+                첫째, <strong>열린 루프(open-loop) 채점의 근본 한계</strong>다. 로그를 잘라 “정답 궤적과 얼마나 가까운가”를 재는 방식은 <strong>모델이 틀렸을 때 세상이 어떻게 반응하는지</strong>를 반영하지 못한다. 예측이 조금만 어긋나도 실제 주행에서는 브레이크를 밟고 상황이 달라지는데, 채점표는 그 상호작용을 볼 수 없다. 이 비판이 2022년 이후 평가 축을 <a href="autonomous-2026-10-05.html">nuPlan</a>·<a href="autonomous-2026-10-22.html">NAVSIM</a> 같은 <strong>폐루프·계획 중심</strong> 벤치마크로 옮긴 직접적 이유다. 2026-11-10에 다룬 Hydra-MDP, 11-14의 DriveVLM이 모두 “예측 정확도가 아니라 주행 결과”를 채점 대상으로 삼은 것은 우연이 아니다.
+            </p>
+            <p>
+                둘째, <strong>데이터의 지리적 편향</strong>이다. AV1은 피츠버그와 마이애미 두 도시뿐이고, AV2도 6개 도시다. 눈·비·안개, 비정형 교차로, 한국식 신호 운영 같은 조건은 표본이 얇다. 리더보드 상위 모델이 <strong>다른 대륙에서 그대로 작동한다는 보장은 없다</strong>.
+            </p>
+            <p>
+                셋째, <strong>툴체인의 노후화</strong>다. 두 저장소 모두 Python 3.7/3.8 배지를 유지하고 있어, 2026년의 최신 환경(Python 3.12+, NumPy 2.x)에서는 설치 과정에서 의존성 충돌을 만나기 쉽다. 데이터 자체는 멀쩡하지만 “그대로 clone해서 돌린다”는 예전 방식은 더 이상 통하지 않는다 — 컨테이너로 고정하는 편이 빠르다.
+            </p>
+            <p>
+                넷째, <strong>예측 태스크의 열기가 정점을 지났다</strong>는 점도 정직하게 말해야 한다. 2021~2023년에는 예측 리더보드 상위권 경쟁이 치열했지만, 지금 연구의 무게중심은 <strong>엔드투엔드 계획</strong>과 <strong>월드 모델·재시뮬레이션</strong>으로 옮겨갔다. Argoverse 2의 2026년 챌린지가 “예측”이 아니라 <strong>시나리오 마이닝</strong>인 것은 데이터셋이 스스로 변신을 시도한 결과로 읽힌다.
+            </p>
+
+            <h3>그래서 무엇을 할 것인가</h3>
+            <p>
+                Argoverse의 진짜 교훈은 “좋은 데이터를 모으면 유명해진다”가 아니다. <strong>평가 규약을 발명한 쪽이 분야의 문법을 정한다</strong>는 것이다. 5초 윈도우, 2초/3초 분할, K=6 멀티모달, minFDE·MR — 이 네 가지는 지금도 궤적 예측을 이야기할 때의 기본 어휘다. 모델을 하나 더 만드는 것보다 <strong>채점표를 더 정직하게 만드는 일</strong>이 오래 남는다.
+            </p>
+            <p>
+                실무 관점의 권고는 세 가지다. (1) <strong>예측 베이스라인</strong>이 필요하면 <code>av2-api</code> + HiVT/QCNet 조합으로 시작하고, 데이터는 반드시 컨테이너로 고정한다. (2) <strong>상용 과제</strong>라면 Argoverse 데이터(CC BY-NC-SA 4.0)를 학습·평가에 쓰지 말고, 라이선스가 명확한 대안을 먼저 확인한다. (3) <strong>성능 주장</strong>은 열린 루프 수치로 끝내지 말고, 최소한 하나의 폐루프 평가(NAVSIM·nuPlan)를 함께 제시한다 — 2026년의 리뷰어와 채용 담당자는 그 조합을 본다.
+            </p>
+            <blockquote>
+                정리: Argoverse는 “데이터셋 논문”이지만 실제로는 <strong>평가 프로토콜 논문</strong>이다. 회사를 만든 사람들은 떠났고 코드는 조직 이름을 바꿨지만, 5초·2초·3초·K=6이라는 규약은 2026년에도 그대로 인용되고 있다.
+            </blockquote>
+
+            <p>원문: <a href="https://arxiv.org/abs/1911.02620" target="_blank">https://arxiv.org/abs/1911.02620</a> · <a href="https://arxiv.org/abs/2301.00493" target="_blank">https://arxiv.org/abs/2301.00493</a> · <a href="https://github.com/argoverse/argoverse-api" target="_blank">https://github.com/argoverse/argoverse-api</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
