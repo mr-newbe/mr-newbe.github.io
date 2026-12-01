@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-13</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-13 | <i class="fa-solid fa-tags"></i> Daily News, Red Hat Quay CVE-2026-123710, GitHub CI 시크릿 스틸러 4,837계정, Apache mod_http2 CVE-2026-119618, N-central 4EverAble2Shell, TypoPrompting 186도메인, Operation Endgame Gootloader·StealC, AMD Turin TSA, MongoDB CVE-2026-118383, Citrix NetScaler 12건, SCKit RelayTrap, Apify 침해, GSocket 리눅스, KEV OpenSSH
+        </div>
+        <div class="content">
+            <h2>1. Red Hat Quay 치명 결함 — 레지스트리 전체의 프라이빗 이미지를 읽고 덮어쓴다 (CVE-2026-123710, CVSS 9.8)</h2>
+            <p>Red Hat이 <strong>Quay 컨테이너 레지스트리의 치명적 인증 결함</strong>을 공개하고 <strong>Quay 3 계열 8개 브랜치</strong>의 수정 빌드를 내놨다. Quay에 접근할 수 있는 공격자라면 <strong>모든 리포지토리의 프라이빗 컨테이너 이미지를 읽고 덮어쓸 수 있다</strong>. Quay는 기본값이 <strong>익명 접근 허용</strong>이라, 그 설정이 켜져 있으면 <strong>계정조차 필요 없다</strong>. 익명 접근을 껐더라도 유효한 계정만 있으면 그대로 악용된다.</p>
+            <ul>
+                <li><strong>근본 원인:</strong> Quay는 자체 신뢰 키로 이미지 push/pull 토큰을 서명한다. 이 결함은 공격자가 <strong>만료일 없는 자기 키를 Quay의 신뢰 키 목록에 추가</strong>할 수 있게 한다. 이후 그 키로 서명한 토큰이 <strong>모든 리포지토리에서 통과</strong>한다.</li>
+                <li><strong>왜 통과하나:</strong> 키 서버는 교체 요청에 <strong>신뢰 키 서명·audience·issuer</strong>만 확인하고, 그 토큰이 <strong>'키 교체용으로 발급됐는지'는 검사하지 않는다</strong>. <code>/v2/auth</code>의 익명 토큰도 통과한다 — Quay가 신뢰 키로 서명하고, audience는 호출자가 고르기 때문이다.</li>
+                <li><strong>지속성:</strong> 심어둔 키는 <strong>누가 지우기 전까지 재시작에도 살아남는다</strong>. 나아가 실행 중인 인스턴스가 쓰는 키를 삭제할 수 있어, 정상 push/pull이 인증 오류로 멈춘다.</li>
+                <li><strong>2차 결함 CVE-2026-110697 (CVSS 9.9):</strong> 네임스페이스를 만들 수 있는 사용자가 <strong>다른 테넌트의 robot 계정 토큰을 탈취</strong>할 수 있다. robot 계정 목록 코드가 네임스페이스명으로 <strong>SQL LIKE 패턴을 이스케이프 없이 생성</strong>하는데, LIKE에서 밑줄(<code>_</code>)이 임의의 한 문자와 매칭되기 때문이다. 권한 상승도, 피해자의 어떤 동작도 필요 없다.</li>
+                <li><strong>파급:</strong> OpenShift 통합 레지스트리로 쓰는 환경이라면 <strong>탈취한 robot 자격증명으로 CI/CD 파이프라인에 악성 이미지를 주입</strong>할 수 있다. 이미지에 담긴 시크릿·자격증명도 함께 새어 나간다.</li>
+                <li><strong>대응:</strong> 8개 브랜치 수정 빌드로 즉시 업그레이드. 익명 접근 비활성화, 신뢰 키 목록에 <strong>만료일 없는 키가 없는지 감사</strong>, robot 계정 토큰 전면 재발급, 레지스트리에서 pull한 이미지의 <strong>다이제스트 재확인</strong>.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-red-hat-quay-flaw-lets.html" target="_blank">The Hacker News - Critical Red Hat Quay Flaw Lets Attackers Read and Overwrite All Private Container Images</a></p>
+
+            <h2>2. GitHub 계정 4,837개 탈취 → CI 시크릿 스틸러, 최소 1,806개 저장소에서 실행</h2>
+            <p>Aikido Security에 따르면 화요일부터 공격자가 <strong>탈취한 GitHub 계정 4,837개</strong>의 자격증명으로, 그 계정이 쓰기 가능한 저장소에 <strong>CI 시크릿 스틸러</strong>를 심었다. 스틸러는 <strong>최소 1,806개 저장소</strong>에서 실행됐고, 해당 워크플로가 접근할 수 있던 <strong>시크릿과 클라우드 자격증명은 이미 수집됐다고 봐야 한다</strong>.</p>
+            <ul>
+                <li><strong>정찰 → 실행:</strong> 모든 공격은 <code>docs: dependency audit notes</code> 제목의 PR을 <code>wfx-docs</code> 브랜치에서 열어 <strong>"이 계정이 쓸 수 있나"를 먼저 테스트</strong>하는 것으로 시작했다. 이런 테스트 PR이 <strong>61,764개 저장소</strong>에 열렸고, 일부에서 스틸러가 뒤따랐다.</li>
+                <li><strong>규모(별도 분석):</strong> SafeDep은 화요일 12:46 UTC부터 목요일 04:36 UTC 사이 <strong>악성 커밋을 받은 저장소 8,093개</strong>를 집계했다. <strong>기본 브랜치·공개 저장소만</strong> 훑은 수치라 실제 규모는 더 크다.</li>
+                <li><strong>감염 방식:</strong> 7,309개는 <strong>기존 워크플로 파일 수정</strong>, 771개는 <strong>npm postinstall 훅</strong>이었다 — postinstall은 개발자 노트북의 <code>npm install</code>에서도 실행된다.</li>
+                <li><strong>흔적 지우기:</strong> 스틸러를 push한 뒤 보통 <strong>몇 분 안에 변경을 되돌렸고</strong>, 실행 로그와 워크플로 실행 기록까지 삭제됐다. 목요일 05:04~05:38 UTC에도 같은 제목의 PR이 <strong>추가로 열린 것</strong>을 확인했다.</li>
+                <li><strong>대응:</strong> 공격자 PR을 연 계정은 <strong>스틸러가 실행되지 않았어도 침해로 간주</strong>. 커밋 작성자의 토큰·OAuth 앱 권한·SSH 키·세션 폐기, 2FA 활성화, 저장소가 읽을 수 있는 <strong>모든 시크릿·변수 회전</strong>. 감염 커밋에서 <code>npm install</code>을 돌린 노트북도 감염으로 취급해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/4837-hijacked-github-accounts-ran-ci.html" target="_blank">The Hacker News - Attacker Used 4,837 Hijacked GitHub Accounts to Run a CI Secret Stealer</a></p>
+
+            <h2>3. Apache mod_http2 치명 결함 — 인증 없이 원격 코드 실행 (CVE-2026-119618, CVSS 9.8)</h2>
+            <p>Apache HTTP Server의 <strong>mod_http2</strong>에 원격 코드 실행 결함이 확인됐다. 영향 범위는 <strong>2.4.55~2.4.70</strong>, 수정 버전은 <strong>2.4.71</strong>(전날 릴리스). <strong>HTTP/2가 켜진 서버만</strong> 해당되며, 공격자는 <strong>인증 없이 서버 프로세스 전체를 장악</strong>할 수 있다.</p>
+            <ul>
+                <li><strong>익스플로잇 존재 주장:</strong> Red Hat 평가서는 <strong>"공개 연구가 mod_http2가 켜진 기본 설정 서버에 대해 신뢰할 수 있는 익스플로잇을 시연했다"</strong>고 적었다(연구 출처는 비공개). 반면 Wiz는 같은 날 <strong>공개된 익스플로잇이 없고 야생 악용도 보고되지 않았다</strong>고 밝혔다 — 평가가 엇갈린다.</li>
+                <li><strong>노출면 확인법:</strong> HTTP/2는 <code>Protocols</code> 지시어로만 켜진다(<code>h2</code>=TLS, <code>h2c</code>=평문 TCP). <strong>서버 전역 설정과 가상호스트별 설정을 모두</strong> 확인해야 한다.</li>
+                <li><strong>배포판:</strong> RHEL 9는 <code>mod_http2-2.0.26-7.el9_9.1</code>(RHSA-2026:98981), RHEL 10은 <code>mod_http2-2.0.29-5.el10_3.1</code>(RHSA-2026:98978). RHEL은 자체 등급을 <strong>Critical이 아닌 Important</strong>로 매겼다 — 스트림마다 <strong>별도 메모리 할당자</strong>를 써서 공격이 훨씬 어렵기 때문이다. RHEL 8 이하는 취약 코드가 없다.</li>
+                <li><strong>별도 빌드:</strong> GitHub의 독립 <code>mod_h2</code>는 <strong>2.0.8~2.0.42</strong>가 영향. 2.4.71에는 mod_md 크래시(Important)와 mod_vhost_alias 스택 1바이트 덮어쓰기(Low) 수정도 포함된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-apache-http2-flaw-could-let.html" target="_blank">The Hacker News - Critical Apache HTTP/2 Flaw Could Let Unauthenticated Attackers Execute Code Remotely</a></p>
+
+            <h2>4. N-central '4EverAble2Shell' — 패치한 서버에서도 root RCE, PoC 공개 몇 시간 만에 스캔 시작</h2>
+            <p>N-able이 온프레미스 <strong>N-central 2026.4.1 HF2</strong>에 대한 신규 취약점 공개를 조사 중이다. 연구자 Sean Bales가 내놓은 <strong>4EverAble2Shell</strong>과 <strong>Agent2Shell</strong> PoC는 <strong>Able2Shell을 막으려고 11월 10일 배포한 2026.4.1.26 빌드에서도 동작한다</strong>.</p>
+            <ul>
+                <li><strong>영향:</strong> 4EverAble2Shell은 <strong>인증 없이 root 권한 원격 코드 실행</strong>. Agent2Shell은 <strong>10개 이상의 제로데이를 조합</strong>해, 대상 어플라이언스 ID만 알면 관리 대상 Windows 에이전트에서 <strong>NT AUTHORITY\SYSTEM</strong>으로 명령을 실행한다.</li>
+                <li><strong>N-able 입장:</strong> "서버 이슈는 <strong>Legacy API를 켜고 인터넷에 노출한 비기본 구성</strong>에 의존한다. Legacy API는 기본적으로 꺼져 있고 권장하지 않는다"며 <strong>즉시 비활성화</strong>를 권고. 호스티드 환경은 영향 없음.</li>
+                <li><strong>실제 스캔 관측:</strong> Previdian의 Ryan Dewhurst는 PoC 공개 <strong>수 시간 내</strong> 4EverAble2Shell 표적 스캔이 관측됐다고 밝혔다. 출발지는 <code>157.20.241[.]16</code>. 성공 침해 증거는 아직 없다.</li>
+                <li><strong>관측된 공격 체인:</strong> Apache Axis 결함 <strong>CVE-2026-90436(CVSS 9.8)</strong>으로 초기 코드 실행 → 4EverAble2Shell로 root 상승 → <code>curl</code>로 <code>157.20.241[.]16</code>의 셸 스크립트 다운로드·실행. <strong>CVE-2026-90436 표적 시도가 문서화된 첫 사례</strong>다.</li>
+                <li><strong>대응:</strong> Legacy API 차단(외부 노출 여부 즉시 확인), N-central 관리 콘솔의 인터넷 노출 최소화, <code>157.20.241[.]16</code> 아웃바운드 차단, N-central 서버에서 나가는 <code>curl</code>·셸 실행 흔적 점검.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-n-central-exploits-work-against.html" target="_blank">The Hacker News - New N-central Exploits Work Against Patched Servers, Enable Root RCE and Windows SYSTEM Access</a></p>
+
+            <h2>5. 'TypoPrompting' — 가짜 AI 도메인 186개, 27개 브랜드… 검색 하이재킹 확장은 97만 사용자</h2>
+            <p>AI 도구를 사칭한 <strong>유사 도메인 186개</strong>가 <strong>27개 AI 브랜드</strong>를 도용해 ClickFix 유인, 브라우저 하이재킹 악성코드, 검색 하이재킹 확장을 유포하고 있다. Island가 이 패턴을 <strong>TypoPrompting</strong>으로 명명했다.</p>
+            <ul>
+                <li><strong>사칭 브랜드:</strong> Anthropic Claude, OpenAI ChatGPT, Google Gemini·Gemini Notebook(구 NotebookLM), Microsoft Copilot, xAI Grok, DeepSeek, Mistral, Perplexity, Midjourney, ElevenLabs, Lovable, Cursor 등.</li>
+                <li><strong>3개 경로:</strong> ① 가짜 Cloudflare 인증 페이지로 <strong>PowerShell 명령을 실행시키는 ClickFix</strong>, ② 'Security Check' 페이지에서 <strong>Net Guard</strong> 브라우저 하이재커 설치, ③ <strong>Chrome 웹스토어에 살아있는 16개 목록·선언 사용자 972,000명</strong>의 검색 하이재킹 확장 제품군.</li>
+                <li><strong>도메인 예시:</strong> <code>cloude[.]ai</code>, <code>cluade[.]ai</code>, <code>clsude[.]ai</code>, <code>chatlgpt[.]com</code>, <code>geimini[.]com</code>, <code>notebookklm[.]com</code>, <code>griok[.]com</code>, <code>preplexity[.]ai</code>, <code>deepceek[.]com</code>, <code>elevenlebs[.]io</code>, <code>copiot[.]com</code>, <code>midj0urney[.]org</code>.</li>
+                <li><strong>오래된 도메인:</strong> <code>cloude[.]ai</code>·<code>cluade[.]ai</code>는 <strong>2023년 7월 13일</strong> 등록됐다. 파킹 도메인을 악성 유포에 쓰는 수법은 새롭지 않지만, <strong>AI 붐이 표적 브랜드 목록을 폭발적으로 늘렸다</strong>.</li>
+                <li><strong>대응:</strong> AI 도구 접속은 <strong>북마크·공식 도메인만</strong> 허용, 검색 광고 클릭 최소화, "검증하세요" 프롬프트에 <code>Win+R</code>·PowerShell 붙여넣기 금지, 웹스토어 확장 <strong>설치 목록 정기 감사</strong>.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/186-fake-ai-domains-redirect-users-to.html" target="_blank">The Hacker News - 186 Fake AI Domains Redirect Users to ClickFix Lures, Browser Malware, and Search Hijackers</a></p>
+
+            <h2>6. Operation Endgame — Gootloader·CastleRAT·StealC 인프라 압수, 도메인 257개·서버 235대</h2>
+            <p>Europol과 <strong>9개국</strong> 수사기관이 <strong>Gootloader·CastleRAT·StealC</strong> 악성코드 조직이 쓰던 서버와 도메인을 대거 압수·차단했다. Operation Endgame의 이번 단계에는 불가리아·캐나다·덴마크·독일·몰도바·네덜란드·폴란드·영국·미국이 참여했고 Europol·Eurojust가 조정했다.</p>
+            <ul>
+                <li><strong>압수 규모:</strong> 도메인 <strong>257개</strong>, 서버 <strong>235대</strong>. 민간 파트너와 함께 식별·차단·몰수 작업을 진행했다.</li>
+                <li><strong>피해 데이터:</strong> 대상 인프라에서 <strong>피해 데이터셋 640만 건</strong>을 확인했다 — 감염 단말에서 탈취돼 범죄에 재활용되던 자격증명·월렛·문서류다.</li>
+                <li><strong>악성코드 성격:</strong> Gootloader는 <strong>2020년부터 활동한 로더</strong>, StealC는 자격증명·암호화폐 지갑 탈취 인포스틸러, CastleRAT은 <strong>작년 등장한 RAT</strong>. 세 계열 모두 <strong>랜섬웨어 조직을 포함한 여러 범죄조직</strong>이 사용해 왔다.</li>
+                <li><strong>시사점:</strong> 범죄 서비스(CaaS) 인프라를 걷어내도 <strong>동일 로더를 쓰던 랜섬웨어 유입 경로는 별도로 살아 있다</strong>. 검색 결과를 통해 Gootloader에 감염되는 경로(가짜 포럼·문서)는 여전히 유효하므로 사용자 교육·다운로드 실행 정책이 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/police-dismantles-gootloader-castlerat-stealc-malware-infrastructure/" target="_blank">BleepingComputer - Police dismantle Gootloader, CastleRAT, StealC malware infrastructure</a></p>
+
+            <h2>7. AMD Turin(Zen 5) TSA 3건 — VM 내부에서 다른 프로세스·커널 데이터 추론 가능</h2>
+            <p>Google Cloud가 <strong>AMD Turin(5세대 EPYC)</strong> 기반 VM에서 <strong>Transient Scheduler Attack(TSA) 3건</strong>을 경고했다. VM 간, VM-호스트 간 공격은 <strong>이미 완화책이 적용</strong>됐지만, <strong>VM 내부</strong>에서는 같은 코어에서 도는 공격자가 다른 프로세스나 커널 데이터를 추론할 수 있다.</p>
+            <ul>
+                <li><strong>영향 머신 시리즈:</strong> C4D, N4D, H4D, Z4D, G4 — C4D·Z4D의 <strong>베어메탈 인스턴스 포함</strong>.</li>
+                <li><strong>CVE:</strong> TSA-SQ <code>CVE-2024-36350</code>, TSA-L1 <code>CVE-2024-36357</code>(둘 다 2025-07-08 구형 EPYC용으로 최초 공개), 그리고 신규 <code>CVE-2026-0004</code>. Xen 프로젝트는 신규 결함을 <strong>TSA-Fill</strong>이라 부르며 L1 데이터 캐시 추론 가능성을 지적한다.</li>
+                <li><strong>정정된 사실:</strong> AMD는 앞서 <strong>"Zen 5는 TSA-SQ·TSA-L1에 취약하지 않다"</strong>고 했지만, 이제 "Zen 5는 이전에 규정된 AMD 프로세서와 <strong>다르게 영향받는다</strong>"고 정정했다.</li>
+                <li><strong>등급:</strong> Google <strong>Medium</strong>, AMD는 <strong>로컬 공격·높은 공격 복잡도·낮은 권한</strong>으로 분류. 3건 모두 CISA KEV에 없고 악용 보고도 없다.</li>
+                <li><strong>조치:</strong> 게스트 OS 패치 설치 후 <strong>VM 중지→시작</strong>(재부팅 아님)으로 새 CPU 정보를 반영해야 완화가 켜진다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/google-cloud-warns-three-amd-turin-cpu.html" target="_blank">The Hacker News - Google Cloud Warns Three AMD Turin CPU Flaws Could Leak Data Across Processes in VMs</a></p>
+
+            <h2>8. MongoDB 인증 전 결함 — 요청 2개로 장애조치 시 서버 다운 (CVE-2026-118383, CVSS 9.5)</h2>
+            <p>MongoDB Server의 <strong>인증 전 use-after-free</strong> 결함으로, 인증되지 않은 공격자가 <strong>요청 2개만</strong> 보내 서버를 크래시시킬 수 있다. Datadog Security Labs가 실험실에서 재현해 공개했다.</p>
+            <ul>
+                <li><strong>발동 조건:</strong> 크래시는 해당 멤버가 <strong>최신 변경을 덜 반영한 상태에서 primary로 승격</strong>될 때 발생한다. 공격자는 <strong>대상 멤버를 뒤처지게 하거나 선거에서 이기게 할 수 없고, 그 시점을 관측할 수도 없다</strong> — 즉 <strong>타이밍이 맞아야 터지는 지뢰</strong>다.</li>
+                <li><strong>인증 무의미:</strong> 취약 버전에서는 <strong>인증을 켜도 두 요청이 차단되지 않는다</strong>.</li>
+                <li><strong>영향 범위:</strong> 레플리카 세트 멤버, 샤디드 클러스터의 <strong>샤드·컨피그 서버</strong>. 단일 <code>mongod</code>(레플리카 세트 밖)는 영향 없음. 각 브랜치의 <strong>첫 릴리스까지 모든 이전 버전</strong>이 취약하다.</li>
+                <li><strong>조치:</strong> 각 브랜치 수정 릴리스로 업그레이드. <strong>MongoDB Atlas는 유지보수 시 자동 적용</strong>되지만, 유지보수를 미루는 고객은 즉시 신청. 셀프 관리 환경은 <strong>모든 레플리카 세트 멤버</strong>를 올려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-pre-auth-mongodb-flaw-cve-2026.html" target="_blank">The Hacker News - Critical Pre-Auth MongoDB Flaw Can Crash Lagging Servers on Failover</a></p>
+
+            <h2>9. Citrix NetScaler 12건 패치 — CVSS 9.3~9.5 메모리 손상 다수, 인증 우회 포함</h2>
+            <p>Citrix가 <strong>NetScaler ADC·NetScaler Gateway·NetScaler Console</strong> 대상 <strong>12건</strong>의 결함을 패치했다. 다수가 <strong>서비스 거부(DoS)</strong>로 이어지는 메모리 손상이며 <strong>인증 우회</strong>도 포함된다.</p>
+            <ul>
+                <li><strong>핵심 CVE:</strong> <code>CVE-2026-120868</code>(9.3, Packet Processing 메모리 오버플로 — 전체 ADC/Gateway 배포 영향), <code>CVE-2026-107407</code>(9.3, SMPP 트래픽), <code>CVE-2026-107408</code>·<code>CVE-2026-107409</code>(9.3, DNS/DoH 메모리 손상), <code>CVE-2026-107410</code>(9.3, NetScaler Push), <code>CVE-2026-107412</code>(9.5, 다중 메모리 오버플로).</li>
+                <li><strong>조건부 노출:</strong> SMPP는 <strong>SMPP 타입 LB/Content Switching 가상서버</strong>를 쓸 때, DNS 계열은 <strong>DNS LB·재귀 해석·DoH</strong> 구성일 때만 해당된다. 즉 <strong>자기 구성이 어느 CVE에 해당하는지 매핑</strong>해야 실질 위험이 보인다.</li>
+                <li><strong>대응:</strong> NetScaler ADC/Gateway와 Console, Secure Access Client를 <strong>권고 빌드로 즉시 업그레이드</strong>. 인터넷 노출 ADC는 패치 전까지 <strong>관리 인터페이스 접근 제한</strong>과 비정상 재시작·메모리 증가 모니터링.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/citrix-patches-12-netscaler-and-secure.html" target="_blank">The Hacker News - Citrix Patches 12 NetScaler and Secure Access Client Flaws, Including Authentication Bypass</a></p>
+
+            <h2>10. SCKit — ScreenConnect '패치'로는 못 막는 세션 하이재킹, 기술자 워크스테이션으로 역피벗</h2>
+            <p>ScreenConnect 표적 캠페인의 실체가 드러났다. 새 취약점이 아니라 <strong>이미 패치된 CVE-2026-84869(CVSS 9.9)</strong>의 익스플로잇이며, Blackpoint Cyber APG가 툴킷 <strong>SCKit</strong>을 분석해 공개했다.</p>
+            <ul>
+                <li><strong>패치 효과는 확인됨:</strong> "익스플로잇은 CVE-2026-84869를 겨냥하며, <strong>기존 패치가 이를 성공적으로 차단</strong>한다"고 연구진은 확인했다. 이 결함은 <strong>활성 원격 세션에서 승인·호스트 확인 없이 파일 전송·실행</strong>이 가능한 권한 관리/인가 누락이다.</li>
+                <li><strong>그런데 끝이 아니다:</strong> 툴킷은 <strong>인증된 운영자 세션을 하이재킹</strong>해 정상 관리 기능으로 악성 코드를 밀어넣는다. 패치는 알려진 익스플로잇만 막고 <strong>탈취된 운영자 세션의 위험은 남는다</strong>.</li>
+                <li><strong>RelayTrap:</strong> SCKit에는 <strong>조사를 하러 들어온 기술자의 워크스테이션을 역으로 감염</strong>시키는 기능이 있다. 즉 <strong>MSP 기술자가 곧 공격 경로</strong>다.</li>
+                <li><strong>실행 흐름:</strong> 기존 ScreenConnect 설치 여부 확인 → 공격자 MSI <code>sc.msi</code> 다운로드·실행 → 배치 드로퍼 <code>sckit-run.bat</code> → 내장 <strong>Run Command</strong> 기능으로 명령 실행.</li>
+                <li><strong>대응:</strong> ScreenConnect 패치 <strong>+</strong> 운영자 계정 2FA·세션 정책 강화, 비정상 운영자 로그인 감사, <strong>MSP 테넌트 밖 클라이언트</strong> 탐지, 기술자 단말 격리·EDR 강화.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/sckit-malware-targets-screenconnect.html" target="_blank">The Hacker News - SCKit Malware Turns ScreenConnect Support Sessions Into Potential MSP Attack Paths</a></p>
+
+            <h2>11. Apify 내부 시스템 침해 — 고객 8만 곳, API 토큰·세션 전면 회전 / GSocket으로 리눅스 상주</h2>
+            <p>웹 스크래핑·브라우저 자동화 플랫폼 <strong>Apify</strong>가 내부 시스템 무단 접근을 확인하고 <strong>내부 시크릿 회전, API 토큰 무효화, 전체 세션 초기화</strong>를 단행했다. 침해는 <strong>11월 9~10일</strong> 발생했고 <strong>11일 12:13 UTC</strong>에 탐지됐다.</p>
+            <ul>
+                <li><strong>규모:</strong> 고객 <strong>80,000곳</strong> — Microsoft, Samsung, T-Mobile, Accenture, Siemens, 유럽연합집행위원회, Roche 등이 포함된다고 밝혀 왔다. 일부 <strong>서드파티 OAuth 연결도 폐기</strong>됐다.</li>
+                <li><strong>사용자 조치:</strong> Apify API 토큰을 쓰는 자동화·CI가 있다면 <strong>신규 토큰으로 교체</strong>하고, 2FA 재설정 요구를 확인해야 한다. 토큰이 프록시·스크래핑 파이프라인에 하드코딩돼 있으면 <strong>코드 저장소까지 노출</strong>될 수 있다.</li>
+                <li><strong>GSocket 악용(별건):</strong> 여러 위협 행위자가 <strong>정당한 오픈소스 원격접속 도구 GSocket</strong>을 리눅스 서버에 심어, <strong>초기 침투에 쓴 취약점을 패치한 뒤에도 접속을 유지</strong>하고 있다. 3월 이후 탐지가 늘었고, 웹 애플리케이션·호스팅 환경이 표적이다.</li>
+                <li><strong>왜 탐지가 어려운가:</strong> GSocket은 IP 계층 통신을 자체 전송 계층으로 바꿔 <strong>Global Socket Relay Network</strong>를 경유한다. 양쪽 모두 <strong>아웃바운드</strong>로 릴레이에 접속하므로 <strong>서버 IP·호스트명 없이도 재접속</strong>이 가능하고, IP·도메인 기반 ACL을 우회한다.</li>
+                <li><strong>텔레메트리:</strong> Microsoft Defender for Endpoint 기준 GSocket 관련 탐지가 <strong>3~8월 사이 356.2% 증가</strong>했다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/apify-rotates-api-tokens-prompts-2fa-resets-after-breach/" target="_blank">BleepingComputer - Apify rotates API tokens, prompts 2FA resets after breach</a> / <a href="https://www.bleepingcomputer.com/news/security/hackers-plant-gsocket-on-linux-servers-for-persistent-access/" target="_blank">BleepingComputer - Hackers plant GSocket on Linux servers for persistent access</a></p>
+
+            <h2>12. 패치 라운드업 — Node.js 16건, PTC Windchill 9.2, CISA KEV에 OpenSSH·FreeSWITCH·Aspera</h2>
+            <p>같은 기간 나온 패치·KEV 소식을 한 번에 정리한다.</p>
+            <ul>
+                <li><strong>Node.js 16건:</strong> HTTP/2 결함이 <strong>인증 없이 서버를 크래시</strong>시키고(24.x·26.x), 다른 HTTP/2 결함은 <strong>다른 연결의 응답을 포함한 메모리 조각을 클라이언트로 전송</strong>한다. 수정 버전 <strong>22.23.5, 24.22.3, 26.13.1</strong>.</li>
+                <li><strong>PTC Windchill·FlexPLM:</strong> <code>CVE-2026-126325</code>(CVSS v4 <strong>9.2</strong>) — 부적절한 입력 검증과 <strong>신뢰할 수 없는 데이터 역직렬화</strong>로 원격 코드 실행. PLM은 설계·제조 데이터의 원본이므로 침해 시 <strong>도면·BOM 무결성</strong>까지 위협받는다.</li>
+                <li><strong>CISA KEV 신규:</strong> <code>CVE-2026-123158</code> <strong>OpenBSD OpenSSH 인증 우회</strong>, <code>CVE-2026-116779</code> <strong>FreeSWITCH 코드 인젝션</strong>(설정·자격증명 노출, 통화 제어, 명령 실행), <code>CVE-2026-123218</code> <strong>IBM Aspera Faspex 권한상승</strong>. OpenSSH 건은 <strong>리눅스 서버 전반</strong>에 걸리는 유형이라 자산 목록 대조가 시급하다.</li>
+                <li><strong>기한 주의:</strong> KEV remedication due가 <strong>11-12</strong>로 잡힌 항목(OpenSSH·FreeSWITCH·Aspera)은 이미 기한이 지났다. 연방기관이 아니어도 <strong>같은 우선순위</strong>로 처리할 근거가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/nodejs-fixes-16-flaws-including-http2.html" target="_blank">The Hacker News - Node.js Fixes 16 Flaws, Including HTTP/2 Bugs</a> / <a href="https://thehackernews.com/2026/11/ptc-patches-critical-windchill-and.html" target="_blank">The Hacker News - PTC Patches Critical Windchill and FlexPLM Flaw</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>13. CVE 동향 — 11월 12일 하루 230건, CRITICAL 16건</h2>
+            <p>NVD 게시일 기준 <strong>2026-11-12 하루에 230건</strong>의 CVE가 등록됐고, 그중 <strong>CVSS 9.0 이상 16건</strong>, <strong>7.0~8.9 118건</strong>이다. 눈에 띄는 것은 <strong>WordPress 플러그인과 중소형 SaaS</strong>가 CRITICAL 상위를 채운 점이다.</p>
+            <ul>
+                <li><strong>10.0 만점:</strong> <code>CVE-2026-124815</code> Clockinator Lite(1.1.0 미만) — 레코드 삭제 기능 접근 제한 누락.</li>
+                <li><strong>9.8급:</strong> <code>CVE-2026-76954</code> Synology Auth API SQL 인젝션, <code>CVE-2026-110959</code> Descope WP 플러그인(인증 토큰 미검증), <code>CVE-2026-124814</code> Ultimate Addons for Elementor Forms.</li>
+                <li><strong>9.1~9.3급:</strong> <code>CVE-2026-12507</code> Zoho ManageEngine AssetExplorer·ServiceDesk Plus, <code>CVE-2026-126539</code> Directus 12.1.0 미만 인가 우회, <code>CVE-2026-126542</code> AVideo 6.5~29.7.1 인증 우회, <code>CVE-2026-64670</code> Waline 3.15.2 이하.</li>
+                <li><strong>해석:</strong> 하루 230건 중 CRITICAL이 16건이면 <strong>약 7%</strong>. 어제 글에서 다룬 대형 vendor 패치(MS·Fortinet·Citrix)와 별개로, <strong>플러그인·CMS 계층의 CRITICAL이 계속 공급</strong>되고 있다는 뜻이다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API (2026-11-12 게시분)</a></p>
+
+            <h2>14. 오늘의 실무 체크리스트</h2>
+            <p>오늘 나온 소재를 <strong>실제 조치 순서</strong>로 바꾸면 다음과 같다.</p>
+            <ul>
+                <li><strong>컨테이너 레지스트리(최우선):</strong> Quay 3 계열 8개 브랜치 수정 빌드 적용 → 익명 접근 off → 신뢰 키 목록에서 <strong>만료일 없는 키</strong> 제거 → robot 토큰 전면 재발급 → OpenShift CI 파이프라인이 pull하는 이미지 <strong>다이제스트 재검증</strong>.</li>
+                <li><strong>웹서버:</strong> Apache 2.4.71 적용 전에 <code>Protocols</code> 지시어로 <strong>HTTP/2 사용 여부</strong>를 먼저 확인(전역+가상호스트). 쓰지 않는다면 즉시 끄는 것이 가장 빠른 완화다.</li>
+                <li><strong>CI/CD:</strong> GitHub에서 <code>docs: dependency audit notes</code> 제목 PR, <code>wfx-docs</code> 브랜치 흔적 검색. 해당 PR을 연 계정은 침해로 간주하고 <strong>토큰·SSH 키·OAuth·세션 폐기 + 시크릿 회전</strong>. <code>npm install</code>을 돌린 개발자 단말도 점검 대상.</li>
+                <li><strong>RMM/MSP:</strong> N-central <strong>Legacy API 비활성</strong>(인터넷 노출 확인), ScreenConnect 운영자 세션 하이재킹 감사, <strong>콘솔에 없는 원격 클라이언트</strong> 탐지. 기술자 단말을 <strong>공격 표면</strong>으로 취급.</li>
+                <li><strong>데이터베이스:</strong> MongoDB 레플리카 세트·샤드·컨피그 서버 전 멤버 업그레이드. Atlas 유지보수 연기 고객은 즉시 적용.</li>
+                <li><strong>네트워크 장비:</strong> Citrix NetScaler ADC/Gateway/Console을 권고 빌드로. SMPP·DNS LB·DoH 사용 여부로 <strong>내 구성의 실제 노출 CVE</strong>를 매핑.</li>
+                <li><strong>리눅스 상주 흔적:</strong> GSocket 프로세스·아웃바운드 릴레이 연결 확인, 패치 후에도 남는 <strong>아웃바운드 전용 C2</strong>를 전제로 이그레스 필터링 점검.</li>
+                <li><strong>사용자 접점:</strong> AI 도구는 북마크로만 접속, "검증하세요" 창에 PowerShell 붙여넣기 금지, Chrome 확장 목록 감사(하이재킹 확장 <strong>선언 사용자 97만</strong>).</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
