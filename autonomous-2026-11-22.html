@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - MTR (Max Planck·Saarland, NeurIPS 2022 Oral): '목적지 격자를 지우고 모드마다 전담 쿼리를 붙여라' — K개 motion query pair로 Waymo 예측 리더보드 marginal·joint 동시 1위, minADE 0.6050 · mAP 0.4129 (⭐952 · Apache-2.0 · 인용 575)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - MTR (Max Planck·Saarland, NeurIPS 2022 Oral): '목적지 격자를 지우고 모드마다 전담 쿼리를 붙여라'</h1>
+            <p class="date">2026-11-22</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/2209.13508" target="_blank">Motion Transformer with Global Intention Localization and Local Movement Refinement</a> (MTR)</li>
+                    <li><strong>저자:</strong> Shaoshuai Shi, Li Jiang, Dengxin Dai, Bernt Schiele — <strong>Max Planck Institute for Informatics</strong> (Saarland Informatics Campus)</li>
+                    <li><strong>발표:</strong> <strong>NeurIPS 2022 · Oral</strong> · pp. 6531–6543 · DOI <code>10.52202/068431-0473</code> · arXiv 제출 2022-09-27</li>
+                    <li><strong>피인용:</strong> <span class="hl">575회</span> (OpenAlex) · 114회 (Crossref) — 2026-11-22 조회</li>
+                    <li><strong>코드:</strong> <a href="https://github.com/sshaoshuai/MTR" target="_blank">sshaoshuai/MTR</a> · <span class="hl">⭐952</span> · 🍴161 · <strong>Apache-2.0</strong> · 최근 push <strong>2023-08-24</strong> · 열린 이슈 22</li>
+                    <li><strong>후속:</strong> <a href="https://arxiv.org/abs/2306.17770" target="_blank">MTR++</a> (arXiv 2306.17770) — <strong>Waymo Open Dataset Motion Prediction Challenge 2023 우승</strong>, 같은 코드베이스에서 확장</li>
+                    <li><strong>벤치마크:</strong> Waymo Open Motion Dataset (WOMD) — <em>marginal</em>(개별 에이전트)과 <em>joint</em>(장면 전체 일관성) 두 트랙 모두 1위 보고</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                예측(prediction)은 인지와 계획 사이의 좁은 다리다. 인지는 “지금 무엇이 어디에 있는가”를 답하고, 계획은 “내가 무엇을 할 것인가”를 답한다. 그 사이에서 예측은 <strong>“저 차가 다음 8초 동안 어디로 갈 수 있는가”</strong>를 답해야 하는데, 이 질문에는 정답이 하나가 아니다. 좌회전할 수도, 직진할 수도, 차선을 바꿀 수도 있다. 그래서 예측 모델은 궤적 하나가 아니라 <strong>K개의 궤적과 각각의 확률</strong>을 내놓고, 평가는 “K개 중 정답에 가장 가까운 것”(minADE/minFDE)과 “확률 분포가 정답을 얼마나 잘 덮는가”(mAP)로 이루어진다.
+            </p>
+            <p>
+                문제는 이 <strong>K개를 어떻게 만들어내는가</strong>였다. 2022년까지 이 질문에 대한 답은 두 진영으로 갈려 있었고, 둘 다 구조적 결함을 안고 있었다. MTR은 그 두 진영의 중간을 “학습 가능한 쿼리”로 메운 논문이다.
+            </p>
+
+            <h3>두 진영, 두 개의 벽</h3>
+            <table>
+                <tr><th>접근</th><th>방식</th><th>벽</th></tr>
+                <tr><td><strong>잠재 특징 디코딩</strong><br>(MultiPath 계보)</td><td>장면을 하나의 잠재 벡터로 압축하고, 그로부터 K개 궤적을 뽑는다</td><td>K개 모드가 <strong>같은 특징</strong>에서 갈라지므로 수렴이 느리고 모드 붕괴(mode collapse)가 잦다 — 서로 다른 미래를 같은 표현이 설명해야 한다</td></tr>
+                <tr><td><strong>조밀 목적지 후보</strong><br>(DenseTNT 계보)</td><td>도로 위에 격자 모양의 목적지 후보를 깔고, 각 후보까지의 궤적을 채점한다</td><td>성능이 <strong>격자 밀도에 종속</strong>된다. 촘촘히 깔면 계산량이 폭발하고, 성기게 깔면 진짜 목적지를 놓친다</td></tr>
+            </table>
+            <p>
+                두 번째 벽은 특히 뼈아프다. 격자 밀도를 두 배로 올리면 후보 수가 네 배가 되는데, 정작 성능 향상은 로그 스케일로 줄어든다. 즉 <strong>“성능을 올리려면 계산을 지수적으로 늘려야 하는”</strong> 구조다. MTR의 질문은 여기서 시작한다 — <em>도로 위의 모든 점을 볼 필요가 있는가, 아니면 “의도가 존재하는 지점”만 보면 되는가.</em>
+            </p>
+
+            <h3>MTR의 답: K개의 motion query pair</h3>
+            <p>
+                MTR은 목적지 격자를 버리고, <strong>K개의 학습 가능한 “motion query pair”</strong>를 도입한다. 각 쌍은 하나의 motion mode를 전담한다. 그리고 결정적인 디테일 — 이 쿼리들의 초기 위치(의도점, intention point)를 <strong>학습 데이터의 실제 궤적 종점 분포에서 K-means로 군집해 초기화</strong>한다. 무작위 초기화가 아니라, “사람들이 실제로 도로에서 멈추고 꺾는 자리”에서 출발하는 것이다.
+            </p>
+            <p>
+                이 설계는 두 진영의 벽을 동시에 피한다. 격자처럼 도로 전체를 덮지 않으므로 계산이 <strong>K에 선형</strong>이고, 잠재 특징 하나에서 K개를 찢어내지 않으므로 <strong>모드마다 자기 표현</strong>을 갖는다. 요컨대 “조밀한 격자”의 표현력을 “희소한 앵커”의 효율로 가져온 것이다.
+            </p>
+
+            <h3>3단계 파이프라인</h3>
+            <ul>
+                <li><strong>① 장면 인코딩 (scene context encoder):</strong> 각 에이전트를 중심(agent-centric)으로 과거 궤적을 인코딩하고, 벡터화된 지도 폴리라인을 attention으로 엮는다. 여기에 <strong>dense future prediction</strong>이라는 보조 과제를 붙여, 미래를 예측하는 과정에서 장면 특징 자체가 “앞을 내다보는” 표현이 되도록 학습시킨다.</li>
+                <li><strong>② 전역 의도 국소화 (global intention localization):</strong> K개의 쿼리가 각각 의도점 후보들과 상호작용하며 “내 모드의 목적지는 여기”라고 특정한다. 이 단계가 <em>어디로 갈지</em>를 결정한다.</li>
+                <li><strong>③ 지역 움직임 정련 (local movement refinement):</strong> 선택된 의도점을 조건으로 궤적을 반복 정련한다. 이 단계가 <em>어떻게 갈지</em>를 결정한다. “목적지 선택”과 “경로 생성”을 분리한 것이 학습 안정성의 핵심이라고 저자들은 강조한다.</li>
+            </ul>
+            <p>
+                흥미로운 점은 이 분리가 최근 계획(planning) 쪽에서 유행하는 구조와 같다는 것이다. “의도를 먼저 고르고, 그 조건에서 궤적을 만든다” — 목적지·앵커·프로토타입을 먼저 정하고 지역 최적화로 다듬는 패턴은 <a href="autonomous-2026-10-06.html">SparseDrive</a>류의 후보 생성-선택 구조나, <a href="autonomous-2026-08-12.html">UniAD</a>가 계획을 쿼리로 꿰는 방식과도 같은 골격이다. MTR은 그 패턴을 예측 문제에 먼저 적용해 성적표로 증명한 사례다.
+            </p>
+
+            <h3>성적표 (공식 저장소 README 기준)</h3>
+            <p>Waymo Open Motion Dataset 검증셋:</p>
+            <table>
+                <tr><th>모델</th><th>학습 데이터</th><th>minADE</th><th>minFDE</th><th>Miss Rate</th><th>mAP</th></tr>
+                <tr><td>MTR</td><td>20%</td><td>0.6697</td><td>1.3712</td><td>0.1668</td><td>0.3437</td></tr>
+                <tr><td><strong>MTR</strong></td><td><strong>100%</strong></td><td><strong>0.6046</strong></td><td><strong>1.2251</strong></td><td><strong>0.1366</strong></td><td><span class="hl">0.4164</span></td></tr>
+                <tr><td>MTR-e2e</td><td>100%</td><td>0.5160</td><td>1.0404</td><td>0.1234</td><td>0.3245</td></tr>
+            </table>
+            <p>테스트셋:</p>
+            <table>
+                <tr><th>모델</th><th>학습 데이터</th><th>minADE</th><th>minFDE</th><th>Miss Rate</th><th>mAP</th></tr>
+                <tr><td><strong>MTR</strong></td><td>100%</td><td><strong>0.6050</strong></td><td><strong>1.2207</strong></td><td><strong>0.1351</strong></td><td><span class="hl">0.4129</span></td></tr>
+                <tr><td>MTR-A (앙상블)</td><td>100%</td><td>0.5640</td><td>1.1344</td><td>0.1160</td><td>0.4492</td></tr>
+            </table>
+            <p>
+                표에서 가장 눈여겨볼 줄은 <strong>20% 데이터 행</strong>이다. 학습 데이터를 5분의 1로 줄여도 mAP가 0.4164 → 0.3437로 떨어진다. 즉 <strong>성능의 상당 부분이 데이터 양이 아니라 구조에서 나온다</strong>는 뜻이고, 이는 “의도점을 데이터 분포에서 초기화했다”는 설계가 소량 데이터에서도 유효함을 시사한다. 실제로 20% 모델의 검증 minADE 0.6697은 100% 모델(0.6046)과 0.065 차이에 그친다.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>리더보드 1위를 두 트랙에서 동시에.</strong> WOMD 예측 챌린지는 marginal(에이전트별 정확도)과 joint(장면 전체의 상호일관성)로 나뉘는데, 두 지표는 종종 상충한다. MTR은 둘 다 1위를 보고했다 — “한쪽을 포기하고 다른 쪽을 얻는” 흔한 트레이드오프를 구조로 해결했다는 증거다.</li>
+                <li><strong>2년 연속 정상, 같은 코드베이스로.</strong> 후속 MTR++가 2023 챌린지에서 우승했다. 저장소 README의 릴리스 노트가 이를 직접 명시한다. 한 논문이 <em>다음 해 우승의 기반</em>이 된 것은 설계가 우연이 아님을 보여준다.</li>
+                <li><strong>“query 기반 다중모달”의 표준화.</strong> 2022년 이후 예측 문헌에서 “K개의 학습된 쿼리/앵커가 각각 한 모드를 소유한다”는 골격은 사실상 기본값이 됐다. 잠재 벡터에서 K개를 찢는 방식은 소수만 남았다.</li>
+                <li><strong>NeurIPS Oral + 575회 인용.</strong> 4년 차 논문으로서 인용 속도가 빠른 편이고, 인용의 성격도 “베이스라인”보다 “구조적 선행”에 가깝다.</li>
+                <li><strong>재현 가능한 저장소.</strong> 20%/100%/e2e 세 가지 학습 설정과 데이터 준비·학습·평가 문서를 모두 공개했다. Apache-2.0이라 상용 적용에도 제약이 적다. WOMD 예측을 처음 시작할 때 가장 먼저 클론하는 저장소 중 하나다.</li>
+            </ul>
+
+            <h3>한계와 주의점</h3>
+            <p>
+                첫째, <strong>의도점이 데이터 분포에 묶인다.</strong> K-means로 뽑은 의도점은 “이 도시, 이 규칙, 이 차량 구성”의 종점 분포다. 좌회전 금지 구역이거나 우측통행이 아닌 지역으로 옮기면 의도점을 다시 군집해야 한다. 즉 <strong>전이성이 하이퍼파라미터에 내장</strong>돼 있다.
+            </p>
+            <p>
+                둘째, <strong>K는 사람이 정한다.</strong> “모드 6개면 충분하다”는 것은 데이터가 아니라 설계자의 가정이다. 실제로 한 장면에 7가지 이상의 그럴듯한 미래가 있을 수 있고, 그때 mAP는 구조적으로 손해를 본다. K를 늘리면 선형으로 비싸진다 — 격자의 지수적 비용보다는 낫지만, 공짜는 아니다.
+            </p>
+            <p>
+                셋째, <strong>저장소가 2023-08 이후 정체</strong>돼 있다. 열린 이슈 22건, 최근 커밋 없음. 최신 환경(PyTorch/CUDA)에서 그대로 돌리려면 의존성 수술이 필요할 수 있다. “논문은 표준, 코드는 화석”이라는 흔한 상태다. 실무에서는 <a href="autonomous-2026-10-06.html">SparseDrive</a>처럼 계획까지 묶은 최신 코드베이스에 MTR류 헤드를 얹는 편이 낫다.
+            </p>
+            <p>
+                넷째, <strong>mAP는 계획기가 원하는 지표가 아니다.</strong> mAP는 확률 캘리브레이션을 보상하지만, 계획기는 “최악의 경우를 놓치지 않는가”(miss rate)와 “내가 회피 기동을 결정할 때 그 모드가 후보에 있는가”를 더 중시한다. 예측 벤치마크 1위가 폐루프 주행 성능 1위를 뜻하지 않는 이유다.
+            </p>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                MTR의 교훈은 “더 큰 모델”이 아니라 <strong>“모드의 소유권을 명확히 하라”</strong>는 것이다. 하나의 잠재 벡터가 여러 미래를 설명하려 하면 학습이 흔들리고, 도로의 모든 점을 후보로 삼으면 계산이 무너진다. 그 중간 — <em>데이터에서 온 소수의 앵커, 각 앵커에 전담 쿼리</em> — 가 표현력과 효율을 동시에 잡는 지점이었다. 이 아이디어는 DETR 계열 검출의 “object query”가 검출에서 했던 일을 예측에서 다시 한 것이다.
+            </p>
+            <p>
+                실무 권고는 세 가지다. (1) <strong>예측기를 계획기에 붙일 때 지표를 바꿔라.</strong> mAP 대신 “플래너가 참조한 상위 모드의 miss rate”와 “폐루프 충돌률”로 평가해야 한다. (2) <strong>의도점을 자산으로 관리하라.</strong> K-means 산출물은 설정 파일이 아니라 <em>지역별 학습 데이터</em>다. 새 도시에 배포할 때 가장 먼저 할 일이 이것이다. (3) <strong>장면 인코더에 투자하라.</strong> MTR++의 개선이 디코더가 아니라 대칭적 장면 모델링(symmetric scene modeling)에서 나왔다는 사실은, 예측 성능의 병목이 “미래를 뽑는 방식”보다 “장면을 읽는 방식”에 있음을 말해준다.
+            </p>
+            <blockquote>
+                정리: MTR은 목적지 격자를 <strong>데이터에서 군집한 K개의 의도점</strong>으로, 잠재 벡터 하나를 <strong>K개의 전담 쿼리</strong>로 바꿨다. 그 대가로 지역별 재군집이라는 운영 부담과 K 고정이라는 가정을 떠안았지만, WOMD 리더보드 marginal·joint 동시 1위(테스트 minADE 0.6050 · mAP 0.4129)와 MTR++의 2023 챌린지 우승, 인용 575회가 그 교환의 값을 증명한다. <strong>“미래는 여러 개다”라는 사실을 인정하는 순간, 모델 설계의 문제는 “몇 개를 뽑을까”가 아니라 “각 모드에게 무엇을 맡길까”가 된다.</strong>
+            </blockquote>
+
+            <p>원문: <a href="https://arxiv.org/abs/2209.13508" target="_blank">https://arxiv.org/abs/2209.13508</a> · <a href="https://github.com/sshaoshuai/MTR" target="_blank">https://github.com/sshaoshuai/MTR</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
