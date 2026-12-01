@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-10</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-10 | <i class="fa-solid fa-tags"></i> Daily News, N-able 제로데이 30건, 이란 IRGC 냉동설비, Qubole AWS AssumeRole, Ethersphere bee-js 공급망, admin:admin 자동차, GhostAction, SonicWall CVE-2026-19868, Anubis Lindnor, Abe Office, PapRAT, Keplr·LNbits, SEGA·Beget
+        </div>
+
+        <div class="content">
+            <h2>1. N-able, N-central 제로데이 30여 건 공개에 호스팅 서비스 전면 오프라인</h2>
+            <p>MSP·IT팀이 고객 단말과 네트워크를 원격 관리하는 RMM 플랫폼 <strong>N-able N-central</strong>에서 보안연구원 <strong>숀 베일스(Sean Bales)</strong>가 <strong>11월 8일 밤</strong> 제로데이 30여 건과 PoC 익스플로잇을 GitHub 저장소 <code>Able2Shell</code>에 공개했다. N-able은 <strong>심각 보안사고</strong>를 선언하고 미주·유럽·아시아태평양의 <strong>호스팅 N-central 환경을 전면 오프라인</strong>으로 내렸으며, 온프레미스 고객에게도 서버 셧다운을 권고했다.</p>
+            <ul>
+                <li><strong>공개 규모:</strong> 인증 우회, 자격증명 노출, 임의 파일 쓰기, 디렉터리 트래버설, XSS, XXE, 원격 코드 실행(RCE)이 모두 포함. 연구원은 릴리스 전 버전인 <strong>N-central Appliance 2026.4.0.31</strong>에서 검증했고 대부분 이전 버전에도 영향이 있다고 본다.</li>
+                <li><strong>최악의 체인:</strong> 서비스 임포트 기능의 <strong>무인증 XXE</strong> → 신뢰된 로컬 세션 탈취 → 계정 비밀번호 재설정 → <code>nable</code> 사용자 권한으로 명령 실행. 같은 익스플로잇으로 <strong>공격자 자격증명을 가진 Default Administrator 계정</strong>까지 생성돼 관리 콘솔 전체가 넘어간다. 연구원은 이 체인을 영상으로 시연했다.</li>
+                <li><strong>추가 위험:</strong> 관리자가 악성 패치 메타데이터를 열람할 때 <strong>root로 명령이 실행되는 저장형 XSS</strong>, <code>nable</code> 계정 코드를 root로 승격하는 권한상승 결함.</li>
+                <li><strong>맥락:</strong> 베일스는 이번 발견이 <strong>AI 보조</strong>로 이뤄졌다고 확인했다. RMM은 MSP 고객 전체로 측면 이동이 가능한 위치라, 노출된 RMM 한 대가 수백 개 고객사 침해로 이어질 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/n-able-takes-cloud-platform-offline-after-30-plus-zero-days-published/" target="_blank">BleepingComputer - N-able takes cloud platform offline after 30+ zero-days published</a></p>
+
+            <h2>2. 프랑스, 이란 IRGC 'Shahid Kaveh' 지목 — 냉동 컨트롤러 700곳 공격에 화재 15건</h2>
+            <p>프랑스 외교부는 <strong>10월 11~12일 야간</strong> 자국 유통점 냉동·냉장 설비를 겨냥한 사이버공격을 이란 <strong>IRGC 전자·사이버센터 소속 'Shahid Kaveh' 부대</strong>로 공식 귀속시켰다. 공격자들은 산업용 냉동 컨트롤러에 침투해 <strong>제상(defrost) 설정을 고온으로 원격 변경</strong>했고, 프랑스 당국은 피해 규모를 <strong>약 700개 소매점</strong>, <strong>최소 15건의 화재</strong>, <strong>수천만 유로</strong>의 식품 손실로 집계했다.</p>
+            <ul>
+                <li><strong>피해 범위:</strong> Casino, Leclerc, Coopérative U, Metro, Carrefour, Intermarché와 소규모 정육점·도축장·협동 가공시설. 초기 보도(250~350개 매장)보다 피해가 두 배 이상 확대됐다.</li>
+                <li><strong>설비까지 확장:</strong> 같은 시기 소수력 발전소의 <strong>슈나이더 일렉트릭</strong> 산업 장비 공격도 동일 캠페인으로 연결됐다(영향은 경미). 11월에는 <strong>6개국 115개 매장</strong>에서 2차 웨이브가 확인됐고, 프랑스 혈액원도 3개 시설의 온도·제상 설정이 변조됐다.</li>
+                <li><strong>대응:</strong> 프랑스는 이란 대사를 소환하고 EU 차원의 신규 제재를 제안할 예정이다. FBI와 CISA도 지난주 전 세계 냉동·콜드체인 모니터링 시스템을 겨냥한 공격이 진행 중이라 경고했다.</li>
+                <li><strong>실무 포인트:</strong> 이번 사고의 무기는 제로데이가 아니라 <strong>노출된 제어 인터페이스와 기본 설정</strong>이었다. 온도·제상 설정 변경 권한에 대한 인증·감사 로그, 인터넷 노출 PLC/HMI 인벤토리가 최우선 점검 대상이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/france-blames-iranian-hackers-for-supermarket-attacks-that-sparked-fires/" target="_blank">BleepingComputer - France blames Iranian hackers for supermarket attacks that sparked fires</a> / <a href="https://thehackernews.com/2026/11/us-agencies-warn-refrigeration.html" target="_blank">The Hacker News - U.S. Agencies Warn Refrigeration Controller Attacks</a></p>
+
+            <h2>3. Qubole의 '신뢰된 AWS 접근'이 역이용돼 고객 계정 침해 — Wiz 분석</h2>
+            <p>클라우드 보안기업 <strong>Wiz</strong>는 공격자가 <strong>10월 14~26일</strong> 여러 Qubole 고객의 AWS 계정에 침입해 저장된 시크릿과 데이터를 탈취했다고 밝혔다. 침입 경로는 취약점이 아니라 <strong>Qubole 플랫폼이 쓰는 AWS 계정 자체의 자격증명</strong>이었다. Qubole(Idera 소속 데이터 레이크 플랫폼)은 고객 계정 안에서 동작하며, 고객이 만든 <strong>IAM 역할의 신뢰 정책</strong>이 Qubole 계정의 <code>AssumeRole</code>을 허용하는 구조다.</p>
+            <ul>
+                <li><strong>왜 통과했나:</strong> 공격자의 AssumeRole 요청에는 <strong>External ID</strong>까지 정상 포함돼 있었다. AWS는 External ID를 시크릿으로 취급하지 않고, 역할 접근 권한이 있는 사람이면 누구나 볼 수 있다.</li>
+                <li><strong>핵심 교훈:</strong> 공격자가 가정한 역할 대부분은 <strong>이미 쓰지 않는 것</strong>이었다. 그러나 신뢰 관계가 남아 있어 요청이 승인됐다. Qubole을 떼어낸 줄 알았지만 IAM 역할을 지우지 않은 조직이 그대로 노출됐다.</li>
+                <li><strong>탈취 수법:</strong> Lambda 환경변수, <code>Secrets Manager</code>, <code>SSM Parameter Store</code>를 훑어 자격증명을 모은 뒤 <strong>TruffleHog</strong>로 유효한 키를 선별했다.</li>
+                <li><strong>점검 지침:</strong> Qubole을 연결한 적이 있는 모든 조직은 <strong>10월 1일 이후 CloudTrail</strong>에서 <code>805246085872</code>(Qubole 플랫폼 계정)의 AssumeRole 호출을 확인하고, <strong>AWS 외부 IP</strong>에서 온 요청을 찾아야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploit-quboles-trusted-aws.html" target="_blank">The Hacker News - Hackers Exploit Qubole's Trusted AWS Access to Breach Customer Accounts</a></p>
+
+            <h2>4. Ethersphere, 릴리스 자동화 탈취로 bee-js·Swarm Desktop 악성 버전 배포</h2>
+            <p>탈중앙 스토리지 <strong>Swarm</strong> 프로젝트의 <strong>자체 릴리스 자동화</strong>가 공격자 손에 넘어가, <code>bee-js 13.3.0</code>(npm)과 <code>Swarm Desktop 0.56.2</code>(GitHub)에 <strong>지갑 키 탈취 코드</strong>가 포함된 채 배포됐다. 두 버전 모두 회수됐고 프로젝트는 클린 버전 <code>0.56.3</code>을 냈지만, <strong>이미 설치된 백도어와 이미 전송된 키는 되돌아오지 않는다.</strong></p>
+            <ul>
+                <li><strong>노출 시간:</strong> bee-js 13.3.0은 <strong>00:09~01:25 UTC 약 75분</strong> npm 최신 버전이었고, 코드는 <code>postinstall</code> 스크립트로 자동 실행됐다. 라이브러리를 import하지 않아도 설치만 하면 실행된다.</li>
+                <li><strong>데스크톱 앱:</strong> 0.56.2는 <strong>00:36 UTC</strong> 게시 후 약 8.5시간 만에 철회. 내장 업데이터가 Windows x64와 Apple Silicon Mac에 <strong>약 10분 내</strong> 제공했고, Intel Mac과 Linux(자동 업데이트 없음)은 영향 없음.</li>
+                <li><strong>영향 규모:</strong> bee-js 약 <strong>10회</strong> 다운로드(스캐너·미러 포함), Swarm Desktop은 08:27 UTC 기준 <strong>65회</strong>. 자금 탈취 신고는 없었다.</li>
+                <li><strong>확산 경로:</strong> 프로젝트의 <code>swarm-cli</code>, <code>bee-dashboard</code>, Swarm Desktop 소스가 13.3.0을 포함하는 버전 범위를 쓰고 있었다. <strong>CI에서 lockfile 없이 설치하는 파이프라인</strong>이 곧 감염 경로다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-compromise-etherspheres-bee-js.html" target="_blank">The Hacker News - Hackers Compromise Ethersphere's bee-js and Swarm Desktop</a></p>
+
+            <h2>5. 'admin:admin' 기본 비밀번호 + ForgeRock RCE — 자동차 문 열고 시동 걸다</h2>
+            <p>보안연구원 <strong>슈밤 샤(Shubham Shah)</strong>와 <strong>샘 커리(Sam Curry)</strong>가 자동차 브랜드 2곳의 모바일 앱 로그인 시스템을 완전히 장악해, 연결형 차량의 <strong>문을 열고 시동까지 걸 수 있었다</strong>고 공개했다. 두 앱 모두 <strong>ForgeRock</strong>(현 Ping Identity) 인증 플랫폼을 썼고, 그 서버의 <strong>OpenIDM 관리 콘솔이 기본값 <code>admin:admin</code></strong>을 그대로 쓰고 있었다.</p>
+            <ul>
+                <li><strong>경로:</strong> ForgeRock 하드닝 가이드가 "운영 전 콘솔을 제거하거나 보호하라"고 명시한 <strong>Apache Felix 기반 관리 콘솔</strong>이 남아 있었다. 콘솔은 인터넷에서 차단돼 있었지만, <strong>엣지 장비와 뒤쪽 Java가 같은 URL을 다르게 해석</strong>했다. 인코딩된 슬래시와 추가 문자를 넣어 엣지에는 정적 파일로, 서버에는 콘솔 경로로 보이게 만들었다.</li>
+                <li><strong>권한 상승:</strong> 콘솔 내장 <strong>스케줄러</strong>로 스크립트를 실행해 ID 서버에서 명령 프롬프트를 얻었다. 고객 레코드는 같은 차단 뒤에 있었지만, 연구원 코드는 <strong>서버 내부에서</strong> 접근했다.</li>
+                <li><strong>차량 제어:</strong> 대상 계정의 이메일·비밀번호를 바꿔 정상 앱으로 로그인하고, 실제 앱이 쓰는 것과 동일한 <strong>액세스 토큰</strong>을 받았다. 그 토큰이 차 키였다. 테스트는 2026년 2월 미국에서 본인·동의 차량으로만 수행됐고, 신고 약 <strong>2시간 후</strong> 양쪽 모두 수정됐다.</li>
+                <li><strong>일반화:</strong> 문제는 자동차가 아니라 <strong>기본 자격증명 + 리버스 프록시 경로 파싱 불일치</strong>다. IAM·CI 콘솔, 관리 포트가 같은 패턴으로 노출되는지 확인할 가치가 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/default-adminadmin-server-password.html" target="_blank">The Hacker News - Default 'admin:admin' Server Password Helps Researchers Hack Two Automakers</a> / <a href="https://cybersecuritynews.com/forgerock-attack-chain/" target="_blank">Cyber Security News - ForgeRock Attack Chain</a></p>
+
+            <h2>6. GhostAction 재확산 — GitHub 계정 500여 개 탈취, AWS·OpenAI 키 수집</h2>
+            <p>공급망 보안기업 <strong>Socket</strong>은 <strong>GhostAction</strong> 캠페인의 새 물결이 <strong>500개 이상의 GitHub 계정</strong>을 장악해 수만 개 저장소에 <strong>가짜 보안 워크플로</strong>를 심었다고 밝혔다. 주입이 시작된 시점은 <strong>2026년 10월 7일</strong>이며, 대형 조직 소유 저장소도 포함됐다.</p>
+            <ul>
+                <li><strong>실제 사례:</strong> 탈취된 <code>henrywoo</code>, <code>kitao</code> 계정이 <code>security-audit.yml</code>을 <strong>346개 저장소</strong>에 푸시했다. 커밋 메시지는 "Add security audit workflow"였지만, 파일은 시크릿을 모아 <strong>평문으로 <code>193.32.204[.]199</code></strong> 로 전송한다.</li>
+                <li><strong>피해 저장소:</strong> Uber 소유 <code>uber/athenadriver</code>, 18,000 스타의 <code>kitao/pyxel</code> 포함. henrywoo는 Uber 프로젝트 원저자라 쓰기 권한을 갖고 있었다 — <strong>탈취된 메인테이너 1명이 그가 편집 가능한 모든 저장소를 오염</strong>시킨다.</li>
+                <li><strong>자동화 정황:</strong> henrywoo 변경은 <strong>약 16분</strong>, kitao 변경은 <strong>4분</strong> 창에 몰려 있다. 10년간 방치된 저장소까지 포함됐다.</li>
+                <li><strong>새 수법:</strong> 이전 웨이브는 GitHub Actions 시크릿만 노렸지만, 이번에는 <strong>저장소 파일과 전체 git 히스토리</strong>까지 검색한다. <code>fetch-depth: 0</code>으로 모든 브랜치·태그를 가져와, 최신 파일에서 지운 키도 과거 커밋에서 찾아낸다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ghostaction-github-account-compromise/" target="_blank">Cyber Security News - GhostAction Hackers Compromise 500+ GitHub Accounts</a></p>
+
+            <h2>7. CISA, SonicWall SonicOS SAML/MFA 우회를 KEV에 등재 — 실제 악용 정황</h2>
+            <p>CISA가 <strong>SonicWall SonicOS</strong>의 고위험 취약점 <code>CVE-2026-19868</code>(CVSS <strong>7.1~7.5</strong>)을 <strong>KEV(실제 악용 취약점) 목록</strong>에 추가했다. SonicWall은 <strong>SSL-VPN 서비스의 인증 적용 결함</strong>으로, 대체 인증 수단의 유효한 자격증명을 가진 사용자가 <strong>SAML 인증 통제를 우회</strong>하고 나아가 <strong>SAML로 강제된 MFA까지 통과</strong>할 수 있다고 설명했다.</p>
+            <ul>
+                <li><strong>악용 여부:</strong> SonicWall은 "취약점의 잠재적 악용 신고를 조사했다"고 인정하면서 최신 버전으로 즉시 업데이트할 것을 권고했다. 공격 주체와 공격 성격은 공개하지 않았다.</li>
+                <li><strong>동시 패치:</strong> <code>CVE-2026-107155</code>(8.8, 관리 인터페이스 도메인 정책 완화), <code>CVE-2026-107154</code>(8.8, 세션 검증), <code>CVE-2026-82308</code>(7.5, SSL-VPN 사전 인증 힙 버퍼 오버플로).</li>
+                <li><strong>의미:</strong> MFA를 켜 뒀다는 사실이 SSL-VPN에서 곧 안전을 뜻하지 않는다. KEV 등재는 연방기관 패치 기한이 걸린다는 뜻이며, 민간 조직도 <strong>동일 우선순위</strong>로 봐야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/cisa-flags-sonicwall-sonicos-mfa-bypass.html" target="_blank">The Hacker News - CISA Flags SonicWall SonicOS MFA Bypass Flaw</a></p>
+
+            <h2>8. Anubis 랜섬웨어, 신규 'Lindnor' 백도어 + 보안 무력화 도구 13종 투입</h2>
+            <p><strong>시만텍(Symantec)</strong>은 Anubis 랜섬웨어 조직이 2026년 10월 미국 조직을 침해하면서 <strong>신규 맞춤 백도어 Lindnor</strong>와 <strong>보안 제품 무력화 도구 최소 13종</strong>을 투입했다고 밝혔다. 다행히 <strong>암호화 페이로드는 실행 전 차단</strong>됐다.</p>
+            <ul>
+                <li><strong>조직:</strong> 개발자는 <strong>Hawkmoth</strong>, 2024년 12월 Sphinx 랜섬웨어의 리브랜딩으로 등장한 RaaS. 페이로드는 Sphinx와 거의 동일하고 브랜딩만 바뀌었다. 12개월간 피해자 약 <strong>96곳</strong>, <strong>52%가 미국</strong>.</li>
+                <li><strong>Lindnor:</strong> SQL 서버 2대에만 심겼고, 파일명은 <code>healthcontroller64.exe</code>(Chrome 컴포넌트 폴더 위장)와 <code>svchelper.exe</code>(VMware 폴더 위장). 둘 다 <strong>서비스로 실행</strong>되며 PID·Windows 버전·경로·컴퓨터명·사용자·도메인·로그온 서버를 C2로 보낸다. <strong>443 포트</strong>를 쓰는 메인·백업 C2로 정상 웹 트래픽에 섞인다.</li>
+                <li><strong>보안 무력화:</strong> 약 1시간 내 실행파일 13종 투하. <strong>BYOVD(Bring Your Own Vulnerable Driver)</strong> 방식으로 <strong>서명됐지만 취약한 드라이버 5종</strong>을 가져와 커널 권한을 얻었다. 13종 중 <strong>11종은 미공개 신종</strong>, <code>gbbsym.exe</code>·<code>symgooq.exe</code>는 Symantec 소프트웨어를 사칭했다.</li>
+                <li><strong>탐지 포인트:</strong> 랜섬웨어 사고에서 <strong>맞춤형 백도어</strong>는 드문 편이다. Lindnor는 무관한 네트워크 2곳에서도 발견됐다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/anubis-ransomware-lindnor-backdoor/" target="_blank">Cyber Security News - Anubis Ransomware Hackers Deploy New Lindnor Backdoor</a></p>
+
+            <h2>9. Abe Office RAT — Chrome App-Bound Encryption 우회, 기본 비밀번호로 복호화까지</h2>
+            <p>신종 RAT <strong>Abe Office</strong>가 <strong>Chrome의 App-Bound Encryption(ABE)</strong>을 우회해 브라우저 비밀번호와 쿠키를 탈취한다. <strong>Rogue Authority</strong> 연구진은 샌드박스에서 이 악성코드의 약한 보호를 풀고 운영자의 실제 조작을 관찰했다. 이름 'Abe'는 <strong>App-Bound Encryption</strong>의 약자로 보인다.</p>
+            <ul>
+                <li><strong>서명 남용:</strong> <code>AbeAgent.exe</code>는 "Abe Office workstation helper"를 사칭한다(그런 제품은 없다). <strong>SSL.com</strong> 인증서를 펜실베이니아 개인 명의(<em>Kimberley Hankinson</em>)로 발급받아 서명했다. 인증서는 <strong>10월 26일</strong> 발급, 파일은 <strong>11월 4일</strong> 서명. CA에 신고돼 <strong>CertGraveyard</strong>에 등재됐다.</li>
+                <li><strong>지속성:</strong> 사용자 프로필로 자기 복사 후 재실행, <strong>Mark of the Web 제거</strong>, <code>Abe Office Sync</code> Run 키 + 예약 작업(<code>--autostart</code>), <code>Abe Office Agent</code> 방화벽 규칙 추가 시도.</li>
+                <li><strong>치명적 실수:</strong> 암호화된 애드온 3종(메인 RAT·히든 데스크톱·브라우저 내 실행 헬퍼)에 <strong>기본 비밀번호 <code>AbeOffice-ChangeMe</code></strong>가 들어 있다. 연구진은 이 비밀번호로 모든 키를 계산해 3종을 전부 복호화했고, 서버가 보낸 키와 오프라인 계산값이 일치했다. <strong>네트워크 트래픽 AES 키도 같은 비밀번호의 해시</strong>여서 통신 전체를 읽을 수 있다.</li>
+                <li><strong>히든 데스크톱:</strong> 보이지 않는 Windows 데스크톱을 만들고 브라우저를 띄운다. 피해자의 Chrome·Edge 프로필을 <code>C:\ProgramData\AbeOffice\SystemCache</code>로 복사했고(샌드박스에서 <strong>287개 파일</strong>), 그 복사본은 이미 은행·쇼핑·이메일에 로그인된 상태다. 비밀번호 없이, 피해자 PC에서 행동하기 때문에 "새 기기" 검사도 통과한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/abe-office-malware/" target="_blank">Cyber Security News - New Abe Office Malware Bypasses Chrome App-Bound Encryption</a></p>
+
+            <h2>10. Bitter APT, 신규 PapRAT으로 남아시아 표적 — 감염 체인 3종</h2>
+            <p>남아시아 사이버 스파이 조직 <strong>Bitter</strong>(APT-C-08, APT-Q-37, Hazy Tiger, Orange Yali, T-APT-17, TA397)가 <strong>미보고 RAT 'PapRAT'</strong>으로 남아시아 조직을 겨냥하고 있다고 <strong>Fortinet FortiGuard Labs</strong>가 밝혔다. PapRAT은 <strong>C++과 Rust 두 구현</strong>으로 존재한다.</p>
+            <ul>
+                <li><strong>기능:</strong> 명령 실행, 파일 업·다운로드, 파일 삭제, 디렉터리·드라이브 열람, 스크린샷. <strong>Rust 변종</strong>은 PowerShell 실행과 추가 명령을 지원한다.</li>
+                <li><strong>감염 체인 3종:</strong> ① <strong>LNK 파일</strong>이 기본 내장 <code>ftp.exe</code>를 악용해 스크립트 실행·예약 작업 생성으로 C2 접속 유지 ② <strong>VHDX 디스크 이미지</strong> 안의 LNK가 엑셀 미끼 문서를 띄우는 동안 백그라운드에서 MSI를 실행해 PapRAT 설치 ③ <strong>URL 바로가기</strong>가 WebDAV로 LNK를 받아 MSI로 연결.</li>
+                <li><strong>LotL 정찰:</strong> 원격 서버(<code>goodnfortunes[.]com</code>)에서 명령을 받아 디렉터리·작업 목록, Desktop/Documents/Downloads 정보, 설치된 백신, 마운트된 드라이브를 수집한다. 결과는 <code>abc.pdf</code>로 저장해 <code>curl</code>로 C2에 업로드한 뒤 <strong>흔적 삭제</strong>. 두 번째 스크립트 버전은 <code>techtalkhelp[.]com</code>에서 <code>talk.log</code>를 받아 Base64 명령을 실행한다.</li>
+                <li><strong>방어:</strong> <code>ftp.exe</code>·<code>curl</code> 같은 정상 바이너리의 비정상 부모 프로세스와, VHDX·LNK·MSI 조합 실행을 상관 분석해야 잡힌다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/bitter-hackers-deploy-new-paprat.html" target="_blank">The Hacker News - Bitter Hackers Deploy New PapRAT Backdoor</a></p>
+
+            <h2>11. 크립토 지갑 연쇄 타격 — Web3Auth 결함으로 Keplr 탈취, LNbits는 전면 셧다운</h2>
+            <p>지갑 사용자의 <strong>개인키</strong>가 서비스 인프라 결함으로 유출되는 사고가 이틀 새 두 건 겹쳤다. Keplr는 <strong>Web3Auth</strong>의 결함으로 Google·Apple 로그인 사용자 일부의 자금이 탈취됐고, LNbits는 <strong>모든 운영자에게 서버 셧다운</strong>을 요청했다.</p>
+            <ul>
+                <li><strong>Keplr·Web3Auth:</strong> Web3Auth는 자사 인프라 결함이 Keplr 앱 내 특정 지갑에 영향을 줬다고 인정했고, Keplr는 <strong>"일부 사용자의 개인키 유출"</strong>이라고 더 직접적으로 표현했다. 양사 모두 결함의 작동 방식·최초 악용 시점·경로 폐쇄 여부를 밝히지 않았다.</li>
+                <li><strong>선제 회수:</strong> Web3Auth가 <strong>공격자와 같은 경로로</strong> 위험 지갑을 먼저 비워 복구 지갑으로 옮겼다. 따라서 <strong>잔액이 0인 것이 도난이 아니라 구조일 수 있다.</strong> 복구 구문(12·24단어) 지갑과 하드웨어 지갑은 영향 없음. Google·Apple 로그인은 조사 동안 중지됐다.</li>
+                <li><strong>LNbits:</strong> 오픈소스 비트코인 라이트닝 지갑 운영자에게 <strong>즉시 서버 종료</strong>를 요청. 최초 경고는 <code>Paywall</code> 확장 비활성화였고, <strong>80분 뒤</strong> 전면 셧다운으로 확대됐다. 자체 클라우드 <code>my.lnbits.com</code>도 중단.</li>
+                <li><strong>실제 손실:</strong> 운영자 케빈 라벤스버그 서버에서 <strong>2,285,545 satoshi(약 0.023 BTC)</strong>가 탈취됐다. 공격은 <strong>09:22~14:00 UTC</strong>로, 프로젝트 첫 경고(12:33 UTC)보다 <strong>3시간 이상 먼저</strong> 시작됐다. 수정 버전은 09:00 UTC 기준 미배포(24~48시간 예고).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/web3auth-flaw-exploited-to-steal-keplr.html" target="_blank">The Hacker News - Web3Auth Flaw Exploited to Steal Keplr Crypto</a> / <a href="https://thehackernews.com/2026/11/lnbits-urges-all-operators-to-shut-down.html" target="_blank">The Hacker News - LNbits Urges All Operators to Shut Down</a></p>
+
+            <h2>12. 유출·파괴 라운드업 — SEGA 220만(모회사 사고 7,700만), Beget 전면 재구축</h2>
+            <p>제3자 제공자 침해가 연쇄 피해로 번지고, 파괴형 공격은 백업까지 지우는 사례가 확인됐다.</p>
+            <ul>
+                <li><strong>SEGA 220만:</strong> 제3자 뉴스레터 대행 <strong>ARARA</strong> 침해로 구독자 <strong>이메일 220만 건</strong>과 추가 정보가 확정되지 않은 <strong>92,300건</strong>이 노출됐다(SEGA·SEGA Fave 11개 뉴스레터). 이름·생년월일·성별·주소·전화·카드·비밀번호는 미포함, <strong>SEGA Account</strong>는 별도 시스템이라 무관.</li>
+                <li><strong>ARARA 파장:</strong> 11월 2일 공시된 이 사고는 <strong>380개 기업 7,700만 주소</strong> 규모. 웹서버 취약점과 시스템 환경 문제가 원인으로 지목됐다. 공격자는 이 접근권으로 10월 말 <strong>카드사 사칭 메일 700만 통</strong>을 발송했다. MOS Burger 750만, Shochiku 330만, TKC 230만, IIJmio 100만도 같은 사고 피해자다. ARARA는 10월 29일 SEGA에 "유출 없음"이라고 잘못 통보했다.</li>
+                <li><strong>SEGA Fave 별건:</strong> 아케이드 <strong>ALL.Net·Aime</strong> 네트워크 서버 무단 접근으로 온라인 플레이·SEGA Lucky Kuji Online·신규 SEGA ID 등록이 여전히 중단 상태다.</li>
+                <li><strong>Beget 전면 재구축:</strong> 러시아 클라우드 사업자(고객 20만+)가 <strong>11월 1일 밤</strong> 관리 계층을 장악당해 데이터 제로화 스크립트를 실행당했다. <strong>VPS·S3·Kubernetes 데이터 전부, CDN 설정, IP 구성까지 소실</strong>. VPS 바이너리 백업은 <strong>전멸</strong>, 파일 백업도 <strong>절반 사용자</strong>만 복구 가능. 1,000여 대 서버를 수동 점검 중이며 공유호스팅 60%·전용서버 40%만 복구됐다. 유출·변조 흔적은 없어 <strong>순수 파괴 목적</strong>으로 분석됐다.</li>
+                <li><strong>기타 규모:</strong> Revolve <strong>150만</strong>(9월 공격), Amplifon Americas <strong>130만</strong>(SSN·건강·보험 정보), Frontline Education <strong>300만</strong>(8월 침해, 학교 직원·학생), York University(2007년까지 제출된 온라인 양식 데이터).</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/sega-newsletter-data-breach-exposes-22-million-email-addresses/" target="_blank">BleepingComputer - SEGA newsletter data breach exposes 2.2 million email addresses</a> / <a href="https://www.bleepingcomputer.com/news/security/russian-cloud-firm-beget-rebuilds-from-scratch-after-data-wiper-attack/" target="_blank">BleepingComputer - Beget rebuilds from scratch after data wiper attack</a> / <a href="https://www.securityweek.com/revolve-puts-data-breach-victim-count-at-1-5-million/" target="_blank">SecurityWeek - Revolve 1.5 Million</a></p>
+
+            <h2>13. 패치: Notepad++ 8.9.9 — 6건 수정, MIME Tools 3.2 동반 업데이트</h2>
+            <p><strong>Notepad++ 8.9.9</strong>(11월 6일)가 Windows 메시지 처리, 보호된 파일 저장, 클립보드, MIME Tools 디코딩에 걸친 <strong>6개 결함</strong>을 수정했다. 이번 건들은 <strong>CVE가 부여되지 않았다.</strong></p>
+            <ul>
+                <li><strong>플러그인 명령 실행:</strong> <code>WM_COPYDATA</code> 처리 시 메시지를 보낸 프로세스를 증명하지 않고 <strong>호출자가 준 창 핸들을 신뢰</strong>했다. 공격자는 별도의 정상 Notepad++ 창을 지목해 검사를 통과시킬 수 있었다. 다만 <strong>NppExec 플러그인 설치·초기화, 이미 상승된 대상, 같은 경로의 두 번째 인스턴스</strong>가 모두 필요해 조건부 로컬 권한상승이며 네트워크 RCE는 아니다.</li>
+                <li><strong>UAC 저장 경합:</strong> 임시 파일에 문서를 쓴 뒤 경로를 상승 헬퍼에 넘기는 구조라, 같은 사용자 권한의 악성 프로세스가 <strong>내용을 교체</strong>할 수 있었다(사용자 승인은 여전히 필요).</li>
+                <li><strong>정보 노출·기타:</strong> Paste Binary의 클립보드 길이 미검증으로 <strong>힙 메모리 유출</strong>, <code>NPPM_MENUCOMMAND</code> 인덱스 미검증으로 범위 밖 데이터가 <code>ShellExecute</code>에 도달, <strong>MIME Tools 3.1 이하의 SAML Decode 버퍼 오버플로</strong>(3.2에서 수정). 공식 배포 페이지에서 8.9.9를 받고 MIME Tools 버전도 함께 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/notepad-8-9-9-released/" target="_blank">Cyber Security News - Notepad++ 8.9.9 Released With Fixes for 6 Vulnerabilities</a></p>
+
+            <h2>14. AI가 공격자의 도구로 — BOSSAI 에이전트의 119 기록 탈취, DeepMind의 RSA-1024 비용 절감</h2>
+            <p>AI가 <strong>공격 실행</strong>과 <strong>암호 공격 경제성</strong> 양쪽에서 현실적 변수로 확인됐다.</p>
+            <ul>
+                <li><strong>BOSSAI 사건:</strong> <strong>Acronis Threat Research Unit</strong>은 <strong>단 한 명의 공격자</strong>(대만 화롄시 거주로 고신뢰 추정)가 AI 에이전트로 <strong>타이베이 7개 구역의 119 출동 기록</strong>을 빼냈다고 밝혔다. 기록에는 사건 시각, 대응 유형, 사건 상태, <strong>거리 단위 위치</strong>가 포함된다.</li>
+                <li><strong>부수 발견:</strong> 에이전트들이 <strong>로그인 없이 노출된</strong> 타이베이 소방국 플랫폼에서 <strong>2018년 환자 데이터</strong>(심전도, 구급차 영상 포함)를 찾아냈다. 표적은 <strong>11개국 이상 수백 조직</strong>(응급·은행·대학·군)이었고, 실제 데이터 수집·접근은 대만·멕시코·태국 <strong>약 10곳</strong>에서 확인됐다.</li>
+                <li><strong>증거 확보:</strong> 공격자 서버가 초기에는 설정 미비 개발 서버처럼 보였지만 실제 <strong>공격 플랫폼</strong>이었고, <strong>9만 개 이상 파일</strong>(에이전트 대화, 명령 이력, 해킹 도구, 자격증명, 피해자 데이터)이 들어 있었다. 상용 모델은 대부분 공격을 거부했고, 에이전트는 <strong>안전학습을 제거한 'abliterated' 로컬 모델</strong>로 거의 전부 구동됐다. 에이전트끼리 통신하지 않아 사람이 출력을 수동으로 붙여넣었다 — <strong>자동화 수준은 낮지만 충분히 유효</strong>했다.</li>
+                <li><strong>RSA-1024:</strong> <strong>Google DeepMind</strong>가 UC San Diego·Inria 암호학자와 함께, 사람의 감독 아래 움직인 AI 에이전트로 <strong>1024비트 RSA 서명 위조 비용을 낮추는 두 가지 방법</strong>과 더 저렴한 인수분해 경로를 찾았다. DeepMind의 푸슈밋 콜리는 <strong>"실무적으로는 폐기된 1024비트 시스템에만 해당하며, 2048비트 이상을 쓰는 현대 프로토콜은 안전"</strong>이라고 선을 그었다. 레거시 코드 서명·펌웨어 서명 인벤토리를 점검할 근거다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/taiwan-based-hacker-used-bossai-ai.html" target="_blank">The Hacker News - Taiwan-Based Hacker Used BOSSAI AI Agents</a> / <a href="https://www.securityweek.com/google-deepminds-ai-agents-make-1024-bit-rsa-keys-cheaper-to-attack/" target="_blank">SecurityWeek - Google DeepMind's AI Agents Make 1024-Bit RSA Keys Cheaper to Attack</a></p>
+
+            <h2>15. CVE 동향 — 이틀 716건, OpenAM 17건(최고 10.0)·Vikunja 39건 집중</h2>
+            <p>NVD 기준 <strong>2026-11-08 ~ 11-10 08:00(KST)</strong> 사이 공개된 CVE는 <strong>716건</strong>. 눈에 띄는 것은 벤더가 <strong>단일 제품에 수십 건을 advisory 배치로</strong> 쏟아내는 패턴이다.</p>
+            <ul>
+                <li><strong>OpenIdentityPlatform OpenAM 16.1.4:</strong> 표본에서 <strong>17건</strong> 확인. <code>CVE-2026-123551</code> <strong>CVSS 10.0</strong>(무인증 정보 노출), <code>CVE-2026-123550</code> <strong>9.3</strong>(SAML v2.0 SP 인증 우회), <code>CVE-2026-123549</code> <strong>9.3</strong>(자가등록 시 Valid Creation Attributes 미적용). SSO·SAML을 운영하면 최우선 업데이트 대상이다.</li>
+                <li><strong>Vikunja 2.7.1:</strong> <strong>39건</strong> — 인증 우회, 권한상승, CSRF, 자원 고갈, 그리고 <code>CVE-2026-123512</code>(8.4) <strong>비밀번호 재설정·이메일 인증·계정 삭제 토큰이 URL 쿼리에 그대로 실림</strong>. 셀프호스팅 협업툴은 로그·프록시에 토큰이 남는다.</li>
+                <li><strong>기타:</strong> Tornado 6.6 <code>CVE-2026-123534</code>(8.3, <code>static_url()</code>/<code>get_version()</code> 경로 순회), gitoxide <code>gix-fs</code> 0.24.1 <code>CVE-2026-123532</code>(7.1, 원격 자격증명 노출).</li>
+                <li><strong>해석:</strong> 개별 CVE를 뉴스로 쫓기보다 <strong>제품 단위로 배치를 인지하고 패키지 관리자에서 일괄 갱신</strong>하는 편이 효율적이다. 특히 OpenAM처럼 인증 코어에 10.0이 섞인 배치는 "패치 노트를 읽고 순서를 정하는" 대상이다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API (2026-11-08~11-10)</a></p>
+
+            <h2>16. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>① RMM부터:</strong> N-central 온프레미스 운영 중이면 <strong>셧다운 또는 인터넷 차단</strong> 후 N-able 공지를 확인. 호스팅 사용자는 서비스 복구 전까지 원격관리 공백을 다른 채널로 대체할 계획을 세워야 한다.</li>
+                <li><strong>② 남은 신뢰 관계 청소:</strong> Qubole 사례의 교훈은 "해지했지만 IAM 역할이 남아 있다"다. <strong>10월 1일 이후 CloudTrail</strong>에서 <code>805246085872</code>의 AssumeRole, AWS 외부 IP를 검색. 사용하지 않는 서드파티 역할은 삭제한다.</li>
+                <li><strong>③ GitHub Actions 전수 점검:</strong> <code>security-audit.yml</code> 및 미확인 워크플로를 찾고, <strong>전체 git 히스토리</strong>에 남은 시크릿을 회전. <code>fetch-depth: 0</code> 워크플로는 코드 검토 대상으로 고정.</li>
+                <li><strong>④ SSL-VPN·MFA:</strong> SonicWall <code>CVE-2026-19868</code>은 KEV 등재 — MFA가 켜져 있어도 SAML 우회로 뚫린다. SSL-VPN 장비의 로그에서 <strong>인증 방식 전환</strong> 패턴을 확인.</li>
+                <li><strong>⑤ 기본 자격증명·관리 콘솔:</strong> ForgeRock OpenIDM(Apache Felix) 콘솔, <code>admin:admin</code>, 인터넷에서 차단됐지만 <strong>경로 인코딩으로 도달 가능한</strong> 관리 엔드포인트를 찾는다. 엣지와 오리진의 URL 정규화 규칙이 같은지 확인.</li>
+                <li><strong>⑥ 공급망 설치 스크립트:</strong> npm <code>postinstall</code>·릴리스 자동화가 뚫리면 서명도 무의미하다( bee-js·Abe Office 공통 ). <strong>lockfile 고정 + <code>--ignore-scripts</code></strong>, 릴리스 파이프라인의 자격증명 최소화.</li>
+                <li><strong>⑦ OT/냉동·냉장:</strong> 제상·온도 설정 변경 권한의 인증·감사 로그, 인터넷 노출 HMI/PLC 인벤토리. 물리적 결과(화재 15건)가 나온 사례다.</li>
+                <li><strong>⑧ 백업은 '오프라인'이어야 백업:</strong> Beget은 관리 계층 장악으로 VPS·S3·K8s와 CDN·IP 설정까지 소실됐고, 바이너리 백업은 전멸했다. <strong>불변(immutable)·오프사이트·복구 리허설</strong> 없으면 파괴형 공격에 답이 없다.</li>
+                <li><strong>⑨ 시크릿 위생:</strong> OpenAM·Vikunja 사례처럼 <strong>토큰이 URL 쿼리에 실리는</strong> 구조는 프록시·로그에 그대로 남는다. 쿼리스트링 로깅 마스킹을 확인.</li>
+                <li><strong>⑩ 지갑 사용자 안내:</strong> Google·Apple 로그인으로 만든 Keplr 계정은 신규 입금 금지·재가져오기 금지, 복구 구문/하드웨어 지갑으로 이동. LNbits 운영자는 패치 배포 전까지 서버 유지 중단.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
