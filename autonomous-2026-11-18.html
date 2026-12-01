@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - LaneGCN (Uber ATG·University of Toronto, ECCV 2020 Oral): '맵을 그림으로 그리지 말고 그래프로 남겨라' — 차선 4종 연결(전임·후임·좌·우)과 along-lane dilation으로 Argoverse 1위, minFDE 1.49→1.36 (피인용 1,003 · ⭐552 · 비상업 라이선스)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - LaneGCN (Uber ATG·University of Toronto, ECCV 2020 Oral): '맵을 그림으로 그리지 말고 그래프로 남겨라'</h1>
+            <p class="date">2026-11-18</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/2007.13732" target="_blank">Learning Lane Graph Representations for Motion Forecasting</a></li>
+                    <li><strong>저자:</strong> Ming Liang, Bin Yang, Rui Hu, Yun Chen, Renjie Liao, Song Feng, Raquel Urtasun — <strong>Uber ATG</strong>(Uber Advanced Technologies Group) + <strong>University of Toronto</strong></li>
+                    <li><strong>발표:</strong> <strong>ECCV 2020 Oral</strong> (European Conference on Computer Vision) · arXiv 2007.13732 — v1 <strong>2020-07-27</strong> · 분야 cs.CV</li>
+                    <li><strong>피인용:</strong> <strong>1,003회</strong> (OpenAlex, 2026-11-18 조회) — 게재 6년 4개월 기준</li>
+                    <li><strong>저장소:</strong> <a href="https://github.com/uber-research/LaneGCN" target="_blank">github.com/uber-research/LaneGCN</a> — <span class="hl">⭐552</span> · 포크 <strong>132</strong> · 열린 이슈 <strong>19</strong> · <strong>Uber 비상업(non-commercial) 라이선스</strong></li>
+                    <li><strong>기간:</strong> 저장소 생성 2020-09-17 · 최종 푸시 <strong>2024-01-25</strong> (기본 브랜치 master)</li>
+                    <li><strong>스택:</strong> Python 3.7 · <strong>PyTorch ≥1.3.1</strong> · Argoverse API · Horovod(멀티 GPU, 선택)</li>
+                    <li><strong>성적:</strong> README에 명시된 <strong>Argoverse Motion Forecasting Competition 1위</strong> · 논문 Table 1 기준 minFDE(K=6) <strong>1.36</strong></li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                2020년까지의 궤적 예측(motion forecasting) 모델은 HD 맵을 <strong>래스터 이미지</strong>로 칠해서 CNN에 넣는 방식이 주류였다.
+                차선·도로 경계·주행 가능 영역을 BEV 이미지 위에 색으로 그려 넣고, 2D 합성곱이 알아서 읽게 하는 것이다.
+                문제는 두 가지다. 첫째, <strong>래스터화 자체가 정보를 버린다</strong> — 10 cm 해상도 이미지에 차선의 "연결 관계"는 픽셀 값 어딘가에 암묵적으로만 남는다.
+                둘째, 차선은 <strong>그래프</strong>인데 2D 합성곱은 그래프를 못 읽는다. 차선 하나가 100 m 앞까지 이어지면 그걸 보려면 수용 영역(receptive field)이 차선 밖 허공까지 덮을 만큼 커져야 하고, 도로 위에서 30 cm 옆에 붙어 있는 <strong>반대 방향 차선</strong>은 픽셀로는 거의 같은데 의미는 정반대다.
+            </p>
+            <p>
+                LaneGCN의 답은 "인코더를 더 좋게"가 아니라 <strong>"입력을 바꾼다"</strong>이다. 벡터화된 맵(차선 중심선 + 연결 정보)에서 직접 <strong>차선 그래프(lane graph)</strong>를 만든다.
+                중심선을 이루는 두 연속 점 사이의 선분 하나가 <strong>노드</strong>가 되고(중심선 자체를 노드로 쓰면 해상도가 너무 거칠다), 노드 사이 연결을 <strong>4종류의 인접 행렬</strong>로 나눈다 — <code>predecessor</code>(전임), <code>successor</code>(후임), <code>left</code>(좌측 이웃), <code>right</code>(우측 이웃).
+                이 4개 행렬이 "여기서 직진하면 어디로 가는가"와 "옆 차선이 어디인가"를 <strong>방향 정보를 잃지 않고</strong> 보존한다. 래스터에는 없던 정보다.
+            </p>
+            <p>
+                그 위에 올리는 연산자가 <strong>LaneConv</strong>다. 표준 GCN(<code>Y = LXW</code>, 라플라시안 하나)은 세 가지가 부족하다: 연결 <em>종류</em>를 구분하지 못하고(방향성 소실), 노드 특징 설계가 모호하며, 긴 구간 의존성을 다룰 방법이 없다.
+                LaneConv는 (1) 연결 종류별로 가중치를 따로 두는 <strong>multi-type</strong> 항, (2) 차선을 따라 떨어져 있는 노드를 건너뛰며 보는 <strong>along-lane dilation</strong>(합성곱의 dilation을 그래프로 옮긴 것, 여러 dilation 크기를 합쳐 multi-scale), (3) 학습을 안정화하는 <strong>residual</strong> 블록을 더한다.
+                즉 "차선 그래프에서 멀리까지, 방향을 지키면서, 여러 스케일로" 보는 연산이다.
+            </p>
+            <p>
+                최종 구조는 세 부품이다. <strong>ActorNet</strong>(관측 궤적 20 스텝을 1D CNN으로 인코딩), <strong>MapNet</strong>(LaneGCN으로 차선 그래프 인코딩), <strong>FusionNet</strong>(공간 어텐션 + 다시 LaneGCN).
+                FusionNet이 모델링하는 상호작용은 네 가지 — <strong>A2L</strong>(actor→lane), <strong>L2A</strong>(lane→actor), <strong>L2L</strong>(lane→lane), <strong>A2A</strong>(actor→actor). 여기서 재미있는 건 <strong>A2L·L2L이 A2A를 대체한다</strong>는 실험 결과다.
+                차량 정보가 차선 그래프를 타고 전파되면, 차량끼리 직접 주고받는 것보다 더 잘 된다. 맵이 곧 "차량 간 메시지 버스"인 셈이다.
+            </p>
+
+            <h3>Argoverse 테스트셋 결과 (논문 Table 1)</h3>
+            <table>
+                <tr><th>모델 (test set)</th><th>K=1 minADE</th><th>K=1 minFDE</th><th>K=1 MR</th><th>K=6 minADE</th><th>K=6 minFDE</th><th>K=6 MR</th></tr>
+                <tr><td>Argoverse Baseline</td><td>2.96</td><td>6.81</td><td>0.81</td><td>2.34</td><td>5.44</td><td>0.69</td></tr>
+                <tr><td>Argoverse Baseline (NN)</td><td>3.45</td><td>7.88</td><td>0.87</td><td>1.71</td><td>3.29</td><td>0.54</td></tr>
+                <tr><td>uulm-mrm (2위, <em>래스터</em>)</td><td>1.90</td><td>4.19</td><td>0.63</td><td>0.94</td><td>1.55</td><td>0.22</td></tr>
+                <tr><td>Jean (직전 1위)</td><td>1.86</td><td>4.18</td><td>0.63</td><td>0.93</td><td>1.49</td><td>0.19</td></tr>
+                <tr><td><strong>LaneGCN</strong></td><td class="hl">1.71</td><td class="hl">3.78</td><td class="hl">0.59</td><td class="hl">0.87</td><td class="hl">1.36</td><td class="hl">0.16</td></tr>
+            </table>
+            <p>
+                리더보드 순위는 K=6 minFDE로 매긴다. 직전 1위(Jean) 대비 <strong>1.49 → 1.36 (▼8.7%)</strong>, minADE는 1.86 → 1.71(▼8.1%), Miss Rate는 0.19 → 0.16(▼15.8%).
+                같은 시기 래스터 방식을 쓴 2위 uulm-mrm(K=6 minFDE 1.55)과 비교하면 <strong>▼12.3%</strong>다. 공식 베이스라인(NN)의 3.29에서 내려온 폭은 <strong>▼58.7%</strong>.
+                절대 숫자만 보면 "8% 개선"이 작아 보이지만, 리더보드 상위권이 1.9 → 1.36 구간에 몰려 있던 2020년 Argoverse에서 이 폭은 1위를 가져가는 크기였다.
+            </p>
+
+            <h3>어느 부품이 일했나 (Ablation)</h3>
+            <table>
+                <tr><th>구성 (K=1 minADE / minFDE)</th><th>값</th><th>직전 대비</th></tr>
+                <tr><td>ActorNet만</td><td>1.90 / 4.38</td><td>—</td></tr>
+                <tr><td>+ MapNet + L2A</td><td>1.55 / 3.52</td><td>▼18.4% / ▼19.6%</td></tr>
+                <tr><td>+ A2L + L2L (양방향 융합)</td><td>1.39 / 3.05</td><td>▼10.3% / ▼13.4%</td></tr>
+                <tr><td>+ A2A (전체)</td><td class="hl">1.35 / 2.97</td><td>▼2.9% / ▼2.6%</td></tr>
+            </table>
+            <table>
+                <tr><th>차선 연산자 (K=1 minADE / minFDE)</th><th>값</th><th>직전 대비</th></tr>
+                <tr><td>vanilla GraphConv</td><td>1.72 / 3.93</td><td>—</td></tr>
+                <tr><td>+ multi-type 연결</td><td>1.59 / 3.59</td><td>▼7.6% / ▼8.7%</td></tr>
+                <tr><td>+ dilation</td><td>1.46 / 3.29</td><td>▼8.2% / ▼8.4%</td></tr>
+                <tr><td>+ residual + multi-type + dilation</td><td class="hl">1.39 / 3.05</td><td>▼19.2% / ▼22.4%</td></tr>
+            </table>
+            <p>
+                두 번째 표가 이 논문의 진짜 주장이다. <strong>똑같은 차선 그래프</strong>를 쓰고 연산자만 바꿨는데 minFDE가 3.93 → 3.05로 <strong>▼22.4%</strong> 떨어진다.
+                "맵을 그래프로 바꾼 것"과 "그래프를 제대로 읽는 연산자를 만든 것"이 각각 따로 값을 한다는 뜻이고, residual 블록은 파라미터를 <strong>약 7%만</strong> 늘리고 학습을 살린다.
+                이 두 표를 합치면, 예측 성능의 상당 부분이 <em>모델 크기</em>가 아니라 <strong>표현(representation)</strong>에서 나온다는 결론이 된다.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>피인용 1,003회 · ECCV 2020 Oral:</strong> 구두 발표(Oral)는 전체 투고 중 상위 몇 %에만 주어진다. 게재 6년이 지난 지금도 궤적 예측 논문의 related work에서 "벡터화 맵 인코더" 항목의 첫 줄에 등장한다.</li>
+                <li><strong>Argoverse 1위:</strong> ECCV 투고 시점(2020-03-15)에 리더보드를 제출해 1위를 차지했고, README 첫 화면에 그 사실을 걸어놨다. 벡터화 표현이 래스터를 이긴다는 걸 <em>공개 리더보드</em>로 증명한 사례라 설득력이 세다.</li>
+                <li><strong>패러다임 전환점:</strong> 같은 시기 Google/Waymo의 <strong>VectorNet</strong>과 함께 "맵은 이미지가 아니라 폴리라인 그래프"라는 합의를 만들었다. 이후 2020~2022년 예측 모델(HiVT, QCNet 계보)은 벡터화 입력이 기본값이 됐고, 데이터셋도 Argoverse 2 · Waymo Open Motion처럼 벡터 맵을 함께 배포하는 쪽으로 갔다.</li>
+                <li><strong>설계 패턴이 재사용된다:</strong> "연결 종류별 인접 행렬 + along-lane dilation"은 차선 그래프 전용처럼 보이지만, 실제로는 <em>관계 라벨이 있는 그래프</em>(교통 신호망, V2X 통신 그래프, 로봇 태스크 그래프)에 그대로 옮길 수 있는 일반 패턴이다.</li>
+                <li><strong>인터페이스가 명확하다</strong>: 입력 = 관측 2초(10 Hz, 20 스텝) + 100 m 반경의 actor·차선, 출력 = 3초 미래 궤적 K개. 플래너가 소비하기 좋은 형태라 예측 모듈을 교체·비교하기 쉽다.</li>
+                <li><strong>공식 코드가 있다:</strong> Uber Research가 학습·추론·전처리 스크립트와 사전학습 체크포인트(36.000.ckpt), 학습 로그까지 공개했다. Argoverse 계열을 재현하려는 사람에게 사실상의 기준 구현이다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                이 논문의 승부처는 <strong>"무엇을 노드로 삼을 것인가"</strong>라는 선택이다. 차선 중심선 하나를 노드로 쓰면 해상도가 거칠어져서, 임의의 차량 위치에서 가장 가까운 차선 정보를 정확히 꺼낼 수 없다.
+                LaneGCN은 <strong>연속한 두 점 사이의 선분</strong>을 노드로 잘게 쪼갠다. 노드가 촘촘해지면 "내 차 근처 차선" 질의가 정확해지고, 대신 그래프가 커지므로 dilation으로 먼 노드를 건너뛰며 멀리 본다.
+                즉 <strong>해상도는 노드로, 범위는 dilation으로</strong> 분업시킨 것이다. 래스터에서 해상도와 수용 영역을 동시에 올리려면 이미지 크기가 제곱으로 커지지만, 그래프에서는 이 두 축을 분리할 수 있다.
+            </p>
+            <p>
+                자율주행 스택에서 예측은 <strong>인지와 계획 사이의 얇은 허리</strong>다. 인지가 "지금 무엇이 어디 있다"를 말하면, 예측은 "3초 뒤 어디 있을 것인가"를 K개의 후보로 던지고, 플래너는 그 후보들과의 충돌 확률로 자기 궤적을 고른다.
+                그래서 예측의 실패는 곧 <strong>플래너가 틀린 세계를 상대로 최적화하는 것</strong>이고, minFDE 0.13 m 개선이 현장에서는 "비보호 좌회전에서 앞차가 멈출 것인가"라는 판단의 차이가 된다. 논문의 정성 결과(비보호 좌회전, 우회전, 감속 정지)가 정확히 그 지점을 겨냥한다.
+            </p>
+
+            <h3>한계와 반론</h3>
+            <p>
+                먼저 <strong>시대</strong>다. Argoverse 1(2020)은 이미 레거시이고, 현재 공개 벤치마크의 중심은 Argoverse 2와 Waymo Open Motion Dataset이다. minFDE 1.36은 <em>당시 리더보드 1위</em>였을 뿐, 2026년 기준으로는 상위 모델들이 훨씬 낮은 값을 낸다. 이 논문을 "지금 가장 정확한 예측기"로 읽으면 안 되고, <strong>"벡터화 맵 인코더의 원형"</strong>으로 읽어야 한다.
+            </p>
+            <p>
+                <strong>라이선스가 비상업</strong>이다. Uber의 non-commercial 라이선스라서 코드·파생물을 상업 제품에 쓸 수 없다(학술 연구·교육·개인 실험은 허용). 사내 파일럿에 가져다 쓰려면 <strong>아이디어만 참고하고 구현은 직접</strong>해야 한다.
+            </p>
+            <p>
+                <strong>재현 환경이 낡았다.</strong> Python 3.7 · PyTorch 1.5.1 · 구 Argoverse API 조합이고, 학습은 Horovod 기반이다. 그리고 README 최상단에는 2024-01-25 커밋과 함께 이런 경고가 붙어 있다 —
+            </p>
+            <blockquote>The Amazon AWS S3 bucket <code>argoai-argoverse</code> which holds many of the demo files has been compromised. The files may be corrupted. … any retrievals from this bucket are commented out.</blockquote>
+            <p>
+                실제로 마지막 커밋 메시지가 "The Amazon S3 bucket argoai-argoverse may have been compromised"다. <strong>연구 코드의 데이터 의존성이 supply chain 리스크가 된 사례</strong>로, <code>get_data.sh</code>를 그대로 실행하기 전에 반드시 내용을 읽어야 한다. 논문 재현이 막히는 이유의 절반은 알고리즘이 아니라 죽은 URL이다.
+            </p>
+
+            <h3>그래서 무엇을 할 것인가</h3>
+            <ul>
+                <li><strong>개념만 빠르게:</strong> 논문 3장(Lane Graph Construction + LaneConv)과 Table 2·3만 읽어라. "4개 인접 행렬 + dilation + residual" 조합이 왜 22%를 만드는지가 이 논문의 알맹이다.</li>
+                <li><strong>코드 읽기:</strong> <code>lanegcn.py</code>(모델) · <code>layers.py</code>(LaneConv) · <code>preprocess_data.py</code>(그래프 생성) 세 파일이면 전체가 끝난다. 그래프 생성부는 최신 파이프라인에 그대로 이식할 수 있다.</li>
+                <li><strong>재현:</strong> <code>bash get_data.sh</code>(단, S3 경고 확인) → <code>python train.py -m lanegcn</code>(단일 GPU, 디버그용) → <code>python test.py -m lanegcn --weight=36.000.ckpt --split=val</code>. README 기준 4×RTX 5000 + Horovod에서 학습 8시간(논문은 4×TITAN-X, 36 epoch, 11.5시간).</li>
+                <li><strong>새 프로젝트:</strong> 2026년에 새로 시작한다면 LaneGCN을 baseline으로만 두고, Argoverse 2 / WOMD 벡터 표현 + 트랜스포머 계열(HiVT·QCNet)로 가는 게 맞다. 다만 <em>맵 인코더를 어떻게 설계할 것인가</em>라는 질문은 LaneGCN의 4종 연결 + dilation이 여전히 좋은 출발점이다.</li>
+                <li><strong>연구 아이디어:</strong> "관계 라벨이 있는 인접 행렬 + 스케일별 dilation"을 다른 그래프(신호등 상태 그래프, V2X 이웃 그래프)로 옮기는 것은 아직 덜 파인 땅이다. 부품은 이미 검증돼 있고, 데이터만 바꾸면 되는 구조다.</li>
+            </ul>
+
+            <p>원문: <a href="https://arxiv.org/abs/2007.13732" target="_blank">https://arxiv.org/abs/2007.13732</a></p>
+            <p>코드: <a href="https://github.com/uber-research/LaneGCN" target="_blank">https://github.com/uber-research/LaneGCN</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
