@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] Hello Again (arXiv 2611.18126 · CCS '26) — '10번 틀리면 잠금'을 되감다: $5 인터포저로 fTPM 잠금 카운터를 롤백, 4자리 Windows Hello PIN 69일→40시간</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] Hello Again — '10번 틀리면 잠금'을 되감다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-17 · 카테고리: Research (최신 논문 · 하드웨어 보안 · fTPM/RPMC · PIN 브루트포스)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Hello Again: Exploiting Replay Protected Monotonic Counters to Brute-Force Windows Hello PINs<br>
+                <strong>저자:</strong> Christian Werling, Matti Finder, Hans Niklas Jacob, Julian Prein, Niclas Kühnapfel, Jean-Pierre Seifert (TU Berlin)<br>
+                <strong>출처:</strong> <em>ACM CCS 2026</em> (2026년 11월 15–19일, 네덜란드 헤이그) · arXiv:2611.18126 [cs.CR] · 2026-11-13 제출<br>
+                <strong>분야:</strong> 하드웨어 보안 · TPM/fTPM · 부트 무결성 · 물리적 공격(인터포저·전압 글리칭) · 인증 우회<br>
+                <strong>키워드:</strong> Windows Hello · BitLocker · fTPM · RPMC(Replay Protected Monotonic Counter) · SPI Flash · Anti-Hammering · Rollback Attack<br>
+                <strong>인용:</strong> 0회 (OpenAlex 기준 · 2026-11-15 CCS 발표 직후라 인용 집계 전) — 대신 ACM CCS '26 게재와 9대 실기기 실측이 이 논문의 무게<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.18126" target="_blank" rel="noopener">arXiv 초록</a> · <a href="https://arxiv.org/pdf/2611.18126v1" target="_blank" rel="noopener">PDF</a> · <a href="https://doi.org/10.1145/3830454.3846631" target="_blank" rel="noopener">ACM DL (CCS '26)</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '잠금'이 유일한 방어선인 4자리 숫자</h2>
+            <p>Windows 11 기기 10억 대가 쓰는 기본 인증이 <strong>Windows Hello PIN</strong>입니다. PIN은 4자리까지 허용됩니다. 4자리는 경우의 수가 1만 개뿐인데도 쓰이는 이유는 단 하나, <strong>TPM의 안티해머링(anti-hammering)</strong>입니다. 몇 번 틀리면 잠그고, 잠금 시간을 지수적으로 늘려서 1만 번의 시도를 사실상 불가능하게 만듭니다.</p>
+            <p>이 논문은 그 <em>유일한 방어선</em>이 뒤에서 어떻게 무너지는지를 보여줍니다. 요점은 암호가 아니라 <strong>잠금 상태를 저장하는 플래시 칩</strong>입니다. 최신 x86 플랫폼은 TPM을 펌웨어(fTPM)로 구현하고, 그 비휘발성 상태 — <em>잠금 카운터 포함</em> — 를 메인보드의 SPI 플래시에 저장합니다. 그 롤백 방지는 JEDEC 표준 <strong>RPMC(Replay Protected Monotonic Counter)</strong>에 위임되어 있고, RPMC는 <em>물리적으로 접근 가능한 버스</em> 위에서 동작합니다.</p>
+            <p>결과부터: 4자리 PIN의 최악 전수조사 시간이 <strong>69일 → 40시간</strong>. BitLocker의 TPM+PIN 보호기는 6자리 기본값 기준 <strong>19년 → 20일</strong>. 공격 비용의 핵심 부품은 <strong>5달러짜리 라즈베리 파이 Pico 2W</strong>입니다.</p>
+            <blockquote>RPMC는 "플래시 칩이 카운터를 기억하고, 그 응답에 HMAC 서명을 붙인다"는 신뢰 위에 서 있다. 이 논문은 그 신뢰의 세 기둥 — 키, 증가 검증, 칩 자체 — 을 각각 실물에서 부숴 보인다.</blockquote>
+
+            <h2><i class="fa-solid fa-layer-group"></i> 배경 — 잠금 카운터는 어디에 저장되는가</h2>
+            <p>TPM 2.0의 잠금 로직은 <strong>4개의 32비트 NV 변수</strong>로 굴러갑니다. <code>maxTries</code>만큼 틀리면 잠금 모드에 들어가고, <code>recoveryTime</code>이 지나야 실패 1회가 잊힙니다. <code>recoveryTime</code>을 2<sup>32</sup>−1초로 잡으면 사실상 영구 잠금이 됩니다.</p>
+            <p>문제는 이 변수들이 <em>플래시 위의 파일</em>이라는 점입니다. AMD는 PSP 파일시스템, Intel은 CSME 영역(ME File System)에 NV 상태를 둡니다. 공격자가 플래시를 예전 이미지로 되돌릴 수 있다면, 잠금 카운터도 덩달아 과거로 돌아갑니다. 그걸 막으려고 도입한 것이 RPMC이고, 그 RPMC를 실제 출하 시스템에서 처음 분석한 것이 이 논문입니다.</p>
+            <table>
+                <tr><th>개념</th><th>무엇을 하나</th><th>이 논문이 깬 지점</th></tr>
+                <tr><td>Monotonic Counter</td><td>플래시가 단조 증가 카운터 유지. 되감기면 카운터가 안 맞음</td><td>카운터 값을 위조하거나, 증가 자체를 삼킴</td></tr>
+                <tr><td>HMAC Tag</td><td>카운터 응답에 칩의 HMAC 키로 서명 → 위조 방지</td><td>Winbond 칩에서 <strong>HMAC 키 자체가 유출</strong></td></tr>
+                <tr><td>Increment 검증</td><td>NV 컨트롤러가 "증가가 실제 반영됐는지" 확인</td><td>AMD NV 컨트롤러는 <strong>검증하지 않음</strong></td></tr>
+            </table>
+
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 공격대 — 노트북을 열고, 플래시를 떼고, 사이에 끼운다</h2>
+            <p>전제는 <strong>물리적 접근</strong>입니다. 노트북을 분해해 SPI 플래시 칩을 <em>디솔더</em>하고 1.27mm 핀 헤더를 붙인 뒤, 칩을 소켓에 꽂고 그 사이에 직접 만든 <strong>인터포저 PCB</strong>를 넣습니다. 인터포저는 (1) SPI 버스 트래픽을 그대로 통과시키거나, (2) 특정 명령이 지나갈 때 <em>가로채서</em> 응답을 바꾸거나, (3) 플래시의 전원 레일에 달린 MOSFET으로 <strong>전압 글리치</strong>를 쏩니다.</p>
+            <p>두뇌는 <strong>라즈베리 파이 Pico 2W(약 5달러)</strong>. RP2350의 PIO 블록으로 SPI 명령의 첫 바이트를 감지해 지연 없이 반응하는 상태 기계를 구현했습니다. 논문은 "비싼 FPGA 없이"라고 강조합니다. 여기에 로그인 화면을 읽고 키 입력을 넣기 위한 <strong>KVM + OCR 자동화</strong>를 붙이면, 잠긴 노트북 앞에서 사람 손 없이 PIN이 하나씩 소진됩니다.</p>
+            <p>논문이 실제로 해부한 기기는 <strong>9대</strong>. 그중 4대가 RPMC를 쓰고(윈본드의 사실상 동일한 'Authentication Flash' 포함), 5대는 쓰지 않았습니다. 검증에 등장한 기기들:</p>
+            <table>
+                <tr><th>기기</th><th>연식</th><th>SoC</th><th>SPI 플래시</th><th>RPMC</th></tr>
+                <tr><td>Intel NUC6i3SYK</td><td>2015</td><td>Core i3-6100U</td><td>Winbond W25Q64FVSIG</td><td>아니오 (CSME 자체 롤백 방지)</td></tr>
+                <tr><td>ASUS TUF B450-Plus</td><td>2019</td><td>Ryzen 5 3600 (Zen 2)</td><td>Winbond W25Q256JWEQ</td><td>아니오 → <strong>네이티브 롤백 성공</strong></td></tr>
+                <tr><td>Lenovo IdeaPad 5 Pro 16ACH16</td><td>2021</td><td>Ryzen 5 5600H (Zen 3)</td><td>Winbond W74M12 (Auth Flash)</td><td>예 (롤백 탐지)</td></tr>
+                <tr><td>Lenovo ThinkPad T15 Gen 2</td><td>2021</td><td>Core i7-1165G7</td><td>Winbond W25R256JVEN</td><td>예 (Secured-core PC)</td></tr>
+                <tr><td>MSI PRO B760M-P DDR4</td><td>2024</td><td>Core i5-14400</td><td>Winbond W25Q256JWEQ</td><td>아니오</td></tr>
+                <tr><td>Framework Laptop 13</td><td>2024</td><td>Core Ultra 5 125H</td><td>Winbond 25R256JW</td><td>예 → <strong>BitLocker 공격 대상</strong></td></tr>
+            </table>
+            <p>주목할 점: <strong>테이블이 전부 윈본드 칩</strong>입니다. NOR 플래시 시장 점유율 25% 이상의 1위 벤더이고, x86 노트북에서 사실상 기본값이라 "특정 벤더의 흠"이 아니라 <em>생태계 전체의 기본값</em> 문제가 됩니다.</p>
+
+            <h2><i class="fa-solid fa-bug"></i> 다섯 개의 결함 — 키, 검증, 칩, 카운터</h2>
+            <p>논문은 RPMC 구현에서 크고 작은 결함을 여러 개 찾았고, 그중 둘은 <strong>RPMC의 보안 모델 자체를 무너뜨린다</strong>고 표현합니다.</p>
+
+            <h3>① Winbond HMAC 키 유출 (전압 글리칭)</h3>
+            <p>가장 강력한 결함입니다. 윈본드 칩은 HMAC 엔진의 출력을 <em>확장 상태 레지스터</em>에 잠시 담아두는 방식으로 구현했는데, 이 레지스터를 <strong>잘못된 타이밍의 전압 글리치</strong>로 건드리면 <em>HMAC 키가 그대로 읽혀 나옵니다</em>. 논문은 3.3V·1.8V 라인 모두에서 성공했고, 키 추출에 걸리는 시간은 <strong>약 1초</strong> — 인터포저에 회로를 넣어 필요할 때마다 즉석에서 뽑을 수 있는 수준입니다.</p>
+            <p>키를 가지면 끝입니다. 이후 인터포저가 <code>Request Monotonic Counter</code> 응답을 <em>직접 서명</em>해 임의의 카운터 값을 돌려줄 수 있습니다. 논문의 표현대로 "윈본드 플래시를 쓰는 시스템에서 이는 <strong>Root Key를 유출한 것과 거의 동등</strong>"합니다.</p>
+
+            <h3>② AMD의 '검증 없는 증가' (Unverified Increment)</h3>
+            <p>RPMC 명령 중 암호학적으로 서명되는 응답은 <code>Request Monotonic Counter</code> 하나뿐입니다. AMD에서 fTPM PIN 입력이 트리거하는 명령은 <code>Increment Monotonic Counter</code>이고, <strong>AMD의 NV 컨트롤러는 그 증가가 실제로 반영됐는지 확인하지 않습니다</strong>. 즉 인터포저가 증가 명령을 <em>조용히 삼켜도</em> 아무도 모릅니다. <strong>키가 필요 없습니다.</strong> 하드웨어만 끼우면 됩니다.</p>
+            <p>이 결함은 AMD 자체 fTPM만이 아니라 <strong>Microsoft Pluton의 fTPM</strong>에도 그대로 적용됩니다. Microsoft가 작성한 코드를 전용 코어에서 돌려도, 그 아래 NV 컨트롤러가 AMD 것이기 때문입니다.</p>
+
+            <h3>③ RPMC가 없는 AMD 플랫폼 — 그냥 옛 이미지로 되돌리면 된다</h3>
+            <p>RPMC 플래시가 없는 AMD 데스크톱 2대(Zen 2, Zen 5)에서는 <strong>SPI 프로그래머만으로</strong> 덤프해 둔 NV 상태를 다시 써넣는 것만으로 잠금 카운터가 되감겼습니다. 롤백을 탐지조차 못 했습니다. 반면 Intel의 'pre-RPMC' 시스템들은 CSME의 타이머 기반 카운터로 이 순진한 공격을 막아냈습니다 — 논문은 <em>Intel이 RPMC로 간 것이 오히려 후퇴</em>라고 지적합니다.</p>
+
+            <h3>④ 정수 오버플로 (Winbond · Macronix · GigaDevice)</h3>
+            <p>카운터가 32비트에서 감싸 도는 지점을 이용하면, 과거에 기록해 둔 서명 응답을 재사용할 수 있습니다. 이론상 2<sup>48</sup> 수준의 시도가 필요합니다. Macronix는 "최소 갱신 주기로 <strong>680년</strong>"이라며 실용성 없다고 닫았고, 논문도 이를 중대 결함으로 보지 않습니다. 다만 설계 검증 자료로는 의미가 있습니다.</p>
+
+            <h3>⑤ 글리칭 중 카운터 오염 (GigaDevice)</h3>
+            <p>GigaDevice 칩에서는 전압 글리치로 <em>틀린 카운터 값</em>을 받아내는 데 성공했습니다. 서명이 메시지 전체를 덮기 때문에 그 자체로 위조는 아니지만, RPMC 엔진의 견고성에 의문을 남깁니다. GigaDevice는 논문의 fault-injection 파라미터를 받아 재현을 시도 중입니다.</p>
+
+            <h2><i class="fa-solid fa-gauge-high"></i> 실측 — 69일이 40시간이 되기까지</h2>
+            <p>핵심은 <strong>재부팅 사이에 NV 상태를 되돌리는 것</strong>입니다. Windows는 5회 실패마다 재부팅을 요구하고, BitLocker 프리부트 프롬프트는 TPM의 32회 예산을 매 부팅마다 새로 받습니다. 인터포저가 부팅할 때마다 덤프한 NV 상태를 다시 써넣으면, <em>잠금은 매번 리셋되고 시도 횟수만 쌓입니다</em>.</p>
+            <table>
+                <tr><th>시나리오</th><th>기존 최악 시간</th><th>공격 후</th><th>배율</th></tr>
+                <tr><td>Windows Hello 4자리 PIN (AMD, 기본 10분 잠금 가정)</td><td>69일</td><td><strong>40시간</strong> (4.14회/분)</td><td>~41×</td></tr>
+                <tr><td>Windows Hello 4자리 PIN (실측 2시간 잠금 — Acer·Framework)</td><td>833일</td><td>40시간</td><td>~497×</td></tr>
+                <tr><td>BitLocker TPM+PIN 6자리 (32회/부팅)</td><td>19년</td><td><strong>20일</strong> (34.1회/분)</td><td>~341×(10분 기준) / ~4,092×(2시간 기준)</td></tr>
+            </table>
+            <p>BitLocker 쪽은 실제 시연까지 있습니다. Framework Laptop 13에서 <code>123222</code>부터 정답 <code>123457</code>까지 <strong>236회 시도</strong>를 8분 40초에 통과했고, KVM 루프를 조금 최적화하자 같은 캠페인이 <strong>6분 55초</strong>로 줄었습니다. "PIN 하나에 10분씩 잠기는" 방어가 초당 0.57회 시도로 바뀌는 순간입니다.</p>
+
+            <h2><i class="fa-solid fa-skull-crossbones"></i> 왜 이게 단순한 '노트북 도난' 이야기가 아닌가</h2>
+            <ul>
+                <li><strong>PIN은 그 자체로 끝이 아니다.</strong> Hello PIN이 뚫리면 기기에 바인딩된 키(device-bound keys)와 <strong>Hello for Business 기반 기업 SSO</strong>까지 열립니다. 디스크 암호만 뚫는 것과 등급이 다릅니다.</li>
+                <li><strong>BitLocker의 최후 보루가 흔들린다.</strong> TPM+PIN은 "TPM만 믿지 않겠다"는 선택인데, 그 PIN이 20일 안에 나옵니다. 논문은 같은 롤백 원시요소가 <em>Dictionary Attack Protection 카운터로 보호되는 모든 TPM 봉인 비밀</em>에 적용된다고 말합니다.</li>
+                <li><strong>기업 자산·포렌식·악의적 수리점</strong>이 모두 같은 전제(물리 접근)에 들어옵니다. 분해 흔적을 남기지 않는 인터포저는 수리·압수·중고 거래 시나리오에서 특히 문제입니다.</li>
+                <li><strong>CVE가 없다.</strong> Microsoft는 이 사안을 <em>"moderate severity, defense-in-depth"</em>로 닫았고 CVE도 바운티도 없습니다. 즉 패치 노트를 보고 "나는 해당 없음"이라고 판단할 근거가 사용자에게 없습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-comments"></i> 책임 공개 — 7개 벤더의 서로 다른 온도차</h2>
+            <table>
+                <tr><th>주체</th><th>통보 시점</th><th>응답</th></tr>
+                <tr><td>Winbond</td><td>2025-01 (글리칭), 2026-04 (키 유출), 2026-09 리마인더</td><td>엔지니어링 팀이 평가 중, 실리콘 리비전 가능성 언급. <strong>구체적 수정·일정 미확약</strong></td></tr>
+                <tr><td>AMD</td><td>2026-02 (증가 억제), 2026-04 (E2E 시연), 2026-09 (펌웨어 수정안 2종), 2026-11 (비RPMC 롤백)</td><td>접수·내부 검토 회부. <strong>기술 평가·수정 확약 없음</strong></td></tr>
+                <tr><td>Microsoft</td><td>2026-04 (E2E + 근본 원인), 2026-09 (BitLocker 별도 보고)</td><td>"moderate severity / defense-in-depth"로 종결. CVE·바운티 없음. <strong>Hello 권장 최소 PIN 길이를 6자리로 상향</strong>하기로 약속, 수정 배포 후 자체 공지 예정</td></tr>
+                <tr><td>Intel</td><td>HMAC 키 재사용 건</td><td>1차 "Informative/Rejected" → 2026-09 재개, <em>취약점이 아닌 보안 약점</em>으로 분류(논문도 동의)</td></tr>
+                <tr><td>JEDEC</td><td>정수 오버플로</td><td>제안을 표준화 위원회에 전달</td></tr>
+                <tr><td>Macronix</td><td>2025-04 (정수 오버플로)</td><td>랩어라운드 확인, 680년 걸린다며 실용성 없음으로 종결</td></tr>
+                <tr><td>GigaDevice</td><td>2026-04 (글리칭 오염)</td><td>건설적 대응, 2026-09 fault 파라미터 수령해 재현 시도 중</td></tr>
+            </table>
+            <p>논문의 결론은 냉정합니다. <em>"어느 벤더도 근본 원인 수정을 약속하지 않았다."</em> 그리고 근본 원인이 <strong>RPMC 명세의 모호함</strong>에 있다고 지목합니다. 명세가 제조사에게 선택지를 남겼고, 제조사들은 싼 쪽을 골랐다는 것입니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 지금 할 수 있는 일</h2>
+            <ul>
+                <li><strong>PIN을 늘린다.</strong> Microsoft가 약속한 완화책이 정확히 이것입니다. Hello 4→6자리, BitLocker는 6→8자리. 6자리만 해도 Hello 기준 40시간 → 20일대로 되돌아가고, 자릿수를 하나 더 늘리면 다시 10배가 붙습니다.</li>
+                <li><strong>영구 잠금 정책을 검토한다.</strong> 논문은 iPhone처럼 일정 횟수 이후 영구 잠금(관리자 복구 전제)을 대안으로 제시합니다. 기업은 WHFB(Windows Hello for Business) 정책으로 최소 길이·문자 요구를 강제할 수 있지만, <em>10분 복구 지연 자체는 정책으로 바꿀 수 없다</em>는 점이 한계입니다.</li>
+                <li><strong>BitLocker는 TPM 단독·TPM+PIN을 '충분'으로 보지 않는다.</strong> 프리부트에 USB 키·네트워크 인증을 추가하거나, 고가치 기기는 프리부트 인증을 아예 끄고 콜드부트 공격면을 줄이는 정책을 검토합니다.</li>
+                <li><strong>AMD 기기는 RPMC 상태를 확인할 수 있다.</strong> Linux 5.19+ 의 <code>ccp</code> 드라이버가 sysfs로 <code>rpmc_spirom_available</code>·<code>rpmc_production_enabled</code>를 노출하고, <code>fwupdmgr security</code>의 <em>AMD SPI Replay protections</em> 항목으로 볼 수 있습니다. 다만 논문은 <strong>둘 다 위험</strong>이라고 못 박습니다 — RPMC가 있으면 Unverified Increment, 없으면 네이티브 롤백.</li>
+                <li><strong>Intel은 반대 방향의 권고.</strong> 논문은 Intel이 RPMC 기반에서 <em>CSME 타이머 기반 pre-RPMC 방식으로 되돌리라</em>고 제안합니다. 그 폴백이 실제로 존재하고 동작한다는 것을 실험으로 확인했기 때문입니다.</li>
+                <li><strong>물리 보안 = 위협 모델에 포함.</strong> 분해·인터포저·KVM 자동화는 값싸고 조용합니다. "도난당한 기기는 이미 뚫린 것"으로 가정하고, 기기 바인딩 키와 SSO 자격증명의 폐기 절차를 미리 준비해야 합니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> 계보 — fTPM은 계속 '물리 계층'에서 뚫린다</h2>
+            <p>fTPM은 원가 때문에 선택되지만, 그 대가로 <em>키와 상태가 CPU 다이 밖 플래시에 있다</em>는 구조적 약점을 안고 있습니다. 논문의 참고문헌에도 등장하는 <strong>faulTPM</strong>(EuroS&amp;P 2023, "Exposing AMD fTPMs' Deepest Secrets")이 AMD fTPM의 비밀 추출을 보였고, 이번 연구는 그 계보를 <em>롤백 방지 계층(RPMC)</em> 으로 확장했습니다. 흥미로운 반전은, 이번에 지목된 약점이 <strong>RPMC라는 '최신 방어'가 도입되면서 생긴 새 공격면</strong>이라는 점입니다. 방어를 위해 물리 버스에 붙인 카운터가, 그 버스에 접근할 수 있는 사람에게는 잠금 해제 도구가 됩니다.</p>
+            <blockquote>논문의 마지막 문장이 사실상 전체 요약이다. 항상 켜져 있고, 항상 신뢰되며, 물리적으로 접근 가능한 그 칩 — 그게 지금 여러분 노트북의 잠금을 혼자 들고 있다.</blockquote>
+
+            <h2><i class="fa-solid fa-book-open"></i> 함께 읽기</h2>
+            <ul>
+                <li><a href="https://arxiv.org/abs/2611.18126" target="_blank" rel="noopener">Hello Again (arXiv:2611.18126)</a> — 원문. 5장의 실측 표(Table 3)와 6장의 책임 공개 절이 핵심.</li>
+                <li><a href="https://doi.org/10.1145/3830454.3846631" target="_blank" rel="noopener">ACM CCS '26 버전</a> — arXiv 판과의 차이는 논문의 "Changes from the CCS '26 Version" 절에 정리되어 있습니다.</li>
+                <li><a href="https://trustedcomputinggroup.org/" target="_blank" rel="noopener">TCG TPM 2.0 Library Specification</a> — 잠금 변수(<code>maxTries</code>·<code>recoveryTime</code>)의 정의와 Dictionary Attack Protection의 원 설계.</li>
+                <li><a href="https://www.jedec.org/" target="_blank" rel="noopener">JEDEC</a> — RPMC 명세. 이 논문이 지적한 "모호함"의 출처.</li>
+            </ul>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
