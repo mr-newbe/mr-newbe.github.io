@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪙 [최신] Who Swept My ETH? (arXiv 2610.41153, 2026) — '입금만 하면 사라진다': EIP-7702 위임 668만 건 중 69.88%가 ETH 스위퍼, 60만 계정은 아직도 회수 못 했다</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪙 [최신] Who Swept My ETH? — 지갑을 '함정'으로 바꾸는 위임 한 줄</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-03 · 카테고리: Research (최신 논문 · 블록체인 보안 · 이더리움 · EIP-7702 · 온체인 측정)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Who Swept My ETH? Uncovering EIP-7702-Based Ether Redirection Attacks on Ethereum<br>
+                <strong>저자:</strong> Ziwei Li, Tianwei Chen, Jiajing Wu, Zigui Jiang, Yuhong Nan, Yaobo Huang, Bowen Song, Zibin Zheng (주 저자 Ziwei Li — Sun Yat-sen University 주하이·Ant Group)<br>
+                <strong>출처:</strong> <em>arXiv:2610.41153v1</em> [cs.CR] · 2026년 10월 30일 제출 · CC BY 4.0 · 국가자연과학기금(NSFC) 및 Ant Group 지원<br>
+                <strong>분야:</strong> 블록체인 보안 · 계정 추상화(EIP-7702) · 온체인 트랜잭션 측정 · 공격 탐지 규칙 · 스마트 컨트랙트 분석<br>
+                <strong>키워드:</strong> EIP-7702 · Ether Redirection Attack (EERA) · ETH Sweeper · SweeperHunter · Delegation · Ethereum<br>
+                <strong>인용:</strong> 0회 (2026-11-03 OpenAlex 조회 — 제출 4일차 신규 논문. 재현 아티팩트 <code>SweeperHunter_TDSC v1.1.0</code>만 Zenodo에 등록)<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2610.41153" target="_blank" rel="noopener">arXiv:2610.41153</a> · <a href="https://arxiv.org/pdf/2610.41153v1" target="_blank" rel="noopener">PDF</a> · <a href="https://github.com/liziwei1/SweeperHunter" target="_blank" rel="noopener">코드/아티팩트</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 업그레이드가 만든 '새로운 공격면'</h2>
+            <p>2025년 5월 이더리움 Pectra 업그레이드와 함께 활성화된 <strong>EIP-7702</strong>는 지갑(EOA)이 자신의 실행 로직을 스마트 컨트랙트에 위임(delegation)할 수 있게 합니다. 배치 전송, 가스 대납(gas sponsorship), 세밀한 권한 관리를 지갑 하나로 가능하게 만든 기능이고, MetaMask·Trust Wallet 같은 주요 지갑이 곧바로 지원에 나섰습니다.</p>
+            <p>문제는 이 위임이 <strong>서명 한 번으로 끝나고, 그 뒤로는 지갑에 코드가 붙은 채 조용히 남는다</strong>는 점입니다. 지갑이 악성 컨트랙트를 가리키면, 그 주소로 ETH가 들어올 때마다 컨트랙트가 자동 실행되어 <em>입금자의 의도와 무관하게</em> 돈이 공격자 주소로 흘러갑니다. 이 논문은 이 새로운 공격을 <strong>EERA(EIP-7702-Based Ether Redirection Attack)</strong>로 정식화하고, 이더리움 메인넷 10개월치 트랜잭션을 전수 훑어 규모를 처음 측정했습니다.</p>
+            <blockquote>"피해자가 서명한 순간 끝나는 게 아니다. 그 지갑으로 앞으로 들어올 모든 돈이, 아무 동작 없이도 공격자의 것이 된다."</blockquote>
+
+            <h2><i class="fa-solid fa-layer-group"></i> 공격 모델 — 3단계, 피해자는 아무것도 하지 않는다</h2>
+            <ul>
+                <li><strong>① 위임(delegate)</strong> — 공격자가 유출된 개인키로 EOA에 <code>authorization</code> 튜플을 서명시켜, 지갑 코드를 자신의 <em>스위퍼(sweeper)</em> 컨트랙트로 지정합니다. 컨트랙트는 <code>receive</code>/<code>fallback</code> 훅, 또는 calldata가 비어 있을 때 분기하는 방식으로 <strong>입금 시 자동 실행</strong>되도록 만들어집니다.</li>
+                <li><strong>② 제3자 입금</strong> — 급여 지급, 거래 정산, 가스 충전 등 전혀 무관한 제3자가 그 지갑에 ETH를 보냅니다. 이때 트랜잭션의 <code>to</code>는 정상 주소이므로 지갑 UI에도 수상한 점이 보이지 않습니다.</li>
+                <li><strong>③ 자동 스윕</strong> — 위임된 코드가 실행되어 <code>msg.value</code>(이번에 들어온 금액) 또는 <code>address(this).balance</code>(지갑의 <em>전체</em> 잔액)를 공격자 주소로 전송합니다. 후자를 쓰면 <strong>원래 있던 잔액까지 함께 사라집니다</strong>.</li>
+            </ul>
+            <p>저자들이 강조하는 패러다임 전환이 여기 있습니다. 전통적 공격이 "지금 있는 자산을 한 번에 빼간다"라면, EERA는 <strong>"앞으로 들어올 돈을 계속 가로챈다"</strong>입니다. 수익의 상한이 피해자의 현재 잔액이 아니라 <em>미래의 입금량</em>이므로, 공격은 한 번의 사건이 아니라 <strong>지속형 수익 기계</strong>가 됩니다. 위임을 되돌리지 않는 한 함정은 계속 열려 있습니다.</p>
+
+            <h2><i class="fa-solid fa-magnifying-glass"></i> 탐지 — SweeperHunter: 트랜잭션 5개 조건으로 걸러낸다</h2>
+            <p>논문은 규칙 기반 탐지기 <strong>SweeperHunter</strong>를 만듭니다. 먼저 <code>authorization</code> 튜플을 파싱해 (계정 → 위임 컨트랙트, 시점) 매핑 테이블을 만들고, 임의 시점의 위임 상태를 복원합니다. 이렇게 2025년 5월~2026년 2월의 위임 트랜잭션 <strong>2,136,496건</strong>에서 프로토콜 검증을 통과한 유효 위임 <strong>6,680,498건</strong>(96.50%)을 확보합니다. 그 위에서 아래 5개 조건을 <em>동시에</em> 만족하는 트랜잭션만 EERA로 판정합니다.</p>
+            <table>
+                <tr><th>규칙</th><th>의미</th><th>형식 조건</th></tr>
+                <tr><td>R1</td><td>순수 ETH 전송 의도 (컨트랙트 호출 아님)</td><td><code>tx.value ≠ 0 ∧ tx.input = 0</code></td></tr>
+                <tr><td>R2</td><td>실행 트레이스에서 실제 전송 발생</td><td><code>trace.transfer.value ≠ 0</code></td></tr>
+                <tr><td>R3</td><td>수신 주소가 그 시점에 위임 상태</td><td><code>is_delegated(tx.to, t) = True</code></td></tr>
+                <tr><td>R4</td><td>피해 지갑에서 ETH가 빠져나감</td><td><code>trace.transfer.from = tx.to</code></td></tr>
+                <tr><td>R5</td><td>목적지가 거래 당사자가 아닌 제3 주소</td><td><code>trace.transfer.to ∉ {tx.from, tx.to}</code></td></tr>
+            </table>
+            <p>규칙은 <strong>충분조건</strong>으로 설계되었습니다. 즉 걸러진 트랜잭션은 의미론적으로 반드시 EERA입니다. 검증도 강합니다. 탐지된 508개 컨트랙트 전체를 Dedaub로 디컴파일해 3명의 전문가가 감사했고 <em>전원 일치</em>로 악성 스윕 로직을 확인했습니다. 컨트랙트별로 1건씩 표본 추출한 508건도 3인 독립 감사에서 <strong>전부 진짜 공격</strong>이었습니다(거짓 양성 0). 외부 인텔리전스와의 교차검증에서도 42개가 Wintermute가 'EIP-7702 범죄 컨트랙트'로 라벨링한 주소와 일치했고, 정상 지갑·인프라로 분류된 컨트랙트는 없었습니다.</p>
+
+            <h2><i class="fa-solid fa-chart-column"></i> 규모 — 전체 위임의 69.88%가 악성</h2>
+            <p>결과는 충격적입니다. 유효 위임 6,680,498건 가운데 <strong>4,668,209건(69.88%)</strong>이 스위퍼 컨트랙트를 향합니다. 즉 EIP-7702 생태계에서 '위임'의 다수가 정상 지갑 기능이 아니라 <em>자금 탈취 장치</em>였습니다.</p>
+            <ul>
+                <li><strong>2025년 10월의 폭발</strong> — 악성 위임 트랜잭션 81,545건에 위임 <strong>3,281,091건</strong>이 담겨, 전체 악성 위임의 <strong>70.29%</strong>가 한 달에 집중됐습니다. 이 중 <strong>99.2%(248,598건)</strong>는 가스를 아끼려고 배치 트랜잭션으로 묶여 있었습니다.</li>
+                <li><strong>유출된 개인키의 대량 재활용</strong> — 선행 연구(Shao et al., USENIX Security '26)가 수집한 유출 키 4,189개 중 <strong>4,081개 계정</strong>이 관측 기간에 악성 위임을 당했습니다. 이들만으로 334,045건의 악성 위임이 발생했고 85.09%가 배치 처리였습니다.</li>
+                <li><strong>상위 컨트랙트가 전부 악성</strong> — 위임 건수 상위 10개 중 <strong>7개</strong>가 스위퍼입니다. 이 7개에만 <strong>374만 개가 넘는 서로 다른 주소</strong>가 위임했습니다. 1위 <code>0x072c…5fdb</code>는 단독으로 1,282,858건·500,339개 주소를 끌어모았습니다.</li>
+                <li><strong>능동 서명은 사실상 0</strong> — 악성 위임 중 서명자와 제출자가 같은 '능동 제출' 비율은 <strong>0.000017%(81/4,668,209)</strong>. 정상 위임의 19.19%와 대비됩니다. 피해자가 스스로 위임한 게 아니라, 이미 키가 털린 상태에서 공격자가 대신 서명했다는 직접 증거입니다.</li>
+                <li><strong>2월 14일의 '시험 발사'</strong> — 하루에 500건의 공격이 몰렸고 그중 462건이 단일 계정이 9시간 동안 286개 피해 주소를 상대로 반복 실행한 것이었습니다. 총 전송액은 0.0015 ETH 미만 — 수익이 아니라 <em>배포해 둔 위임이 실제로 작동하는지 확인하는 검증 캠페인</em>으로 해석됩니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-coins"></i> 공격자 경제학 — 20,443건의 공격, 122.98 ETH</h2>
+            <p>탐지된 EERA 트랜잭션은 총 <strong>20,443건</strong>, 관련 스위퍼 컨트랙트는 <strong>508개</strong>입니다. 비용과 수익을 온체인 데이터로 정산하면 다음과 같습니다.</p>
+            <table>
+                <tr><th>항목</th><th>수치</th><th>비고</th></tr>
+                <tr><td>공격자 수익</td><td><strong>122.98 ETH</strong></td><td>20,443건의 공격 트랜잭션 누적</td></tr>
+                <tr><td>위임 수수료(비용)</td><td>48.14 ETH</td><td>641,379건의 위임 트랜잭션 가스비</td></tr>
+                <tr><td>컨트랙트 배포비</td><td>0.47 ETH</td><td>508개 스위퍼 배포</td></tr>
+                <tr><td>순이익(추정)</td><td>약 74.4 ETH</td><td>수익 − (위임+배포 비용)</td></tr>
+                <tr><td>수취 주소 집중도</td><td>19개 주소가 86.42%</td><td>전체 362개 리다이렉션 목적지 중</td></tr>
+            </table>
+            <p>구조는 명확한 <strong>'선투자 후 수동 수확'</strong> 모델입니다. 먼저 가스를 들여 컨트랙트를 배포하고 수백만 건의 위임을 뿌린 뒤, 이후 제3자의 입금이 들어올 때마다 자동으로 회수합니다. 상위 목적지 두 곳이 전체의 37.1%(5,350건 26.2% + 2,235건 10.9%)를 가져가 수익이 소수 주소에 극단적으로 집중됩니다. 컨트랙트들은 리다이렉션 대상 주소만 다른 <strong>템플릿 수준의 코드 유사성</strong>을 보여, 공격 인프라가 이미 상품화(대량 생성) 단계에 들어갔음을 시사합니다.</p>
+
+            <h2><i class="fa-solid fa-user-shield"></i> 피해자 — 60만 계정이 여전히 함정 위에 서 있다</h2>
+            <ul>
+                <li>실제로 ETH를 빼앗긴 피해자는 <strong>5,745개</strong> 주소. 14개 계정은 50건 넘는 리다이렉션 공격을 겪었고, 2,172개 계정은 2회 이상 당했습니다.</li>
+                <li>가장 큰 단일 손실은 <code>0xc760…9bb6</code>의 <strong>약 12 ETH</strong>(전체 손실의 15.10%). 2025년 7월 제3자가 11.9 ETH를 보냈는데, 그 순간 위임이 살아 있어 <code>0x6B78…E933</code>을 거쳐 <code>0x8863…28c1</code>로 전액 흘러갔습니다.</li>
+                <li>스위퍼에 위임한 계정은 <strong>607,694개</strong>. 이 가운데 <strong>603,487개(99.3%)</strong>가 마지막 악성 위임 이후 <em>아무 조치도 하지 않았습니다</em>. 0x0 주소로 되돌린 경우는 8,757건(0.20%)뿐입니다.</li>
+                <li>오히려 <strong>83.50%(3,897,444건)</strong>는 악성 위임 뒤에 또 다른 악성 위임이 이어집니다. 키가 이미 공개·유출된 상태라 <em>여러 공격자가 같은 지갑을 서로 다른 스위퍼에 계속 재바인딩</em>하는 셈입니다.</li>
+                <li>대표 사례가 <code>0x4DE2…b2f3</code>. 전체 공격의 <strong>28.1%(5,735건)</strong>에 등장하는 이 계정은 10개월간 98,559건을 위임했고 98.16%가 스위퍼행입니다. 3,481.63 USDT가 블랙리스트로 동결돼 있지만, 출금을 시도하는 사용자들이 가스비로 보낸 ETH가 매번 스윕됩니다. 개인키가 공개된 '가스 트랩(gas-trap)' 사기 계정에 EERA가 결합된 복합 사례입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 완화 — 사용자·지갑·프로토콜 3층 제안</h2>
+            <ul>
+                <li><strong>사용자</strong> — 개인키·시드구문을 검증되지 않은 사이트에 절대 입력하지 않는 것이 1차 방어선(유출 키가 주 공격 벡터). 침해를 인지하면 잔액을 안전한 주소로 즉시 이동하고, <em>자주 보내는 상대에게 입금 중단을 통지</em>해 추가 유입을 차단해야 합니다. 위임을 0x0으로 되돌리는 것도 필수입니다.</li>
+                <li><strong>지갑</strong> — ① 위임 상태를 상시 보여주는 UI(현재 어떤 코드가 내 지갑에 붙어 있는가), ② 위임 대상 주소를 블랙리스트와 대조하는 동적 위험 경고, ③ <strong>'EOA로 되돌리기' 원클릭 철회</strong> 기능.</li>
+                <li><strong>연구진의 책임 있는 공개</strong> — 탐지된 컨트랙트 라벨과 인사이트를 GoPlus(Web3 보안기업)와 TRM Labs가 운영하는 Chainabuse에 제보했고, GoPlus로부터 긍정적 피드백을 받았습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 읽고 남는 생각</h2>
+            <ul>
+                <li><strong>"계정 추상화"의 보안 비용이 청구서로 도착했다.</strong> EIP-7702의 편의(배치·가스 대납)는 지갑에 <em>영구적인 코드 슬롯</em>을 열어줬고, 그 슬롯은 한 번 오염되면 사용자가 인지하기 어렵습니다. 이 논문의 69.88%는 그 비용이 이미 현실화됐다는 측정입니다.</li>
+                <li><strong>측정이 곧 방어다.</strong> 96.7%의 유출 키가 한 달에 집중 재활용된 사실은, 유출 키 리스트와 위임 이벤트를 <em>교차 감시</em>하는 것만으로도 대규모 선제 차단이 가능하다는 뜻입니다. 지갑사가 위임 대상 블랙리스트를 실시간 조회하는 것만으로도 상당 부분 막힙니다.</li>
+                <li><strong>한계도 분명하다.</strong> 규칙 기반이라 회피 경계가 있습니다(리다이렉션 목적지를 통해 피해자에게 먼저 입금하는 방식은 R5를 우회). 다만 저자들은 그 우회가 <em>경제적으로 비합리적</em>(공격자가 가스를 부담하고 노릴 수 있는 건 기존 잔액뿐)이라고 논증합니다. 또한 122.98 ETH는 <strong>하한선</strong>이며, EIP-7702를 지원하는 Optimism·Base·BNB Chain·Polygon 등 다른 EVM 체인으로 공격면이 확장될 수 있습니다.</li>
+                <li><strong>주목할 설계 포인트</strong> — <code>this.balance</code> 기반 스위퍼는 "입금액"이 아니라 "지갑 잔액 전체"를 노립니다. 프로토콜 수준 완화(예: 위임 상태에서 대량 잔액 이동 시 이벤트 강제)를 논의할 때 이 차이가 핵심 쟁점이 될 것입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2610.41153" target="_blank" rel="noopener">arXiv:2610.41153 — Who Swept My ETH? Uncovering EIP-7702-Based Ether Redirection Attacks on Ethereum</a> (2026-10-30 제출, CC BY 4.0)</li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2610.41153v1" target="_blank" rel="noopener">arxiv.org/pdf/2610.41153v1</a></li>
+                <li>코드· 데이터셋: <a href="https://github.com/liziwei1/SweeperHunter" target="_blank" rel="noopener">github.com/liziwei1/SweeperHunter</a> (수동 검증 절차 및 아티팩트)</li>
+                <li>배경: <a href="https://eips.ethereum.org/EIPS/eip-7702" target="_blank" rel="noopener">EIP-7702 — Set EOA account code</a> (2025년 5월 Pectra로 활성화)</li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=Who%20Swept%20My%20ETH%20EIP-7702" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-11-03 조회)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
