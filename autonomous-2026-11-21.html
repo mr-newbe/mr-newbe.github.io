@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - PCL (Point Cloud Library, Willow Garage → Open Perception, ICRA 2011): '딥러닝 이전 10년의 라이다 인지는 함수 이름 네 개였다' — VoxelGrid·RANSAC·EuclideanCluster·ICP로 점군의 문법을 만든 ⭐11,230 · BSD · 인용 5,696</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - PCL (Point Cloud Library, Willow Garage → Open Perception, ICRA 2011): '딥러닝 이전 10년의 라이다 인지는 함수 이름 네 개였다'</h1>
+            <p class="date">2026-11-21</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>저장소:</strong> <a href="https://github.com/PointCloudLibrary/pcl" target="_blank">PointCloudLibrary/pcl</a> — <span class="hl">⭐11,230</span> · 🍴4,708 · <strong>BSD (3-clause)</strong> · C++/CUDA · GitHub 저장소 생성 <strong>2013-02-12</strong></li>
+                    <li><strong>최근 커밋:</strong> <strong>2026-11-14</strong> (기본 브랜치 <code>master</code>) · 최신 릴리스 <strong>pcl-1.15.1</strong> (2025-08-26) · 열린 이슈 <strong>595</strong> · 워처 407</li>
+                    <li><strong>규모:</strong> 기여자 <strong>333명</strong> · 루트에 <strong>모듈 디렉터리 24개</strong> (<code>filters</code>, <code>segmentation</code>, <code>registration</code>, <code>features</code>, <code>kdtree</code>, <code>octree</code>, <code>io</code>, <code>sample_consensus</code>, <code>surface</code>, <code>tracking</code>, <code>gpu</code>, <code>cuda</code>, <code>outofcore</code> …)</li>
+                    <li><strong>원논문:</strong> <a href="https://doi.org/10.1109/ICRA.2011.5980567" target="_blank">3D is here: Point Cloud Library (PCL)</a> — Radu Bogdan Rusu, Steve Cousins (Willow Garage), <strong>ICRA 2011</strong></li>
+                    <li><strong>피인용:</strong> <strong>5,696회</strong> (OpenAlex) · 3,863회 (Crossref) — 2026-11-21 조회</li>
+                    <li><strong>라이선스 이력:</strong> <code>LICENSE.txt</code>에 <em>Copyright (c) 2009-2012, Willow Garage</em> → <em>Copyright (c) 2012-, Open Perception</em> — 즉 <strong>ROS를 만든 그 회사에서 태어나 재단으로 넘어간</strong> 라이브러리</li>
+                    <li><strong>스택 위치:</strong> ROS/ROS 2의 <code>perception_pcl</code>(<code>pcl_ros</code>·<code>pcl_conversions</code>)이 PCL을 감싸는 표준 다리. Autoware의 <code>autoware_ground_segmentation</code> 패키지도 <code>pcl_ros</code>·<code>pcl_conversions</code>를 직접 의존성으로 선언한다</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                오늘 다룰 것은 논문이 아니라 <strong>모든 라이다 논문이 인용 없이 쓰는 라이브러리</strong>다. 2026-10-23에 다룬 <a href="autonomous-2026-10-23.html">PointNet</a>, 10-24의 <a href="autonomous-2026-10-24.html">RangeNet++</a>, 11-06의 <a href="autonomous-2026-11-06.html">SECOND</a>는 모두 “point cloud를 어떻게 신경망에 넣을까”를 푼 연구다. 그런데 그 신경망에 들어가기 <strong>직전 단계</strong> — 다운샘플링, 관심영역 절단, 지면 제거, 정합, 시각화 — 는 2026년에도 대부분 PCL 호출이다. 64채널 라이다 한 대가 초당 100만 점 규모를 쏟아내는 상황에서, 그 점들을 <em>의미</em>가 아니라 <em>기하</em>로 다루는 표준 도구가 PCL이다.
+            </p>
+            <p>
+                PCL의 발상은 “OpenCV for 3D”였다. OpenCV가 이미지에 대해 필터·특징·정합을 통일된 API로 제공하듯, PCL은 점군에 대해 <strong>같은 어휘</strong>를 제공하려 했다. 2011년 ICRA 논문의 제목이 <em>“3D is here”</em>인 이유가 그것이다 — 저자들은 “3D 센서는 이미 대중화됐는데, 소프트웨어가 없다”는 문제를 지적했다. 결과적으로 PCL이 만든 것은 코드보다 <strong>문법</strong>이었다.
+            </p>
+
+            <h3>다섯 줄짜리 파이프라인: 딥러닝 이전의 ‘인지’</h3>
+            <p>
+                2010년대 초중반의 라이다 인지는 대략 이 순서였다. 지금도 많은 양산 전처리 모듈이 이 순서를 그대로 쓴다.
+            </p>
+            <table>
+                <thead>
+                    <tr><th>단계</th><th>PCL 모듈 / 클래스</th><th>하는 일</th><th>실패하는 지점</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>① 절단</td><td><code>filters</code> — PassThrough, CropBox</td><td>차량 주변 ROI만 남긴다</td><td>ROI 밖에서 접근하는 객체</td></tr>
+                    <tr><td>② 다운샘플</td><td><code>filters</code> — VoxelGrid</td><td>0.1~0.3 m 복셀 대표점으로 점 수를 수십 배 줄인다</td><td>멀리 있는 보행자 소실</td></tr>
+                    <tr><td>③ 지면 제거</td><td><code>sample_consensus</code> — SACSegmentation + SACMODEL_PLANE</td><td>RANSAC으로 평면을 적합해 노면을 걷어낸다</td><td>경사·과속방지턱·맨홀</td></tr>
+                    <tr><td>④ 군집화</td><td><code>segmentation</code> — EuclideanClusterExtraction</td><td>유클리드 거리로 점을 객체 후보로 묶는다</td><td><span class="hl">붙어 있는 차 두 대를 못 가른다</span></td></tr>
+                    <tr><td>⑤ 정합</td><td><code>registration</code> — ICP / GICP / NDT</td><td>연속 스캔·지도와의 자세를 맞춘다</td><td>동적 객체·초기값 오차</td></tr>
+                </tbody>
+            </table>
+            <p>
+                ④번이 딥러닝이 이긴 지점이다. 유클리드 군집은 <strong>“점 사이 거리가 임계값보다 가까우면 같은 물체”</strong>라는 가정 위에 서 있다. 정체 구간에서 나란히 선 두 차는 점 간격이 0.2 m도 안 되므로 <strong>하나의 덩어리</strong>가 되고, 반대로 사람 팔·다리는 임계값을 넘어 쪼개진다. 색도, 의미도, 학습도 없는 기하 전용 규칙의 한계다. <a href="autonomous-2026-11-06.html">SECOND</a>가 “복셀의 99.5%는 빈칸”이라며 희소 합성곱을 꺼내든 이유도, 애초에 이 규칙 기반 파이프라인을 <strong>학습으로 대체</strong>하려는 시도였다.
+            </p>
+            <p>
+                그런데 ①②③⑤는 지금도 살아남았다. VoxelGrid는 딥러닝 모델의 입력 텐서를 만드는 전처리로 남았고, RANSAC 지면 제거는 <strong>Autoware의 ground_segmentation 패키지에 그대로</strong> 있다(<code>pcl_ros</code> 의존성이 그 증거다). 인지의 ‘두뇌’는 신경망이 가져갔지만, ‘손’은 PCL이 계속 하고 있다.
+            </p>
+
+            <h3>정합(registration) 계보: ICP → GICP → NDT</h3>
+            <p>
+                PCL의 registration 모듈은 한 논문의 구현이 아니라 <strong>20년치 정합 알고리즘의 박물관</strong>이다. 세 개만 알면 지형이 보인다.
+            </p>
+            <ul>
+                <li><strong>ICP (Iterative Closest Point):</strong> 가장 가까운 점끼리 짝지어 오차를 줄이는 원형. 구현이 단순해 모든 SLAM의 기준선이지만, 초기 오차가 크면 국소 최소값에 갇힌다.</li>
+                <li><strong>GICP (Generalized ICP):</strong> 점을 <em>점</em>이 아니라 <em>평면 분포</em>로 보고 공분산을 반영한다. 노면처럼 평평한 구조에서 ICP보다 안정적이라, 많은 라이다 오도메트리가 이 변형을 쓴다.</li>
+                <li><strong>NDT (Normal Distributions Transform):</strong> 공간을 복셀로 나누고 각 복셀을 가우시안으로 근사한다. <strong>대응점 탐색이 필요 없다</strong>는 점이 핵심으로, 지도 기반 위치추정(스캔-맵 매칭)에 유리해 Autoware 계열 스택의 표준 선택지가 됐다. PCL은 <code>registration</code> 모듈에 <code>pcl::NormalDistributionsTransform</code>을 직접 제공한다.</li>
+            </ul>
+            <p>
+                2026-11-17에 다룬 <a href="autonomous-2026-11-17.html">LIO-SAM</a>이 “필터를 버리고 과거를 다시 최적화하라”고 말할 수 있었던 것도, 스캔 간 상대 자세를 <strong>ICP 계열로 계산하는 부품</strong>이 이미 성숙해 있었기 때문이다. 상위 알고리즘이 화려할수록 하위 기하 연산은 조용히 재사용된다.
+            </p>
+
+            <h3>PCD 포맷: 라이브러리가 남긴 가장 오래 살아남은 유산</h3>
+            <p>
+                PCL의 <code>io</code> 모듈은 자체 포맷 <strong>PCD(Point Cloud Data)</strong>를 정의했다. ASCII 헤더 + 바이너리 본문 구조로, 필드 이름·크기·개수를 헤더에 적어 <code>x y z intensity ring time</code> 같은 임의 필드를 그대로 보존한다. KITTI의 <code>.bin</code>, nuScenes의 <code>.pcd.bin</code>처럼 데이터셋마다 포맷이 갈라진 지금도, <strong>“필드를 스스로 기술하는 포맷”</strong>이라는 PCD의 설계는 변환 스크립트의 공통 목적지로 남아 있다.
+            </p>
+            <p>
+                최신 릴리스 노트도 실무적이다. <strong>1.15.1(2025-08-26)</strong>의 대표 변경은 <code>search</code> 모듈에 <strong>nanoflann 지원</strong>을 추가한 것이다 — 기존 기본 백엔드였던 FLANN의 더 빠른 대체재를 <code>pcl::search::KdTree</code> 자리에 꽂을 수 있게 했다. 같은 릴리스에 CUDA 13 지원, ARM 크로스컴파일 시 SSE/AVX 감지 수정이 포함됐다. <strong>15년 된 라이브러리가 여전히 최신 GPU 툴체인을 따라오고 있다</strong>는 뜻이다.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>숫자가 오래된 라이브러리답게 크다:</strong> ⭐11,230 · 🍴4,708 · 기여자 333명 · 원논문 인용 <strong>5,696회</strong>(OpenAlex). 2011년 논문이 15년 뒤에도 인용된다는 것은, 인용이 <em>알고리즘 경쟁</em>이 아니라 <em>도구 인용</em>으로 쌓인다는 뜻이다 — 즉 “비교 대상”이 아니라 “작업대”로 쓰인다.</li>
+                <li><strong>ROS 생태계의 하부 구조다:</strong> ROS/ROS 2의 <code>perception_pcl</code>이 PCL을 표준 메시 타입과 연결한다. Autoware의 지면 분할 패키지가 <code>pcl_ros</code>를 직접 의존하는 것처럼, <strong>오픈소스 자율주행 스택을 빌드하면 PCL이 반드시 함께 빌드된다</strong>.</li>
+                <li><strong>“논문 재현의 공통 분모”다:</strong> 라이다 논문의 실험 섹션에 나오는 “0.1 m 복셀로 다운샘플, 지면은 RANSAC으로 제거”는 특정 라이브러리를 밝히지 않아도 PCL API를 가리킨다. 재현 코드를 짤 때 <strong>해석의 여지가 가장 적은 부분</strong>이 PCL이고, 그래서 논문 간 비교가 성립한다.</li>
+                <li><strong>딥러닝과 경쟁하지 않고 분업한다:</strong> 검출·분할은 <a href="autonomous-2026-10-23.html">PointNet</a>·<a href="autonomous-2026-11-06.html">SECOND</a>·<a href="autonomous-2026-10-30.html">SurroundOcc</a>가 가져갔지만, 전처리(VoxelGrid)·기하 정합(ICP/NDT)·시각화(PCLVisualizer)·포맷 변환(PCD)은 여전히 PCL의 영역이다. <strong>대체된 것이 아니라 층이 갈린 것</strong>이다.</li>
+                <li><strong>라이선스가 실무 친화적이다:</strong> BSD 3-clause. GPL 계열 SLAM(ORB-SLAM3, VINS-Mono)과 달리 <strong>양산 소프트웨어에 링크해도 소스 공개 의무가 없다</strong>. 상용 ADAS 스택이 PCL을 쓰는 이유의 절반은 여기에 있다.</li>
+                <li><strong>한국 맥락:</strong> 국내 대학·연구소의 라이다 실험 코드는 대부분 PCL + ROS 조합에서 출발한다. KITTI·nuScenes를 다루는 첫 주에 PCD 변환과 VoxelGrid를 만나게 되는 이유이기도 하다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <h3>한계와 반론</h3>
+            <p>
+                첫째, <strong>의미(semantics)가 없다</strong>. PCL의 <code>ml</code> 모듈은 SVM·k-means 같은 고전 기법이고, 학습된 인지 모델은 없다. “이 클러스터가 사람인가 차인가”는 PCL이 답하지 않는다. 그래서 PCL만으로 만든 인지는 <strong>속도·크기 휴리스틱</strong>에 의존하고, 그 휴리스틱이 무너지는 악천후·군중 장면에서 성능이 급락한다.
+            </p>
+            <p>
+                둘째, <strong>CPU 중심 설계</strong>다. <code>gpu</code>·<code>cuda</code> 모듈이 있지만 전 기능을 덮지 않고, 실시간 3D 검출은 이미 GPU 텐서 연산으로 옮겨갔다. PCL을 인지 파이프라인의 <strong>중심</strong>에 두는 설계는 2026년 기준으로 프레임 예산을 낭비한다.
+            </p>
+            <p>
+                셋째, <strong>릴리스 주기와 API 무게</strong>다. 최신 릴리스가 2025-08(1.15.1), 열린 이슈가 595건이다. C++ 템플릿 기반 API는 컴파일 시간이 길고, 버전 간 ABI 호환도 보장되지 않는다. <strong>도입 시점에 버전을 고정(pin)하지 않으면</strong> 배포 환경에서 조용히 깨진다.
+            </p>
+            <p>
+                넷째, <strong>“PCL을 쓴다”는 더 이상 차별점이 아니다</strong>. 인지 성능을 논할 때 PCL은 기여 요인이 아니라 <em>가정</em>이다. 논문에서 PCL 파라미터(복셀 크기, RANSAC 임계값)를 밝히지 않으면 재현이 안 되는 이유가 여기에 있다.
+            </p>
+
+            <h3>그래서 무엇을 할 것인가</h3>
+            <p>
+                PCL의 교훈은 “오래된 도구도 층이 맞으면 살아남는다”는 것이다. 인지의 <strong>판단</strong>은 학습 모델이 가져갔지만, 그 판단에 들어갈 <strong>점군을 만드는 일</strong>은 여전히 기하 연산이고, 기하 연산의 표준 API를 15년간 유지한 프로젝트는 PCL 하나다. <a href="autonomous-2026-10-24.html">RangeNet++</a>가 “점군을 레인지 이미지로 펴서” 신경망에 넣을 때도, 그 앞단의 ROI 절단과 지면 제거는 PCL이 했다.
+            </p>
+            <p>
+                실무 권고는 세 가지다. (1) <strong>전처리·정합·시각화는 PCL에 남기고</strong>, 검출·분할은 GPU 프레임워크로 넘겨라 — 경계를 섞으면 디버깅 비용이 두 배가 된다. (2) <strong>파라미터를 설정 파일로 외부화</strong>하라. 복셀 크기와 RANSAC 임계값은 센서 장착 높이에 따라 달라지고, 이 값이 논문 재현 실패의 최대 원인이다. (3) <strong>버전과 라이선스를 함께 고정</strong>하라. BSD라 법적 부담은 없지만, 1.14 → 1.15에서 KdTree 백엔드(nanoflann) 선택지가 생긴 것처럼 <strong>조용한 성능 변화</strong>가 있다.
+            </p>
+            <blockquote>
+                정리: PCL은 인지의 왕좌를 딥러닝에 넘겼지만, <strong>그 왕좌에 올라가는 계단은 아직 PCL이 깔아놓았다</strong>. ⭐11,230 · 기여자 333명 · 인용 5,696회라는 숫자는 알고리즘이 아니라 <strong>어휘의 점유율</strong>을 재는 지표다 — 2026년의 라이다 코드에서 <code>VoxelGrid</code>, <code>SACSegmentation</code>, <code>ICP</code>는 여전히 고유명사가 아니라 보통명사다.
+            </blockquote>
+
+            <p>원문: <a href="https://github.com/PointCloudLibrary/pcl" target="_blank">https://github.com/PointCloudLibrary/pcl</a> · <a href="https://doi.org/10.1109/ICRA.2011.5980567" target="_blank">https://doi.org/10.1109/ICRA.2011.5980567</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
