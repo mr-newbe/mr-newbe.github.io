@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - SORT (QUT·시드니대, ICIP 2016): '탐지가 좋아지면 추적은 260Hz면 된다' — 칼만 필터·헝가리안 매칭만 남기고 추적 연구의 방향을 탐지기로 돌린 인용 4,443회 원점 (⭐4,392 · GPL-3.0 · 후속 DeepSORT ⭐6,182)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - SORT (QUT·시드니대, ICIP 2016): '탐지가 좋아지면 추적은 260Hz면 된다' — 칼만 필터·헝가리안 매칭만 남기고 추적 연구의 방향을 탐지기로 돌린 인용 4,443회 원점 (⭐4,392 · GPL-3.0 · 후속 DeepSORT ⭐6,182)</h1>
+            <p class="date">2026-11-03</p>
+        </header>
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/1602.00763" target="_blank">Simple Online and Realtime Tracking</a> (arXiv <code>1602.00763</code> · ICIP 2016 · DOI <code>10.1109/ICIP.2016.7533003</code>)</li>
+                    <li><strong>저자:</strong> Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, Ben Upcroft — <strong>QUT</strong>(퀸즐랜드공대)·<strong>시드니대</strong>, ARC Centre of Excellence for Robotic Vision</li>
+                    <li><strong>저장소:</strong> <a href="https://github.com/abewley/sort" target="_blank">abewley/sort</a> — ⭐<strong>4,392</strong> · 🍴1,131 · <strong>GPL-3.0</strong> · Python · 마지막 푸시 2023-11-28 · open issue 113건</li>
+                    <li><strong>후속·확장:</strong> <a href="https://github.com/nwojke/deep_sort" target="_blank">nwojke/deep_sort</a> ⭐<strong>6,182</strong> · GPL-3.0 (ICIP 2017) / <a href="https://github.com/ifzhang/ByteTrack" target="_blank">ifzhang/ByteTrack</a> ⭐<strong>6,790</strong> · <strong>MIT</strong> (ECCV 2022)</li>
+                    <li><strong>게시일:</strong> 2016-02-02 (arXiv v1, v2 2017-07-07) · ICIP 2016 채택</li>
+                    <li><strong>인용:</strong> OpenAlex 기준 <strong>SORT 4,443회</strong> · DeepSORT 5,295회 · ByteTrack 2,693회 — 2026-11-03 집계 (Semantic Scholar가 429로 막혀 OpenAlex 단일 집계)</li>
+                    <li><strong>분야:</strong> cs.CV — 다중 객체 추적(MOT) · tracking-by-detection · 온라인 실시간 연관</li>
+                    <li><strong>한 줄 요약:</strong> "추적 알고리즘을 똑똑하게 만들지 말고, <strong>탐지기를 좋게</strong> 만들라" — 칼만 필터 + 헝가리안 매칭 + IoU 임계값, 딱 세 부품만 남긴 추적기.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>2016년의 다중 객체 추적(MOT) 연구는 <em>연관(association)</em>을 푸는 문제였다. 프레임마다 검출된 박스에 ID를 붙이기 위해 외형 임베딩을 학습하고, 프레임 그래프를 만들어 전역 최적화를 하고, 미래 프레임까지 보는 오프라인 배치(batch) 알고리즘을 돌렸다. 정확도는 올라갔지만 <strong>실시간이 아니었고, 파이프라인이 무거웠고, 재현이 어려웠다</strong>. SORT는 이 방향을 정면으로 거부한다. 제목 그대로 "Simple Online and Realtime Tracking" — 단순하고, 온라인이고, 실시간인 추적.</p>
+            <p>이 논문이 실제로 던진 주장은 알고리즘이 아니라 <strong>인과 구조</strong>에 대한 것이다. 초록의 문장은 이렇게 시작한다. <em>"detection quality is identified as a key factor influencing tracking performance, where changing the detector can improve tracking by up to 18.9%."</em> 추적기의 정확도는 연관 규칙보다 <strong>입력으로 들어오는 검출의 품질</strong>이 지배한다는 것. 그래서 SORT는 추적을 화려하게 만드는 대신, 칼만 필터·헝가리안 알고리즘·IoU 임계값이라는 <strong>교과서에 이미 있는 세 부품</strong>만으로 조립하고, 남는 복잡도를 전부 오프라인 검출기로 밀어낸다.</p>
+            <table>
+                <tr><th>단계</th><th>부품</th><th>하는 일</th><th>SORT의 선택</th></tr>
+                <tr><td>검출</td><td>오프라인 검출기</td><td>프레임마다 객체 박스 산출</td><td>무엇을 쓰든 자유 — 성능을 지배하는 변수</td></tr>
+                <tr><td>예측</td><td>칼만 필터</td><td>다음 프레임의 박스 위치 추정</td><td>등속 모델 · <strong>7차원 상태</strong> <code>[u,v,s,r,u̇,v̇,ṡ]</code></td></tr>
+                <tr><td>연관</td><td>헝가리안</td><td>검출 ↔ 트랙 최소비용 매칭</td><td>비용 = <code>1 − IoU</code>, <strong>IoU &lt; 0.3은 매칭 기각</strong></td></tr>
+                <tr><td>수명주기</td><td>규칙 몇 줄</td><td>트랙 생성·유지·삭제</td><td>미매칭 검출 → 신규 트랙, <strong>T_Lost = 1</strong> 프레임 미매칭 → 즉시 삭제</td></tr>
+            </table>
+            <ul>
+                <li><strong>상태 벡터가 7차원인 이유:</strong> 박스 중심 <code>(u,v)</code>, 면적 <code>s</code>, 종횡비 <code>r</code>, 그리고 그 미분값 <code>u̇,v̇,ṡ</code>. 종횡비 <code>r</code>은 <strong>상수로 가정</strong>해 미분항을 두지 않는다 — 보행자·차량 박스의 종횡비는 프레임 사이에 거의 변하지 않는다는 관측이다. 7차원이면 행렬 연산이 작아서 CPU에서도 남는다. 논문은 측정 잡음을 박스 스케일의 <code>1/20</code>, 속도 성분은 <code>1/160</code>로 두었다.</li>
+                <li><strong>연관은 IoU 하나로 끝낸다:</strong> 예측 박스와 검출 박스의 IoU를 비용행렬로 만들고 헝가리안으로 최소비용 매칭을 푼다. IoU가 0.3 미만인 조합은 <em>아예 매칭 후보에서 버린다</em> — 이 임계값이 없으면 새 객체가 기존 트랙을 납치한다. 외형 특징을 쓰지 않으므로 사람이 비슷비슷한 군중에서 두 객체가 교차하면 ID가 뒤바뀐다. 이 약점이 다음 절의 DeepSORT가 존재하는 이유다.</li>
+                <li><strong>수명주기는 "의심하면 버린다":</strong> 매칭되지 않은 검출은 즉시 새 트랙으로 만들고, 매칭되지 않은 트랙은 <code>T_Lost = 1</code> 프레임 만에 삭제한다. 놓침(occlusion)에 매우 약한 대신, 오래된 트랙이 잘못된 검출을 흡수해 ID를 오염시키는 일이 거의 없다. <em>짧게 살고 깨끗하게 죽는</em> 정책이다.</li>
+                <li><strong>결과는 속도다:</strong> 이 조합으로 추적기가 <strong>260 Hz</strong>로 갱신된다. 논문 표현으로 "당시 SOTA 온라인 추적기보다 20배 이상 빠르면서 정확도는 그들과 비교 가능한 수준". 카메라 30 fps 영상에서 260 Hz는 <em>추적이 병목이 아니게 된다</em>는 뜻이고, 이것이 SORT가 실차 파이프라인에 들어갈 수 있었던 이유다.</li>
+                <li><strong>DeepSORT (ICIP 2017) — 외형을 한 겹 더:</strong> Wojke·Bewley·Paulus는 상태에 종횡비 속도 <code>ṙ</code>를 더해 8차원으로 늘리고, MARS re-ID 데이터셋으로 학습한 <strong>128차원 외형 임베딩</strong>을 연관 비용에 추가했다. 게이팅은 칼만의 <strong>마할라노비스 거리(χ² 95%)</strong>와 외형의 <strong>코사인 거리 0.2</strong>, 그리고 확정 트랙부터 매칭하는 <em>매칭 캐스케이드</em>. 결과는 초록에 명시된 숫자 그대로 <strong>ID 스위치 45% 감소</strong>. 대신 프레임마다 CNN 임베딩을 뽑아야 해서 SORT의 "공짜 속도"는 사라진다.</li>
+                <li><strong>ByteTrack (ECCV 2022) — 임계값 아래를 버리지 않는다:</strong> SORT 계열의 진짜 손실은 <em>낮은 신뢰도 박스</em>에 있었다. 가려진 보행자의 검출 점수는 0.3~0.4로 떨어지고, 표준 파이프라인은 이걸 배경으로 간주해 버린다. ByteTrack은 연관을 2단계로 나눈다. 1단계에서 고득점 박스(&gt;0.5)를 <code>IoU × 검출점수</code> 비용으로 매칭하고, 2단계에서 <strong>저득점 박스(0.1~0.5)를 남은 트랙에 다시 매칭</strong>해 진짜 객체를 복구한다(0.1 미만은 폐기). MOT17 test에서 <strong>80.3 MOTA · 77.3 IDF1 · 63.1 HOTA</strong>, V100 한 장에서 <strong>30 FPS</strong>. 저자들은 이 방식을 <strong>9개 서로 다른 트래커</strong>에 붙여 IDF1을 1~10점 올렸다고 보고한다 — 특정 모델의 트릭이 아니라 <em>연관 규칙의 교체</em>라는 증거다.</li>
+            </ul>
+            <table>
+                <tr><th></th><th>SORT (2016)</th><th>DeepSORT (2017)</th><th>ByteTrack (2022)</th></tr>
+                <tr><td>연관 신호</td><td>IoU</td><td>IoU + 외형 128d</td><td>IoU × 점수 · 2단계</td></tr>
+                <tr><td>상태 벡터</td><td>7차원 (<code>ṙ</code> 없음)</td><td>8차원</td><td>8차원 (xyxy)</td></tr>
+                <tr><td>게이팅</td><td>IoU 0.3</td><td>마할라노비스 χ²95% + 코사인 0.2</td><td>점수 0.5 / 0.1</td></tr>
+                <tr><td>대표 성과</td><td class="hl">260 Hz · 탐지기 교체 +18.9%</td><td>ID 스위치 −45%</td><td class="hl">MOT17 80.3 MOTA · 63.1 HOTA</td></tr>
+                <tr><td>코드·라이선스</td><td>⭐4,392 · GPL-3.0</td><td>⭐6,182 · GPL-3.0</td><td>⭐6,790 · MIT</td></tr>
+            </table>
+            <p>중요한 건 이 세 논문이 서로 다른 알고리즘이 아니라 <strong>같은 골격의 세 가지 설정</strong>이라는 점이다. 검출 → 칼만 예측 → 비용행렬 → 헝가리안 매칭 → 수명주기. SORT는 여기에 "아무것도 더하지 않았다"는 선택을 했고, DeepSORT는 외형을, ByteTrack은 저득점 박스를 더했다. 6년에 걸친 개선이 <em>한 줄짜리 비용 함수와 임계값 조정</em>으로 요약된다는 것이 이 계보의 성격이다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>인용 4,443회 — 10년째 모든 MOT 논문의 첫 비교 대상:</strong> 새 트래커를 내는 논문은 표에 반드시 SORT 행을 넣는다. "우리 방법이 SORT보다 낫다"가 아니라 "SORT 대비 무엇을 더했는가"가 이 분야의 서술 문법이 됐다. 후속 DeepSORT는 5,295회, ByteTrack은 2,693회로, <em>한 계보가 인용 1만 회 이상</em>을 쌓았다.</li>
+                <li><strong>"탐지가 추적을 지배한다"는 프레임 전환:</strong> 18.9%라는 숫자는 추적기 구조를 바꿔서 얻는 이득보다 검출기를 바꿔서 얻는 이득이 크다는 선언이다. 이후 MOT 연구의 무게중심이 <em>연관 알고리즘에서 검출기·임베딩으로</em> 옮겨갔고, 더 나아가 검출과 추적을 한 네트워크로 합치는 방향(<a href="autonomous-2026-09-10.html">CenterPoint(09-10)</a>처럼 검출 헤드에서 바로 궤적을 뽑는 방식)까지 이어졌다. SORT는 그 이동의 <em>출발점에 서 있는 반대편 극단</em>이다.</li>
+                <li><strong>코드가 곧 교과서 — 논문보다 저장소가 유명하다:</strong> <code>abewley/sort</code> ⭐4,392, <code>nwojke/deep_sort</code> ⭐6,182. 칼만 필터(<code>FilterPy</code>)와 헝가리안(<code>scipy.optimize.linear_sum_assignment</code>)을 이미 아는 사람이라면 <strong>30분 안에 전체를 읽는다</strong>. MOT를 처음 시작할 때 "프레임워크를 배우는 비용"이 사실상 0인 입문 자료가 된 것이 이 저장소의 실질 가치다.</li>
+                <li><strong>자율주행 스택의 표준 연결부:</strong> 인지 파이프라인은 <em>검출 → 추적 → 예측 → 계획</em>으로 이어지고, SORT 계열은 그 두 번째 칸을 담당한다. 오픈소스 스택도 같은 골격이다 — Autoware의 <code>multi_object_tracker</code>는 EKF와 IoU 기반 연관을, <a href="autonomous-2026-08-15.html">openpilot(08-15)</a>은 검출 결과에 시간적 필터를 얹는 구조를 쓴다. <a href="autonomous-2026-08-13.html">Autoware(08-13)</a>·Apollo를 읽을 때 tracking 모듈에서 막히지 않으려면 이 논문이 사실상 전제 지식이다.</li>
+                <li><strong>자율주행 벤치마크와 직접 연결된다:</strong> ByteTrack은 MOT17·MOT20뿐 아니라 <strong>BDD100K tracking 벤치마크에서도 SOTA</strong>를 보고했다. <a href="autonomous-2026-10-02.html">BDD100K(10-02)</a>가 도로 장면 MOT의 공용 시험대라면, 그 위에서 이 계보가 여전히 기준선이라는 뜻이다. nuScenes의 AMOTA, KITTI MOT도 같은 tracking-by-detection 규약 위에서 채점된다.</li>
+                <li><strong>ID 스위치는 계획(planning)의 입력을 리셋한다:</strong> 추적 ID는 <em>예측기에게 주는 히스토리의 키</em>다. <a href="autonomous-2026-09-30.html">HiVT(09-30)</a>나 <a href="autonomous-2026-09-23.html">Trajectron++(09-23)</a> 같은 예측 모델은 객체별 과거 궤적을 입력으로 받는데, ID가 바뀌면 그 궤적이 <strong>0에서 다시 시작</strong>한다. 예측이 갑자기 "정지 → 횡방향 급변"으로 튀고, planner는 감속·회피를 재결정한다. 승차감과 안전 마진이 추적기 품질에 묶여 있는 이유다. 그래서 실무에서는 MOTA 하나로 끝내지 않고 <strong>IDF1과 IDSW</strong>를 함께 본다.</li>
+                <li><strong>라이선스가 실무의 경계선이다:</strong> SORT와 DeepSORT는 둘 다 <strong>GPL-3.0</strong>이다. 연구·평가에는 문제가 없지만, 이 코드를 양산 임베디드 스택에 링크하면 copyleft 전파 문제가 생긴다. 반면 ByteTrack은 <strong>MIT</strong>다. 같은 골격을 쓸 거라면 <em>구현체 선택이 법무 리스크를 바꾼다</em>는 것을 이 계보만큼 잘 보여주는 사례도 드물다.</li>
+            </ul>
+            <table>
+                <tr><th>지표</th><th>정의</th><th>무엇을 보는가</th><th>실무 해석</th></tr>
+                <tr><td>MOTA</td><td><code>1 − (FN+FP+IDSW)/GT</code></td><td>놓침·오검출·ID변경의 합산</td><td>검출기 품질에 민감 — 트래커 개선이 잘 안 보인다</td></tr>
+                <tr><td>IDF1</td><td>ID 기준 정밀도·재현율의 조화평균</td><td>ID를 <em>얼마나 오래</em> 유지하는가</td><td>예측·계획에 직결되는 일관성 지표</td></tr>
+                <tr><td>HOTA</td><td><code>√(DetA × AssA)</code></td><td>검출 정확도와 연관 정확도의 기하평균</td><td>한쪽만 좋은 트래커를 걸러낸다</td></tr>
+                <tr><td>IDSW</td><td>ID가 바뀐 횟수</td><td>추적 일관성</td><td>히스토리 리셋 = planner 재결정 = 승차감 손실</td></tr>
+            </table>
+
+            <h2>시사점 및 결론</h2>
+            <p>SORT의 진짜 산출물은 260 Hz라는 숫자가 아니라 <strong>"무엇이 성능을 지배하는가"에 대한 답</strong>이다. 추적기를 정교하게 만드는 대신 검출기를 좋게 만들면 최대 18.9%가 올라간다 — 이 문장 하나로 연구자들은 3년치 연관 알고리즘 최적화에서 손을 떼고 검출기와 임베딩으로 이동했다. 같은 논리가 자율주행 전체에 그대로 적용된다. <em>시스템 성능은 가장 약한 부품이 아니라, 가장 강한 인터페이스가 결정한다.</em> 검출 신뢰도 분포와 그 위에 놓인 임계값 하나가 추적의 상한을 정하고, 추적의 상한이 예측의 입력을 정하고, 예측이 계획의 안전 마진을 정한다.</p>
+            <p>한계도 분명하다. 첫째, <strong>외형 정보가 없어</strong> 장시간 가림이나 군중 교차에서 ID가 뒤바뀐다(DeepSORT가 45%를 줄였지만 0이 되지는 않았다). 둘째, <strong>T_Lost = 1</strong>은 1프레임만 놓쳐도 트랙을 죽이므로, 실제 카메라에서 흔한 순간 끊김에 취약하다. 셋째, 등속 가정은 급가속·급선회에서 예측 박스가 어긋나 IoU 매칭 자체가 깨진다. 넷째, 카메라 2D 박스 기준이라 <strong>BEV/3D 추적에는 그대로 옮겨지지 않는다</strong> — 실제로 자율주행 스택은 같은 골격을 3D 상태(위치·속도·요각)로 확장하고 EKF/UKF로 센서별 노이즈를 다르게 준다.</p>
+            <p>실무에서 이 계보를 쓰는 방법은 세 줄로 정리된다. 첫째, <strong>트래커를 튜닝하기 전에 검출기를 먼저 올려라</strong> — 18.9%라는 숫자가 그 순서를 말한다. 둘째, <strong>지표는 IDF1·HOTA·IDSW를 함께 봐라</strong> — MOTA만 보면 "ID는 계속 바뀌지만 박스는 맞는" 트래커가 1등이 된다. 셋째, <strong>라이선스를 먼저 확인하라</strong> — GPL-3.0(SORT·DeepSORT)과 MIT(ByteTrack)의 차이는 성능 차이가 아니라 제품화 가능성의 차이다.</p>
+            <blockquote>정리: SORT는 칼만 필터·헝가리안 매칭·IoU 임계값만으로 260 Hz 추적기를 만들고, "탐지기 교체만으로 최대 18.9% 향상"이라는 측정으로 추적 연구의 방향을 탐지기 쪽으로 돌렸다(인용 4,443회 · ⭐4,392). 이후 DeepSORT는 외형 임베딩으로 ID 스위치를 45% 줄였고(⭐6,182), ByteTrack은 저득점 박스까지 연관해 MOT17 80.3 MOTA·63.1 HOTA를 달성했다(⭐6,790 · MIT). 자율주행에서는 인지와 예측 사이의 연결부이며, ID 일관성이 곧 planner의 안전 마진이다.</blockquote>
+
+            <p>원문: <a href="https://arxiv.org/abs/1602.00763" target="_blank">https://arxiv.org/abs/1602.00763</a><br>
+            코드: <a href="https://github.com/abewley/sort" target="_blank">https://github.com/abewley/sort</a><br>
+            후속: <a href="https://arxiv.org/abs/1703.07402" target="_blank">https://arxiv.org/abs/1703.07402</a> · <a href="https://arxiv.org/abs/2110.06864" target="_blank">https://arxiv.org/abs/2110.06864</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
