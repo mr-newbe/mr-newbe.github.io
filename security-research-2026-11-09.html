@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ [클래식] The Internet Worm Program: An Analysis (SIGCOMM CCR 1989) — '이미 감염됐나?' 한 줄이 6,000대를 멈추게 했다: 99줄 부트스트랩·fingerd gets() 오버플로·432단어 사전, 그리고 CERT의 탄생</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ [클래식] The Internet Worm Program — 1988년 11월 2일, 인터넷이 처음으로 '전체'를 경험한 밤</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-09 · 카테고리: Research (클래식 논문 · 네트워크 웜 · 취약점 연쇄 · 사고 대응)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> The Internet Worm Program: An Analysis<br>
+                <strong>저자:</strong> Eugene H. Spafford — Purdue University, Department of Computer Sciences<br>
+                <strong>출처:</strong> <em>ACM SIGCOMM Computer Communication Review</em>, Vol. 19, No. 1, pp. 17–57 (1989년 1월) · DOI 10.1145/66093.66095 · Purdue CSD-TR-823 기술보고서 기반<br>
+                <strong>분야:</strong> 네트워크 웜 · 침입 사고 분석 · 유닉스 취약점 · 사고 대응 · 인터넷 역학<br>
+                <strong>키워드:</strong> Morris Worm · sendmail DEBUG · fingerd gets() · rexec/rsh Trust · Password Cracking · CERT/CC<br>
+                <strong>인용:</strong> 410회 (OpenAlex 조회 · 1989년 SIGCOMM CCR 레코드 기준) — 웜 연구와 사고 대응 문헌이 지금도 첫 각주로 인용하는 고전<br>
+                <strong>원문:</strong> <a href="https://doi.org/10.1145/66093.66095" target="_blank" rel="noopener">ACM Digital Library (DOI)</a> · <a href="https://www.rfc-editor.org/rfc/rfc1135.txt" target="_blank" rel="noopener">RFC 1135 (The Helminthiasis of the Internet)</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '웜'이 아직 은유가 아니던 시절</h2>
+            <p>1988년 11월 2일 수요일 밤, 코넬 대학원생 <strong>로버트 태펀 모리스(Robert Tappan Morris)</strong>는 MIT의 한 컴퓨터에서 작은 프로그램을 실행했습니다. 목적은 인터넷이 얼마나 큰지 재보는 것이었습니다. 38년이 지난 지금, 우리는 그 프로그램을 <strong>인터넷을 통해 대규모로 확산된 최초의 웜</strong>이자 <strong>최초의 대규모 인터넷 장애</strong>로 부릅니다.</p>
+            <p>이 논문은 사건 직후 퍼듀 대학의 <strong>유진 스패퍼드(Eugene H. Spafford)</strong>가 쓴 기술 분석서입니다. 당시만 해도 "웜이 무엇인지" 정의부터 필요했고, 저자는 디스크에서 복구한 바이너리와 현장 로그를 바탕으로 <em>웜이 어떻게 퍼졌고, 무엇을 하지 않았으며, 왜 통제 불능이 되었는지</em>를 41페이지에 걸쳐 해부합니다. 오늘날의 사고 보고서(incident report) 문화 — 타임라인, 영향 범위, 근본 원인, 재발 방지 — 의 원형이 이 글에 있습니다.</p>
+            <p>무엇보다 이 논문이 흥미로운 이유는, <strong>공격 기법이 하나도 새롭지 않았다</strong>는 점입니다. 제로데이는 없었습니다. 이미 알려진 네 개의 문을 자동화했을 뿐인데, 인터넷의 10%가 감염되고 수천 대가 멈췄습니다.</p>
+
+            <h2><i class="fa-solid fa-timeline"></i> 사건의 흐름 — 72시간의 기록</h2>
+            <table>
+                <tr><th>시점 (1988)</th><th>무슨 일이</th></tr>
+                <tr><td>11/2 20:30 (EST)</td><td>모리스가 MIT 네트워크에서 웜 실행. 코넬에서 쏘면 추적될 것을 우려해 <em>일부러 MIT를 경유</em>. 웜은 첫 감염 호스트에서 즉시 자기 복제를 시작</td></tr>
+                <tr><td>11/2 밤~11/3 새벽</td><td>VAX·Sun-3 워크스테이션이 동시다발로 느려지고, <code>/usr/tmp</code>에 정체불명의 임시 파일이 쌓임. 각 호스트가 <strong>같은 웜을 여러 번</strong> 감염당하며 부하가 폭증</td></tr>
+                <tr><td>11/3 오전</td><td>MIT와 버클리에서 분석팀 결성. 바이너리를 디컴파일해 소스 수준으로 복원하고, 재감염을 막는 임시 패치를 배포. 스패퍼드는 <strong>Phage 메일링 리스트</strong>를 만들어 전국 사이트를 연결</td></tr>
+                <tr><td>11/3~11/4</td><td>지역 네트워크들이 NSFNet 백본과 서로의 연결을 끊음. 인터넷이 <strong>며칠간 분할</strong>되어, 감염되지 않은 망까지 격리되는 부작용</td></tr>
+                <tr><td>1988년 말</td><td>DARPA의 지원으로 카네기멜런 대학에 <strong>CERT/CC</strong>(Computer Emergency Response Team Coordination Center) 설립 — 국가 단위 사고 대응 창구의 시작</td></tr>
+                <tr><td>1990 / 1991</td><td>모리스, 1986년 컴퓨터 사기·남용법(CFAA) 위반으로 <strong>미국 최초의 중범죄 유죄 판결</strong>. 3년 보호관찰 · 사회봉사 400시간 · 벌금 10,050달러(감독 비용 포함 총 13,326달러). 항소심에서도 유지</td></tr>
+            </table>
+            <p>주목할 점은 사고의 <em>성격</em>입니다. 웜은 파일을 지우거나 변조하지 않았고, 트로이목마를 심지도, 슈퍼유저 권한을 탈취하지도, 해독한 패스워드를 외부로 보내지도 않았습니다(<a href="https://www.rfc-editor.org/rfc/rfc1135.txt" target="_blank" rel="noopener">RFC 1135</a>가 정리한 분석). 그런데도 시스템은 멈췄습니다. <strong>자기 복제 그 자체가 서비스 거부 공격</strong>이었기 때문입니다.</p>
+
+            <h2><i class="fa-solid fa-cubes"></i> 웜의 구조 — 99줄 갈고리와 하나의 객체 파일</h2>
+            <p>스패퍼드의 분석에 따르면 웜은 두 부분으로 나뉩니다. 하나는 <strong>99줄짜리 C 부트스트랩</strong>, 이른바 "그래플링 훅(grappling hook)"입니다. 다른 하나는 VAX와 Sun-3용으로 각각 빌드된 <strong>큰 재배치 객체 파일(relocatable object file)</strong> — 웜의 본체입니다.</p>
+            <ul>
+                <li><strong>갈고리(hook)</strong> — 작고 이식성이 좋아 다른 아키텍처에서도 컴파일·실행됩니다. 본체를 내려받아 실행한 뒤 흔적을 지우는 역할. 본체가 없는 기종에서도 이 갈고리가 돌면서 시스템 자원을 갉아먹어 <em>주변부 피해자</em>를 만들었습니다.</li>
+                <li><strong>본체(body)</strong> — 실제 감염·탐색·패스워드 크래킹을 수행합니다. 4.2/4.3BSD를 쓰는 VAX와 Sun-3에서만 완전히 동작했습니다.</li>
+                <li><strong>은폐</strong> — 실행 중인 프로세스의 이름을 바꾸고, 임시 파일을 흩뿌리고, 로그에 남는 흔적을 최소화했습니다. 사고 초기 "무엇이 문제인지" 파악이 늦어진 이유입니다.</li>
+            </ul>
+            <p>이 구조는 오늘날 멀웨어의 <strong>스테이저(stager) + 페이로드</strong> 패턴과 놀랍도록 닮았습니다. 1988년에 이미 "작은 것이 내려받아 큰 것을 실행한다"는 분업이 확립되어 있었던 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-door-open"></i> 네 개의 문 — 감염 경로</h2>
+            <p>웜은 새로운 취약점을 찾지 않았습니다. 그저 <strong>당시 관행적으로 열려 있던 네 개의 문</strong>을 순서대로 두드렸습니다.</p>
+            <ul>
+                <li><strong>① sendmail의 DEBUG 명령</strong> — 표준이 아닌 디버그 모드가 원격에서 임의 명령 실행을 허용했습니다. 웜은 이 구멍으로 자신을 메일처럼 실어 보냈습니다. 훗날 <em>An Evening with Berferd</em>(1992)의 크래커가 노린 것도 바로 이 구멍입니다 — 계보가 이어집니다.</li>
+                <li><strong>② fingerd의 gets() 버퍼 오버플로</strong> — <code>finger</code> 데몬이 입력 길이를 검사하지 않는 <code>gets()</code>로 버퍼를 넘겨받아, 긴 문자열 하나로 스택을 덮고 임의 코드를 실행할 수 있었습니다. 4.3BSD VAX만 해당. <strong>"입력을 믿지 말라"</strong>는 원칙이 40년째 반복되는 이유를 보여주는 원형적 사례입니다.</li>
+                <li><strong>③ rexec/rsh의 신뢰 관계</strong> — <code>/etc/hosts.equiv</code>, <code>~/.rhosts</code>, <code>~/.forward</code>에 적힌 호스트는 패스워드 없이 로그인을 허용했습니다. 웜은 이 목록을 읽고 <em>신뢰의 사슬을 따라</em> 옆 기계로 건너갔습니다. 횡적 이동(lateral movement)의 교과서적 형태입니다.</li>
+                <li><strong>④ 패스워드 크래킹</strong> — <code>/etc/passwd</code>의 해시를 읽고, 사용자 이름·이름의 역순·닉네임 같은 변형과 <strong>432단어짜리 자체 사전</strong>, 그리고 <code>/usr/dict/words</code> 전체를 <code>crypt(3)</code>로 암호화해 대조했습니다. 당시 기준으로도 놀랍지 않은 수준이었지만, 충분히 통했습니다.</li>
+            </ul>
+            <p>여기에 무작위 IP 추측, 라우팅 테이블과 <code>netstat</code>으로 찾은 인접 네트워크 스캔이 더해집니다. <strong>취약점 하나가 아니라, 취약점들의 연결망</strong>이 공격면이었습니다.</p>
+
+            <h2><i class="fa-solid fa-bomb"></i> '7번에 1번' — 선의가 만든 포크 폭탄</h2>
+            <p>웜의 치명적 설계는 확산 속도가 아니라 <strong>재감염 로직</strong>이었습니다. 원래 프로그램은 "이 호스트는 이미 감염됐는가?"를 확인하고, 그렇다면 복제를 멈추도록 되어 있었습니다. 그런데 모리스는 관리자가 이 확인에 <em>거짓으로</em> "감염됐다"고 응답해 웜을 회피할 수 있다고 생각했습니다.</p>
+            <p>그래서 그는 감염 여부와 무관하게 <strong>약 14%(7번에 1번)</strong> 확률로 다시 복제하도록 고쳤습니다. 이 아이디어는 무작위화(randomization)를 강조하던 마이클 라빈(Michael Rabin)의 원칙에서 나온 것이었습니다. 결과는 참혹했습니다. 한 호스트가 같은 웜을 여러 벌 실행하게 되면서, 메모리와 프로세스 테이블이 포화되고 시스템이 사실상 <em>포크 폭탄</em>에 걸린 것처럼 멈췄습니다.</p>
+            <blockquote>"시뮬레이터에서 먼저 돌려봤어야 했다." — 마이클 라빈, 사고 후</blockquote>
+            <p>이 대목이 이 논문의 가장 값진 교훈입니다. <strong>보안 설계에서 '공격자를 속이려는 창의성'은 종종 시스템 자신을 먼저 공격합니다.</strong> 오늘날의 레이트 리밋(rate limit), 서킷 브레이커, 재시도 폭주(retry storm) 설계도 같은 문제를 다룹니다 — 확률적 재시도는 반드시 <em>전체 부하 상한</em>과 함께 설계해야 합니다.</p>
+
+            <h2><i class="fa-solid fa-chart-column"></i> 피해 규모 — 숫자보다 중요한 것</h2>
+            <table>
+                <tr><th>항목</th><th>기록</th></tr>
+                <tr><td>감염 호스트</td><td>약 <strong>6,000대</strong>로 흔히 인용. 당시 인터넷 연결 컴퓨터가 약 60,000대였으므로 <strong>약 10%</strong>. 다만 이 수치는 "6만 대의 10%"라는 추정에서 출발했다는 회고도 있어, 클리퍼드 스톨은 "2,000대 안팎"으로 보았습니다</td></tr>
+                <tr><td>확산 속도</td><td>스톨의 현장 조사: <strong>15시간 안에 2,000대</strong> 감염. 감염된 기계는 "물 위에서 죽은 배"처럼 쓸 수 없는 상태였고, 치료에 이틀이 걸린 사이트도 있었습니다</td></tr>
+                <tr><td>복구 비용</td><td>법원 자료 기준 사이트당 <strong>200~53,000달러</strong>. 스톨이 GAO에 제출한 전체 추정치는 <strong>10만~1,000만 달러</strong></td></tr>
+                <tr><td>네트워크 영향</td><td>지역망들이 NSFNet 백본에서 이탈하며 인터넷이 수일간 분할. 감염되지 않은 사이트까지 격리되는 <em>과잉 대응</em>이 발생</td></tr>
+                <tr><td>제도적 결과</td><td>CERT/CC 설립, Phage 메일링 리스트, 컴퓨터범죄법(CFAA)의 첫 중범죄 적용</td></tr>
+            </table>
+            <p>숫자 자체보다 중요한 것은 <strong>모노컬처의 위험</strong>입니다. 스톨은 "만약 ARPANET의 모든 시스템이 버클리 유닉스를 돌렸다면, 5만 대 전부가 무력화됐을 것"이라고 적었습니다. 2024년의 크라우드스트라이크 사고, 2017년의 워너크라이를 떠올리면 이 문장은 38년째 현재형입니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 스패퍼드가 남긴 것 — 사고 대응의 문법</h2>
+            <ul>
+                <li><strong>취약점의 '연쇄'를 보라.</strong> 웜의 힘은 개별 버그가 아니라 <em>버그들 사이의 연결</em>에서 나왔습니다. 오늘날 공격 경로 분석(attack path)과 MITRE ATT&amp;CK가 하는 일이 정확히 이것입니다.</li>
+                <li><strong>확산은 자동화가 만든다.</strong> 수작업 침해는 한 사이트에서 끝나지만, 자동화된 웜은 <em>시간</em>을 무기로 씁니다. 패치의 가치는 "언제 배포됐는가"가 아니라 "얼마나 빨리 전파될 수 있는가"로 측정해야 합니다.</li>
+                <li><strong>사고 보고서는 자산이다.</strong> 스패퍼드의 분석은 공격자 추적이나 비난이 아니라 <em>재현 가능한 기술 기록</em>을 목표로 했습니다. 지금의 포렌식 타임라인·IOC·TTP 문서가 이 전통 위에 서 있습니다.</li>
+                <li><strong>윤리와 법은 기술보다 늦게 온다.</strong> 1988년에는 "장난"과 "범죄"의 경계가 불분명했습니다. 사건 이후 CFAA가 실제로 적용되면서, 연구·실험과 공격의 경계를 사전에 정의해야 한다는 규범이 자리 잡았습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 오늘의 관점 — 38년 뒤에도 같은 네 개의 문</h2>
+            <p>웜의 네 가지 경로를 오늘날의 언어로 바꾸면 이렇게 됩니다: <strong>① 원격 명령 실행 결함</strong>(sendmail DEBUG → 오늘의 RCE), <strong>② 메모리 안전성 결함</strong>(gets() → 오늘의 CWE-121/122, 그리고 Rust 도입 논쟁), <strong>③ 과도한 신뢰 관계</strong>(rsh → 오늘의 서비스 계정·IAM 신뢰 정책·공급망 신뢰), <strong>④ 약한 인증</strong>(432단어 사전 → 오늘의 크리덴셜 스터핑·패스워드 스프레이). 이름만 바뀌었을 뿐 구조는 그대로입니다.</p>
+            <ul>
+                <li><strong>웜의 계보:</strong> Morris(1988) → Code Red(2001) → SQL Slammer(2003, 약 10분에 7만 5천 대) → Conficker(2008) → WannaCry(2017, EternalBlue·SMB) → Mirai(2016, IoT) → 오늘날의 랜섬웨어 웜 체인. 자기 복제 + 단일 취약점 + 자동화라는 공식은 한 번도 바뀌지 않았습니다.</li>
+                <li><strong>방어의 계보:</strong> 경계 방화벽 → IDS/IPS → 패치 관리 → 네트워크 세그멘테이션 → 제로 트러스트. 그러나 이 논문이 강조한 <em>자산 파악과 신뢰 관계 최소화</em>는 어떤 세대에서도 대체되지 않았습니다.</li>
+                <li><strong>아이러니:</strong> 모리스는 훗날 MIT CSAIL 교수가 되었고, 2005년 폴 그레이엄과 함께 <strong>Y Combinator</strong>를 공동 창업했습니다. "인터넷을 재려던 실험"은 오늘날 스타트업 생태계의 문법이 된 사람의 이력서 첫 줄이 되었습니다.</li>
+            </ul>
+            <p>마지막으로, 이 글은 <strong>역사적 사고 분석</strong>입니다. 웜의 코드나 재현 가능한 익스플로잇을 제공하지 않으며, 실제 네트워크에서 자기 복제 프로그램을 시험하는 것은 대부분의 국가에서 범죄입니다. 교육·연구 목적이라면 격리된 시뮬레이터와 사전 승인된 범위에서만 수행해야 합니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://doi.org/10.1145/66093.66095" target="_blank" rel="noopener">Spafford, E. H., "The Internet Worm Program: An Analysis," ACM SIGCOMM Computer Communication Review 19(1), 1989 (DOI 10.1145/66093.66095)</a> — Purdue CSD-TR-823 기술보고서의 저널판</li>
+                <li>1차 사료: <a href="https://www.rfc-editor.org/rfc/rfc1135.txt" target="_blank" rel="noopener">RFC 1135, "The Helminthiasis of the Internet" (Reynolds, 1989)</a> — 사건 타임라인, 감염 경로, 432단어 사전, "웜이 하지 않은 일" 목록</li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=The%20Internet%20Worm%20Program%3A%20An%20Analysis" target="_blank" rel="noopener">OpenAlex</a> 기준 410회 (2026-11-09 조회)</li>
+                <li>배경: <a href="https://en.wikipedia.org/wiki/Morris_worm" target="_blank" rel="noopener">Morris worm — Wikipedia</a> (감염 규모·비용·재판 기록의 교차 확인)</li>
+                <li>함께 읽기: <em>An Evening with Berferd</em> (Cheswick, USENIX 1992) — 같은 sendmail DEBUG 구멍을 미끼로 쓴 관찰 기록, 그리고 <em>The Cuckoo's Egg</em> (Stoll, 1990)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
