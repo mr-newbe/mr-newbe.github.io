@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-03</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-03 | <i class="fa-solid fa-tags"></i> Daily News, 고유식별정보 노출, 공급망 백도어, AD CS, AI 에이전트, Langflow, 샌드박스 탈출, NAS 랜섬웨어
+        </div>
+
+        <div class="content">
+            <h2>1. 이재명 대통령 부부 포함 '공군 1호기' 탑승자 168명 여권번호, 유료 사이트에 5개월 노출 — 외교부 "경위 조사"</h2>
+            <p>이재명 대통령 내외와 대통령비서실 직원, 대통령경호처 경호원, 청와대 출입기자 등 <strong>168명의 여권번호·생년월일</strong>이 지난 6월부터 <strong>인터넷에 5개월째</strong> 노출된 것으로 확인됐다. KBS가 11월 2일 단독 보도한 내용으로, 한 <strong>보안 관련 유료 사이트</strong>에 <strong>'탑승객 명단(대한민국-벨기에)'</strong>라는 파일명으로 '대한민국 공군 1호기' 탑승자 명단이 게시돼 있었다.</p>
+            <ul>
+                <li><strong>노출 항목:</strong> 국문·영문 이름, 소속·직책, 생년월일, <strong>여권번호, 발급일·만료일</strong> 등 고유식별정보. 취재진이 일부 인사의 여권번호·생년월일을 실제 정보와 대조한 결과 <strong>일치</strong>했다.</li>
+                <li><strong>규모와 성격:</strong> 김용범 당시 정책실장, 위성락 국가안보실장, 배경훈·조현·김성환·한성숙 당시 장관 등 주요 인사 외에 외교부·청와대 실무 수행원, <strong>신원을 공개하지 않는 경호관</strong>, 대통령 주치의·의무실장 등 의료진, 의상·헤어·메이크업 수행원까지 포함됐다. 근접 수행 인력의 신원이 그대로 드러나 <strong>경호 참사</strong>로 이어질 수 있다는 지적이 나온다.</li>
+                <li><strong>유출 경로:</strong> 해킹 흔적보다 <strong>업로드형 데이터 공유 서비스의 구조</strong>가 문제로 지목된다. 해당 사이트 첫 화면에도 "데이터를 올리면 공유될 수 있으니 개인정보는 올리지 말라"고 적혀 있었지만, 올린 파일은 그대로 검색·열람됐다. 파일명으로 볼 때 6월 9일 벨기에·EU 정상회담, 프랑스 에비앙 G7, 이탈리아 국빈방문 출국 명단으로 추정된다.</li>
+                <li><strong>당국 대응:</strong> 외교부는 "엄중히 인식하고 경위를 조사하겠다"고 밝혔고, 대통령실은 "사전에 인지한 뒤 대응했다"는 입장을 냈다. 보안업계 관계자는 "중요 일정 전 정보가 노출되면 적성국이 악용할 여지가 충분하다"며 폐쇄망 내 검사·필터링 체계를 제안했다.</li>
+            </ul>
+            <p>출처: <a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8701827" target="_blank">KBS 뉴스 - [단독] 이재명 대통령 여권번호까지…'1호기 탑승자' 168명 정보 인터넷에 노출</a> / <a href="https://www.chosun.com/politics/politics_general/2026/11/02/6XNV6TBUWBEB3FPXELVECFAEKE/" target="_blank">조선일보 - 李대통령 부부 등 '1호기 탑승자' 168명, 여권번호 등 정보 유출</a></p>
+
+            <h2>2. Google, 147만 대 Android TV 박스 봇넷 'XCPE' 격퇴 — 제조사가 백도어 심고 범죄자에 접근 판매</h2>
+            <p>Google이 10월 말 <strong>130만 대 이상</strong>의 Android 기기(대부분 TV 셋톱박스)를 묶은 <strong>XCPE 봇넷</strong>의 C2 서버·도메인을 법적 조치로 압수했다. Google은 기기 제조사 <strong>Videostrong</strong>(선전)이 <strong>백도어를 의도적으로 심고 범죄자에게 접근 권한을 판매</strong>했다고 "상당히 확신한다"고 밝혔다. 내부자 소행이나 실수가 아니라는 판단이다.</p>
+            <ul>
+                <li><strong>백도어 x.cpe:</strong> 펌웨어에 <strong>시스템 앱</strong>으로 내장돼 시스템 권한으로 동작하며, 명령을 기다리다 <strong>Google Play Protect 검사부터 끈 뒤</strong> 앱을 무음 설치한다. 운영자는 명령 실행, 화면 캡처, 내부 네트워크 매핑, <strong>역방향 셸</strong> 개설까지 가능했다.</li>
+                <li><strong>수익 모델:</strong> 대부분의 모듈이 박스를 <strong>주거용 프록시</strong>로 전환하거나 유휴 대역폭을 판매했고, 일부는 광고 조회수를 조작했다. 수익화 대상에는 TV 박스 외에 <strong>원격진료 기기, 노래방 기기, 디지털 사이니지</strong>도 포함됐다.</li>
+                <li><strong>규모:</strong> Trend Micro의 기업 부문 TrendAI가 6월 3일~10월 1일 집계한 감염 기기는 <strong>1,472,554대·206개 모델</strong>이며 실제 규모는 이보다 클 것으로 본다. 말레이시아·브라질·이라크·멕시코·대만이 최다, 미국·독일·영국·호주·캐나다는 각 2만6,000~4만2,000대.</li>
+                <li><strong>제재와 잔여 위험:</strong> Google은 Videostrong과 관계를 끊고 <strong>인증 Android 기기 제조·판매 및 타 인증 제조사 소프트웨어 공급을 영구 금지</strong>했다. 그러나 백도어는 펌웨어 일부라 <strong>재부팅하면 되살아나 사용자가 직접 제거할 수 없다</strong>. Synthient는 182개 모델명 목록을 공개했고(모델명만으로 감염 확정은 불가), MECOOL KM9PRO Max에서 사전 설치된 백도어를 실물 확인했다.</li>
+                <li><strong>부수 효과:</strong> 같은 범죄 조직이 다른 경로로도 유포한 악성코드까지 포함해 <strong>최소 1,000만 대</strong>의 감염 기기 접근이 끊길 것으로 Google은 기대한다. 일본 경찰청(NPA), Lumen, HUMAN Security, Plume, Synthient, TrendAI가 공조했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/google-disrupts-13-million-device.html" target="_blank">The Hacker News - Google Disrupts 1.3 Million-Device Android Botnet, Says TV Box Maker Sold Criminal Access</a> / <a href="https://www.bleepingcomputer.com/news/security/google-disrupts-million-device-xcpe-android-malware-botnet-bans-tv-box-maker/" target="_blank">BleepingComputer - Google disrupts million-device XCPE Android malware botnet, bans TV box maker</a></p>
+
+            <h2>3. Microsoft Teams 'IT 지원' 사칭 + AD CS 악용 — 도메인 컨트롤러 인증서까지 발급, 비밀번호 재설정으로도 못 끊는다</h2>
+            <p>공격자들이 <strong>Microsoft Teams에서 회사 IT·헬프데스크를 사칭</strong>해 직원에게 원격 제어를 넘겨받은 뒤, <strong>잘못 구성된 AD CS(Active Directory Certificate Services)</strong>를 악용해 고권한 계정과 <strong>도메인 컨트롤러</strong> 인증서를 획득한 사례 2건을 Microsoft가 공개했다. 한 건에서는 회사 데이터가 외부 서버로 복사됐다. Teams 자체 취약점은 아니며, 특정 위협 그룹으로 귀속되지 않았다.</p>
+            <ul>
+                <li><strong>침투 순서:</strong> 외부 테넌트에서 '지원' 느낌의 이름으로 Teams 메시지·통화 → 사용자를 설득해 <strong>Quick Assist</strong>(Windows 내장 원격지원)를 실행시키고 <strong>연결 코드를 읽어달라</strong> 요청 → 워크스테이션 직접 제어 확보 → 다운로드 폴더에 압축파일 투하, 'Windows update'와 유사한 폴더에 풀고 <strong>포터블 Python·Bun·Java 런타임</strong>으로 실행. 파일명은 위장했지만 실행 파일의 버전 정보는 실제 런타임 그대로여서 파일명만으로 판별하기 어렵다.</li>
+                <li><strong>핵심 결함 ESC1:</strong> 요청자가 인증서가 가리킬 계정을 스스로 지정할 수 있는 템플릿. 저권한 사용자가 <strong>고권한 계정 명의 인증서</strong>를 요청할 수 있다. 1차 침해에서 통화 3건·워크스테이션 1대로 <strong>고권한 계정 3개의 인증서</strong>가 발급됐다.</li>
+                <li><strong>차단이 새는 지점:</strong> Microsoft Defender의 자동 공격 차단이 해당 ID의 세션을 끊었지만, <strong>고권한 계정 하나가 자동 대응 대상에서 빠져</strong> 계속 사용 가능한 상태로 남았다. 자동화 범위를 '전체 특권 계정'으로 점검해야 하는 이유다.</li>
+                <li><strong>왜 위험한가:</strong> AD CS 인증서는 <strong>비밀번호를 재설정하거나 최초 감염 기기를 초기화해도 유효</strong>하다. 자격증명 회전만으로 사고를 종결할 수 없고, 발급된 인증서를 <strong>CA에서 명시적으로 폐기</strong>해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/attackers-pose-as-it-support-on.html" target="_blank">The Hacker News - Attackers Pose as IT Support on Microsoft Teams, Abuse AD CS to Steal Company Data</a></p>
+
+            <h2>4. Unit 42, 정부 리눅스 서버 노린 CL-UNK-1211 공개 — Go 백도어 SysGoRAT + 'AI로 만든' PHP·셸 스크립트</h2>
+            <p>Palo Alto Networks Unit 42가 <strong>2025년 10월~2026년 4월</strong> 정부 및 국가 관련 인프라의 <strong>리눅스 서버</strong>를 겨냥한 간첩 활동 <strong>CL-UNK-1211</strong>을 공개했다. "CL"은 클러스터, "UNK"는 동기 미상이라는 뜻이다. 공격자들은 광범위한 정찰과 <strong>장기 지속 접근</strong>을 목표로 삼았고, 민감 데이터베이스 덤프와 정부 메일함 유출로 <strong>소셜미디어 계정 탈취</strong>까지 시도했다.</p>
+            <ul>
+                <li><strong>수법:</strong> 오픈소스 도구 + 자체 제작 크로스플랫폼 백도어 + 웹셸의 조합. 엔드포인트 보호 무력화 시도, <strong>시스템 로그 삭제</strong>, 그리고 <strong>가짜 레드팀 마커</strong>를 심어 활동을 '정당한 보안 점검'처럼 위장했다.</li>
+                <li><strong>AI 흔적:</strong> 지속성 유지·정찰·데이터 유출에 쓰인 악성 PHP·셸 스크립트가 <strong>AI로 생성된 것으로 추정</strong>된다. Unit 42는 "AI로 스크립트를 빠르게 생성·변형·배포해 <strong>수작업 개발 부담을 줄이면서 작전 속도를 유지</strong>했다"고 평가했다.</li>
+                <li><strong>SysGoRAT:</strong> Go로 작성된 멀티플랫폼 RAT. WebSocket 기반 C2(<code>104.194.158[.]65:443</code>)로 접속해 7종 명령을 수행한다 — 리눅스 <code>/bin/sh -c</code>·윈도우 <code>cmd /C</code> 명령 실행, 대화형 셸, 화면 캡처, 파일 탈취, 지속성 설치 등.</li>
+                <li><strong>메일함 표적화:</strong> <code>search_social.php</code>라는 PHP 스크립트로 메일 헤더의 특정 키워드를 검색해 <strong>소셜미디어 가입에 쓰인 계정</strong>을 골라냈다. 정부 메일함이 곧 신원·계정 복구 경로라는 점을 노린 것이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/government-linux-servers-targeted-with.html" target="_blank">The Hacker News - Government Linux Servers Targeted With SysGoRAT and Suspected AI-Generated Scripts</a> / <a href="https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/" target="_blank">Unit 42 - CL-UNK-1211: AI-accelerated campaign against Linux infrastructure</a></p>
+
+            <h2>5. Talos, VOLTA 인포스틸러 분석 — Claude·Kimi·Gemini에 물려 피해자 '몸값 순위표' 만든다</h2>
+            <p>Cisco Talos가 Windows 인포스틸러 <strong>VOLTA-AUTODOXER(VOLTA)</strong>를 공개했다. 일반적인 스틸러 기능에 그치지 않고, 탈취한 데이터를 <strong>LLM에 넣어 피해자별 '수익화 가치'를 매긴 보고서</strong>를 만드는 것이 특징이다. Talos는 "모델이 운영자의 <strong>분석관(triage analyst)</strong> 역할을 한다"고 표현했다.</p>
+            <ul>
+                <li><strong>수집 범위:</strong> Chromium 계열 브라우저 비밀번호·쿠키, Outlook 프로필, Slack 워크스페이스, 결제카드, 크립토 지갑 시드 문구, Discord·Telegram·Steam·Roblox 세션, Microsoft OAuth 토큰, SSH·클라우드 키, Wi-Fi 프로필, 스크린샷.</li>
+                <li><strong>'증거 번들':</strong> 지오로케이션·자택 주소, 고용주와 도메인, 추정 출생연도, 카드 끝 4자리, 문서 작성 메타데이터, iPhone 백업 흔적, Roblox 계정 시세까지 묶는다. Gmail 세션으로 <strong>Amazon·DoorDash·Uber Eats·Grubhub·Walmart·PayPal 영수증</strong>을 검색해 자택 주소를 교차 검증한다.</li>
+                <li><strong>모델 체인:</strong> OpenRouter를 경유해 기본 <strong>Claude Opus 4.6</strong>, 거부 시 <strong>Kimi K2</strong>, 그다음 <strong>Gemini 2.5 Flash</strong>로 최대 3개 모델을 폴백한다. 응답에서 "I can't", "I'm not able" 같은 <strong>거부 문구를 검사</strong>해 다음 모델로 넘긴다.</li>
+                <li><strong>프롬프트:</strong> 240단어 시스템 프롬프트가 모델에 '포렌식 인텔리전스 분석관' 역할을 부여하고, 번들 외의 사실을 쓰지 못하게 한다. 출력에는 <strong>'WHAT THEY'RE WORTH'(자산 순위·상/중/하)</strong>와 <strong>'THEIR OPSEC'(보안 태세·비밀번호 위생 평가)</strong> 섹션이 필수다.</li>
+                <li><strong>유통:</strong> 텔레그램으로 3단계(초기 탈취 → AI 분석 결과 → Gmail 영수증 보강)로 유출하며, 6개 슬롯짜리 빌드 템플릿이 있어 <strong>빌더 키트 판매 또는 주문형 컴파일</strong> 정황이 있다. 즉 숙련도와 무관한 구매자가 '순위 매긴 표적 명단'을 텔레그램으로 받는 구조다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-volta-infostealer-uses-claude.html" target="_blank">The Hacker News - New VOLTA Infostealer Uses Claude, Gemini, and Kimi AI to Rank Victims by Financial Value</a></p>
+
+            <h2>6. Langflow, 1.0.0~1.12.8 전 버전 영향 CVE 33건 — 9.8 두 건에 Metasploit 모듈까지, 1.13.0이 유일한 해답</h2>
+            <p>AI 에이전트·워크플로 빌더로 널리 쓰이는 오픈소스 <strong>Langflow</strong>에서, 계정 없이 인증을 우회하거나 서버에서 코드를 실행할 수 있는 치명적 결함이 확인됐다. IBM 공지는 <strong>1.0.0부터 1.12.8까지 모든 릴리스</strong>가 영향을 받으며 <strong>1.13.0이 유일한 수정 버전</strong>이라고 명시한다.</p>
+            <ul>
+                <li><strong>핵심 4건:</strong> <strong>CVE-2026-93680</strong>(CVSS 9.8, 부적절한 인증으로 보안 제한 우회, 무계정) · <strong>CVE-2026-110186</strong>(9.8, 코드 생성 제어 미흡으로 임의 코드 실행, 무계정) · <strong>CVE-2026-110193</strong>(8.8, 저권한 계정으로 Agentic Assistant가 OS 명령을 실행하는 컴포넌트 코드를 생성·제출) · <strong>CVE-2026-110192</strong>(6.5, 자격증명 정보 노출).</li>
+                <li><strong>공격 경로:</strong> 한 건은 <strong>MCP(Model Context Protocol) 도구 열거</strong>를 통한 무인증 RCE다. Langflow가 자신의 플로우를 MCP 도구로 노출하는 구조 자체가 공격면이 된다. 인증 우회(CVE-2026-93680)용 <strong>Metasploit 공개 모듈</strong>도 이미 등록돼 MCP 엔드포인트에 무자격 세션을 열고 도구 목록을 조회한다(현재까지 서버 코드 실행은 아님).</li>
+                <li><strong>규모:</strong> IBM은 10월 29일 <strong>추가 29건</strong>의 CVE 레코드도 공개했다(수정 버전 1.12.4·1.12.5). 그중 <strong>CVE-2026-104339</strong>도 무계정 RCE에 9.8이다. 총 33건 중 어느 레코드도 1.13.0을 영향 버전으로 적지 않았다.</li>
+                <li><strong>대응:</strong> 1.13.0(10월 22일 릴리스)은 <strong>자동 로그인을 기본 비활성화</strong>한다. <code>pip install --upgrade "langflow==1.13.0"</code>, Docker는 <code>langflowai/langflow:1.13.0</code> 이미지로 교체하고 영속 데이터는 유지하면 된다. 1.12.8은 같은 날 나왔지만 여전히 취약하며, 11월 2일 기준 PyPI에 이후 1.12 릴리스가 없다. 워크어라운드는 제공되지 않는다.</li>
+                <li><strong>KEV 상태:</strong> 이 4건은 아직 CISA KEV에 없지만, Langflow는 이미 <strong>6건이 KEV에 등재</strong>된 제품이다(최근 CVE-2026-9198, 8월). '아직 KEV 아님'을 안전 신호로 읽으면 안 된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html" target="_blank">The Hacker News - Critical Langflow Flaws Could Let Unauthenticated Attackers Run Code on Servers</a> / <a href="https://github.com/langflow-ai/langflow/releases/tag/v1.13.0" target="_blank">GitHub - Langflow v1.13.0 Release</a></p>
+
+            <h2>7. AI 코드 실행 샌드박스 4건 — Prefab UI CVSS 10.0, Beta9 9.9×3… "격리"라는 문서와 실제 기본값이 다르다</h2>
+            <p>LLM이 생성한 UI·코드를 실행하는 <strong>샌드박스 계층</strong>에서 최고 심각도 결함이 잇달아 나왔다. 두 제품 모두 "신뢰할 수 없는 코드를 격리한다"고 문서화한 기능이 실제로는 <strong>워커·호스트 파일시스템까지 열려 있었던</strong> 사례다.</p>
+            <ul>
+                <li><strong>Prefab UI — CVE-2026-120338 (CVSS 10.0):</strong> Generative UI 샌드박스는 호출자가 준 Python을 Pyodide(WASM) 안에서, 다시 <strong>Deno 서브프로세스</strong>에서 실행한다. 0.14.0~0.20.2에서 런처가 Deno를 <code>--allow-read</code>·<code>--allow-write</code>·<code>--allow-net</code> <strong>무제한</strong>으로 띄우고 러너가 Deno API를 JS 전역에 남겨둬, Pyodide의 <code>js</code> 모듈이 그 전역을 프록시한다. 결과적으로 Python 코드가 <code>Deno.readTextFileSync</code>/<code>writeTextFileSync</code>를 그대로 호출할 수 있다.</li>
+                <li><strong>Beta9 — CVE-2026-120306 (9.9), 격리 수준 착각:</strong> 테넌트 이미지 정의의 셸 명령을 Dockerfile RUN으로 바꿔 Buildah로 실행하는데, 워커가 <code>BUILDAH_ISOLATION=chroot</code>를 쓰고 <code>--isolation</code>을 넘기지 않아 <strong>파일시스템 루트만</strong> 바뀐다. 워커 파드의 PID·네트워크·IPC·user 네임스페이스는 그대로 유지되고 uid 0에 <code>CAP_DAC_OVERRIDE</code>를 쥔다. <code>/proc/1/root</code>가 곧 워커 컨테이너의 쓰기 가능한 파일시스템이다.</li>
+                <li><strong>Beta9 — CVE-2026-120307 (9.9), 경로 정규화 순서:</strong> 샌드박스 파일 API가 컨테이너 외부에서 서비스되며, 컨테이너 경로를 워커 경로로 변환할 때 <strong>접두사 검사 후에</strong> <code>filepath.Join</code>이 상위 디렉터리 세그먼트를 정리한다. 세그먼트를 충분히 반복하면 워커의 임의 절대경로를 지정할 수 있다.</li>
+                <li><strong>Beta9 — CVE-2026-120308 (9.9), 소유권 미검증:</strong> 함수·엔드포인트·태스크큐 배포 시 볼륨을 붙일 수 있는데, 게이트웨이가 볼륨 식별자로 경로를 조립하면서 <strong>해당 워크스페이스 소유인지 확인하지 않는다</strong>. 식별자에 상위 세그먼트를 넣으면 워커 파일시스템 루트가 샌드박스에 <strong>읽기·쓰기로 바인드 마운트</strong>된다(명시적 read-only가 아닌 한).</li>
+                <li><strong>실무 판단:</strong> "Pyodide/WASM이니 안전하다", "컨테이너 안이니 안전하다"는 가정이 세 번 깨졌다. 샌드박스는 <strong>기본값(default)을 실측</strong>해야 하고, AI가 생성한 코드를 실행하는 서비스는 파일·네트워크 권한을 화이트리스트로 좁힌 뒤 배포해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120338" target="_blank">NVD - CVE-2026-120338 (Prefab UI, CVSS 10.0)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120306" target="_blank">NVD - CVE-2026-120306 (Beta9)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120307" target="_blank">NVD - CVE-2026-120307 (Beta9)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120308" target="_blank">NVD - CVE-2026-120308 (Beta9)</a></p>
+
+            <h2>8. 사내 운영 도구 3종 무인증 RCE — Jpom 9.8, AJ-Report 9.8, Apache MINA 9.8(수정 계획 없음)</h2>
+            <p>인터넷에 직접 노출되는 빈도는 낮지만, 뚫리면 <strong>전 서버 권한</strong>으로 이어지는 개발·운영 도구 결함이 한꺼번에 올라왔다. 세 건 모두 <strong>인증 없이</strong> 원격 코드 실행이 가능한 9.8이다.</p>
+            <ul>
+                <li><strong>Jpom 2.10.0~2.11.12 — CVE-2026-120201 (9.8):</strong> <code>JPOM-USER-TOKEN</code> 헤더에 <code>is not null</code> 같은 값을 넣으면 Hutool의 Condition 파서가 이를 <strong>연산자로 해석</strong>해 인증을 우회하고 슈퍼어드민 권한을 얻는다. 이후 Jpom의 스크립트 기능으로 명령을 실행한다. 빌드·배포 자동화 도구라는 특성상 <strong>배포 파이프라인 전체가 대상</strong>이 된다.</li>
+                <li><strong>AJ-Report 1.7.1 이하 — CVE-2026-120209 (9.8):</strong> Share-Token을 <strong>하드코딩된 JWT 시크릿</strong>으로 서명해 오프라인에서 위조할 수 있다. <code>reportCode</code>를 <code>dataSet</code>으로 만든 토큰으로 <code>testTransform</code> 엔드포인트에 접근하면 스크립트가 <strong>GroovyClassLoader</strong>로 전달돼 무인증 RCE가 성립한다.</li>
+                <li><strong>Apache MINA 3.0 — CVE-2026-118636 (9.8):</strong> <code>JavaNativeMessageDecoder</code>가 프레임 바이트에 <strong>클래스 필터 없이</strong> <code>ObjectInputStream.readObject()</code>를 호출해 가젯체인 RCE에 노출된다. <strong>UNSUPPORTED WHEN ASSIGNED</strong>로 표기됐고 3.0.0 브랜치가 비활성이라 <strong>수정 버전이 나오지 않는다</strong>. 최신 <strong>2.2.X</strong> 계열로 내려가라는 것이 벤더 권고다.</li>
+                <li><strong>공통 교훈:</strong> 세 제품 모두 '내부용'이라는 이유로 인증·네트워크 제어가 느슨한 경우가 많다. 리포팅 서버·빌드 서버·코덱 게이트웨이를 <strong>자산 인벤토리에 넣고 버전을 고정</strong>하지 않으면, 패치 공지가 나와도 적용 대상조차 파악되지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120201" target="_blank">NVD - CVE-2026-120201 (Jpom)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120209" target="_blank">NVD - CVE-2026-120209 (AJ-Report)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118636" target="_blank">NVD - CVE-2026-118636 (Apache MINA)</a></p>
+
+            <h2>9. Synology, C3RB3R 랜섬웨어 급증 경고 — 2024년 12월 패치 미적용 DSM이 표적</h2>
+            <p>Synology가 NAS를 겨냥한 <strong>C3RB3r 랜섬웨어</strong> 공격이 급증했다며 <strong>즉시 DSM 업데이트</strong>를 권고했다. 공격자는 <strong>2024년 12월에 이미 패치된 취약점</strong>을 악용해 구버전 DSM 기기를 노리고, 데이터를 암호화한 뒤 몸값을 요구한다.</p>
+            <ul>
+                <li><strong>표적:</strong> Synology는 어떤 취약점이 악용되는지 명시하지 않았지만, 2024년 11월 공지(임의 코드 실행 <strong>CVE-2024-10441</strong>, 파일 읽기 <strong>CVE-2024-50629</strong>, 파일 쓰기 <strong>CVE-2024-10445</strong>)를 링크했다. 즉 <strong>1년 전 패치를 적용하지 않은 장비</strong>가 그대로 공격 대상이다.</li>
+                <li><strong>권고:</strong> ① DSM을 최신 버전으로 업데이트 ② <strong>자동 업데이트 활성화</strong> ③ <strong>관리 웹 인터페이스의 인터넷 접근 차단</strong>. Synology는 "취약 버전 사용자는 즉시 업데이트하라"고 두 차례 강조했다.</li>
+                <li><strong>왜 NAS인가:</strong> NAS는 대개 <strong>백업 목적지 1순위</strong>다. 랜섬웨어가 단말과 백업을 함께 암호화하면 복구 수단이 사라진다. 관리 콘솔이 인터넷에 열려 있고 자동 업데이트가 꺼져 있는 조합은 가장 흔한 실패 패턴이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/synology-warns-customers-of-ongoing-c3rb3r-ransomware-attacks/" target="_blank">BleepingComputer - Synology warns of C3RB3R ransomware attacks targeting NAS devices</a></p>
+
+            <h2>10. 패치가 끝이 아닌 두 사례 — BTCPay 2.4.7 긴급 업데이트, Ivanti ICS는 5,000대 여전히 노출</h2>
+            <p>오픈소스 결제 프로세서 <strong>BTCPay Server</strong>가 구버전 인스턴스의 <strong>핫월렛에서 비트코인·라이트코인이 탈취</strong>되는 사고를 확인하고 <strong>2.4.7</strong>로 긴급 업데이트를 촉구했다. 동시에 Ivanti Connect Secure는 패치가 나온 뒤에도 <strong>인터넷 노출 인스턴스가 5,000대 이상</strong> 남아 있어, '패치 배포'와 '노출 제거'가 별개 문제임을 보여준다.</p>
+            <ul>
+                <li><strong>BTCPay 공격 범위:</strong> 유지관리자는 <strong>2.4.1(2026년 7월 23일) 이하</strong> 버전을 노리는 공격 벡터를 확인했다고 밝혔다. 공격자는 <strong>관리자로 로그인</strong>해 핫월렛 자금을 빼갔고, 프로젝트는 VPS 호스팅 업체에 영향받은 인스턴스를 <strong>선제적으로 오프라인 전환</strong>해달라고 요청했다.</li>
+                <li><strong>취약점은 AI 스캐너가 찾았다:</strong> 10월 29일 <strong>Anthropic의 Frontier OSS 스캐너</strong>로 발견된 취약점을 공개하며 2.4.7이 긴급 보안 업데이트로 나왔다. 이후 창립자 Nicolas Dorier는 <strong>2.4.2(8월 7일)</strong> 이전 버전의 취약점을 공격자가 실제로 이용했다는 단서를 확인했다. 2.4.7 사용자 중 핫월렛 탈취 신고는 없다.</li>
+                <li><strong>업데이트 방법:</strong> 웹 UI의 <strong>Server Settings → Maintenance → Update</strong>, Docker는 SSH 접속 후 <code>cd btcpayserver-docker &amp;&amp; ./btcpay-update.sh</code>. 2.4.1 이하를 운영 중이라면 <strong>업데이트보다 먼저 인스턴스를 오프라인</strong>으로 내리라는 것이 권고다.</li>
+                <li><strong>Ivanti 잔여 노출:</strong> Connect Secure의 <strong>CVE-2026-111357</strong>(권한 상승)·<strong>CVE-2026-118527</strong>(파일 업로드) 패치가 나왔지만, Shadowserver는 인터넷에 노출된 ICS 인스턴스를 <strong>5,000대 이상</strong>으로 집계한다. 공격자 <strong>UTA0576</strong>은 악성코드·웹셸을 심지 않고 <strong>명령마다 재익스플로잇</strong>하며 로그를 변조해 Ivanti의 무결성 검사 도구(ICT)를 회피했다. 파일 흔적을 찾는 방식으로는 탐지되지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/btcpay-server-warns-of-hot-wallet-thefts-targeting-outdated-instances/" target="_blank">BleepingComputer - BTCPay Server warns of hot wallet crypto thefts on outdated instances</a> / <a href="https://www.bleepingcomputer.com/news/security/ivanti-patches-two-more-connect-secure-zero-days-chained-in-attacks/" target="_blank">BleepingComputer - Ivanti patches two more Connect Secure zero-days chained in attacks</a></p>
+
+            <h2>11. 트렌드 ①: AI가 공격 팀의 '분석관' 자리로 — VOLTA의 순위표, CL-UNK의 스크립트, ARTEX의 200개 조직</h2>
+            <p>오늘 올라온 세 사건은 서로 다른 공격자·다른 대륙의 이야기지만 같은 자리를 가리킨다. <strong>AI가 '공격 실행'이 아니라 '공격자의 사고 노동'을 대체</strong>하기 시작했다는 점이다. 피해자 선별(⑤ VOLTA), 도구 제작(④ CL-UNK-1211), 대량 실행(ARTEX)이 각각 자동화됐다.</p>
+            <ul>
+                <li><strong>선별의 자동화:</strong> VOLTA는 탈취 로그를 LLM에 넣어 <strong>'얼마짜리 표적인가'를 등급으로 매긴다</strong>. 사람이 하던 트리아지가 사라지면, 저숙련 구매자도 고가치 표적 명단을 텔레그램으로 받는다.</li>
+                <li><strong>제작의 자동화:</strong> CL-UNK-1211은 AI로 생성한 것으로 추정되는 PHP·셸 스크립트로 지속성·정찰·유출을 처리해 <strong>개발 오버헤드를 줄이고 작전 속도를 유지</strong>했다. 코드 서명이나 정교함이 아니라 <strong>변형 속도</strong>가 탐지를 어렵게 만든다.</li>
+                <li><strong>실행의 자동화:</strong> 오픈소스 멀티에이전트 모의해킹 프레임워크 ARTEX는 <strong>14개국 200개 이상 조직</strong> 공격에 사용됐다. 제작자가 오용 보고 후 배포를 중단했지만 <strong>ARTEX PRO(상용)</strong>와 지역 변형 <strong>ScopeWeaver</strong>가 등장했다. Microsoft는 10월 29일 보고서에서 북한 연계 조직 <strong>Onyx Sleet(Andariel)·Pearl Sleet(Lawrencium)의 AI 채택</strong>을 별도로 정리했다.</li>
+                <li><strong>방어 관점 — 도구 이름 대신 행동 순서를 본다:</strong> 프레임워크는 개명되고 재판매된다(ARTEX → ARTEX PRO → ScopeWeaver). 반면 <strong>정찰→권한 상승→측면 이동의 순서</strong>는 잘 바뀌지 않는다. AI 생성 산출물 특유의 흔적(과도하게 정돈된 주석, 반복되는 함수명 규칙, 짧은 스크립트 변형 주기)은 <strong>보조 시그널로만</strong> 쓰고, 오탐 관리를 위해 사람이 작성한 사내 자동화 스크립트를 화이트리스트로 먼저 분류해 두는 것이 현실적이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/chinese-hackers-use-artex-ai-in-automated-attacks-against-200-orgs/" target="_blank">BleepingComputer - Chinese hackers use ARTEX AI in automated attacks against 200 orgs</a> / <a href="https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/" target="_blank">Microsoft Security Blog - Tracking AI adoption in North Korean threat actor tradecraft</a></p>
+
+            <h2>12. 트렌드 ②: AI 애플리케이션 계층이 취약점 밀집지로 — Langflow·MCP·샌드박스가 같은 주에 겹친 이유</h2>
+            <p>⑥ Langflow 33건, ⑦ Prefab UI·Beta9 샌드박스 탈출 4건은 우연한 동시다발이 아니다. <strong>AI 앱 스택이 '남의 코드를 실행하는 계층'을 기본 기능으로 채택</strong>했지만, 그 계층의 권한 모델은 아직 성숙하지 않다. MCP 서버·에이전트 프레임워크·코드 실행 샌드박스는 모두 <strong>신뢰 경계를 코드로 구현한 미들웨어</strong>인데, 구현체마다 기본값이 제각각이다.</p>
+            <ul>
+                <li><strong>공격면이 옮겨간 방향:</strong> 과거에는 '웹 앱 취약점'이었다면, 지금은 <strong>도구 열거 엔드포인트(MCP)</strong>, <strong>에이전트가 생성한 코드의 실행 권한</strong>, <strong>샌드박스의 파일·네트워크 기본 허용치</strong>다. Langflow의 무인증 RCE가 MCP 도구 열거로 성립한 것이 대표적이다.</li>
+                <li><strong>'격리' 라벨의 함정:</strong> Prefab UI는 LLM이 쓴 UI 격리를 문서로 보장했지만 Deno 권한은 무제한이었고, Beta9는 chroot만 적용한 채 호스트 네임스페이스를 유지했다. <strong>문서에 적힌 보장과 실제 기본값을 분리해서 검증</strong>해야 한다.</li>
+                <li><strong>방어에도 AI:</strong> BTCPay의 취약점은 <strong>Anthropic의 OSS 스캐너</strong>가 찾았다(⑩). 같은 주에 공격(⑤·⑪)과 방어(⑩) 양쪽에서 AI가 실제 성과를 냈다는 뜻이며, <strong>스캐너 커버리지가 곧 패치 속도</strong>가 되는 국면이다.</li>
+                <li><strong>오늘의 실행 항목:</strong> ① MCP 엔드포인트에 인증을 강제하고 노출 도구를 화이트리스트로 제한, ② AI 코드 실행 샌드박스의 <strong>기본 파일·네트워크 권한을 실측</strong>(문서 신뢰 금지), ③ Langflow·에이전트 프레임워크를 <strong>자산 인벤토리에 등록</strong>하고 1.13.0 이상 여부를 확인, ④ '아직 KEV에 없다'를 안전 신호로 쓰지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html" target="_blank">The Hacker News - Critical Langflow Flaws Could Let Unauthenticated Attackers Run Code on Servers</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120338" target="_blank">NVD - CVE-2026-120338 (Prefab UI Generative UI sandbox)</a> / <a href="https://www.bleepingcomputer.com/news/security/btcpay-server-warns-of-hot-wallet-thefts-targeting-outdated-instances/" target="_blank">BleepingComputer - BTCPay Server hot wallet thefts</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
