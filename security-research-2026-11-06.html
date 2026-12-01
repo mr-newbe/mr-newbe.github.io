@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [클래식] The Most Dangerous Code in the World (CCS 2012) — '브라우저 밖에서는 인증서를 확인하지 않는다': 체이스 모바일 뱅킹·아마존/페이팔 결제 SDK가 MITM에 열려 있던 이유</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [클래식] The Most Dangerous Code in the World — 세상에서 가장 위험한 코드는 '인증서 검증을 꺼버린' 세 줄이었다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-06 · 카테고리: Research (클래식 논문 · TLS/PKI · API 설계 · 결제·모바일 보안)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software<br>
+                <strong>저자:</strong> Martin Georgiev (UT Austin) · Subodh Iyengar (Stanford) · Suman Jana (UT Austin) · Rishita Anubhai (Stanford) · Dan Boneh (Stanford) · Vitaly Shmatikov (UT Austin)<br>
+                <strong>출처:</strong> <em>ACM CCS 2012</em> (Raleigh, North Carolina, 2012년 10월 16–18일), pp. 38–49 · 12페이지<br>
+                <strong>분야:</strong> 응용 암호 · TLS/SSL · 공개키 인프라(PKI) · 보안 API 설계 · 모바일/결제 소프트웨어<br>
+                <strong>키워드:</strong> SSL/TLS · Certificate Validation · Hostname Verification · Man-in-the-Middle · JSSE · OpenSSL · GnuTLS · cURL<br>
+                <strong>인용:</strong> 415회 (OpenAlex DOI 레코드 기준, 2026-11 집계 · Crossref 311회) — '브라우저 밖 SSL' 연구의 기준점<br>
+                <strong>원문:</strong> <a href="https://www.cs.cornell.edu/~shmat/shmat_ccs12.pdf" target="_blank" rel="noopener">PDF (Cornell University)</a> · <a href="https://doi.org/10.1145/2382196.2382204" target="_blank" rel="noopener">ACM DOI</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 브라우저는 안전한데, 브라우저를 쓰지 않는 코드는?</h2>
+            <p>2012년, HTTPS는 이미 '자물쇠 아이콘'으로 대중에게 안전을 약속하고 있었습니다. 브라우저 벤더들은 수년간 인증서 검증 버그를 두드려 고쳤고, 사용자는 주소창의 자물쇠만 보면 안심했습니다. 그런데 이 논문은 아주 불편한 질문을 던집니다. <strong>"그 자물쇠를 만드는 코드가 브라우저 안에만 있는가?"</strong></p>
+            <p>답은 '아니오'였습니다. 결제 게이트웨이에 카드번호를 보내는 서버, 클라우드 API를 호출하는 SDK, 안드로이드 모바일 뱅킹 앱, 인스턴트 메신저 — 이들 대부분은 브라우저가 아니라 <em>OpenSSL·JSSE·GnuTLS·cURL</em> 위에 직접 코드를 쌓았습니다. 그리고 그 코드는, 놀랍게도, <strong>서버 인증서를 거의 확인하지 않았습니다.</strong></p>
+            <blockquote>"우리는 SSL 인증서 검증이 많은 보안-필수 애플리케이션과 라이브러리에서 <strong>완전히 깨져 있음</strong>을 보인다. 취약한 소프트웨어에는 아마존 EC2 자바 라이브러리, 아마존과 페이팔의 merchant SDK, osCommerce·ZenCart·Ubercart·PrestaShop 같은 쇼핑카트, AdMob 코드, 체이스 모바일 뱅킹, 그리고 Java 웹서비스 미들웨어(Apache Axis, Axis 2, Codehaus XFire)가 포함된다. 이들 중 어느 프로그램에서든 SSL 연결은 중간자 공격에 대해 안전하지 않다."</blockquote>
+            <p>이 논문의 제목은 <em>The Most Dangerous Code in the World</em>입니다. '세상에서 가장 위험한 코드'는 악성코드가 아닙니다. <strong>인증서 검증을 한 줄로 꺼버리는, 지극히 평범한 애플리케이션 코드</strong>입니다. 오늘날에도 그 형태는 놀랄 만큼 그대로 남아 있어, TLS를 공부하는 사람이라면 반드시 한 번은 읽어야 할 고전입니다.</p>
+
+            <h2><i class="fa-solid fa-lock"></i> 배경 — SSL이 약속하는 것, 그리고 검증의 두 축</h2>
+            <p>SSL/TLS의 목적은 단순합니다. <strong>능동적 중간자(active MITM)가 네트워크 전체를 장악해도</strong> — DNS를 오염시키고, Wi-Fi AP와 라우터를 조작해도 — 클라이언트와 서버 사이의 기밀성·인증·무결성을 지키는 것입니다. 이 약속이 성립하려면 핸드셰이크에서 서버가 내미는 공개키 인증서를 클라이언트가 <em>제대로</em> 검증해야 합니다.</p>
+            <p>논문은 검증을 두 개의 축으로 정리합니다. 이 두 축이 이 글의 전부라고 해도 과언이 아닙니다.</p>
+            <table>
+                <tr><th>검증</th><th>무엇을 확인하는가</th><th>깨지면</th></tr>
+                <tr><td><strong>Chain-of-trust</strong></td><td>서버 인증서가 신뢰하는 루트 CA까지 이어지는지, 중간 CA에 CA 비트(Basic Constraints)가 있는지, 유효기간이 지나지 않았는지</td><td>공격자가 만든 자체 서명 인증서를 '정상'으로 받아들인다</td></tr>
+                <tr><td><strong>Hostname verification</strong></td><td>인증서의 SubjectAltName/Common Name이 내가 접속하려는 도메인과 일치하는지 (와일드카드 규칙 포함)</td><td>공격자가 <em>자기 도메인</em>의 정식 인증서를 내밀어도 통과된다</td></tr>
+            </table>
+            <p>중요한 것은 이 논문이 가정하는 공격자입니다. 논문은 명시합니다. 공격자는 (1) 정상 서버의 개인키가 없고, (2) 어떤 CA도 장악하지 못했고, (3) 인증서를 위조할 수 없습니다. <strong>CA가 뚫리지도, 인증서가 위조되지도 않았는데</strong> MITM이 성립한다면, 그 책임은 암호학이 아니라 <em>코드</em>에 있습니다. 이것이 이 논문의 관점입니다.</p>
+
+            <h2><i class="fa-solid fa-flask"></i> 실험 — 2012년의 테스트베드와 세 장의 공격 인증서</h2>
+            <p>연구진은 블랙박스 퍼징을 1차 방법으로 삼았습니다. Windows 7 SP1 랩톱과 Ubuntu 10.04 랩톱, Nexus One(Android 2.3.6), iPad 2(iOS 4.2.1)에서 클라이언트를 실행하고, <strong>로컬 DNS 캐시 포이즈닝</strong>으로 접속을 공격 서버로 돌렸습니다. 공격 서버는 Java와 C(OpenSSL)로 만든 두 개의 MITM 프로토타입이었고, 웹 디버깅 프록시 Fiddler도 활용했습니다. Fiddler는 처음 보는 호스트로 가는 연결을 가로채면 <em>그 호스트 이름에 맞는 인증서를 즉석에서 만들어</em> 넘겨줍니다 — MITM의 교과서적인 준비입니다.</p>
+            <p>그리고 세 종류의 인증서를 던졌습니다.</p>
+            <table>
+                <tr><th>#</th><th>공격 인증서</th><th>기대하는 방어</th></tr>
+                <tr><td>1</td><td>자체 서명(self-signed) 인증서</td><td>chain-of-trust 검증에서 거부</td></tr>
+                <tr><td>2</td><td>정식 CA가 발급했지만 <strong>Common Name이 틀린</strong> 인증서</td><td>hostname verification에서 거부</td></tr>
+                <tr><td>3</td><td>정식 CA가 <strong>AllYourSSLAreBelongTo.us</strong> 도메인에 발급한 정당한 인증서</td><td>hostname verification에서 거부</td></tr>
+            </table>
+            <p>3번이 이 논문의 상징입니다. 공격자는 아무것도 위조하지 않았습니다. 그저 자기가 실제로 소유한 도메인의, 진짜 인증서를 가져왔을 뿐입니다. 클라이언트가 "내가 접속하려는 곳이 <code>amazon.com</code>인데, 인증서는 <code>AllYourSSLAreBelongTo.us</code>네?"라고 물어야 하는 순간, 많은 프로그램이 아무 질문 없이 연결을 열고 <strong>비밀을 그대로 흘렸습니다.</strong></p>
+
+            <h2><i class="fa-solid fa-bug"></i> 결과 — 결제·클라우드·메신저·모바일 뱅킹까지</h2>
+            <p>논문이 공개한 피해 범위는 '라이브러리 하나의 버그'가 아니라 <strong>소프트웨어 스택 전체의 구조적 실패</strong>였습니다. 공격자가 각 프로그램에서 얻는 것은 다음과 같았습니다.</p>
+            <table>
+                <tr><th>프로그램</th><th>공격자가 가져가는 것</th></tr>
+                <tr><td>Amazon EC2 Java 라이브러리 및 이를 쓰는 모든 클라우드 클라이언트(Apache Libcloud, Rackspace iOS, ElephantDrive, FilesAnywhere 등)</td><td>클라우드 자원 관리 자격증명 — 사실상 인프라 전체</td></tr>
+                <tr><td>Amazon FPS·PayPal merchant SDK (Java/PHP)</td><td>고객 카드번호·이름·주소 등 결제 정보</td></tr>
+                <tr><td>osCommerce·ZenCart·Ubercart·PrestaShop 결제 모듈</td><td>쇼핑몰 고객의 카드 정보 (이른바 'shop-for-free')</td></tr>
+                <tr><td>AdMob 샘플 코드를 쓰는 모바일 앱</td><td>개발자의 Google 계정 자격증명 — 연결된 모든 Google 서비스</td></tr>
+                <tr><td>Chase 모바일 뱅킹 (Android)</td><td>은행 로그인 자격증명 — 악성 Wi-Fi AP만 있으면 되는 '원시적' 공격</td></tr>
+                <tr><td>Trillian·AIM 메신저</td><td>Google(Gmail 포함)·Yahoo!·Windows Live(SkyDrive 포함) 로그인</td></tr>
+                <tr><td>Apache Axis·Axis 2·Codehaus XFire 기반 웹서비스, Apache ActiveMQ 클라이언트, Pusher Android 라이브러리</td><td>해당 미들웨어를 쓰는 <em>모든</em> 애플리케이션의 트래픽</td></tr>
+            </table>
+            <p>특히 체이스 모바일 뱅킹 사례는 논문이 "기술적으로 가장 흥미롭진 않지만, 아마 가장 파괴적"이라고 부른 부분입니다. 익스플로잇이 너무 쉬웠기 때문입니다. <strong>악성 Wi-Fi 액세스 포인트를 가진 사람이라면 누구나</strong> 체이스 고객의 로그인 정보를 수확할 수 있었습니다. 2012년의 모바일 뱅킹 앱이 '자물쇠 아이콘'을 띄우면서 실제로는 인증서를 확인하지 않았다는 사실은, 그 시대 보안 테스트의 수준을 보여주는 단면입니다.</p>
+
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 원인 — 라이브러리는 멀쩡했는데, API가 함정이었다</h2>
+            <p>이 논문의 진짜 기여는 '무엇이 깨졌나'가 아니라 <strong>'왜 깨졌나'</strong>를 코드 수준에서 보여준 것입니다. 놀랍게도 OpenSSL·JSSE·GnuTLS 같은 SSL 라이브러리 자체는 대체로 올바릅니다. 문제는 그 위의 얇은 래퍼(wrapper)와 애플리케이션이었습니다.</p>
+            <ul>
+                <li><strong>cURL의 <code>CURLOPT_SSL_VERIFYHOST</code> 함정.</strong> 이 옵션의 올바른 기본값은 <code>2</code>(호스트명까지 검증)입니다. 그런데 Amazon Flexible Payments Service의 PHP 라이브러리는 호스트명 검증을 켜려고 이 값을 <code>true</code>로 설정했습니다. C에서 <code>true</code>는 <code>1</code>이고, <code>1</code>은 "호스트명 검증 안 함"입니다. <strong>검증을 켜려는 코드가 검증을 껐습니다.</strong> PayPal Payments Standard PHP 라이브러리는 기존의 깨진 구현을 "고치는" 과정에서 똑같은 버그를 다시 넣었습니다.</li>
+                <li><strong>GnuTLS의 반환값 혼동.</strong> <code>gnutls_certificate_verify_peers2</code>는 어떤 오류(예: 신뢰할 수 없는 발급자)에서는 오류 코드를 설정하면서도 <code>0</code>을 반환합니다. Lynx는 자체 서명 인증서를 "함수가 음수를 반환할 때만" 검사했기 때문에, 체인 검증이 통째로 꺼진 채 동작했습니다.</li>
+                <li><strong>JSSE의 '조용한 스킵'.</strong> JSSE의 <code>SSLSocketFactory</code>는 클라이언트의 algorithm 필드가 <code>NULL</code>이거나 빈 문자열이면 <em>예외 없이</em> 호스트명 검증을 건너뜁니다. 이 동작은 문서에 대충 언급만 되어 있었고, Apache HttpClient 3.*와 Weberknecht 같은 라이브러리가 여기에 의존했습니다. 그 위에 지어진 Axis/XFire/EC2 클라이언트는 <strong>구조적으로</strong> 안전하지 않았습니다.</li>
+                <li><strong>정규식 한 글자.</strong> Apache Libcloud는 호스트명 매칭 정규식에서 점(.)을 제대로 이스케이프하지 않아 <code>oogle.com</code>을 <code>google.com</code>의 일치로 받아들였습니다. 공격자는 <code>oogle.com</code>만 소유하면 됐습니다.</li>
+                <li><strong>미들웨어의 침묵.</strong> SSL 검증을 끄는 설정이 애플리케이션 아래, SSL 라이브러리 위의 중간 계층에서 조용히 적용되면, 최상위 개발자는 자신이 보호받고 있다고 믿습니다. 논문은 이 구조를 "문제를 찾기 어렵게 만들고, 실질적으로 애플리케이션 개발자의 손을 떠나게 한다"고 표현합니다.</li>
+            </ul>
+            <p>논문은 또 하나의 역설을 지적합니다. 개발자들이 보안을 "강화"하려다 새로운 취약점을 만든 사례가 반복되었습니다. 근본 원인은 <strong>SSL 라이브러리의 저수준 API</strong>입니다. API가 "기밀성과 인증이 보장된 터널"이라는 고수준 속성 대신 <code>verify_mode</code>, <code>verify_depth</code>, <code>verify_callback</code>, 반환값 해석 같은 저수준 디테일을 노출하니, 개발자는 옵션의 의미를 오해하고 반환값을 놓칩니다.</p>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 교훈 — '라이브러리를 쓰면 안전하다'는 말이 틀린 이유</h2>
+            <p>논문의 결론은 처방전이기도 합니다. 오늘날 코드 리뷰에서도 그대로 통하는 항목들입니다.</p>
+            <ul>
+                <li><strong>적대적 테스트를 하라.</strong> 정상 서버 인증서로만 테스트한 코드는 인증서 검증이 깨져 있어도 절대 드러나지 않습니다. 자기 서명·오류 CN·엉뚱한 도메인의 정식 인증서를 넣어보면 증상은 금방 보입니다.</li>
+                <li><strong>테스트용으로 검증을 끄지 마라.</strong> self-signed 인증서를 쓰려고 <code>verify=false</code>를 넣고 그대로 프로덕션에 내보내는 사고가 반복됩니다. 대신 <em>신뢰 저장소(keystore)에 테스트 CA의 공개키를 넣은 임시 저장소</em>를 써서, 검증 코드는 그대로 둔 채 테스트하라고 권합니다.</li>
+                <li><strong>기본값에 의존하지 마라.</strong> 라이브러리의 기본값은 버전마다 바뀝니다(cURL도 7.10 전에는 인증서를 검증하지 않았습니다). 보안에 필요한 옵션은 항상 명시적으로 설정해야 합니다.</li>
+                <li><strong>API는 보안 결과를 언어로 말해야 한다.</strong> 논문의 제안은 인상적입니다. "호스트명을 검증할까요?" 대신 <strong>"누구든 서버를 사칭할 수 있습니다. 괜찮습니까?"</strong>라고 물어야 한다는 것입니다. 개발자가 옵션의 이름이 아니라 <em>그 옵션이 만드는 결과</em>를 보고 판단하게 만들어야 합니다.</li>
+            </ul>
+            <p>이 논문이 나온 뒤에도 '인증서 검증을 끄는 코드'는 계속 발견됩니다. 모바일 앱의 네트워크 보안 설정, 사내 프록시를 위한 신뢰 저장소 주입, SDK 내부의 <code>trustAllCerts</code> 같은 이름의 코드는 모두 이 논문이 지적한 실패 모드의 후손입니다. 그래서 이 논문은 2012년의 사건 보고서가 아니라, <strong>TLS를 '라이브러리에 맡겼다'고 착각하는 모든 순간에 대한 경고</strong>로 읽힙니다.</p>
+
+            <h2><i class="fa-solid fa-book-open"></i> 함께 읽기</h2>
+            <ul>
+                <li>🔐 <a href="security-research-2026-11-04.html">Bleichenbacher (CRYPTO 1998)</a> — RSA 패딩 오라클. '암호는 맞는데 프로토콜이 샌다'는 같은 주제의 다른 축.</li>
+                <li>🛡️ <a href="security-research-2026-10-19.html">Bro (USENIX Security 1998)</a> — 네트워크에서 '무엇을 볼 것인가'를 정의한 실시간 모니터.</li>
+                <li>🔓 <a href="security-research-2026-10-16.html">Control-Flow Integrity (CCS 2005)</a> — 코드 무결성을 화이트리스트로 강제한다는 발상.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>논문 PDF: <a href="https://www.cs.cornell.edu/~shmat/shmat_ccs12.pdf" target="_blank" rel="noopener">https://www.cs.cornell.edu/~shmat/shmat_ccs12.pdf</a></li>
+                <li>ACM DOI: <a href="https://doi.org/10.1145/2382196.2382204" target="_blank" rel="noopener">10.1145/2382196.2382204</a> (CCS '12, pp. 38–49)</li>
+                <li>인용 수: OpenAlex DOI 레코드 415회 · Crossref 311회 (2026-11 조회)</li>
+            </ul>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
