@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-21</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-21 | <i class="fa-solid fa-tags"></i> Daily News, Linux KVM CVE-2026-99312, Cairn AI 에이전트, Bell Canada, EU 집행위, F5 BIG-IP, OpenSSL 9.8, Apache Tomcat, SonicWall Gen6 EOL, FastUnlock, WhatsApp, Bazuka, ROMULUS, GTA6 사칭, Webworm, BYOD 랜섬웨어, NVD, CISA KEV
+        </div>
+        <div class="content">
+            <h2>1. Linux KVM CVE-2026-99312 — 게스트 VM에서 호스트 메모리 127GB를 읽었다</h2>
+            <p>리눅스 커널에 내장된 하이퍼바이저 <strong>KVM</strong>의 결함으로, 연구자들이 <strong>DigitalOcean</strong>의 클라우드 서버에서 <strong>자기 VM 안에서 호스트 메모리 약 127GB를 읽어냈다</strong>. 공유 서버에서는 그 메모리에 <strong>다른 고객의 VM 데이터</strong>가 들어 있을 수 있다. 취약점 번호는 <strong>CVE-2026-99312</strong>(NVD <strong>8.8</strong>, <code>AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code>)이며, <strong>AMD 프로세서 + 중첩 가상화(nested virtualization)가 켜진 호스트</strong>에만 해당한다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> Terra Security의 <strong>Oren Yomtov</strong>가 제공자 버그바운티로 신고 → 10월 21일 KVM 메인테이너 통보 → <strong>11월 2일 수정 병합</strong> → 업스트림 커널은 연구 공개 <strong>하루 전 화요일</strong> 배포. DigitalOcean은 라이브 패치로 자사 fleet을 처리하고 "고객 조치 불필요"라고 공지했다.</li>
+                <li><strong>읽기 실험:</strong> Droplet 한 대에서 가장 먼저 돌아온 것은 <strong>호스트 커널 버전 배너</strong>였고, 이어 호스트 RAM 약 <strong>127GB가 읽기 전용으로 매핑</strong>됐다.</li>
+                <li><strong>쓰기 실험:</strong> 다른 고객이 없는 연구진 소유 베어메탈 AMD 서버에서 게스트가 호스트 커널 메모리의 살아 있는 페이지에 <strong>32바이트를 기록</strong>했고, 커널에 올린 증인 모듈이 변경을 확인했다. 두 실험 모두 <strong>VM 내부 root 권한</strong>에서 시작한다.</li>
+                <li><strong>실무 판단:</strong> 자체 KVM 호스트를 AMD로 운영한다면 <strong>호스트 커널 업데이트</strong> 또는 <strong>중첩 가상화 비활성화</strong> 중 하나를 오늘 결정해야 한다. 클라우드 고객은 제공자 공지를 확인하되, "게스트 root를 먼저 얻어야 한다"는 전제가 있으므로 <strong>멀티테넌시 격리 신뢰도</strong> 문제로 다루는 것이 정확하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-linux-kvm-flaw-cve-2026-99312-lets.html" target="_blank">The Hacker News - Linux KVM Flaw CVE-2026-99312 Lets Guest VMs Access Host Memory</a></p>
+
+            <h2>2. AI 에이전트가 제로데이를 찾아 서버를 장악 — 'Cairn' 사건</h2>
+            <p>공격자들이 오픈소스 AI 모의해킹 프레임워크 <strong>Cairn</strong>에 "<strong>셸 접근 권한을 얻어라</strong>"라고만 지시하고, 나머지는 에이전트가 알아서 하게 둔 사례가 확인됐다. <strong>Amazon Threat Intelligence</strong>는 공격자들이 <strong>Cairn 인스턴스를 인증 없이 인터넷에 노출</strong>한 덕에 작전 전체를 들여다볼 수 있었다. 표적은 주로 <strong>중국 밖 동아시아 교육기관</strong>이며, 시점은 <strong>2026년 9월 8~10일</strong>이다.</p>
+            <ul>
+                <li><strong>성공 사례:</strong> 에이전트들이 오픈소스 의료영상 라벨링 앱 <strong>MONAI Label</strong>에서 <strong>경로 순회(path traversal) 제로데이</strong>를 찾아냈다. API 구조 파악에서 취약점 악용까지 <strong>11분</strong>이 걸렸고, 이어 <code>sitecustomize.py</code>에 파이썬 리버스 셸을 심어 <strong>root 권한</strong>을 확보했다. 제작자는 이 결함을 <strong>11월 18일</strong> 패치했다.</li>
+                <li><strong>실패 사례도 그대로 남았다:</strong> Redis 서버 장악에 <strong>16시간·148개 액션</strong>을 쓰고 실패, 대학 GPU 서버에는 6시간 동안 <strong>3만 개 이상의 자격증명 조합</strong>을 시도했으나 뚫지 못했다. 자동화가 곧 성공은 아니라는 증거다.</li>
+                <li><strong>확장:</strong> 첫 서버를 잡은 뒤 운영자는 에이전트에 <strong>두 번째 대학 네트워크로 통하는 프록시</strong>를 주고 같은 취약 소프트웨어를 쓰는 다른 머신을 노리게 했다.</li>
+                <li><strong>귀속:</strong> Amazon은 프롬프트 언어·활동 타임스탬프·표적 선택을 근거로 <strong>중국 연계 행위자</strong>로 <strong>중간 수준 신뢰도</strong>로 귀속했다. Gambit Security는 9월 카드 탈취 작전, Google은 미국 항공우주 조직 공격에서 같은 도구를 확인했다.</li>
+                <li><strong>실무 판단:</strong> 방어자가 가져야 할 결론은 "AI가 무섭다"가 아니라 <strong>"인터넷에 노출된 실험용 AI 인프라가 곧 공격 인프라"</strong>라는 점이다. 사내에서 돌리는 자율 에이전트 런타임도 <strong>인증·네트워크 격리·프롬프트 로깅</strong> 대상에 넣어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server/" target="_blank">BleepingComputer - Hackers use autonomous AI tool Cairn to find zero-day, take over server</a></p>
+
+            <h2>3. Bell Canada, "'에이전틱' 공격자에게 기업 고객 데이터 탈취당했다"</h2>
+            <p>캐나다 최대 통신사 중 하나인 <strong>Bell Canada</strong>가 <strong>2026년 11월 17일</strong> 침해를 공식 확인했다. 회사 표현을 그대로 옮기면 <strong>"에이전틱(agentic) 위협 행위자"</strong>가 여러 시스템에 접근해 <strong>기업 고객 데이터를 유출</strong>했다. 침해 지점은 통신 회선 주문·프로비저닝에 쓰는 <strong>Maximo 시스템의 사전 운영(pre-production) 환경</strong>이다.</p>
+            <ul>
+                <li><strong>유출 범위:</strong> 사업자 연락처(이름·직함·회사 이메일·전화·주소), <strong>티켓 제목</strong>에 담긴 정보, 네트워크 요소·시스템과 연관된 <strong>일부 IP 주소</strong>. Bell은 <strong>자격증명·고민감 개인정보·PDF·첨부파일</strong>은 포함되지 않았다고 밝혔다.</li>
+                <li><strong>"agentic"의 의미:</strong> 회사가 공격자를 이렇게 지칭한 것은 침해 과정에 <strong>AI 기반 도구가 쓰였을 가능성</strong>을 시사한다. 다만 구체적 도구나 귀속은 아직 없다.</li>
+                <li><strong>공유의 한계:</strong> Bell은 <strong>CCCS(캐나다 사이버보안센터)</strong>와 기업 고객에게 IOC·위협 헌팅 정보를 공유한다고 했지만, <strong>IOC를 공개하지도, BleepingComputer의 공유 요청에 답하지도 않았다</strong>. 같은 인프라를 쓰는 다른 조직이 자체 점검을 할 수 없다는 뜻이다.</li>
+                <li><strong>실무 판단:</strong> 서비스 영향은 없다고 하지만 <strong>사전 운영 환경</strong>이 뚫렸다는 점이 핵심이다. 프로덕션보다 통제가 느슨한 pre-prod에 <strong>실데이터·실 IP·티켓</strong>이 흐르고 있었다면, 그 환경도 동일한 등급의 접근 통제가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/" target="_blank">BleepingComputer - Bell Canada says 'agentic' hacker stole enterprise customer data</a></p>
+
+            <h2>4. EU 집행위원회, AI 지원 공격으로 서비스 중단 확인</h2>
+            <p><strong>유럽연합 집행위원회</strong>가 <strong>AI 지원 사이버 공격</strong>을 당해 일부 서비스가 중단됐다고 확인했다. 공격은 <strong>10월 22일 탐지·10월 26일 확인</strong>됐고 대부분 봉쇄됐다. 대변인 <strong>Thomas Regnier</strong>는 "예방 조치로 여러 애플리케이션을 일시 중단했고 대부분 복구했다"며 <strong>직원 데이터 유출 증거는 없다</strong>고 밝혔다.</p>
+            <ul>
+                <li><strong>영향 서비스:</strong> 인사 플랫폼 <strong>Sysper</strong>, 의료비 상환 시스템 <strong>MyPMO</strong>, 번역 시스템. Politico 보도 기준으로 <strong>10일 이상</strong> 장애가 이어졌고 대량 데이터가 노출됐을 가능성도 제기됐다(집행위는 부인).</li>
+                <li><strong>AI 도구 사용은 인정, 귀속은 없음:</strong> Regnier는 공격에 AI 도구가 쓰인 것은 맞다면서도 <strong>어떤 도구인지는 밝히지 않았고</strong>, 특정 그룹 귀속도, 몸값 요구 접수도 없다고 말했다.</li>
+                <li><strong>Artex 연결 정황:</strong> 이 공개는 EU 사이버보안 기구 <strong>CERT-EU</strong>가 AI 모의해킹 프레임워크 <strong>Artex</strong> 악용을 경고한 지 약 2주 뒤에 나왔다. CERT-EU는 "Artex의 공개 배포가 <strong>더 빈번하고 빠르며 확장 가능한 자동 공격</strong>을 촉진할 것"이라고 평가했다. Artex는 Barracuda·Railway·ConnectWise 고객 침해에도 쓰였다.</li>
+                <li><strong>실무 판단:</strong> 공공기관 침해에서 "AI를 썼다"는 진술은 이제 <strong>사후 분석의 표준 항목</strong>이 됐다. 사고 대응 보고서에 <strong>비정상 속도의 정찰·스캔·권한 시도 패턴</strong>을 별도 지표로 넣어야 원인 분석이 가능하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/european-commission-confirms-ai-assisted-cyberattack-disrupted-services/" target="_blank">SecurityWeek - European Commission Confirms AI-Assisted Cyberattack Disrupted Services</a></p>
+
+            <h2>5. F5 BIG-IP 5건 동시 긴급 패치 — 완화책 없음, 노출 인스턴스 17만7000대</h2>
+            <p>F5가 <strong>BIG-IP</strong>의 치명적 결함 <strong>5건</strong>에 대해 <strong>대역 외(out-of-band) 핫픽스</strong>를 배포했다. 모두 <strong>스택 기반 버퍼 오버플로</strong>이며 <strong>BIG-IP APM</strong>과 <strong>iRules</strong> 스크립팅 기능에 있다. 인증 없이 <strong>TMM(Traffic Management Microkernel)을 종료</strong>시키고 <strong>원격 코드 실행</strong>이 가능하다.</p>
+            <ul>
+                <li><strong>CVE:</strong> <code>CVE-2026-121805</code>, <code>CVE-2026-120292</code>, <code>CVE-2026-120285</code>, <code>CVE-2026-116953</code>, <code>CVE-2026-123637</code>. 별도로 APM SAML의 정수 언더플로 <code>CVE-2026-126822</code>(High) 핫픽스도 나왔다.</li>
+                <li><strong>완화책 부재:</strong> F5는 "이 결함들에 대한 <strong>완화 조치가 없다</strong>"고 명시하고 핫픽스 설치만 권고했다. 데이터 플레인 문제로 <strong>컨트롤 플레인 노출은 없다</strong>고 설명했다.</li>
+                <li><strong>노출 규모:</strong> Shadowserver는 인터넷에서 <strong>BIG-IP 인스턴스 17만7000대 이상</strong>, <strong>BIG-IP APM 지문이 있는 IP 1만4600개 이상</strong>을 추적 중이다. 허니팟 비율과 패치 여부는 알 수 없다.</li>
+                <li><strong>맥락:</strong> F5는 2021년 11월 이후 <strong>CISA KEV에 7건</strong>이 올랐고 그중 <strong>4건은 랜섬웨어 조직</strong>이 사용했다. 9월에도 <code>CVE-2026-94127</code> 제로데이 RCE가 실제 악용 중이었다. 2025년 8월에는 국가 배후 공격자가 F5 내부에 침투해 <strong>소스코드와 미공개 BIG-IP 취약점 정보</strong>를 훔쳤다.</li>
+                <li><strong>실무 판단:</strong> 아직 악용 보고는 없지만 <strong>PoC가 나오는 순간 17만 대가 표적</strong>이 된다. APM 관리 인터페이스를 인터넷에서 제거하는 것만으로도 노출의 대부분이 사라진다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/f5-releases-emergency-patches-for-critical-big-ip-rce-flaws/" target="_blank">BleepingComputer - F5 releases emergency patches for critical BIG-IP RCE flaws</a></p>
+
+            <h2>6. OpenSSL CVE-2026-121481(9.8) — Base64 인코딩에서 힙 버퍼 오버플로</h2>
+            <p>OpenSSL의 <strong>Base64 인코딩 함수 <code>EVP_EncodeBlock()</code></strong>에서 <strong>힙 버퍼 오버플로</strong>가 확인됐다. <strong>CVE-2026-121481</strong>, CVSS 3.1 <strong>9.8</strong>, 2026년 11월 18일 공개. 매우 큰 입력을 넣으면 <strong>인코딩 길이 계산이 정수 범위를 넘어서면서</strong> 호출자가 준 버퍼 <strong>밖에 기록</strong>한다.</p>
+            <ul>
+                <li><strong>영향 버전:</strong> <strong>OpenSSL 4.0.0~4.0.3</strong>, <strong>4.1.0</strong>. 수정 상한은 <strong>4.0.4 / 4.1.1</strong>.</li>
+                <li><strong>"9.8이면 다 위험한가" — 아니다:</strong> 애플리케이션이 <strong>대용량 비신뢰 데이터를 이 인코더에 직접 전달하는지</strong>가 관건이다. TLS 연결에 OpenSSL을 쓴다는 사실만으로는 원격 노출이 아니다. 앞선 DTLS 결함이 <strong>버퍼 밖 읽기</strong>였던 것과 달리 이번은 <strong>쓰기</strong>다.</li>
+                <li><strong>번들 사본 주의:</strong> Ubuntu는 이 건을 <strong>Medium</strong>으로 평가하면서, 자체 OpenSSL 사본을 내장한 <strong>Ubuntu 22.04의 nodejs 패키지</strong>를 취약으로 표시했다. 시스템 라이브러리만 점검하면 놓친다. 컨테이너·앱 번들·정적 링크까지 인벤토리해야 한다.</li>
+                <li><strong>임시 완화:</strong> 벤더 패치 전까지 <strong>애플리케이션 계층에서 입력 크기 제한</strong>을 걸고, 가능하면 <strong>청크 단위 인코딩 인터페이스</strong>로 전환한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/openssl-heap-buffer-overflow/" target="_blank">Cyber Security News - OpenSSL Hit by Critical 9.8 Heap Buffer Overflow Vulnerability</a></p>
+
+            <h2>7. Apache Tomcat CVE-2026-133325 — 인증 없이 신뢰 클러스터에 참여할 수 있다</h2>
+            <p>Apache Software Foundation이 <strong>Tomcat</strong>의 치명적 결함을 공개했다. <strong>TLS 1.3 + 사전 공유 키(PSK)</strong> 구성에서 클러스터 노드가 <strong>상대 서버의 신원을 검증하지 않아</strong>, 원격 공격자가 <strong>인증 없이 신뢰 클러스터 구성원으로 참여</strong>할 수 있다. <strong>CVE-2026-133325</strong>, 11월 19일 어드바이저리, 발견자는 <strong>Mike Read</strong>.</p>
+            <ul>
+                <li><strong>영향 버전:</strong> <strong>11.0.28 / 11.0.29</strong>, <strong>10.1.62</strong>, <strong>9.0.124</strong>. 수정 버전은 <strong>11.0.30 / 10.1.63 / 9.0.125</strong>.</li>
+                <li><strong>구조:</strong> Tomcat 클러스터 통신 <strong>Apache Tribes</strong>가 세션 데이터를 공유한다. TLS 1.3 경로에서 <strong>연결은 암호화되지만 상대가 허용된 서버인지 증명되지 않았다</strong>.</li>
+                <li><strong>전제 조건:</strong> 문제의 클러스터 암호화 구성이 필요하고, <strong>클러스터 구성원 간 통신 서비스에 네트워크 접근</strong>이 가능해야 한다. 공개 웹사이트가 곧 그 서비스는 아니다. Apache는 <strong>실제 악용이나 RCE 가능성</strong>은 보고하지 않았다.</li>
+                <li><strong>즉시 워크어라운드:</strong> 클러스터 통신을 <strong>TLS 1.2로 내리되 PSK는 유지</strong>. 방문자용 HTTPS와는 무관하다. 클러스터 포트를 승인된 서버로 제한하고 <strong>예상치 못한 구성원 변경 로그</strong>를 확인할 것.</li>
+                <li><strong>혼동 주의:</strong> CISA가 경고한 Tomcat 암호화 결함은 <code>CVE-2026-34486</code>으로 <strong>별개 사안</strong>이다. 이번 건의 악용 근거로 쓰면 안 된다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/critical-apache-tomcat-flaw/" target="_blank">Cyber Security News - Critical Apache Tomcat Flaw Lets Remote Attackers Join Trusted Server Clusters</a></p>
+
+            <h2>8. SonicWall "Gen 6 방화벽은 치명적 결함도 패치 안 준다" — 즉시 교체 요구</h2>
+            <p>SonicWall이 <strong>Gen 6 방화벽</strong> 사용자에게 <strong>즉시 폐기·교체</strong>하고 인터넷 엣지 노출을 중단하라고 촉구했다. <strong>치명적 결함이라도 보안 패치를 제공하지 않는다</strong>는 뜻이다. 근거로 든 것은 <strong>AI 지원 공격</strong>이다. "공격자는 자동화와 AI로 지원 종료 엣지 장비를 찾아 더 빠르게 악용한다"며, "인터넷에 노출된 Gen 6는 <strong>적극 표적</strong>이 될 것"이라고 명시했다.</p>
+            <ul>
+                <li><strong>영향 제품(SonicOS 6.x):</strong> TZ300/300W/300P, TZ350/350W, TZ400/400W, TZ500/500W, TZ600/600P, SOHO/SOHO W/SOHO 250/250W, NSA 2600·3600·4600·5600·6600, NSa 2650·3650·4650·5650·6650, NSa 9250·9450·9650, NSsp 12400·12800, SuperMassive 9200~9800, NSv 10~1600(가상).</li>
+                <li><strong>권고 경로:</strong> <strong>SonicOS 8을 실행하는 Gen 8</strong>로 마이그레이션.</li>
+                <li><strong>산업 지표:</strong> Google Mandiant의 2026년 3월 M-Trends에 따르면 <strong>평균 익스플로잇 소요 시간이 -7일</strong>, 즉 <strong>패치 공개 전에 악용이 시작</strong>되는 것이 평균이다. 지원 종료 장비는 이 계산에서 아예 빠진다.</li>
+                <li><strong>실무 판단:</strong> 자산 목록에서 <strong>SonicOS 6.x 응답 배너</strong>를 먼저 뽑아라. 교체 예산이 없다면 최소한 <strong>WAN 측 관리 인터페이스 차단</strong>과 <strong>VPN 계정 정리</strong>만이라도 오늘 해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/sonicwall-warns-gen-6-firewalls-wont.html" target="_blank">The Hacker News - SonicWall Warns Gen 6 Firewalls Won't Get Security Patches</a></p>
+
+            <h2>9. FastUnlock — 잠긴 Windows PC를 든 사람이 로그인 없이 프로그램을 실행한다</h2>
+            <p>물리적 접근만 있으면 <strong>잠긴 Windows PC에서 로그인 없이 프로그램을 실행</strong>할 수 있는 미패치 제로데이 기법 <strong>FastUnlock</strong>이 공개됐다. 연구자 핸들 <strong>MSNightmare / Nightmare Eclipse</strong>가 공개했고, <strong>ThreatLocker</strong>가 당일 독립 검증해 <strong>동작을 확인</strong>했다. 권한은 <strong>관리자가 아닌 제한 계정</strong> 수준이다.</p>
+            <ul>
+                <li><strong>조건:</strong> 물리적 접근 + 잠금 화면의 <strong>복구 옵션으로 접근 가능한 Microsoft 계정</strong> + 내장 화면 낭독기 <strong>Narrator</strong> 악용. 모든 PC에서 되는 것은 아니다.</li>
+                <li><strong>검증 결과:</strong> ThreatLocker는 잠금 화면에서 프로그램을 실행해 <strong>WSIAccount</strong>로 식별되는 제한 계정에 도달했다. 이 계정은 관리자 권한이 아니다.</li>
+                <li><strong>BitLocker도 면역 아님:</strong> 일반 구성에서는 <strong>TPM이 부팅 시 자동으로 드라이브를 해제</strong>하므로, 잠금 화면이 뜨는 시점에 파일은 이미 읽을 수 있는 상태다.</li>
+                <li><strong>상태:</strong> <strong>Microsoft 패치 없음</strong>, 실제 공격 사용 흔적도 아직 없다. 공개 자료는 영상 위주라 상세가 부족하고, 가장 명확한 설명은 ThreatLocker의 독립 테스트에서 나왔다.</li>
+                <li><strong>실무 판단:</strong> 이 건은 원격 공격이 아니라 <strong>물리 접근 통제</strong> 문제다. 서버실·키오스크·현장 장비처럼 <strong>사람이 물리적으로 닿는 PC</strong>의 잠금 화면 복구 경로를 점검하고, 가능하면 <strong>BitLocker + PIN(TPM+PIN)</strong> 구성을 검토할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/new-unpatched-windows-0-day-fastunlock.html" target="_blank">The Hacker News - New Unpatched Windows 0-Day FastUnlock</a></p>
+
+            <h2>10. WhatsApp 3건 패치 — 광고 답장 URL 검증 누락이 사기 신뢰도를 높였다</h2>
+            <p>WhatsApp이 <strong>안드로이드 앱의 결함 3건</strong>을 패치했다. 핵심은 <strong>CVE-2026-23871</strong>로, WhatsApp 보안팀이 <strong>사기 캠페인을 무력화하는 과정에서 직접 발견</strong>했고 <strong>사기범이 메시지의 신뢰도를 높이는 데 악용했을 가능성</strong>이 있다고 밝혔다.</p>
+            <ul>
+                <li><strong>CVE-2026-23871(낮음):</strong> <strong>Click to WhatsApp 광고 답장</strong>의 외부 URL 검증이 불완전했다. <strong>2.26.17.4 이전</strong> WhatsApp·WhatsApp Business for Android에서, 공격자 제어 URL의 미디어가 포함된 조작된 광고 답장이 렌더링되면 <strong>대상 기기의 IP 정보가 공격자에게 노출</strong>된다.</li>
+                <li><strong>CVE-2026-102769(중간):</strong> <strong>2.26.35.74 이전</strong> 안드로이드 버전의 <strong>SQL 인젝션</strong>. 비공식 클라이언트가 보낸 조작된 "주문 상세" 메시지를 누르면 <strong>기기 내 WhatsApp 파일이 삭제</strong>될 수 있고, 수신자가 온라인일 때 채팅 DB에 대한 <strong>1비트 정보</strong>가 유출될 수 있었다. 외부 연구자 신고.</li>
+                <li><strong>CVE-2026-44908(중간):</strong> <strong>Meta AI 기밀 컴퓨팅 백엔드</strong>의 신뢰를 확인하는 원격 증명 검증기 결함. Meta 인프라 내부에 위치한 행위자가 <strong>하드웨어 제조사 키로 서명되지 않은 인증서</strong>로 신뢰 루트를 우회할 수 있었다. 다만 그 인증서는 <strong>공개 무결성 원장(VCEK)</strong>에 먼저 게시돼야 해서 악용 증거는 없다.</li>
+                <li><strong>실무 판단:</strong> 낮은 CVSS라도 <strong>사기 캠페인의 설득력</strong>을 올리는 데 쓰였다는 점이 중요하다. BYOD로 업무 메신저를 쓰는 조직은 <strong>앱 버전 자동 업데이트</strong>를 강제하는 편이 낫다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/whatsapp-fixes-flaw-uncovered-while-disrupting-scam-campaign/" target="_blank">SecurityWeek - WhatsApp Fixes Flaw Uncovered While Disrupting Scam Campaign</a></p>
+
+            <h2>11. Bazuka — 23개 모듈 안드로이드 악성코드, 홈스크린을 캡처해 악성 동작을 가린다</h2>
+            <p>네덜란드 <strong>ThreatFabric</strong>이 <strong>NFC 릴레이 뱅킹 트로이</strong> 조사 중 발견한 신종 안드로이드 악성코드 프레임워크 <strong>Bazuka</strong>를 공개했다. 2026년 10월 말 첫 확인. 연구진은 이를 "<strong>완전한 악성코드 프레임워크</strong>"로 규정했다 — <strong>드로퍼/다운로더 + 코어 + 23개 모듈</strong> 구성이다.</p>
+            <ul>
+                <li><strong>기능 범위:</strong> 오버레이, 키로깅, <strong>2FA·SMS 가로채기</strong>, 원격 제어, <strong>암호화폐 주소 스와핑</strong>.</li>
+                <li><strong>핵심 기법:</strong> <strong>홈스크린·잠금화면을 캡처해 그 이미지를 오버레이로 표시</strong>함으로써, 백그라운드에서 벌어지는 악성 동작을 사용자에게 감춘다. 기존 오버레이와 달리 <strong>화면이 정상으로 보이게</strong> 만드는 방식이다.</li>
+                <li><strong>LLM 통합:</strong> 제어판이 AI를 이용해 <strong>감염자 중 우선 표적을 식별</strong>하고 감염을 대규모로 관리한다. <strong>로컬 호스팅 모델과 API 모델</strong>을 모두 지원하며, 작성자가 제공한 프롬프트 예시에는 <strong>점수(score)</strong> 개념이 등장한다.</li>
+                <li><strong>실무 판단:</strong> 악성코드 제작·운영의 <strong>인건비가 LLM으로 대체</strong>되는 흐름을 보여주는 사례다. 모바일 위협 탐지에서 <strong>오버레이 권한 + 화면 캡처 권한 조합</strong>을 단일 시그널로 감시할 근거가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/bazuka-android-malware-uses-fake-screen.html" target="_blank">The Hacker News - Bazuka Android Malware Uses Fake Screen Overlays</a></p>
+
+            <h2>12. ROMULUS ClickFix — 서명된 바이너리 사이드로딩으로 CNCMachineRMS 유포</h2>
+            <p><strong>Blackpoint Cyber</strong>가 <strong>ROMULUS</strong> ClickFix 유포 플랫폼이 문서화되지 않은 <strong>RAT(CNCMachineRMS)</strong>를 배포하는 정황을 공개했다. ROMULUS는 지난달 Forescout이 처음 문서화한 <strong>악성코드 배포 서비스</strong>로, <strong>Legion Loader</strong> 계열을 주로 뿌려왔다.</p>
+            <ul>
+                <li><strong>구조:</strong> ROMULUS는 <strong>CNCMachineRMS와 Legion Loader를 서로 다른 체인</strong>으로 배포하면서 <strong>ClickFix 유인 + 서명된 바이너리 사이드로딩</strong> 기법은 그대로 유지한다.</li>
+                <li><strong>유인 경로:</strong> <strong>ChatGPT 커스텀 GPT</strong>를 이용해 피해자를 악성 사이트로 유도하는 사례도 확인됐다. 정상 서비스 안에서 신뢰를 얻는 방식이다.</li>
+                <li><strong>사이드로딩 대상:</strong> CNCMachineRMS는 별도 로더 <strong>BabaDeda Loader</strong>를 통해서도 유포되며, 이때는 <strong>정식 서명된 IBM SPSS IDE 실행 파일</strong>을 사이드로딩에 악용한다.</li>
+                <li><strong>실무 판단:</strong> ClickFix는 "붙여넣기 하세요"라는 <strong>사용자 행동</strong>을 요구하므로 기술 통제만으로는 막기 어렵다. <strong>브라우저 클립보드 실행 차단 정책</strong>과 <strong>서명된 앱의 DLL 검색 순서 하드닝</strong>이 함께 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/romulus-clickfix-attacks-deliver-rat.html" target="_blank">The Hacker News - ROMULUS ClickFix Attacks Deliver RAT</a></p>
+
+            <h2>13. CyberLeek — GTA 6 PC 버전 사칭, 도메인 355개로 악성 설치파일 유포</h2>
+            <p><strong>CyberLeek</strong> 캠페인이 <strong>355개 이상의 도메인·서브도메인</strong>으로 가짜 <strong>GTA 6 PC 런처</strong>를 홍보하며 악성코드를 배포하고 있다. "유출판" 또는 "조기 Windows 릴리스"를 내세우지만, 내려받은 ZIP에는 <strong>설치파일로 위장한 악성 프로그램</strong>이 들어 있다.</p>
+            <ul>
+                <li><strong>추적:</strong> <strong>Vecert Foundation</strong>이 인프라를 식별했고, 활동 시작은 <strong>2026년 10월 중순</strong>이며 11월에 급증했다. 도메인·인증서 기록 기반 집계라 <strong>감염자 수나 샘플 수와는 다르다</strong>.</li>
+                <li><strong>회피 설계:</strong> "광고 벽 없음"을 강조한 버튼이 <strong>항상 같은 파일로 연결되지 않는다</strong>. 공개 호스팅 플랫폼의 <strong>변경되는 링크</strong>로 보내고, 로컬 ZIP을 폴백으로 둔다. <strong>URL 하나를 차단해도 랜딩 페이지와 다른 경로가 살아 있다</strong>.</li>
+                <li><strong>브랜딩 유지:</strong> 여러 도메인 확장자와 서브도메인을 쓰면서 <strong>동일한 브랜드</strong>를 유지해, 한 사이트가 막히면 다른 곳으로 보낸다.</li>
+                <li><strong>실무 판단:</strong> 게임·툴 검색어를 노리는 <strong>검색 포이즈닝</strong>의 전형이다. 검색 순위 상위라는 사실은 <strong>배포자 신뢰의 근거가 아니다</strong>. 조직 내 <strong>비관리 기기 게임 설치</strong> 정책과 <strong>ZIP 내 실행파일 평판 조회</strong>가 실질적 방어선이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/fake-gta-6-pc-launchers/" target="_blank">Cyber Security News - Hackers Use 355 Domains to Spread Fake GTA 6 PC Launchers</a></p>
+
+            <h2>14. Webworm, 정상 SoftEther VPN을 개조해 정부망에 조용한 통로를 남겼다</h2>
+            <p>중국 연계 첩보 그룹 <strong>Webworm</strong>이 오픈소스 <strong>SoftEther VPN Bridge</strong>를 개조한 <strong>NtMonitor VPN</strong>을 사용해 침해된 네트워크로 통하는 <strong>조용한 경로</strong>를 유지한 것으로 확인됐다. <strong>Rapid7</strong>이 11월 19일 보고서에서 <strong>중간 수준 신뢰도</strong>로 귀속했다.</p>
+            <ul>
+                <li><strong>탐지 회피:</strong> VirusTotal에서 이 샘플을 탐지한 백신은 <strong>1개 벤더뿐</strong>이었다. 샘플은 <strong>1월부터 공개</strong>돼 있었는데도 그렇다.</li>
+                <li><strong>위장:</strong> "Network Monitor Software"(Network Systems Solutions Inc.)로 자칭, 원래 파일명 <code>netcapa.exe</code>. 내부 문자열은 NtMonitor 브랜드를 쓰지만 <strong>서비스 진입점은 여전히 <code>SEVPNBRIDGE</code></strong>, 일부 레지스트리 경로는 <strong>SoftEther Project</strong> 이름을 유지해 위장이 <strong>일관되지 않다</strong>.</li>
+                <li><strong>구조 변경:</strong> 원래 별도인 리소스 아카이브를 <strong>실행 파일 안에 패키징</strong>하고 설정을 <strong>암호화 파일</strong>에 저장했다. 순정 SoftEther에 익숙한 팀도 낯설게 보이도록 만든 변경이다.</li>
+                <li><strong>트래픽:</strong> <strong>일상적인 업데이트 트래픽처럼 보이는 요청 경로</strong>와, VPN 피어 간 첫 교환에서 <strong>다른 마커</strong>가 관찰됐다.</li>
+                <li><strong>실무 판단:</strong> 이 건은 <strong>신규 취약점이 아니라 정상 기능의 무단 사용</strong>이다. VPN 브리지는 한 사용자의 원격 접근이 아니라 <strong>네트워크 대 네트워크 연결</strong>이므로, 브리지를 실행 중인 호스트는 그 자체로 <strong>내부 횡적 이동 경로</strong>가 된다. SoftEther 설치 흔적을 <strong>자산 목록과 대조</strong>하는 것이 유일한 탐지법이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/legitimate-vpn-software/" target="_blank">Cyber Security News - Hackers Turn Legitimate VPN Software Into a Stealthy Tool for Spying</a></p>
+
+            <h2>15. BYOD 랜섬웨어 — 감염된 PC가 소리 내어 몸값을 읽는다</h2>
+            <p><strong>BYOD</strong>로 명명된 랜섬웨어 작전이 감염된 컴퓨터에서 <strong>음성으로 몸값 메시지를 재생</strong>했다. <strong>University of New Mexico Health Sciences Center</strong> 직원들은 <strong>10월 26일</strong> 공격 중 자기 PC에서 몸값 메시지를 들었고, 2주 뒤 <strong>Vanderbilt University</strong> 녹음에는 "You have been compromised by BYOD"라는 음성이 담겼다.</p>
+            <ul>
+                <li><strong>운영 영향:</strong> UNM은 뉴멕시코 유일의 <strong>Level 1 외상센터</strong>로 <strong>구급차 2시간 우회</strong>, <strong>30개 이상 클리닉</strong>의 예약·외래 수술 취소가 발생했다. Vanderbilt는 <strong>11월 9일</strong> 학생·교직원에게 <strong>기기 종료 및 캠퍼스 Wi-Fi 연결 해제</strong>를 지시했다.</li>
+                <li><strong>캠페인 규모:</strong> <strong>TrendAI</strong> 분석 기준 <strong>2026년 10월 5일~11월 9일</strong> 사이 최소 <strong>9개 조직</strong>이 표적이 됐다. 공개 악성코드 샘플이 없어 피해자 진술·공개 보도·조직 주장에 의존한다.</li>
+                <li><strong>주장 vs 사실:</strong> BYOD는 UNM에서 <strong>3만6000개 시스템</strong>(Microsoft Entra와 Oracle DB 2개 포함)을 장악했다고 주장했으나, UNM은 "<strong>일부 단말</strong>이 영향을 받았고 핵심 시스템·서버에는 도달하지 않았다"고 밝혔다. Vanderbilt도 <strong>100만 건 이상의 SSN 탈취·암호화 주장을 확인하지 않았다</strong>.</li>
+                <li><strong>단서:</strong> Michigan State University는 <strong>10월 초</strong> 자격증명 침해 가능성으로 <strong>교내 비밀번호 재설정</strong>을 요구했고, BYOD는 그 대학을 <strong>11월 1일</strong> 피해 목록에 올렸다. 중앙 AD 침해 증거는 없다고 밝혔다.</li>
+                <li><strong>실무 판단:</strong> <strong>음성 재생은 기술적 사실보다 '압박'을 위해 쓰인 수단</strong>이다. 대응 관점에서는 "<strong>구급차 우회 = 침해 범위 지표가 아니다</strong>"라는 점을 기억해야 한다. 운영 영향과 데이터 영향은 별개로 평가해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/byod-ransomware/" target="_blank">Cyber Security News - BYOD Ransomware Hackers Play Audio Ransom Messages</a></p>
+
+            <h2>16. CVE 동향 — 72시간 2,535건, KEV 4건은 11월 23일 마감</h2>
+            <p>NVD 기준 <strong>2026-11-18~11-21</strong> 구간에 <strong>2,535건</strong>이 게시됐다. 최근분은 아직 <strong>CVSS 채점 전</strong>인 건이 많아 등급 분포는 과소집계된다 — 등급 숫자로 증감을 비교하지 말고 <strong>총량</strong>으로만 추세를 읽어야 한다. 이번 구간 상단은 <strong>메시징·인증 인프라</strong>와 <strong>하드코딩 키</strong>가 차지했다.</p>
+            <p><strong>오늘 확인할 CVE·KEV 요약</strong></p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th><th>상태</th></tr>
+                <tr><td>CVE-2026-99312</td><td>8.8</td><td>Linux KVM (AMD+nested)</td><td>게스트→호스트 메모리 읽기/쓰기</td><td>커널 수정, 자체 호스트는 직접 패치</td></tr>
+                <tr><td>CVE-2026-121481</td><td>9.8</td><td>OpenSSL 4.0.0~4.0.3, 4.1.0</td><td>Base64 인코딩 힙 오버플로</td><td>4.0.4 / 4.1.1</td></tr>
+                <tr><td>CVE-2026-133325</td><td>치명</td><td>Tomcat 11.0.28·29, 10.1.62, 9.0.124</td><td>TLS 1.3 PSK 클러스터 무인증 참여</td><td>11.0.30 / 10.1.63 / 9.0.125</td></tr>
+                <tr><td>CVE-2026-121805 외 4건</td><td>치명</td><td>F5 BIG-IP APM·iRules</td><td>TMM 종료 + RCE</td><td>핫픽스, 완화책 없음</td></tr>
+                <tr><td>CVE-2026-126822</td><td>High</td><td>F5 BIG-IP APM SAML</td><td>정수 언더플로 → DoS</td><td>엔지니어링 핫픽스</td></tr>
+                <tr><td>CVE-2026-23871 외 2건</td><td>낮음~중간</td><td>WhatsApp Android</td><td>광고 답장 URL 검증·SQLi·증명 검증기</td><td>2.26.17.4 / 2.26.35.74</td></tr>
+                <tr><td>CVE-2026-110513</td><td>9.8</td><td>Apache Iggy HTTP 전송</td><td>자체 발급 JWT로 타 사용자 사칭</td><td>버전 확인 필요</td></tr>
+                <tr><td>CVE-2026-126708 · 110486 · 129705</td><td>9.8 · 9.8 · 9.1</td><td>Eclipse Mosquitto 2.0~2.1.2</td><td>해시 반환값 미검사, WebSocket 프레임 처리, PROXY v2 신뢰</td><td>브로커 업그레이드</td></tr>
+                <tr><td>CVE-2025-42884</td><td>KEV</td><td>SAP NetWeaver Enterprise Portal</td><td>JNDI 주입으로 정보 조회·변조</td><td>KEV due 11-23</td></tr>
+            </table>
+            <ul>
+                <li><strong>KEV 신규 4건(11-20 등재, due 11-23):</strong> Apache Roller(<code>CVE-2026-129448</code>), VMware vCenter(<code>CVE-2026-123890</code>), <strong>SAP NetWeaver(<code>CVE-2025-42884</code>)</strong>, Cisco Expressway(<code>CVE-2026-76466</code>). 앞의 3건 중 Roller·vCenter·Expressway는 이미 어제 글에서 다뤘고, <strong>SAP NetWeaver는 이번에 새로 확인된 항목</strong>이다.</li>
+                <li><strong>Mosquitto 3건은 OT/IIoT 경고:</strong> MQTT 브로커는 공장·빌딩 자동화의 <strong>중앙 허브</strong>다. 9.8 두 건이 같은 제품의 서로 다른 코드 경로(해시 함수·WebSocket)에서 나온 것은 <strong>유지보수 부채</strong> 신호로 읽어야 한다.</li>
+                <li><strong>어제 대비:</strong> 전일 글 기준 창(11-17~11-20)은 3,015건, 오늘 창(11-18~11-21)은 2,535건이다. <strong>창이 하루 밀린 비교</strong>이므로 절대량 감소로 단정하지 말 것.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV Catalog</a></p>
+
+            <h2>17. 오늘의 실무 체크리스트</h2>
+            <p>오늘 나온 항목 중 <strong>실제로 손을 움직여야 하는 것</strong>만 골랐다. AI 관련 사건 3건(Cairn·EU 집행위·Bell)은 모두 "공격 속도"가 문제였으므로, 패치 주기 자체를 줄이는 항목을 앞에 뒀다.</p>
+            <ul>
+                <li><strong>KVM 호스트:</strong> AMD + 중첩 가상화 조합 확인 → 호스트 커널 업데이트 또는 <code>nested=0</code>. 클라우드만 쓰는 조직은 제공자 공지 확인 후 종료.</li>
+                <li><strong>BIG-IP:</strong> APM 관리 인터페이스의 인터넷 노출 제거 → 핫픽스 적용. <strong>완화책이 없다</strong>는 점이 우선순위 근거다.</li>
+                <li><strong>OpenSSL 인벤토리:</strong> 시스템 라이브러리뿐 아니라 <strong>컨테이너·앱 번들·nodejs</strong>까지 버전 확인. 4.0.x/4.1.0이면 4.0.4/4.1.1로.</li>
+                <li><strong>Tomcat 클러스터:</strong> Tribes 포트를 승인 서버로 제한 + 임시로 <strong>TLS 1.2</strong> 전환. 패치 후 <strong>세션 복제 정상 여부</strong>까지 확인(웹은 살아 있는데 복제만 죽는 경우가 있다).</li>
+                <li><strong>SonicWall:</strong> 자산 목록에서 <strong>SonicOS 6.x</strong> 추출 → Gen 8/SonicOS 8 교체 계획. 즉시 조치로 <strong>WAN 측 관리 접근 차단</strong>.</li>
+                <li><strong>물리 접근 PC:</strong> 잠금 화면 <strong>복구 경로(Narrator·MS 계정)</strong> 점검, BitLocker를 <strong>TPM+PIN</strong>으로 강화.</li>
+                <li><strong>모바일·메신저:</strong> WhatsApp <strong>2.26.17.4 / 2.26.35.74</strong> 이상 강제. 오버레이·화면 캡처 권한 조합을 <strong>MDM 경보 규칙</strong>으로.</li>
+                <li><strong>KEV 마감:</strong> <strong>11월 23일</strong>까지 4건(Roller·vCenter·SAP NetWeaver·Expressway). <strong>SAP NetWeaver</strong>는 오늘 처음 목록에 올린 조직이 많을 것이다.</li>
+                <li><strong>에이전트 인프라:</strong> 사내에서 돌리는 자율 AI 에이전트 런타임의 <strong>공개 노출·인증 부재</strong> 여부를 스캔. Cairn 사건은 <strong>공격자 인프라가 열려 있어서</strong> 드러났다.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
