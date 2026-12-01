@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - PathPlanning (zhm-real, 2020-): '계획은 수식이 아니라 움직임으로 배운다' — 25개 알고리즘·67개 파일을 GIF 한 장씩으로 붙여놓은 저장소, 2020년 12월 이후 커밋 0인데 별 9,389 (⭐9,389 · MIT · 포크 1,768)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - PathPlanning (zhm-real, 2020-): '계획은 수식이 아니라 움직임으로 배운다'</h1>
+            <p class="date">2026-11-23</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>저장소:</strong> <a href="https://github.com/zhm-real/PathPlanning" target="_blank">zhm-real/PathPlanning</a> — “Common used path planning algorithms with animations”</li>
+                    <li><strong>별점:</strong> <span class="hl">⭐9,389</span> · 🍴포크 <strong>1,768</strong> · 워처 101 · 열린 이슈 35 — 2026-11-23 조회</li>
+                    <li><strong>라이선스:</strong> MIT · <strong>언어:</strong> Python (파이썬 파일 67개, 약 378 KB) · <strong>생성:</strong> 2020-06-16</li>
+                    <li><strong>최근 커밋:</strong> <code>2020-12-14</code> (master 기본 브랜치 tip) — <span class="hl">약 6년째 코드 변경 없음</span> · 릴리스 0건 · 기여자 <strong>4명</strong></li>
+                    <li><strong>구성:</strong> Search_based_Planning(2D 13종 + 3D 이식판) · Sampling_based_Planning(rrt_2D 13종 + rrt_3D 13종) · CurvesGenerator(베지어·B-스플라인·3차 스플라인·Dubins·Reeds-Shepp·4/5차 다항식)</li>
+                    <li><strong>위치:</strong> GitHub <code>path-planning</code> 검색 별점 순 <span class="hl">2위</span> (1위 PythonRobotics 30,956⭐) — 2026-11-23 확인</li>
+                    <li><strong>자매 저장소:</strong> <a href="https://github.com/zhm-real/MotionPlanning" target="_blank">zhm-real/MotionPlanning</a> (⭐2,766 · Hybrid A*·Lattice·Frenet·MPC/LQR) — 차량 운동학이 들어간 쪽</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                경로 계획(path planning)을 공부할 때 가장 먼저 막히는 지점은 수식이 아니라 <strong>그림의 정지성</strong>이다. A*의 heuristic이 admissible하다는 정의는 한 줄이고, RRT*가 점근 최적으로 수렴한다는 증명은 반 페이지다. 그러나 “그래서 탐색 트리가 <em>어떻게</em> 자라는가”는 논문 Figure 두세 장으로는 잡히지 않는다. 정지 이미지는 <strong>결과</strong>만 보여주고, 알고리즘의 성격은 <strong>과정</strong>에 있기 때문이다. Dijkstra가 사방으로 부풀어 오르는 모양과 A*가 목표 쪽으로 찌그러지는 모양, RRT가 사방으로 가지를 뻗다가 RRT*가 되는 순간 가지가 다시 다듬어지는 움직임 — 이 차이가 곧 알고리즘의 정체다.
+            </p>
+            <p>
+                이 저장소는 그 과정을 <strong>알고리즘마다 GIF 한 장</strong>으로 붙여놓았다. 2020년 6월에 만들어져 같은 해 12월에 멈췄고, 그 뒤로 코드는 한 줄도 바뀌지 않았다. 그런데 별은 계속 늘어 지금 <span class="hl">9,389개</span>다. GitHub에서 <code>path-planning</code>으로 검색해 별점 순으로 정렬하면 이 저장소가 전체 2위다. 1위는 30,956별의 PythonRobotics이고, 그다음이 이 저장소다. <strong>6년간 얼어붙은 코드가 별 9천 개를 유지하는 이유</strong>는 하나다. 여기 있는 것이 최신 연구가 아니라 <em>변하지 않는 것</em>이기 때문이다.
+            </p>
+
+            <h3>폴더가 곧 분류 체계다</h3>
+            <p>
+                67개 파이썬 파일이 세 덩어리로 나뉜다. 이 분류 자체가 계획 알고리즘 교과서의 목차와 거의 같다.
+            </p>
+            <table>
+                <tr><th>축</th><th>구현</th><th>성격</th></tr>
+                <tr>
+                    <td><strong>Search_based</strong><br><code>Search_2D</code> 13종</td>
+                    <td>A*, Dijkstra, Best-First, 양방향 A*, BFS/DFS, ARA*, LRTA*, RTAA*, LPA*, D*, D* Lite, Anytime D*</td>
+                    <td>이산 격자 위에서 <strong>완전성·최적성·실시간성</strong>의 삼각관계를 보여준다. D* Lite와 LPA*는 “맵이 바뀌면 처음부터 다시 계산하지 않는다”는 재계획(replanning) 계보</td>
+                </tr>
+                <tr>
+                    <td><strong>Sampling_based</strong><br><code>rrt_2D</code> 13종</td>
+                    <td>RRT, RRT-Connect, Extended/Dynamic RRT, RRT*, Informed RRT*, RRT*-Smart, Dubins RRT*, FMT*, BIT*, ABIT*, AIT*, RRT#</td>
+                    <td>연속 공간에서 <strong>점근 최적</strong>으로 가는 계보. Informed RRT*는 타원 샘플링으로, BIT*·AIT*는 그래프 탐색과 샘플링을 섞어 수렴을 앞당긴다</td>
+                </tr>
+                <tr>
+                    <td><strong>CurvesGenerator</strong></td>
+                    <td>베지어, B-스플라인, 3차 스플라인, Dubins, Reeds-Shepp, 4·5차 다항식</td>
+                    <td>계획이 뱉은 <strong>점의 나열을 차량이 따라갈 수 있는 곡선</strong>으로 바꾸는 층. Dubins는 전진만, Reeds-Shepp은 후진까지 허용한다</td>
+                </tr>
+            </table>
+            <p>
+                설계 철학은 “한 알고리즘 = 한 파일”이다. A*는 <code>Astar.py</code>, D* Lite는 <code>D_star_Lite.py</code>, Informed RRT*는 <code>informed_rrt_star.py</code>. 각 폴더가 <code>env.py</code>(격자·장애물)와 <code>plotting.py</code>(애니메이션)를 <strong>공유</strong>하기 때문에, 서로 다른 알고리즘을 같은 지도에서 같은 조건으로 돌려 성장 과정만 나란히 비교할 수 있다. 연구 코드처럼 프레임워크를 설치하고 설정 파일을 맞출 필요가 없다. <code>python3 Astar.py</code> 한 줄이면 창이 뜬다.
+            </p>
+
+            <h3>자율주행과의 접점은 ‘논문 목록’에 있다</h3>
+            <p>
+                이 저장소는 로봇·게임 AI용 격자 세계를 다루지, 차량 동역학을 넣지는 않는다. 그런데 README의 Papers 절에는 자율주행 논문이 두 편 들어 있다. 하나는 Stanford DARPA Urban Challenge 팀의 <strong>Hybrid A*</strong>(“Practical Search Techniques in Path Planning for Autonomous Driving”)이고, 다른 하나는 MIT의 <strong>CL-RRT*</strong>(“Real-Time Motion Planning With Applications to Autonomous Urban Driving”, 2009, 인용 <span class="hl">914회</span>)다. 둘 다 “격자 위의 최단 경로”를 “차가 실제로 돌 수 있는 경로”로 바꾸는 작업이다. 최소 회전 반경 때문에 8-이웃 A*의 경로는 차가 따라갈 수 없고, 그래서 상태 공간에 헤딩을 넣고(reeds-shepp·dubins 확장) 격자 대신 샘플링을 쓰게 된다.
+            </p>
+            <p>
+                그 확장판이 자매 저장소 <a href="https://github.com/zhm-real/MotionPlanning" target="_blank">MotionPlanning</a>(⭐2,766)이다. <code>HybridAstarPlanner</code>, <code>LatticePlanner</code>, <code>Control</code>(MPC·LQR·Stanley·Pure Pursuit), 그리고 Frenet 좌표계의 optimal trajectory 생성기가 있다. 즉 <strong>PathPlanning은 “탐색의 어휘”, MotionPlanning은 “차량의 문법”</strong>이고, 두 저장소를 이어 읽으면 고전 계획 스택 한 바퀴가 완성된다. RRT 원논문(LaValle 1998)의 인용 수가 <span class="hl">5,987회</span>라는 사실은 이 어휘가 28년째 표준어임을 말해준다.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>별 대비 포크 비율이 19%다:</strong> ⭐9,389에 🍴1,768. “북마크만 하는” 목록형 저장소의 통상 포크 비율(2~5%)과 다르다. 포크한다는 것은 <em>코드를 열어 고치고 돌려본다</em>는 뜻이고, 이 저장소가 강의 자료·과제 베이스로 소비된다는 신호다.</li>
+                <li><strong>기여자가 4명뿐인데 별이 9천 개다:</strong> 커뮤니티가 키운 프로젝트가 아니라 <strong>한 사람이 만든 참조 구현</strong>이 사실상 표준이 된 사례다. 코드량도 378 KB로 작다. “위대한 오픈소스는 거대한 팀에서 나온다”는 통념의 반례.</li>
+                <li><strong>GIF가 곧 문서다:</strong> README의 애니메이션은 A*·양방향 A*·D*·RRT·RRT*·Informed RRT*·BIT* 등 25종을 담는다. 계획 알고리즘을 처음 배우는 사람이 논문 25편을 읽기 전에 <strong>직관을 먼저 얻는 경로</strong>이고, 이 GIF들은 강의 슬라이드에 반복 인용된다.</li>
+                <li><strong>비교 실험의 최소 단위:</strong> <code>env.py</code>·<code>plotting.py</code>를 공유하므로, 새 플래너를 구현했을 때 <strong>같은 지도·같은 시작/목표</strong>로 기존 13종과 바로 붙여볼 수 있다. 벤치마크 프레임워크를 세팅하는 비용 없이 “내 방법이 A*보다 나은가”를 5분 안에 확인하는 용도.</li>
+                <li><strong>교육과정과 정확히 겹친다:</strong> A*·Dijkstra·RRT·RRT*·PRM은 학부 로보틱스/알고리즘 과목의 고정 목차다. 저장소 이름이 곧 검색어라서, “RRT* 파이썬 구현”으로 검색하면 상위에 뜨고 그대로 교재가 된다.</li>
+                <li><strong>동결된 코드가 오히려 안전하다:</strong> 의존성이 사실상 표준 라이브러리와 <code>numpy</code>·<code>matplotlib</code> 수준이고, API가 바뀌지 않는다. 6년 전 블로그 예제가 오늘 그대로 돌아간다 — 최신 프레임워크에서 흔히 겪는 “예제가 안 돌아간다” 문제가 없다.</li>
+            </ul>
+
+            <h3>정직하게 짚어야 할 부분</h3>
+            <ul>
+                <li><strong>2020-12-14 이후 커밋이 없다.</strong> 학습 기반 플래너(diffusion planner·RL planner·neural occupancy 위의 계획)는 한 줄도 없다. 2025~2026년 자율주행 계획 연구의 주류가 학습 쪽으로 옮겨간 것을 감안하면, 이 저장소는 <em>고전 계획의 지도</em>이지 현재의 SOTA가 아니다.</li>
+                <li><strong>세계가 2D 격자다.</strong> 차량 운동학(자전거 모델)·타이어 마찰·동역학 제약이 없다. Hybrid A*·Lattice는 자매 저장소로 넘어가야 하고, “격자에서 최적”과 “차가 설 수 있는 경로” 사이의 간극은 이 저장소만으로는 메워지지 않는다.</li>
+                <li><strong>저장소 위생이 거칠다.</strong> <code>.idea/</code>와 <code>__pycache__/*.pyc</code>가 그대로 커밋되어 있고, 테스트도 없다. 검증된 라이브러리가 아니라 <em>읽고 베낄 코드</em>로 취급해야 한다. 열린 이슈 35건도 사실상 방치 상태다.</li>
+                <li><strong>3D 이식판은 검증되지 않았다.</strong> <code>rrt_3D</code>의 13개 파일은 2D판을 축만 늘려 옮긴 형태로, 3D 공간에서의 시각화·성능 주장은 README에 없다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                이 저장소가 오래 살아남은 이유는 <strong>알고리즘을 “설명”하지 않고 “보여줬기”</strong> 때문이다. 계획 알고리즘의 차이는 하이퍼파라미터가 아니라 탐색이 공간을 채우는 방식에 있고, 그 방식은 정지 이미지로는 전달되지 않는다. 25개의 GIF는 논문 25편의 Figure를 대체하는 것이 아니라, <em>논문을 읽기 전에 필요한 직관</em>을 대체한다. 그리고 그 직관은 2020년과 2026년에 똑같다 — 그래서 갱신이 필요 없었다.
+            </p>
+            <p>
+                자율주행 실무 관점의 권고는 세 가지다. (1) <strong>새 플래너의 베이스라인으로 쓰라.</strong> 학습 기반 플래너를 만들더라도 “A*·RRT* 대비 같은 시간 예산에서 더 나은 경로를 내는가”는 여전히 유효한 질문이고, 이 저장소는 그 비교를 가장 싸게 만들어 준다. (2) <strong>탐색 계층과 차량 계층을 분리해서 읽으라.</strong> PathPlanning(탐색) → MotionPlanning(Hybrid A*·Lattice·Frenet) → 제어(MPC·LQR)로 이어지는 3단 구조를 머리에 넣으면, 최신 end-to-end 논문이 어느 층을 통째로 삼키려 하는지가 보인다. (3) <strong>동결된 코드는 동결된 채로 참조하라.</strong> 포크해서 numpy 버전만 맞추고, 그 위에 학습 기반 플래너를 얹는 조합이 실무적으로 가장 빠르다.
+            </p>
+            <blockquote>
+                정리: PathPlanning은 A*·D* Lite·RRT*·BIT*까지 <strong>25개 고전 계획 알고리즘을 67개 파일·378 KB</strong>로 구현하고, 알고리즘마다 GIF 한 장을 붙여 “과정”을 보여준다. ⭐9,389·🍴1,768·기여자 4명, MIT, <strong>2020-12-14 이후 커밋 0</strong>. 학습 기반도, 차량 동역학도, 테스트도 없지만 — <strong>계획을 처음 배우는 사람이 논문 25편 전에 봐야 하는 그림은 여기 다 있다.</strong> 자율주행 스택의 아래층이 6년간 변하지 않았다는 사실 자체가, 위층이 그만큼 빨리 변하고 있다는 증거이기도 하다.
+            </blockquote>
+
+            <p>원문: <a href="https://github.com/zhm-real/PathPlanning" target="_blank">https://github.com/zhm-real/PathPlanning</a> · <a href="https://github.com/zhm-real/MotionPlanning" target="_blank">https://github.com/zhm-real/MotionPlanning</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
