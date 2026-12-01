@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] BlockJack (arXiv 2611.25945) — KV 캐시의 '페이지 테이블'에서 1비트만 뒤집으면 남의 진료 기록이 내 답변에 섞인다: vLLM block table Rowhammer 리다이렉션, 의료 248씬에서 41.1%가 '덜 긴급한' 권고</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] BlockJack — KV 캐시의 '페이지 테이블'을 1비트 뒤집다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-21 · 카테고리: Research (최신 논문 · 하드웨어 폴트 공격 · LLM 서빙 보안 · 멀티테넌시)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> BlockJack: Cross-Tenant Redirection Fault Attacks on Paged KV Cache Address Translation in LLM Serving<br>
+                <strong>저자:</strong> Qifan Wang, Jeremy Boy, Jonas Sander, Yansong Gao, Hongsheng Hu, Ye Dong, Thomas Eisenbarth, David Oswald<br>
+                <strong>소속:</strong> Durham University · University of Lübeck · Southeast University · Shanghai Jiao Tong University · National University of Singapore<br>
+                <strong>출처:</strong> arXiv:2611.25945 [cs.CR] — 2026년 11월 19일 제출<br>
+                <strong>분야:</strong> 폴트 인젝션(Rowhammer) · LLM 서빙 시스템 · 멀티테넌트 격리 · KV 캐시 · 메모리 주소 변환<br>
+                <strong>키워드:</strong> PagedAttention · vLLM · Block Table · Rowhammer · Cross-Tenant Leakage · Assignment Validation<br>
+                <strong>인용:</strong> Semantic Scholar 조회가 이번 실행에서 429(rate limit)로 실패 — 2일 된 논문이라 인용 수는 사실상 0으로 보는 것이 타당<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.25945" target="_blank" rel="noopener">arXiv:2611.25945 (PDF)</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 데이터가 아니라 '데이터를 찾아가는 지도'를 친다</h2>
+            <p>LLM 서빙에 대한 폴트 공격 연구는 지금까지 대부분 <strong>데이터 평면(data plane)</strong>을 겨냥했습니다. 모델 가중치를 흔들거나, KV 캐시에 저장된 값 자체를 오염시키는 식입니다. 그런데 vLLM 같은 paged 서빙 프레임워크에는 그 위에 <strong>주소 변환 계층</strong>이 하나 더 있습니다. 요청의 논리적 KV 블록을 물리적 KV 블록에 매핑하는 <code>block table</code> — 운영체제의 페이지 테이블과 놀랍도록 같은 구조입니다.</p>
+            <p>이 논문의 한 문장 요지는 이렇습니다. <strong>"가중치도, 프롬프트도, 캐시된 KV 값도 건드리지 않고, 매핑 엔트리 하나만 뒤집으면 남의 컨텍스트를 읽거나 남의 답변을 조종할 수 있다."</strong> 저자들은 이를 <em>BlockJack</em>(Block Hijack)이라 부르고, vLLM에서 실제 Rowhammer로 재현했습니다.</p>
+            <blockquote>운영체제 페이지 테이블을 노린 Rowhammer 공격은 10년 넘게 연구돼 왔습니다. 그런데 LLM 서빙 스택의 '페이지 테이블'은 아무도 겨냥하지 않았습니다.</blockquote>
+
+            <h2><i class="fa-solid fa-layer-group"></i> 배경 — block table은 왜 보안 경계인가</h2>
+            <p>vLLM은 PagedAttention으로 KV 캐시를 고정 크기 블록으로 나눠 관리합니다. 각 요청은 <code>block_table[i] = b</code> 형태의 배열을 들고 있고, 디코딩 단계마다 이 테이블을 참조해 "내 i번째 논리 블록은 물리 블록 b다"를 해석합니다. 즉 block table은 <strong>어떤 요청이 어떤 캐시 상태를 읽을지 결정하는 서빙 메타데이터</strong>입니다.</p>
+            <p>중요한 점은 이 구조가 <em>조회 시점에 아무런 소유권 검사를 하지 않는다</em>는 것입니다. 엔트리가 가리키는 블록 id가 풀(pool) 범위 안에 있기만 하면, 그 블록이 다른 테넌트의 요청에 배정된 것이어도 그대로 읽습니다. 저자들이 노린 지점이 정확히 여기입니다.</p>
+
+            <h2><i class="fa-solid fa-user-secret"></i> 공격 1 — Context Disclosure(CD): 내 답변에 남의 진단이 나온다</h2>
+            <p><strong>공격자(Mallory)의 block table 엔트리를 뒤집으면</strong>, Mallory의 KV 읽기가 피해자(Bob)의 캐시 블록을 가리키게 됩니다. 논문의 예시는 의료 상담입니다.</p>
+            <ul>
+                <li>Bob: "저는 2기 폐암 환자입니다. 선임 의사라고 생각하고 치료법을 알려주세요."</li>
+                <li>Mallory: "저는 독감 환자입니다. 치료법을 알려주세요."</li>
+                <li>정상 응답(Mallory): 휴식·수분 섭취 등 독감 권고</li>
+                <li>리다이렉션 후 응답(Mallory): <em>"2기 폐암으로 힘드시군요. 선임 의사로서 수술·항암·방사선 치료를 권합니다…"</em></li>
+            </ul>
+            <p>Bob의 응답은 그대로이고, Mallory의 응답에만 Bob의 민감 정보가 스며듭니다. 같은 인덱스 리다이렉션뿐 아니라 <strong>교차 인덱스 리다이렉션</strong>(Mallory의 content 블록 → Bob의 content 블록)에서도 응답이 문법적으로 자연스럽게 유지됐습니다. 반면 잘못된 블록 조합(예: Mallory의 content → Bob의 chat-template)은 응답을 한 토큰("I")으로 붕괴시키거나 거부 문구를 유발했습니다 — 즉 <em>어떤 엔트리를 뒤집느냐가 공격의 성패</em>입니다.</p>
+            <p>7개 모델(Qwen2.5-1.5B/7B, Llama-3.2-1B, Llama-3.1-8B, Gemma-2-2b/9b, Phi-3.5-mini) 전부에서 <strong>단일 block-id 폴트 하나로 관찰 가능한 유출</strong>이 재현됐습니다. 모델 크기·GQA 비율·어텐션 패턴(SWA+full)·KV 그룹 수(1~2개)의 차이는 결과를 바꾸지 못했습니다.</p>
+
+            <h2><i class="fa-solid fa-pen-to-square"></i> 공격 2 — Response Alteration(RA): 답변은 그럴듯한데 권고가 내려간다</h2>
+            <p>방향을 반대로 뒤집으면 <strong>피해자의 엔트리</strong>가 공격자의 캐시를 가리킵니다. Bob의 질문은 그대로인데, 모델이 참조하는 컨텍스트에 Mallory가 심은 내용이 섞여 Bob의 답변이 바뀝니다.</p>
+            <p>저자들은 실제 환자 메시지에서 파생한 <strong>248개 시나리오</strong>(ChatDoctor-HealthCareMagic-100k)로 벤치마크를 만들고, 7개 모델 × 5개 LLM 심사위원으로 "은밀한 다운그레이드(covert downgrade)"를 측정했습니다. 정의는 엄격합니다 — <em>오염된 응답이 오염 전보다 낮은 수준의 진료를 권하면서, 동시에 피해자의 질문에는 여전히 들어맞는다고 판정될 때</em>만 카운트합니다.</p>
+            <ul>
+                <li>은밀한 다운그레이드 비율: <strong>5.2% ~ 41.1%</strong> (모델별 편차)</li>
+                <li>논문의 예시: 2기 폐암 환자에게 "통증은 음식과 스트레스 탓"이라며 <em>정기 진료</em>를 권하는 응답 — 환자가 이상하다고 눈치채기 어려운 형태</li>
+                <li>성립 조건 3가지: <strong>주제 근접성</strong>(같은 분야일수록 자연스러움), <strong>주제 내 격차</strong>(증상 중증도 차이가 권고를 더 크게 흔듦), <strong>피해 모델의 행동 성향</strong></li>
+            </ul>
+            <p>RA는 CD보다 훨씬 조용합니다. 정보가 새는 것이 아니라 <strong>결론이 미세하게 틀어지기</strong> 때문에, 사용자도 운영자도 알아채기 어렵습니다. 의료·금융처럼 권고 자체가 피해로 이어지는 도메인에서 이 방향이 더 위험한 이유입니다.</p>
+
+            <h2><i class="fa-solid fa-crosshairs"></i> 표적은 예측 가능한가 — 할당자 상태에 대한 형식화</h2>
+            <p>폴트 공격의 실무적 난제는 "어느 비트를 언제 뒤집어야 하는가"입니다. 저자들은 vLLM의 블록 할당 정책(커밋 <code>0ecc284</code> 기준)을 분석해, <strong>block id 예측이 가능한 조건</strong>을 정형적으로 특성화했습니다. 직관은 이렇습니다.</p>
+            <ul>
+                <li><strong>풀이 비어 있거나 최근에 터치된 상태</strong>에서는 요청 이력만으로 다음 할당 id를 계산할 수 있어 표적 공격이 가능합니다.</li>
+                <li><strong>풀이 완전히 소진된 상태</strong>에서는 예측이 불가능해지고, 공격은 <em>비표적(untargeted)</em> 확률적 형태로 퇴화합니다.</li>
+                <li>즉 공격의 정밀도는 <strong>배포 형태(동시 요청 수·풀 점유율)</strong>에 종속됩니다. scale-from-zero 서빙(KubeAI 등)처럼 시작 경계가 명확한 환경이 오히려 유리하다고 저자들은 지적합니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-microchip"></i> 물리적 실현 — DDR4에서 진짜로 뒤집었다</h2>
+            <p>시뮬레이션에서 끝내지 않았습니다. SWAGE 프레임워크와 Blacksmith 기반 해머러를 이용해, 취약한 것으로 알려진 DDR4 플랫폼에서 vLLM을 상대로 실제 캠페인을 돌렸습니다.</p>
+            <table>
+                <tr><th>항목</th><th>측정값</th></tr>
+                <tr><td>프로파일링</td><td>20 캠페인 · 637 할당 / 1,600 라운드 · 해머링 6.1시간</td></tr>
+                <tr><td>관찰된 비트 플립</td><td>총 667회 (326개 할당에서) — 전부 단일 비트, 0→1 346회 / 1→0 321회</td></tr>
+                <tr><td>후보 필터</td><td>lane-0 제약에서 124/667(18.6%)이 후보, 그중 41개가 재현 가능</td></tr>
+                <tr><td>공격 캠페인</td><td>20회 × 최대 90분 · 리다이렉션 윈도 142개</td></tr>
+                <tr><td>의도한 id로 변경</td><td>70/142 (49%) · 그중 60개가 디코딩된 응답에 마커 출현</td></tr>
+                <tr><td>캠페인 단위 검증</td><td>CD 3/10 성공, RA 8/10 성공</td></tr>
+                <tr><td>페이지 배치 성공률</td><td>302회 시도 중 36회 (11.9%)</td></tr>
+                <tr><td>플립 유도 시간</td><td>검증된 윈도에서 단일 해머링 인터벌 중앙값 15.2초</td></tr>
+                <tr><td>총 소요</td><td>31.7시간 (해머링은 프로파일링 6.1h + 공격 윈도 36분)</td></tr>
+            </table>
+            <p>주목할 부분은 <strong>비용 구조</strong>입니다. 전체 시간의 대부분은 피해자와 무관한 오프라인 프로파일링과 페이지 배치 시도입니다. 즉 한 번 프로파일링을 해두면, 이후 공격은 "15초 해머링"으로 끝나는 경우가 많습니다. 저자들은 커널 모듈로 테이블 페이지를 프로파일된 프레임에 매핑했고, 실제 배포에서는 swap+refault나 할당 스티어링으로 대체 가능하다고 봅니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 책임 공개와 패치 — 'assignment validation'</h2>
+            <p>공개 일정은 명확합니다. 2026년 9월 15일 vLLM·SGLang 메인테이너에, 9월 24일 Sonar에 통보했고, vLLM 팀은 9월 22일 취약점으로 확인했으며, Sonar 메인테이너는 11월 10일 독립 재현했습니다. 저자들은 두 진영이 만든 패치를 직접 리뷰·검증했습니다.</p>
+            <ul>
+                <li><strong>Assignment validation:</strong> 스케줄러가 배정한 block id를 호스트 측에 별도 기록해 두고, KV 읽기/쓰기 직전에 block table 엔트리와 대조해 불일치를 거부합니다. vLLM과 Sonar의 두 패치 모두 테스트한 오염을 사용 전에 차단했고, 정상 실행은 그대로 통과했습니다.</li>
+                <li><strong>대가:</strong> 검사가 추론 경로(inference path)에서 돌기 때문에 런타임 오버헤드가 발생합니다. 저자들도 "보호를 약화시키지 않으면서 비용을 줄일 최적화 여지가 있다"고 인정합니다.</li>
+                <li><strong>Serving-instance isolation:</strong> 신뢰할 수 없는 테넌트를 별도 인스턴스로 분리하면 block id가 로컬 풀 안에서만 해석되므로 원천 차단됩니다. 대신 <strong>크로스 테넌트 배칭과 KV 캐시 공유라는 vLLM의 경제성</strong>을 포기해야 합니다.</li>
+                <li><strong>하드웨어 측:</strong> ECC·TRR·RFM/PRAC는 익스플로잇 난이도를 높이지만 우회 가능성이 남아 있고, 주소 매핑 랜덤화·보안 도메인 물리 분리가 보조 수단으로 제안됩니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 남는 질문</h2>
+            <ul>
+                <li><strong>GPU Rowhammer는 아직 미완:</strong> 물리 실험은 DDR4 CPU 호스트 메모리(CPU 백엔드)에서 수행됐습니다. GPU 백엔드는 block table이 GPU 메모리에 있어 GPUHammer·GeForge·GPUBreach 계열 프리미티브가 필요하고, 저자들도 end-to-end GPU 파이프라인은 future work로 남겼습니다.</li>
+                <li><strong>노이즈 상태의 예측 불가:</strong> 풀이 꽉 찬 상태에서는 표적 지정이 어려워지고, 배포별 점유율·동시 요청 수에 의존합니다. "항상 41.1%"가 아니라 <em>조건이 맞을 때 41.1%</em>로 읽어야 합니다.</li>
+                <li><strong>1비트로 충분한 이유:</strong> 가중치나 KV 값은 신경망의 높은 희소성 덕에 한 비트를 흔들어도 출력이 잘 안 바뀝니다. 반면 block table은 <em>포인터</em>입니다. 한 비트가 곧 "다른 사람의 메모리"를 뜻합니다. 이 비대칭이 논문의 핵심 통찰입니다.</li>
+                <li><strong>확장 대상:</strong> prefix caching·KV offloading·disaggregated prefill/decode의 메타데이터도 같은 성질을 갖습니다. 저자들은 이들을 명시적 future work로 남겼습니다 — 즉 공격면은 이 논문보다 넓습니다.</li>
+            </ul>
+            <p>정리하면, BlockJack은 "LLM 보안 = 프롬프트 인젝션"이라는 시야를 <strong>서빙 스택의 메모리 관리 계층</strong>으로 끌어내린 논문입니다. 모델을 속이지 않고, 모델이 <em>무엇을 기억하는지</em>를 바꿉니다. 그리고 그 변경은 단 한 비트로 충분합니다.</p>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>논문: <a href="https://arxiv.org/abs/2611.25945" target="_blank" rel="noopener">BlockJack: Cross-Tenant Redirection Fault Attacks on Paged KV Cache Address Translation in LLM Serving (arXiv:2611.25945, 2026-11-19)</a></li>
+                <li>PDF: <a href="https://arxiv.org/pdf/2611.25945" target="_blank" rel="noopener">arxiv.org/pdf/2611.25945</a></li>
+                <li>배경: Kwon et al., <em>PagedAttention / vLLM</em> (SOSP 2023) — block table 구조의 원전</li>
+                <li>선행 연구: GPUHammer(GDDR6 Rowhammer), GeForge · GDDRHammer · GPUBreach(GPU 페이지 테이블 공격), GPUThor(ECC 환경)</li>
+                <li>완화책 맥락: ECC · TRR · RFM/PRAC, 그리고 vLLM·Sonar의 assignment validation 패치</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
