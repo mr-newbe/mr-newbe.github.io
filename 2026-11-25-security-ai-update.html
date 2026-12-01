@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-25</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-25 | <i class="fa-solid fa-tags"></i> Daily News, Volant Manticore, KuboShell, IPFS C2, VMware vCenter, CVE-2026-123903, Check Point, CVE-2026-16232, INCEPTION, ShinyHunters, Radware, WHMCS, CVE-2026-82981, SSHole, CVE-2026-123158, CVE-2026-108398, CVE-2026-134401, ZQAgent, ARTEX, Elecbrakes, Shirudo, CISA KEV, NVD
+        </div>
+        <div class="content">
+            <h2>1. 이란 연계 Volant Manticore, IPFS를 C2로 쓰는 KuboShell 백도어로 키프로스 공략</h2>
+            <p>체크포인트가 <strong>이란 정보안보부(MOIS) 연계</strong>로 평가한 신규 첩보 조직 <strong>Volant Manticore</strong>가 키프로스의 통신사·항공사·핵심 인프라를 겨냥한 캠페인을 벌이고 있다. 조직은 <strong>2025년 8월 말</strong>부터 활동한 흔적이 있으며, 이번에 처음 문서화됐다. 핵심 도구는 <strong>IPFS(InterPlanetary File System)</strong>를 명령제어(C2) 채널로 쓰는 백도어 <strong>KuboShell</strong>과, MuddyWater의 <strong>MuddyC2Go</strong>를 재구현한 사후 침해 프레임워크 <strong>Homa</strong>다.</p>
+            <ul>
+                <li><strong>조직 계보:</strong> 체크포인트는 MuddyWater와의 다중 연결점을 확인하면서도 <code>Volant Manticore likely consists of former MuddyWater operators who branched off</code>라고 평가했다. 즉 <strong>기존 조직원이 분리 독립</strong>한 별도 클러스터로, 이란 계열 첩보 활동의 <strong>분화(franchise화)</strong>가 진행 중이라는 뜻이다.</li>
+                <li><strong>IPFS C2의 실무적 의미:</strong> IPFS 게이트웨이는 정상 CDN·클라우드처럼 보이는 공용 인프라다. 사내 프록시에서 <code>ipfs.io</code>·공용 게이트웨이 도메인을 무조건 허용하면 <strong>C2 트래픽이 업무 트래픽으로 위장</strong>된다. 아웃바운드 화이트리스트에 IPFS 게이트웨이가 들어 있는지가 이번 캠페인의 1차 탐지 포인트다.</li>
+                <li><strong>정상 RMM 악용:</strong> <strong>MeshCentral</strong>·<strong>NetLock RMM</strong> 같은 합법 원격관리 도구를 지속 접근에 병행 사용했다. MuddyWater 계열의 전통적 수법이며, EDR이 '관리 도구'로 분류해 넘기는 구간이다.</li>
+                <li><strong>표적 선정:</strong> 키프로스는 MuddyWater의 기존 표적 패턴과 어긋난다. 체크포인트는 <code>Volant Manticore's targeting priorities appear responsive to regional geopolitical developments</code>라고 분석해, <strong>정세 변화에 따라 표적을 즉시 재조정</strong>하는 운영 방식을 지목했다.</li>
+                <li><strong>부가 활동:</strong> 사칭한 조직의 구성원을 대상으로 이메일·기업 자격증명 탈취 캠페인을 병행했다. 백도어 설치 이전 단계에서 <strong>피싱으로 초기 접근</strong>을 확보하는 이중 구조다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html" target="_blank">The Hacker News - Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns</a></p>
+
+            <h2>2. VMware vCenter, 또 하나의 9.8 인증 우회(CVE-2026-123903) — 23개 결함 일괄 패치</h2>
+            <p>브로드컴이 <strong>VMSA-2026-0011</strong>로 vCenter·ESX·Workstation·Fusion·Avi Load Balancer에 걸친 <strong>23개 취약점</strong> 패치를 배포했다. 핵심은 vCenter의 VMware Directory Service(<code>vmdir</code>)에 있는 인증 우회 <strong>CVE-2026-123903(CVSS 9.8)</strong>이다. 네트워크 접근만 있으면 유효한 자격증명 없이 관리자 권한을 얻을 수 있고, <strong>우회 설정(workaround)은 없다</strong>.</p>
+            <ul>
+                <li><strong>직전 9.8과 다른 결함이다:</strong> 11월 19일 공개된 <strong>CVE-2026-123890</strong>과 별개 번호다. 5일 간격으로 vmdir 인증 우회가 두 번 나왔다는 것은 <strong>같은 컴포넌트에 대한 집중 연구</strong>가 진행 중이라는 신호다. 11월 19일 패치만 적용한 환경도 <strong>오늘 패치가 추가로 필요</strong>하다.</li>
+                <li><strong>함께 패치된 고위험군:</strong> 압축 아카이브 처리 중 임의 파일 쓰기로 appliance 코드 실행이 가능한 <strong>CVE-2026-123904(7.5)</strong>, vmdir 서비스 거부 3건(<strong>CVE-2026-123905·123906·123907</strong>, 각 7.5).</li>
+                <li><strong>수정 버전:</strong> VCF·VVF <strong>9.1.2</strong> / 9.0 <strong>9.0.2.0300</strong> / vCenter 8.0 <strong>8.0 U3m</strong> / VCF 5.x <strong>5.2.5</strong> / Telco Cloud는 vCenter 8.0 U3m 기준. <strong>vCenter 7.0은 지원 계약 확인 필요</strong>(EOL 구간).</li>
+                <li><strong>Enhanced Linked Mode는 완화책이 아니다:</strong> 브로드컴 기술 FAQ가 명시했다. 노출면을 줄이려는 시도로 ELM을 끄는 조직이 있는데, <strong>위험은 그대로</strong>다.</li>
+                <li><strong>발견자:</strong> QiAnXin의 sglab, depthfirst의 Qi Qin, ThreatBook의 VulTeam·XGTP가 <strong>독립적으로 각각 보고</strong>했다. 독립 신고 3건은 해당 결함이 <strong>연구자 커뮤니티에서 널리 재현 가능</strong>하다는 뜻으로, PoC 공개 압력이 높다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank">The Hacker News - VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw</a> / <a href="https://cybersecuritynews.com/vmware-esx-host-vulnerabilities/" target="_blank">CyberSecurityNews - Critical VMware ESX Flaws Let Remote Attackers Execute Malicious Code</a></p>
+
+            <h2>3. Check Point 보안관리 서버 22개 조직 침해 — SmartConsole 인증 우회(CVE-2026-16232)</h2>
+            <p>위협 인텔리전스 기업 <strong>GreyNoise</strong>가 <strong>GT13</strong>으로 추적하는 캠페인에서 <strong>22개 조직의 Check Point Security Management 서버</strong>가 침해됐다. 피해 조직은 <strong>17개국</strong>에 걸쳐 정부기관, 금융, 에너지, 운송, 광업, 제조업에 분포하며 특정 산업 집중은 보이지 않는다. 활동은 <strong>10월 17일~11월 2일</strong>에 확인됐고, 공격자가 장비에 대한 접근을 유지하고 있어 <strong>캠페인은 진행 중</strong>으로 평가된다.</p>
+            <ul>
+                <li><strong>핵심 취약점:</strong> <strong>CVE-2026-16232</strong>는 Check Point <strong>SmartConsole의 인증 우회</strong>다. 공격자는 애플리케이션 로그인 토큰을 확보해 <strong>관리자 권한으로 인증</strong>한다. Check Point는 7월에 이미 <strong>실제 악용 중인 제로데이</strong>로 경고한 결함이다.</li>
+                <li><strong>공격 인프라:</strong> <strong>99개 IP</strong>에서 출발했고, 상당수가 <strong>감염된 Check Point 장비 자체</strong>와 ExpressVPN 출구 노드다. 보안 장비가 <strong>공격 발판으로 전용</strong>된 셈이라 IP 평판 기반 차단이 무력화된다.</li>
+                <li><strong>중계 서버:</strong> <strong>CVE-2026-61500</strong>으로 장악한 <strong>Rejetto HTTP File Server</strong>를 작전 중계(relay)로 사용해 침입 관리와 데이터 수집을 수행했다. 노후 파일 서버가 <strong>대형 침해의 중간 다리</strong>가 된 전형적 사례다.</li>
+                <li><strong>연쇄 악용 시도:</strong> <strong>CVE-2025-5777</strong>(Citrix NetScaler), <strong>CVE-2024-21893</strong>(Ivanti), <strong>CVE-2026-41089</strong>(Windows NetLogon) 익스플로잇도 함께 관측됐다. 하나의 진입점을 뚫은 뒤 <strong>주변 인프라로 확산</strong>하는 구조다.</li>
+                <li><strong>AI 지원 정황:</strong> SecurityWeek는 이 캠페인을 <strong>AI 지원 공격</strong>으로 보도했다. 99개 IP·17개국 동시 운영과 후속 단계 자동화는 수작업 규모를 넘는다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-compromise-check-point-servers-in-22-organizations/" target="_blank">BleepingComputer - Hackers compromise Check Point Servers in 22 organizations</a> / <a href="https://www.securityweek.com/check-point-security-management-servers-hacked-in-ai-assisted-campaign/" target="_blank">SecurityWeek - Check Point Security Management Servers Hacked in AI-Assisted Campaign</a></p>
+
+            <h2>4. ShinyHunters, FBI 검거 후 'INCEPTION'으로 리브랜딩 — 옛 PGP 키로 활동 증명</h2>
+            <p>Okta 위협 인텔리전스는 ShinyHunters 계열로 평가되던 보이스피싱 클러스터 <strong>O-UNC-053</strong>이 <strong>INCEPTION</strong>이라는 새 데이터 유출 사이트(DLS)로 브랜드를 바꿔 활동을 계속하고 있다고 밝혔다. 새 사이트는 <strong>11월 16일</strong>부터 O-UNC-053 표적에서 탈취한 데이터를 게시하기 시작했다. 별도로 11월 23일에는 <strong>러시아어·영어 병기 Tor 사이트</strong>가 ShinyHunters의 귀환을 선언하며, 사칭 세력과 선을 긋고 체포돼 수사에 협조 중인 전 구성원을 규탄하는 글을 올렸다.</p>
+            <ul>
+                <li><strong>브랜드만 바뀌고 수법은 동일:</strong> Okta는 <code>While this threat cluster has changed their brand affiliation, the operators remain active</code>라고 명시했다. 즉 <strong>조직 해체가 아니라 간판 교체</strong>다. 추적 ID를 브랜드명으로 잡으면 놓친다.</li>
+                <li><strong>공격 수법:</strong> 전화로 IT 지원을 사칭해 대상자를 속여 <strong>피싱 페이지에 자격증명 입력</strong>과 <strong>MFA 푸시 승인</strong>을 유도한다. 피싱 킷이 인증 흐름을 중간에서 가로채 자격증명과 MFA 코드를 동시에 확보하는 구조다.</li>
+                <li><strong>결정적 한계:</strong> 이 킷은 <strong>passkeys와 Okta FastPass 같은 피싱 내성 인증은 우회하지 못한다</strong>. MFA를 쓰더라도 <strong>푸시·OTP 기반이면 뚫린다</strong>는 점이 이 캠페인의 핵심 교훈이다.</li>
+                <li><strong>PGP 키 검증:</strong> BleepingComputer는 새 사이트의 서명 2건이 <strong>2020년부터 쓰인 ShinyHunters PGP 키</strong>로 서명된 것을 확인했다(2025년 8월 자사와의 통신에 쓰인 키 포함). 다만 키는 여러 사람에게 유통됐으므로 <strong>동일 인물이라는 증명은 아니다</strong>.</li>
+                <li><strong>표적 범위:</strong> 기술, 헬스케어, 바이오, 금융, 보험, 엔터테인먼트, 게임, 리테일, 운송, 호스피탈리티, 법무까지 <strong>사실상 전 산업</strong>이다. 특정 산업 보안팀만 경계해서는 대응이 안 된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" target="_blank">The Hacker News - Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site</a> / <a href="https://www.bleepingcomputer.com/news/security/shinyhunters-resurfaces-after-fbi-arrests-uses-old-pgp-keys-as-proof/" target="_blank">BleepingComputer - ShinyHunters claims to return after FBI arrests, uses old PGP keys as proof</a></p>
+
+            <h2>5. 보안기업 Radware 자체 침해 — 인증 없는 내부 관리 API가 고객 클라우드 키를 노출</h2>
+            <p>DDoS·WAF 솔루션 기업 <strong>Radware</strong>가 <strong>11월 19일</strong> 자사 <strong>Cloud WAF 내부 관리 API</strong>가 <strong>인터넷에서 인증 없이 접근 가능</strong>한 상태였다고 공개했다. 공격자는 고객 연락처와 <strong>일부 고객의 로그 내보내기(export) 자격증명</strong>에 접근했다. Radware는 12,500개 이상의 기업·통신사 고객을 둔 이스라엘 텔아비브 소재 기업이다.</p>
+            <ul>
+                <li><strong>노출된 자격증명의 성격:</strong> 고객이 <strong>AWS S3 액세스 키</strong>, <strong>Azure Blob Storage 키 또는 SAS 토큰</strong>, <strong>SFTP 자격증명</strong>을 WAF 로그 저장용으로 등록해 둔 경우다. 즉 <strong>WAF를 우회하는 게 아니라, WAF 로그가 쌓이는 고객 스토리지에 직접 들어갈 수 있는 키</strong>가 샜다.</li>
+                <li><strong>대응 타임라인:</strong> 최초 비인가 API 접근 후 <strong>10시간</strong> 뒤 침해를 탐지해 출발지 IP와 관리 API 접근을 차단하고, 내부 계정 자격증명을 <strong>전량 교체</strong>했다. 10시간은 짧지 않다 — 그 사이 키가 복제됐을 가능성을 전제해야 한다.</li>
+                <li><strong>범위 부인:</strong> WAF 트래픽 검사, 인증서, 최종 사용자 데이터, 고객 애플리케이션 트래픽, 클라우드 DDoS 서비스 데이터는 <strong>노출되지 않았다</strong>고 밝혔다. 다만 이는 자체 조사 결과다.</li>
+                <li><strong>고객 조치:</strong> AppSec(WAF·BOT) 고객은 로그 export 자격증명을 <strong>즉시 회전</strong>하고, <strong>최소 11월 19일 이후</strong> 클라우드 스토리지 접근 로그에서 예상치 못한 접근을 확인해야 한다.</li>
+                <li><strong>구조적 교훈:</strong> 보안 제품의 <strong>관리 평면</strong>이 인터넷에 열려 있으면, 제품이 지켜주는 대상이 아니라 <strong>제품 자체가 침해 경로</strong>가 된다. 11월 24일 Azure APIM Classic 사례(11-24 글)와 동일한 패턴이 <strong>연속 이틀</strong> 나왔다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/" target="_blank">BleepingComputer - Radware discloses breach exposing customer cloud access keys</a></p>
+
+            <h2>6. 데이터 유출 라운드업 — 맥도날드 재팬 위치정보, Turnitin, 인도 수주 에너지 2곳</h2>
+            <p>같은 날 여러 건의 침해 공시가 겹쳤다. 개별 규모는 크지 않지만 <strong>유출 데이터의 종류</strong>가 각각 다른 위험을 만든다.</p>
+            <ul>
+                <li><strong>맥도날드 재팬(11월 20일 신고):</strong> 공식 스마트폰 앱 데이터베이스에 비인가 접근이 발생해 <strong>구매 이력, IP 주소, 모바일 기기 위치정보, 고객관리 ID</strong>가 노출됐다. 이름·이메일·전화번호·주소·카드정보는 <strong>포함되지 않았다</strong>고 밝혔다. 피해자 수와 탐지 시점은 미공개이며, 개인정보보호위원회에 신고했다. 2021년에도 미국·한국·대만 임직원·고객 정보가 유출된 전력이 있다.</li>
+                <li><strong>Turnitin:</strong> CEO Chris Caren 명의로 <strong>고객 대면 시스템에서 비인가 활동</strong>을 탐지했다고 공시했다. 외부 전문업체와 조사 중이며 수사기관·규제기관에 통보했다. 자사 웹사이트 기준 <strong>185개국 16,000개 기관, 7,100만 명 학생</strong>이 사용하는 서비스다. 정부 신분증이나 기관 재무정보는 수집하지 않는다고 밝혔지만 <strong>유출 범위·공격 성격은 미공개</strong>다.</li>
+                <li><strong>Suzlon Energy(인도):</strong> 11월 23일 사이버 사고를 공시했다. 주식거래소 제출 문서에서 <strong>업무 핵심 애플리케이션 영향은 없다</strong>고 밝혔으나, 풍력터빈 제조사의 OT 환경이 포함됐는지는 확인되지 않았다.</li>
+                <li><strong>Peninsula Energy(호주):</strong> <strong>와이오밍 우라늄 프로젝트</strong>의 사이버 사고로 <strong>ASX 거래를 정지</strong>했다. 광산 운영에 일시적 차질이 있다고 공시했다. 에너지·광업 분야에서 <strong>사고가 곧 거래 중단</strong>으로 이어지는 사례가 반복되고 있다.</li>
+                <li><strong>미 CIA 비분류 시스템 침해(AP 통신):</strong> 비분류(unclassified) 시스템이 사이버 공격을 받았다고 AP가 소식통을 인용해 보도했다. <strong>무엇이 유출됐는지, 배후가 누구인지는 확인되지 않았다</strong>. 정부 기관도 예외가 아니라는 점 외에는 판단할 근거가 아직 없다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/" target="_blank">BleepingComputer - McDonald's Japan data breach exposes customer location information</a> / <a href="https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/" target="_blank">BleepingComputer - Turnitin discloses cyberattack affecting customer-facing systems</a> / <a href="https://www.securityweek.com/peninsula-energy-halts-trading-after-cyber-incident-hits-us-uranium-mine/" target="_blank">SecurityWeek - Peninsula Energy Halts Trading After Cyber Incident</a> / <a href="https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/" target="_blank">SecurityWeek - An Unclassified CIA System Was Breached</a></p>
+
+            <h2>7. WHMCS 결함 3건 — 로그인 없이 고객 DB와 관리자 해시 탈취 가능(CVE-2026-82981)</h2>
+            <p>웹호스팅 업체 상당수가 과금·자동화에 쓰는 <strong>WHMCS</strong> 쇼핑카트에서 <strong>로그인 없이</strong> 고객 레코드와 <strong>관리자 비밀번호 해시</strong>를 데이터베이스에서 빼낼 수 있는 SQL 인젝션 <strong>CVE-2026-82981(CVSS 8.7)</strong>이 공개됐다. 제조사는 <strong>11월 23일</strong> 이 결함과 로그인 필요 결함 2건을 함께 공시하고 수정 버전을 배포했다. <strong>실제 악용 정황은 아직 보고되지 않았다</strong>.</p>
+            <ul>
+                <li><strong>무인증 접근:</strong> 인터넷에서 취약 설치의 <strong>쇼핑카트 페이지만 로드</strong>하면 공격이 가능하다. 호스팅 고객 개인정보·지원 이력과 <strong>관리자 계정 + 해시된 비밀번호</strong>가 한 번에 노출된다. 해시는 즉시 비밀번호가 되지 않지만 <strong>오프라인 크래킹 대상</strong>이 된다.</li>
+                <li><strong>2번 결함 CVE-2026-82979(7.1):</strong> Client Area에 위치하며 <strong>로그인한 고객</strong>이 <code>View &amp; Manage Contacts</code> 권한을 가지면 다른 고객의 개인·청구·지원 정보와 동일한 관리자 해시를 읽을 수 있다. <strong>저권한 계정 하나가 전체 유출로 확장</strong>되는 경로다.</li>
+                <li><strong>3번 결함 CVE-2026-93700(9.0, CVSS 3.1 기준):</strong> 이메일 캠페인이 고객 입력을 처리하는 과정의 결함으로, 로그인 고객이 <strong>DB 자격증명이 담긴 설정 파일을 읽고 서버에서 코드를 실행</strong>할 수 있다. 세 건 중 점수가 가장 높지만 일부 사용자 상호작용이 필요하다.</li>
+                <li><strong>수정 버전:</strong> <strong>9.0.10</strong>·<strong>8.13.8</strong>이 배포됐고, 9.1 계열은 <strong>9.1.2</strong>가 수정본으로 명시됐다(공시 시점에 릴리스 노트 페이지에는 미게시). <strong>8.0~8.12 계열은 지원 대상이 아니므로</strong> 상위 버전으로 올려야 한다.</li>
+                <li><strong>적용 주체:</strong> <strong>WHMCS Cloud는 자동 업데이트</strong>되지만 <strong>자가 호스팅은 관리자가 직접</strong> 적용해야 한다. 국내 호스팅·리셀러 중 자가 설치 비중이 높은 곳은 오늘 확인이 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html" target="_blank">The Hacker News - WHMCS SQL Injection Could Expose Customer Data and Admin Password Hashes without Login</a></p>
+
+            <h2>8. 'SSHole' CVE-2026-123158 — 257바이트 비밀번호로 Alpine Linux SSH 인증 통과</h2>
+            <p>OpenSSH의 결함 <strong>CVE-2026-123158</strong>(별칭 <strong>SSHole</strong>)로, 특정 조건의 <strong>Alpine Linux</strong> 계정에 <strong>유효한 비밀번호나 SSH 키 없이</strong> 원격 로그인이 가능하다는 실험 결과가 나왔다. 연구자는 <strong>11월 23일</strong> 실험실 보고서에서 패치되지 않은 Alpine Linux 3.24 + OpenSSH 빌드가 <strong>사용 가능한 비밀번호가 없는 계정</strong>에 대해 비밀번호 로그인을 수락하는 것을 재현했고, <strong>257바이트</strong> 입력으로 충분했다고 밝혔다.</p>
+            <ul>
+                <li><strong>발생 조건 3개가 모두 맞아야 한다:</strong> ① <strong>musl</strong> C 라이브러리 사용 ② <strong>PAM 미사용</strong> ③ <strong>SSH 비밀번호 로그인 허용</strong>. 셋 다 만족하는 서버는 흔치 않지만, 컨테이너·경량 배포판에서 겹칠 수 있다.</li>
+                <li><strong>원인:</strong> musl의 <code>crypt()</code>가 해시 대신 <strong>오류 마커</strong>를 반환할 수 있고, 그 마커가 리눅스가 <strong>"사용 가능한 비밀번호 없음"</strong>을 표시하는 저장값과 동일하게 보인다. 서버는 이 일치를 <strong>로그인 성공</strong>으로 처리했다. 비밀번호를 복구하거나 추측한 것이 아니라, <strong>비교 로직 자체가 무력화</strong>된 것이다.</li>
+                <li><strong>패치 상황:</strong> OpenSSH는 <strong>11월 5일</strong> 수정했고 Alpine은 <strong>같은 날 패치 패키지</strong>를 배포했다. 즉 <strong>3주간 미적용 서버가 그대로 노출</strong>됐다는 뜻이다. 패치된 Alpine 패키지는 동일 로그인을 거부했다.</li>
+                <li><strong>실무 판단:</strong> Alpine 기반 컨테이너 이미지의 <code>openssh</code> 패키지 버전과 <code>/etc/ssh/sshd_config</code>의 <code>PasswordAuthentication</code> 설정을 함께 확인한다. <strong>키 인증만 허용</strong>하면 이 결함의 영향권에서 벗어난다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-bypass-alpine-linux-ssh-authentication/" target="_blank">CyberSecurityNews - Hackers Bypass Alpine Linux SSH Authentication Using Just a 257-Byte Password</a></p>
+
+            <h2>9. .NET 로더의 '한 비트'로 VirtualBox·Windows 코드 무결성 동시 우회(CVE-2026-87268·CVE-2026-108398)</h2>
+            <p>구글 프로젝트 제로의 <strong>James Forshaw</strong>가 .NET Framework의 프로그램 로딩 방식 결함으로 <strong>Windows의 두 가지 보호 장치를 동시에 우회</strong>한 분석을 공개했다. 하나는 <strong>Oracle VirtualBox의 프로세스 하드닝(CVE-2026-87268)</strong>, 다른 하나는 <strong>Windows 코드 무결성(CVE-2026-108398)</strong>이다. 두 결함 모두 <strong>공개 이전에 패치</strong>됐다(VirtualBox 9월, Microsoft 10월 13일).</p>
+            <ul>
+                <li><strong>우회 원리:</strong> .NET Framework는 정상적인 실행 이미지 로딩이 특정 오류로 실패하면 <strong>메모리상의 복사본으로 프로그램을 실행</strong>하는 폴백을 탄다. 이 경로는 로드된 이미지에 적용되는 <strong>검사 단계를 건너뛴다</strong>. VirtualBox 하드닝은 <code>AnyCPU</code>로 컴파일된 .NET 파일에 대해 항상 그 오류를 반환했고, 결과적으로 <strong>하드닝이 들여다보지 않는 경로</strong>로 코드가 로드됐다.</li>
+                <li><strong>COM 하이재킹 결합:</strong> 가상머신 시작 시 <strong>보호된 VirtualBox 프로세스가 로드할 COM 객체</strong>를 현재 사용자 설정에 등록해 코드를 끌어들였다. 즉 취약점 단독이 아니라 <strong>정상 기능의 조합</strong>으로 침투했다.</li>
+                <li><strong>Windows 코드 무결성 우회:</strong> VirtualBox 훅 없이, <strong>.NET 파일 헤더의 <code>IMAGE_FILE_EXECUTABLE_IMAGE</code> 플래그 1비트를 지우는 것</strong>만으로 이미지 매핑 호출은 파일을 거부하는데 <strong>.NET은 그대로 로드해 실행</strong>했다. "1비트 변경"이 보안 경계를 넘긴다는 점이 이 연구의 핵심이다.</li>
+                <li><strong>점수·범위:</strong> CVE-2026-87268은 <strong>로컬·저권한·사용자 상호작용 없음, CVSS 7.8</strong>, VirtualBox <strong>7.2.16</strong>(Windows 호스트) 영향. 공격자는 <strong>호스트의 일반 사용자</strong>로 시작하며, 게스트→호스트 탈출이 아니라 <strong>보호된 VirtualBox 프로세스 내부에서 코드 실행</strong>이다.</li>
+                <li><strong>실무 의미:</strong> "패치된 제품"이라는 이유로 로컬 권한 상승 경로를 무시하기 쉽다. <strong>로컬 사용자 권한을 가진 공격자</strong>를 위협 모델에서 빼놓은 조직은 재점검이 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/google-researcher-shows-how-single-bit.html" target="_blank">The Hacker News - Google Researcher Shows How a Single Bit Change in .NET Files Bypassed Windows Code Integrity</a></p>
+
+            <h2>10. Chrome 제로데이급 샌드박스 탈출(CVE-2026-134401) — 158.0.8127.88 미만 전부 영향</h2>
+            <p>구글이 <strong>11월 23일</strong> 데스크톱 Chrome 보안 업데이트를 배포해 <strong>CVE-2026-134401</strong>을 수정했다. NVD는 이 결함을 <strong>CVSS 9.6(CRITICAL)</strong>으로 채점했고, <strong>158.0.8127.88 미만</strong> 버전이 영향을 받는다. 원격 공격자가 조작된 HTML 페이지로 <strong>샌드박스 밖에서 임의 코드를 실행</strong>할 수 있다.</p>
+            <ul>
+                <li><strong>결함 위치:</strong> Chrome의 <strong>Variations</strong> 컴포넌트(사용자 그룹별 기능 테스트 인프라)의 <strong>부적절한 입력 검증</strong>이다. 렌더러가 아닌 <strong>실험 설정 계층</strong>에서 발생한 샌드박스 탈출이라 공격면이 넓다.</li>
+                <li><strong>공개 경위:</strong> 구글이 <strong>2026년 8월 28일 내부 보고</strong>로 접수해 critical로 분류했다. 외부 제보가 아니므로 <strong>내부 테스트·퍼징</strong>에서 발견된 유형이다.</li>
+                <li><strong>버전 함정:</strong> 이 업데이트는 <strong>Chrome 158 최초 릴리스(204개 결함 수정)</strong>를 이미 설치한 사용자에게도 <strong>추가로 필요</strong>하다. "158 쓰고 있다"로 끝내면 안 되고 <strong>빌드 번호 4번째 자리</strong>까지 확인해야 한다.</li>
+                <li><strong>악용 정황:</strong> 구글 릴리스 노트는 <strong>실제 악용 정황을 언급하지 않았다</strong>. 다만 샌드박스 탈출 + 9.6점 조합은 PoC 공개 가능성이 높아 <strong>자동 업데이트 강제</strong>가 권고된다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/critical-google-chrome-flaw/" target="_blank">CyberSecurityNews - Critical Google Chrome Flaw Could Let Hackers Execute Malicious Code Outside Browser Sandbox</a></p>
+
+            <h2>11. ARTEX가 남긴 ZQAgent 백도어 — 'AI 스매시앤그랩'이 장기 잠복으로 진화</h2>
+            <p>NVISO가 벨기에 사고 대응 현장에서 신종 리눅스 백도어 <strong>ZQAgent</strong>를 발견했다. ZQAgent는 명령 실행, 디렉터리 이동, 파일 읽기, <strong>네트워크 터널 개설</strong>이 가능하고 <strong>정상 시스템 프로세스로 위장</strong>한다. 주목할 점은 이 백도어를 떨어뜨린 주체가 <strong>AI 기반 해킹 프레임워크 ARTEX</strong>라는 것이다.</p>
+            <ul>
+                <li><strong>행동 변화:</strong> ARTEX 침해는 대부분 <strong>자격증명 탈취 후 즉시 이탈</strong>하는 스매시앤그랩이다. 이번 건은 운영자가 <strong>장기 잠복</strong>을 원한 예외이며, NVISO는 <strong>지속 백도어 사용이 AI 도구 단독 판단이 아니라 인간 운영자의 지시</strong>일 가능성이 크다고 평가했다.</li>
+                <li><strong>파일 위장:</strong> 최초 샘플 경로는 <code>/tmp/zqa/systemd-timesyncd</code>로, <strong>정상 시간 동기화 서비스 이름</strong>을 그대로 도용했다. 이름만 보는 탐지는 통과한다.</li>
+                <li><strong>공통 인프라:</strong> 알려진 모든 샘플이 동일 C2와 통신한다 — IP <code>37.122.150[.]15</code>, 도메인 <code>bloonspace[.]com</code>. 두 지표는 <strong>즉시 차단 목록</strong>에 넣을 수 있다.</li>
+                <li><strong>메모리 전용 실행:</strong> 시작 후 임시 파일로 이동해 프로세스가 <code>/memfd:a (deleted)</code>로 표시된다. <strong>디스크 포렌식으로는 잡히지 않고</strong>, detached 프로세스로 재기동해 부모 프로세스 추적도 끊는다.</li>
+                <li><strong>귀속:</strong> NVISO는 <strong>FOG0003</strong> 클러스터로 연결했고, Team Cymru 네트워크 데이터는 이 그룹이 <strong>아시아에서 정부·인권 단체</strong>를 겨냥해 ZQAgent를 사용했음을 시사한다. 대만에서도 유사 샘플이 신고됐다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-deploy-zqagent-backdoor/" target="_blank">CyberSecurityNews - Hackers Deploy ZQAgent Backdoor to Run Malicious Commands on Linux Servers</a></p>
+
+            <h2>12. Elecbrakes 블루투스 결함 — 100m 거리에서 트레일러 제동 조작 가능</h2>
+            <p>호주 <strong>Elecbrakes</strong>의 블루투스 브레이크 컨트롤러에서 <strong>3건의 취약점</strong>이 발견됐다. CISA가 지난주 권고문을 발표했고, 영향 제품은 <strong>EB2</strong>(트레일러 장착), <strong>VM1</strong>(견인 차량 장착), <strong>ELBC 2000</strong>이다. 주 사용 지역은 <strong>호주·뉴질랜드</strong>다.</p>
+            <ul>
+                <li><strong>공격 결과:</strong> 블루투스 범위(<strong>최대 100m / 328피트</strong>) 안의 <strong>무인증 공격자</strong>가 노트북이나 스마트폰으로 트레일러 <strong>브레이크를 걸거나 풀고, 제동력을 임의로 조정</strong>할 수 있다. <strong>피해자 상호작용이 전혀 필요 없다</strong>.</li>
+                <li><strong>결함 구성:</strong> <strong>인증 누락</strong>과 <strong>리플레이 공격 방어 미흡</strong> 2건이 critical, 펌웨어 업데이트 메커니즘 관련 1건이 medium이다.</li>
+                <li><strong>발견 경로:</strong> 호주 컨설팅사 <strong>Element Digital</strong>이 <strong>AI의 도움을 받아</strong> 발견했다. 하드웨어·펌웨어 리버싱에 AI를 쓴 사례로, 임베디드·차량 제어 계층도 AI 기반 취약점 사냥의 표적이 됐다는 신호다.</li>
+                <li><strong>실무 판단:</strong> 차량·트레일러 제어 장치의 블루투스 페어링에 <strong>인증·바인딩·리플레이 방지</strong>가 없는지가 핵심 점검 항목이다. 물리적 근접이 필요한 공격이므로 <strong>주차·정차 중 조작</strong> 시나리오가 현실적 위험이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/elecbrakes-bluetooth-vulnerabilities-expose-trailers-to-forced-braking/" target="_blank">SecurityWeek - Elecbrakes Bluetooth Vulnerabilities Expose Trailers to Forced Braking</a></p>
+
+            <h2>13. AI 방어 도구의 등장 — Shirudo(eBPF)와 Anthropic EFS</h2>
+            <p>공격 자동화에 맞서 <strong>방어도 AI 에이전트로 옮겨가는</strong> 흐름이 같은 날 두 건 나왔다.</p>
+            <ul>
+                <li><strong>Shirudo(OpenAI + Cisco):</strong> 패치 전 리눅스 시스템을 <strong>재시작 없이</strong> 보호하는 오픈소스 런타임. 리눅스 <strong>eBPF</strong>로 의심 활동을 감시하고, 취약 코드 경로만 차단하는 <strong>'shield'</strong>를 배포한다. AI 에이전트가 취약점을 조사하고 shield를 작성·검증하되, <strong>배포는 인간이 통제</strong>한다. 서명된 배포, 커널 eBPF 검증기, <strong>TPM 기반 검증 기록</strong>을 요구한다.</li>
+                <li><strong>한계 명시:</strong> SecurityWeek는 <strong>아직 프로덕션 준비 상태가 아니라고</strong> 밝혔다. "즉시 도입" 대상이 아니라 <strong>가상 패치 전략의 실험 도구</strong>로 봐야 한다.</li>
+                <li><strong>Anthropic EFS:</strong> 제로 리트렌션(zero-retention) 고객이 <strong>대화 데이터를 자기 클라우드에 둔 채로</strong> 여러 요청에 흩어진 Claude 오용 패턴을 탐지할 수 있게 하는 엔터프라이즈 안전 기능을 확장했다. 데이터 주권을 유지하면서 <strong>남용 탐지</strong>를 붙이는 구조다.</li>
+                <li><strong>공통 방향:</strong> 둘 다 <strong>AI가 실행 주체가 되되 최종 권한은 인간·하드웨어에 남긴다</strong>는 설계다. 사내 AI 에이전트 도입 검토 시 이 분리(생성 권한 vs 적용 권한)를 요구사항으로 넣을 근거가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/new-shirudo-tool-uses-ai-to-shield-unpatched-linux-systems-from-exploits/" target="_blank">BleepingComputer - New Shirudo tool uses AI to shield unpatched Linux systems from exploits</a> / <a href="https://www.securityweek.com/anthropic-expands-enterprise-safeguards-for-detecting-ai-misuse/" target="_blank">SecurityWeek - Anthropic Expands Enterprise Safeguards for Detecting AI Misuse</a></p>
+
+            <h2>14. CISA KEV 신규 등재와 마감 임박 목록</h2>
+            <p>CISA가 <strong>11월 23~24일</strong> 신규로 올린 항목 중 <strong>마감이 11월 26~27일</strong>인 것들이다. 표의 <code>due</code>는 연방기관 기준이며, 민간 조직도 같은 기한을 <strong>내부 SLA 기준선</strong>으로 쓰는 것이 안전하다.</p>
+            <table>
+                <tr><th>등재일</th><th>due</th><th>CVE</th><th>제품</th><th>요지</th></tr>
+                <tr><td>2026-11-24</td><td>11-27</td><td>CVE-2026-132165</td><td>Drupal Core</td><td>설치자(installer) 경유 무인증 사이트 탈취·원격 코드 실행</td></tr>
+                <tr><td>2026-11-24</td><td>11-27</td><td>CVE-2026-132224</td><td>Optimizely Web Experimentation</td><td>가입 흐름의 핵심 상태 데이터 외부 제어 → 기존 고객 사칭·프로젝트 JS 변조</td></tr>
+                <tr><td>2026-11-24</td><td>11-27</td><td>CVE-2026-131914</td><td>Idunno AntiCsrf</td><td>ASP.NET WebForms 역직렬화 → 무인증 RCE(11-24 글에서 상세 다룸)</td></tr>
+                <tr><td>2026-11-23</td><td>11-26</td><td>CVE-2026-134624</td><td>N-able MailAssure</td><td>LDAP 동기화 점검의 SSRF → 내부 호스트·포트 연결(11-24 글에서 다룸)</td></tr>
+                <tr><td>2026-11-23</td><td>11-26</td><td>CVE-2026-133968</td><td>Project MONAI Label</td><td>경로 순회 → 데이터스토어 밖 임의 파일 쓰기, RCE 가능(11-24 글에서 다룸)</td></tr>
+            </table>
+            <ul>
+                <li><strong>오늘 새로 봐야 할 것:</strong> <strong>Drupal Core</strong>와 <strong>Optimizely</strong>다. Drupal은 설치자 경유 <strong>무인증</strong> 경로라 외부 노출 사이트는 즉시 버전 확인이 필요하고, Optimizely는 <strong>가입 흐름</strong> 악용이라 마케팅 사이트가 표적이 된다.</li>
+                <li><strong>기한 경과 항목:</strong> 11-20 등재 4건(Apache Roller·VMware vCenter CVE-2026-123890·SAP NetWeaver·Cisco Expressway)은 due가 <strong>11-23으로 이미 지났다</strong>. 11-21 등재분(Synology DSM)도 마감이 지났다. 미적용 상태라면 <strong>기한 초과가 아니라 미해결 사고</strong>로 취급해야 한다.</li>
+                <li><strong>카탈로그 규모:</strong> 현재 KEV 카탈로그는 <strong>1,795건</strong>이다. 신규 등재 속도가 주 5~10건 수준으로 유지되고 있어, <strong>KEV 구독 자동화</strong> 없이는 수동 추적이 불가능한 단계다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV Catalog</a> / <a href="https://cybersecuritynews.com/cisa-warns-vmware-sap-cisco-apache-roller-flaws-exploited/" target="_blank">CyberSecurityNews - CISA Warns of VMware, SAP, Cisco, Apache Roller Flaws Exploited</a></p>
+
+            <h2>15. NVD 72시간 1,395건 — WordPress 플러그인 역직렬화가 상단을 점령</h2>
+            <p>NVD 기준 <strong>2026-11-22 ~ 11-25</strong> 구간에 공개된 CVE는 <strong>1,395건</strong>이다. 최근 3일 창의 절대값이며, 창이 하루씩 밀리므로 <strong>전일 대비 증감으로 읽으면 안 된다</strong>. 상단은 여전히 <strong>WordPress 플러그인 역직렬화(object injection)</strong>가 차지한다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>9.8</td><td>CVE-2026-131754</td><td>APCu Manager (≤4.6.1)</td><td>비신뢰 데이터 역직렬화 → 객체 주입</td></tr>
+                <tr><td>9.8</td><td>CVE-2026-131782</td><td>Simple Shopping Cart (≤5.3.3)</td><td>비신뢰 데이터 역직렬화 → 객체 주입</td></tr>
+                <tr><td>9.6</td><td>CVE-2026-134401</td><td>Google Chrome (&lt;158.0.8127.88)</td><td>Variations 입력 검증 결함 → 샌드박스 밖 코드 실행</td></tr>
+                <tr><td>8.8</td><td>CVE-2026-131707</td><td>ProfileGrid (≤6.0.0.6)</td><td>비신뢰 데이터 역직렬화 → 객체 주입</td></tr>
+                <tr><td>8.8</td><td>CVE-2026-134804</td><td>Portainer 2.39.x·2.40~2.45.4·3.0.x</td><td>권한 우회 — 일반 사용자가 WebSocket attach/exec로 타인 컨테이너 접근</td></tr>
+            </table>
+            <ul>
+                <li><strong>WordPress 패턴:</strong> 상위 4건 중 3건이 <strong>플러그인의 <code>unserialize()</code> 계열</strong>이다. 플러그인은 코어보다 <strong>패치 주기가 길고 설치율이 높아</strong> 9.8점이 반복 양산된다. 사내 WordPress 사이트는 <strong>플러그인 인벤토리</strong>가 없으면 이 대역을 영구히 못 따라간다.</li>
+                <li><strong>Portainer(8.8)는 성격이 다르다:</strong> 외부 공격자가 아니라 <strong>이미 로그인한 일반 사용자</strong>가 다른 사용자의 컨테이너에 접근하는 <strong>권한 경계 붕괴</strong>다. 멀티테넌트 컨테이너 관리 플랫폼을 운영하면 <strong>사용자 간 격리</strong>가 실제로 성립하는지 확인해야 한다.</li>
+                <li><strong>점수 해석 주의:</strong> 최근 24시간분은 <strong>CVSS v3 채점이 지연</strong>되어 등급 필터에 덜 잡힌다. "CRITICAL이 줄었다"는 해석은 금물이고, 총량(<strong>1,395건</strong>)만 비교 근거로 쓸 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD CVE API</a></p>
+
+            <h2>16. 오늘의 트렌드 — '관리 평면'과 'AI 운영자'가 공격의 중심으로</h2>
+            <ul>
+                <li><strong>관리 평면이 곧 침해 경로:</strong> Radware의 내부 Cloud WAF API(무인증), Check Point SmartConsole(CVE-2026-16232), WHMCS 관리자 해시, VMware vmdir(9.8 ×2) — <strong>모두 "관리자용 인터페이스"에서 터졌다</strong>. 보안 제품·과금 플랫폼·가상화 관리 콘솔을 <strong>인터넷 노출 자산</strong>으로 재분류해야 한다.</li>
+                <li><strong>AI는 공격 파이프라인의 기본 부품:</strong> Check Point 캠페인은 AI 지원으로 보도됐고, ARTEX는 <strong>인간 지시를 받아 장기 백도어까지 배치</strong>했다. Elecbrakes 취약점은 <strong>AI 도움으로 발견</strong>됐다. 공격·발견·방어 <strong>세 방향 모두</strong>에서 AI가 기본값이 됐다.</li>
+                <li><strong>브랜드 교체 리스크:</strong> ShinyHunters → INCEPTION처럼 <strong>조직명은 바뀌고 운영자는 유지</strong>된다. 위협 인텔리전스 추적을 <strong>그룹명이 아니라 TTP·인프라 지표</strong>로 고정해야 하는 이유다.</li>
+                <li><strong>정상 도구의 악용:</strong> IPFS 게이트웨이(C2), MeshCentral·NetLock RMM(지속 접근), Rejetto 파일서버(중계), ExpressVPN 출구 노드(발신지). <strong>차단 목록만으로는 방어가 안 되는 구성</strong>이 반복된다.</li>
+                <li><strong>OT·임베디드로 확장:</strong> Elecbrakes 제동장치, 우라늄 광산(Peninsula), 풍력(Suzlon)이 같은 날 뉴스에 올랐다. <strong>물리적 결과</strong>가 발생하는 자산의 보안 검토 주기가 IT보다 느리다는 점이 계속 악용된다.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/" target="_blank">CyberSecurityNews</a></p>
+
+            <h2>17. 오늘 바로 적용할 체크리스트</h2>
+            <ul>
+                <li><strong>가상화(최우선):</strong> vCenter 빌드 확인 → 8.0 U3m / 9.0.2.0300 / 9.1.2 / VCF 5.2.5. <strong>11월 19일 CVE-2026-123890 패치만 적용한 환경도 오늘 추가 패치 필요</strong>. ELM 비활성화는 완화책이 아니다.</li>
+                <li><strong>보안장비:</strong> Check Point Security Management 서버의 <strong>인터넷 노출 여부</strong>와 SmartConsole 토큰 발급 로그를 확인. CVE-2026-16232 패치 적용 여부, 그리고 <strong>장비 자체가 외부 스캔의 발신지</strong>가 됐는지 점검.</li>
+                <li><strong>과금·호스팅:</strong> WHMCS 자가 설치 버전 확인 → 9.0.10 / 8.13.8 / 9.1.2. 관리자 해시가 노출됐을 수 있으므로 <strong>관리자 비밀번호 전량 회전 + 세션 무효화</strong>를 함께 수행.</li>
+                <li><strong>클라우드 키 회전:</strong> Radware AppSec 고객이면 <strong>S3 키·Azure Blob 키/SAS·SFTP 자격증명</strong>을 즉시 회전하고, 11월 19일 이후 스토리지 접근 로그를 검토.</li>
+                <li><strong>컨테이너·경량 리눅스:</strong> Alpine 기반 이미지의 openssh 패치 여부 확인, <code>PasswordAuthentication no</code> 적용. Portainer는 <strong>2.39.9 / 2.45.4 / 3.1.0</strong> 이상으로.</li>
+                <li><strong>엔드포인트:</strong> Chrome <strong>158.0.8127.88</strong> 이상(빌드 4번째 자리까지), VirtualBox <strong>7.2.16</strong> 이상·Windows 10월 13일 누적 업데이트 적용.</li>
+                <li><strong>계정 보안:</strong> MFA를 <strong>푸시·OTP에서 passkeys/FIDO2로 전환</strong>. INCEPTION 캠페인이 뚫지 못하는 유일한 계층이다. IT 지원 사칭 전화로 <strong>OTP·푸시 승인을 요구하는 통화</strong>는 정책상 거절.</li>
+                <li><strong>네트워크:</strong> 아웃바운드에서 <strong>IPFS 공용 게이트웨이</strong> 허용 여부 확인, IOC <code>37.122.150[.]15</code>·<code>bloonspace[.]com</code> 차단.</li>
+                <li><strong>노출 자산 재분류:</strong> vCenter·Portainer·WHMCS·보안장비 콘솔·WAF 관리 API를 <strong>인터넷 노출 인벤토리</strong>에 넣고, 무인증 접근이 가능한지 월 1회 검증.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/" target="_blank">CyberSecurityNews</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
