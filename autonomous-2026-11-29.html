@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - InterFuser (SenseTime·Toronto·CUHK, CoRL 2022): '설명할 수 없으면 안전할 수 없다' — 센서 5개를 한 트랜스포머에 토큰으로 늘어놓고, 웨이포인트와 함께 객체 밀도 맵·신호등 상태를 뱉게 해 CARLA 리더보드 DS 76.18로 1위 (피인용 381 · ⭐651 · Apache-2.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - InterFuser (SenseTime · U of Toronto · CUHK, CoRL 2022): '설명할 수 없으면 안전할 수 없다'</h1>
+            <p class="date">2026-11-29</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>Safety-Enhanced Autonomous Driving Using Interpretable Sensor Fusion Transformer</em> (InterFuser) — CoRL 2022 (6th Conference on Robot Learning, Auckland), PMLR v205</li>
+                    <li><strong>저자:</strong> Hao Shao*, Letian Wang*, Ruobing Chen, Hongsheng Li, Yu Liu (*동등 기여) — SenseTime Research · University of Toronto · The Chinese University of Hong Kong · Shanghai AI Laboratory</li>
+                    <li><strong>분야:</strong> end-to-end 자율주행 (센서 융합 · 트랜스포머 · 안전/해석가능성, cs.CV)</li>
+                    <li><strong>게시:</strong> arXiv 2022-07-28 (v5: 2022-12-07) · CoRL 2022</li>
+                    <li><strong>인용:</strong> <span class="hl">381회</span> (OpenAlex 기준, 2026-11-29 조회)</li>
+                    <li><strong>코드:</strong> <em>opendilab/InterFuser</em> (⭐651 · 포크 58 · <strong>Apache-2.0</strong> · 최근 푸시 2026-01-04)</li>
+                    <li><strong>성과:</strong> CARLA 공개 리더보드 <span class="hl">1위</span> — DS 76.18 · RC 88.23 · IS 0.84 (2022년 6월 기준)</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                2022년의 end-to-end 주행은 두 가지 벽에 막혀 있었다. 좌우에서 튀어나오는 보행자나 반대편 멀리 있는 신호등 같은
+                <strong>롱테일 사건</strong>을 알아채지 못한다는 것, 그리고 실패했을 때 <strong>왜 실패했는지 확인할 방법이 없다</strong>는 것.
+                InterFuser는 이 두 문제를 같은 답으로 풀려 한다. <em>센서를 더 많이, 더 멀리 보게 만들고, 그 과정을 중간 산출물로 강제로 드러내라.</em>
+            </p>
+            <blockquote>
+                "학습 모델의 <strong>해석 불가능성</strong>은 검증 불가능한 실패 원인과 함께 안전성을 저해한다.
+                우리는 멀티모달·멀티뷰 센서를 완전히 처리·융합하는 <strong>해석 가능한 센서 융합 트랜스포머</strong>를 제안하고,
+                프레임워크에서 나온 <strong>중간 해석 가능 특징</strong>으로 행동을 안전 집합(safe set) 안으로 제약한다."
+            </blockquote>
+
+            <h3>① 센서를 채널로 붙이지 말고, 토큰으로 늘어놓아라</h3>
+            <p>
+                입력은 4대의 카메라 시점과 라이다 1대로 총 5개다. 전방(<code>F</code>), 좌·우(<code>LR</code>), 라이다 BEV, 그리고
+                <strong>전방 이미지 중앙을 잘라 확대한 포커스 뷰(<code>Fc</code>)</strong> — 교차로 반대편의 신호등은 원본 전방 이미지에서는
+                너무 작아서, 잘라 확대하는 것만으로 신호 위반이 크게 줄었다(뒤 표 참조).
+            </p>
+            <p>
+                각 입력은 ResNet 백본(C=2048, 1/32 해상도) → 1×1 컨볼루션 → <strong>d차원 토큰 시퀀스</strong>로 바뀐다.
+                여기에 고정 2D 사인파 위치 인코딩과 <strong>학습 가능한 센서 임베딩</strong>을 더해 "어느 센서의 어느 좌표 토큰인지"를
+                표시한 뒤, 5개 센서의 토큰을 <em>그냥 이어 붙여</em> 하나의 트랜스포머 인코더에 넣는다.
+                센서 쌍마다 별도 융합 모듈을 두던 TransFuser 방식과 달리, 센서가 늘어나도 구조가 그대로 확장된다.
+            </p>
+
+            <h3>② 디코더 쿼리 3종 — 웨이포인트·객체 밀도 맵·교통 규칙</h3>
+            <p>
+                디코더에는 성격이 다른 세 종류의 쿼리가 들어간다. 이것이 이 논문의 핵심 발상이다.
+            </p>
+            <ul>
+                <li><strong>웨이포인트 쿼리 (L=10):</strong> 단일 레이어 GRU가 10개 미래 웨이포인트를 자기회귀적으로 예측. 절대 좌표가 아니라 <em>스텝별 미분 변위</em>를 뽑아 누적하고, GRU 초기 은닉 상태는 목적지 GPS를 64차원으로 임베딩해 초기화한다(고수준 내비게이션 명령 없이 좌표만으로 주행).</li>
+                <li><strong>객체 밀도 맵 쿼리 (20×20 = 400개):</strong> ego 원점·전방이 +y인 1 m × 1 m 격자에 대해 <strong>7채널</strong> — 존재 확률, 격자 중심에서의 2D 오프셋, 바운딩 박스 크기, 헤딩, 속도. 즉 "차량이 지나갈 판"을 스스로 복원해 낸다.</li>
+                <li><strong>교통 규칙 쿼리 (1개):</strong> 전방 신호등 상태, 정지 표지판 유무, 교차로 진입 여부를 선형 레이어 하나로 동시에 예측.</li>
+            </ul>
+            <p>
+                손실은 세 항의 가중합 <code>L = λ_pt·L_pt + λ_map·L_map + λ_tf·L_tf</code>. 요점은 밀도 맵과 규칙이
+                <strong>보조 과제(auxiliary task)로 끝나지 않고 다음 단계의 입력으로 실제 소비</strong>된다는 점이다.
+                디코더 어텐션 가중치를 시각화하면 "밀도 맵 왼쪽 격자는 좌측 카메라를, 오른쪽은 우측 카메라를 본다"가 그대로 보인다.
+            </p>
+
+            <h3>③ 안전 컨트롤러 — 예측을 규칙으로 감싼다</h3>
+            <ul>
+                <li><strong>객체 복원:</strong> 존재 확률이 높은 격자 + 주변 격자의 국소 최댓값(문턱값 2단계)으로 중복 검출을 피하며 객체를 집는다.</li>
+                <li><strong>미래 예측:</strong> 트래커가 이력을 기록하고, <em>이동평균(moving average)</em>으로 궤적을 앞으로 전파한다. 고급 예측기 대신 이 단순한 방식으로 충분했다고 저자들은 밝힌다.</li>
+                <li><strong>속도 결정:</strong> 객체를 부풀리고(shape augmentation) 액추에이션·동역학 한계를 넣은 뒤, 시점 t에서의 <strong>최대 안전 거리 s_t</strong>를 구해 <strong>선형 계획법(LP)</strong>으로 목표 속도 v_d를 푼다. 조향은 앞 두 웨이포인트의 평균 헤딩을 PID로 추종.</li>
+                <li><strong>하드 게이트:</strong> 신호등이 초록이 아니거나 정지 표지판이 앞에 있으면 <strong>비상 정지</strong>. 안전 계수(safety factor)를 키우면 더 보수적으로 달리고 DS·IS는 오르고 RC는 내려간다 — "주행 취향"을 파라미터 하나로 조절.</li>
+            </ul>
+
+            <h3>④ 숫자 — 리더보드와 절제 실험</h3>
+            <table>
+                <tr><th>순위</th><th>방법</th><th>Driving Score ↑</th><th>Route Compl. ↑</th><th>Infraction ↓</th></tr>
+                <tr><td>1</td><td><strong>InterFuser</strong></td><td class="hl">76.18</td><td>88.23</td><td>0.84</td></tr>
+                <tr><td>2</td><td>TCP</td><td>75.14</td><td>85.63</td><td>0.87</td></tr>
+                <tr><td>3</td><td>LAV</td><td>61.85</td><td>94.46</td><td>0.64</td></tr>
+                <tr><td>4</td><td>TransFuser</td><td>61.18</td><td>86.69</td><td>0.71</td></tr>
+                <tr><td>5</td><td>Latent TransFuser</td><td>45.20</td><td>66.31</td><td>0.72</td></tr>
+            </table>
+            <p style="color:var(--muted-text); font-size:0.85rem;">CARLA 공개 리더보드, 2022년 6월 조회 기준(논문 Table 1).</p>
+
+            <table>
+                <tr><th>Town05 Long 절제</th><th>DS ↑</th><th>IS ↑</th><th>신호위반 #/km ↓</th></tr>
+                <tr><td>전방 카메라만 (F)</td><td>40.3</td><td>40.3</td><td>0.09</td></tr>
+                <tr><td>F + 좌우 (LR)</td><td>43.0</td><td>43.2</td><td>0.12</td></tr>
+                <tr><td>F + LR + 포커스 (Fc)</td><td>46.4</td><td>48.5</td><td class="hl">0.04</td></tr>
+                <tr><td>F + LR + Fc + LiDAR (전체)</td><td class="hl">51.6</td><td class="hl">58.6</td><td class="hl">0.02</td></tr>
+                <tr><td>채널 concat 융합</td><td>21.5</td><td>21.5</td><td>0.20</td></tr>
+                <tr><td>뷰 간 어텐션 차단</td><td>46.8</td><td>49.6</td><td>0.04</td></tr>
+                <tr><td>안전 컨트롤러 제거</td><td>43.9</td><td>45.6</td><td>0.10</td></tr>
+            </table>
+            <p>
+                읽는 법이 분명하다. <strong>포커스 뷰 하나로 신호 위반이 0.12 → 0.04(-80%)</strong>,
+                <strong>융합을 concat으로 바꾸면 DS가 51.6 → 21.5(-58%)</strong>,
+                <strong>안전 컨트롤러를 떼면 DS -15% · IS -22%</strong>.
+                성능 향상의 상당 부분이 "더 큰 모델"이 아니라 <em>센서 배치</em>와 <em>출력 설계</em>에서 나왔다는 뜻이다.
+                학습 데이터는 CARLA 0.9.10.1의 8개 타운·21개 날씨에서 규칙 기반 전문가를 2 FPS로 돌려 모은 <strong>300만 프레임(410시간)</strong>.
+            </p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>해석가능성을 "부가 설명"이 아니라 "제어 입력"으로 만들었다:</strong> 대부분의 XAI 연구는 사후에 히트맵을 그려 보여준다. InterFuser는 밀도 맵과 교통 규칙을 <em>손실로 강제하고 컨트롤러가 실제로 읽게</em> 했다. 설명이 성능에 책임을 지는 구조다.</li>
+                <li><strong>2022년 CARLA 리더보드 1위:</strong> DS 76.18로 TCP(75.14)·LAV(61.85)·TransFuser(61.18)를 앞섰고, 이후 수년간 "규칙/안전 게이트를 얹은 end-to-end" 계열의 대표 기준선으로 인용된다(피인용 381회).</li>
+                <li><strong>멀티뷰로 확장되는 융합 설계:</strong> 센서 임베딩만 더하면 뷰가 몇 개든 같은 인코더에 들어간다. 카메라 2장+라이다 쌍마다 모듈을 붙이던 초기 융합 방식의 확장성 문제를 구조적으로 해결.</li>
+                <li><strong>OpenDILab 생태계:</strong> SenseTime이 주도한 <code>opendilab/InterFuser</code>(Apache-2.0, ⭐651)는 DI-engine 계열 도구와 함께 공개돼, CARLA end-to-end 베이스라인을 재현하려는 연구의 출발점으로 쓰인다. 2026-01까지 유지보수.</li>
+                <li><strong>오늘날 LLM/VLA 계열과 같은 문제의식:</strong> 이후 <a href="autonomous-2026-11-14.html">DriveVLM(11-14)</a>이 "VLM은 설명은 잘하지만 운전은 못한다"며 메타액션만 고르게 했고, <a href="autonomous-2026-11-10.html">Hydra-MDP(11-10)</a>는 규칙 교사를 채점표로 증류했다. InterFuser는 그 계보의 출발점 — <em>신경망은 의미를 뱉고, 안전은 규칙이 보증한다.</em></li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                InterFuser의 진짜 주장은 "트랜스포머가 세다"가 아니라 <strong>"end-to-end에서 안전은 출력 설계의 문제"</strong>다.
+                웨이포인트 하나만 뱉는 회귀 모델은 틀렸을 때 틀린 이유를 말해줄 수 없지만, 객체 밀도 맵과 신호등 상태를 함께 뱉게 하면
+                (1) 컨트롤러가 그 위에 안전 제약을 걸 수 있고 (2) 사고 후 "밀도 맵이 보행자를 놓쳤는가, 규칙 헤드가 신호를 놓쳤는가"를
+                사후 분해할 수 있다. 해석가능성이 규제 대응용 장식이 아니라 <em>디버깅 인터페이스</em>가 되는 셈이다.
+            </p>
+            <p>
+                한계도 분명하다. 평가는 전부 CARLA 안이고, 센서는 카메라 4시점+라이다로 고정되며, 안전 컨트롤러는 손으로 쓴 규칙(PID+LP)이다.
+                실제 도로의 롱테일은 시뮬레이터의 롱테일과 다르고, 규칙 컨트롤러의 파라미터는 결국 사람이 고른다. 그럼에도 이 논문이 남긴 문법 —
+                <strong>"학습 모델의 중간 표현을 사람이 읽을 수 있는 형태로 강제하고, 그 위에 검증 가능한 안전 계층을 얹는다"</strong> — 는
+                <a href="autonomous-2026-11-13.html">Autoware 2.0의 generator–selector 안전 게이트(11-13)</a>나 규칙 증류 계열과 정확히 같은 방향이며,
+                VLA·월드모델이 주류가 된 지금도 그대로 유효하다. 모델이 커질수록 "무엇을 출력하게 할 것인가"가 더 중요해지기 때문이다.
+            </p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2207.14024" target="_blank">https://arxiv.org/abs/2207.14024</a></p>
+            <p>코드: <a href="https://github.com/opendilab/InterFuser" target="_blank">https://github.com/opendilab/InterFuser</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
