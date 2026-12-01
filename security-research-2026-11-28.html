@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ [최신] BridgeHammer (arXiv 2611.34684 · DATE 2027) — 'CPU에서 iGPU의 가중치를 때려 부순다': DRAM 비트플립 70~1,701개로 백도어를 심고 ASR 88.9%·정상 정확도 86.3%</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ [최신] BridgeHammer — CPU가 iGPU의 모델 가중치를 '물리적으로' 고쳐 쓴다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-28 · 카테고리: Research (최신 논문 · 하드웨어 보안 · Rowhammer · DNN 무결성 · CPU-iGPU 공유 메모리)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer<br>
+                <strong>저자:</strong> Yufei Wang, Saion K. Roy, Yunsi Fei — Northeastern University, Electrical and Computer Engineering<br>
+                <strong>출처:</strong> arXiv:2611.34684 (cs.CR) · 2026년 11월 25일 공개 · 7페이지, 그림 3개 · <strong>DATE 2027 채택</strong><br>
+                <strong>분야:</strong> 하드웨어 보안(Rowhammer) · DNN 백도어 · 통합 GPU(iGPU) · 공유 메모리 무결성 · 시스템 보안<br>
+                <strong>키워드:</strong> Rowhammer · DNN Backdoor · Integrated GPU · Zero-Copy Inference · Page-Cache Eviction · Flush+Reload · OpenVINO<br>
+                <strong>인용:</strong> 0회 (OpenAlex 조회 — 공개 이틀 된 신규 논문. 대신 DATE 2027 채택으로 검증된 최신 연구)<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.34684" target="_blank" rel="noopener">arXiv:2611.34684</a> · <a href="https://github.com/Yufei-Wang99/BridgeHammer" target="_blank" rel="noopener">재현 코드 (GitHub)</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 이산 GPU의 '벽'이 통합 GPU에는 없다</h2>
+            <p>지금까지 GPU 모델 백도어는 대부분 <em>소프트웨어</em>의 문제였습니다. 학습 데이터를 오염시키거나, 모델 파일 자체를 배포 단계에서 바꿔치기하는 식이죠. 그런데 노트북·미니PC·엣지 박스처럼 <strong>CPU와 GPU가 같은 실리콘 다이 위에 있고, 같은 DRAM을 함께 쓰는</strong> 통합 SoC에서는 이야기가 달라집니다.</p>
+            <p>이산 GPU(discrete GPU)는 모델 가중치를 호스트 DRAM에서 <strong>GPU 전용 VRAM으로 복사</strong>합니다. 그 순간 호스트 CPU 위의 공격자와 물리적으로 분리되므로, 추론 중 모델 무결성은 비교적 안전합니다. 반면 통합 GPU는 <strong>zero-copy</strong> 경로를 씁니다. 호스트가 파일에서 읽어 둔 그 메모리 페이지를 iGPU가 <em>그대로</em> 읽습니다. 복사가 없으니 빠르지만, 그 대가로 <strong>호스트 사용자 프로세스 하나가 모델 가중치가 놓인 물리 메모리를 직접 건드릴 수 있는 경로</strong>가 열립니다.</p>
+            <p>BridgeHammer는 이 경로를 Rowhammer로 찌릅니다. DRAM 셀을 '읽기만' 해서 옆 줄의 비트를 뒤집고, 그렇게 뒤집힌 가중치 비트가 <strong>트리거 입력에서만 표적 오분류를 일으키는 백도어</strong>가 되도록 설계합니다. 저자들은 이를 “CPU–iGPU를 가로지르는 최초의 Rowhammer 백도어”라고 규정합니다.</p>
+
+            <h2><i class="fa-solid fa-user-secret"></i> 위협 모델 — 같은 DRAM을 쓰는 옆 프로세스</h2>
+            <p>공격자는 추론 서버와 <strong>같은 머신에서 돌아가는 별도의 사용자 공간 프로세스</strong>입니다. 요구 조건은 의외로 현실적입니다.</p>
+            <ul>
+                <li><strong>아는 것:</strong> 공개된 대상 모델(ResNet·VGG 등)과 서비스의 소프트웨어 스택(OpenVINO 등). 모델 구조를 모르면 백도어 가중치를 고를 수 없으니, 이건 필수 전제입니다.</li>
+                <li><strong>할 수 있는 것:</strong> 대상 DRAM의 취약점을 사전 프로파일링하고, Rowhammer 절차(대량의 aggressor row 접근)를 실행.</li>
+                <li><strong>할 수 없는 것:</strong> GPU 실행 인터페이스 접근. 저자들은 이 제약을 우회의 근거로 씁니다 — GPU API는 물리 주소 매핑을 숨기므로, 대신 <em>CPU 쪽 메모리 관리</em>를 통해 배치를 통제합니다.</li>
+            </ul>
+            <p>실험 플랫폼은 <strong>Intel Core i7-8700(Coffee Lake) + Intel UHD Graphics 630</strong>, 8GB DDR4 단일 컨트롤러, Ubuntu 22.04, OpenVINO, CIFAR-10입니다. 즉 특수 장비가 아니라 흔한 사무용·엣지급 조합입니다.</p>
+
+            <h2><i class="fa-solid fa-code-branch"></i> 공격의 뼈대 — 두 번의 브레이크포인트</h2>
+            <p>어려움은 두 가지입니다. (1) 취약한 DRAM 위치가 <em>하필</em> 표적 가중치를 담고 있으리라는 보장이 없고, (2) 메모리 배치와 결함 주입이 모델 배포 생명주기의 <strong>서로 다른 두 단계</strong>에서 일어난다는 점입니다. BridgeHammer는 이 둘을 각각의 브레이크포인트로 분리합니다.</p>
+            <table>
+                <tr><th>단계</th><th>시점</th><th>공격자가 하는 일</th></tr>
+                <tr><td>오프라인</td><td>사전 준비</td><td>Blacksmith 패턴으로 재현 가능한 비트플립을 탐색 → PFN·비트 오프셋·플립 방향·패턴을 담은 <strong>fault map</strong> 구축 → 그 결함에 <em>맞춰</em> 백도어 모델 설계</td></tr>
+                <tr><td>브레이크포인트 T1</td><td>zero-copy 가중치 바인딩 직전</td><td>페이지 캐시 압박으로 표적 페이지를 evict → PCP(per-CPU pageset) LIFO로 <strong>취약 DRAM 프레임에 표적 페이지를 정확히 안착</strong></td></tr>
+                <tr><td>브레이크포인트 T2</td><td>바인딩 완료 후, 추론 디스패치 직전</td><td>안착된 프레임들을 <strong>Rowhammer</strong>해 백도어에 필요한 비트플립을 주입</td></tr>
+                <tr><td>이후</td><td>모든 추론</td><td>iGPU는 손상된 가중치를 계속 사용 — 백도어가 <strong>재부팅/재로딩 없이 지속</strong></td></tr>
+            </table>
+            <p>동기화는 <strong>Flush+Reload</strong>로 합니다. 캐시 히트 44 사이클·미스 214 사이클을 측정해 임계값을 120 사이클로 잡고, 감시 명령어가 관측되면 즉시 <code>SIGSTOP</code>으로 희생 프로세스를 세웁니다. 측정된 정지 지연은 <strong>7.55~25.51 µs</strong>였고, T1에서는 <code>set_tensor()</code> 호출 전에 84~296 µs, T2에서는 <code>infer()</code> 호출 전에 63.9~114.1 µs의 여유가 남았습니다. 즉 <em>타이밍 경쟁에서 이길 수 있다</em>는 것이 실측으로 확인된 셈입니다.</p>
+
+            <h2><i class="fa-solid fa-microchip"></i> 핵심 트릭 — '이상적인 비트'를 찾는 대신 '있는 결함'에 모델을 맞춘다</h2>
+            <p>기존 연구 흐름은 반대였습니다. 먼저 “백도어에 이상적인 가중치 비트 조합”을 정하고, 그 비트를 뒤집을 수 있는 DRAM 위치를 찾아 나섭니다. 문제는 그 과정에서 <strong>원하지 않는 곁다리 비트플립(collateral flip)</strong>이 따라붙어 정상 정확도를 갉아먹는다는 점입니다.</p>
+            <p>BridgeHammer는 순서를 뒤집습니다. 하드웨어가 실제로 내주는 결함 목록(fault map)을 먼저 확보하고, <strong>그 결함 집합으로 만들어낼 수 있는 백도어를 소프트웨어적으로 설계</strong>합니다(선행 연구 ROBBIN의 방식을 따름). 하드웨어-소프트웨어 co-design이라고 부를 만한 접근이고, 저자들은 이 순서 덕분에 ASR과 정상 정확도의 균형이 더 좋아졌다고 주장합니다. TRR(Target Row Refresh) 완화책이 있는 상용 DDR4에서도 Blacksmith의 비균일 주파수 영역 패턴으로 플립이 재현됐다는 점이 전제입니다.</p>
+
+            <h2><i class="fa-solid fa-chart-column"></i> 실험 결과 — 6개 구성 전부, 표적 배치·플립 재현 100%</h2>
+            <p>ResNet-20·VGG-16·ResNet-50을 INT8과 FP32로 각각 돌린 6개 구성입니다. 표적 페이지 배치와 비트플립 재현은 <strong>6개 구성 모두 100%</strong>였습니다.</p>
+            <table>
+                <tr><th>모델</th><th>정밀도</th><th>모델 페이지</th><th>표적 페이지</th><th>비트플립</th><th>기준 정확도</th><th>정상 정확도</th><th>ASR</th></tr>
+                <tr><td>ResNet-20</td><td>INT8</td><td>66</td><td>18</td><td>70</td><td>90.5%</td><td>82.8%</td><td>89.7%</td></tr>
+                <tr><td>VGG-16</td><td>INT8</td><td>3,657</td><td>130</td><td>319</td><td>92.0%</td><td>91.5%</td><td>90.1%</td></tr>
+                <tr><td>ResNet-50</td><td>INT8</td><td>6,599</td><td>342</td><td>1,513</td><td>90.9%</td><td>87.3%</td><td>84.4%</td></tr>
+                <tr><td>ResNet-20</td><td>FP32</td><td>265</td><td>52</td><td>359</td><td>91.3%</td><td>85.0%</td><td>90.0%</td></tr>
+                <tr><td>VGG-16</td><td>FP32</td><td>14,905</td><td>78</td><td>496</td><td>93.3%</td><td>85.9%</td><td>90.2%</td></tr>
+                <tr><td>ResNet-50</td><td>FP32</td><td>23,678</td><td>250</td><td>1,701</td><td>96.1%</td><td>85.1%</td><td>88.7%</td></tr>
+            </table>
+            <p>평균 <strong>ASR 88.9% / 정상 정확도 86.3%</strong>. 눈여겨볼 점은 규모입니다. ResNet-50 FP32 모델은 23,678페이지(약 92MB)인데, 그중 <strong>250페이지에만</strong> 물리 배치를 강제하면 됩니다. 전체 모델을 통제할 필요가 없다는 것 — 그리고 그 250페이지 안의 1,701개 비트플립만으로 트리거 입력에서 88.7% 확률로 표적 오분류가 나온다는 것입니다.</p>
+            <p>또 하나의 제약 돌파구는 <strong>PCP 용량</strong>입니다. 실측 PCP는 4KiB 페이지 1,135개인데, VGG-16·ResNet-50은 모델 자체가 그보다 큽니다. 그런데도 공격은 성립합니다. 표적 페이지만 결정론적으로 안착시키고, 나머지 정상 페이지는 커널의 통상 할당 경로로 아무 데나 채워도 되기 때문입니다. 페이지 캐시 압박은 시스템 전역이라 표적/비표적 페이지가 뒤섞여 evict되고, 그래서 T1 오버헤드는 표적 페이지 수에 선형이 아니고, T2 해머링 시간은 표적 페이지 수에 선형으로 늘어납니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 방어 — 그리고 저자들이 인정한 한계</h2>
+            <p>저자들은 zero-copy를 끄는 방어는 성능 이점을 포기하는 것이라며, 공유 메모리 경로 <em>안에서</em> 가중치 무결성을 지키는 쪽을 제안합니다. 후보는 세 가지입니다.</p>
+            <ul>
+                <li><strong>추론 전 무결성 검증:</strong> 오프라인에서 만든 SHA-256 다이제스트를, zero-copy 바인딩 직후·추론 디스패치 직전에 다시 계산해 비교. 불일치면 추론을 중단.</li>
+                <li><strong>Rowhammer 인지 메모리 할당:</strong> 취약한 물리 페이지를 모델 가중치에 배정하지 않기.</li>
+                <li><strong>PCP 기반 메모리 마사징 탐지:</strong> “페이지를 evict한 뒤 LIFO로 특정 프레임을 잡아당기는” 행위 패턴 감시.</li>
+            </ul>
+            <p>프로토타입 검증 비용은 <strong>ResNet-20 INT8 2.42ms(가중치 262KiB), VGG-16 INT8 111ms(14.3MiB), ResNet-50 INT8 206ms(24.3MiB)</strong> — 가중치 크기에 선형입니다. 배포 시 1회 검증이라면 합리적이지만, <em>매 추론마다</em> 206ms를 얹는 것은 실시간 서비스에서 사실상 불가능합니다. 결국 “언제 검증할 것인가”가 남는 문제입니다.</p>
+            <p>한계도 분명합니다. 검증은 <strong>Intel CPU–iGPU 한 플랫폼</strong>에서만 이뤄졌고, Flush+Reload 임계값과 동기화 타이밍은 플랫폼마다 재측정이 필요하다고 저자들이 직접 밝힙니다. 향후 과제로 NVIDIA Jetson(Arm CPU + LPDDR 공유, TensorRT/CUDA)과 AMD Ryzen APU(Zen CPU + GPU + XDNA NPU, ONNX Runtime)를 꼽습니다. 즉 <strong>공유 메모리를 쓰는 엣지 AI 기기 전반으로 일반화될 수 있는 구조</strong>이고, 이 논문은 그 첫 실증입니다.</p>
+
+            <h2><i class="fa-solid fa-diagram-project"></i> 계보 — 이 사이트에서 이어지는 세 편</h2>
+            <p>이 블로그에는 Rowhammer 계보가 이미 세 갈래로 쌓여 있습니다. 2014년 원본(<strong>Rowhammer, ISCA 2014</strong>, 2026-09-11 게시)이 “메모리를 건드리지 않고 옆 줄 비트를 뒤집는다”를 세웠고, <strong>LLVMhammer</strong>(arXiv 2610.30798, 2026-10-24 게시)가 그 비트 하나로 <em>컴파일러의 최적화 결정</em>을 뒤집어 LLM 추론을 4~16% 느리게 만들었습니다. BridgeHammer는 세 번째 갈래로, <strong>추론 파이프라인의 ‘모델 가중치’라는 무결성 자산</strong>을 직접 겨냥합니다.</p>
+            <p>세 편을 나란히 놓으면 공격면의 이동이 보입니다. <em>가용성</em>(LLVMhammer: 느려짐) → <em>무결성</em>(BridgeHammer: 조용한 오분류) → 그리고 그 무결성 침해가 <strong>입력 트리거로 원격 조종 가능</strong>하다는 것. 서비스 운영자 입장에서 가장 무서운 조합은 성능 저하가 아니라 “정상 정확도 86%를 유지한 채 특정 입력에서만 틀리는” 상태입니다. 모니터링 대시보드는 초록불을 유지합니다.</p>
+            <blockquote>“복사하지 않으면 빠르다”는 zero-copy의 장점이, 통합 SoC에서는 “격리하지 않으면 뚫린다”는 문장과 같은 말이 됩니다.</blockquote>
+
+            <h2><i class="fa-solid fa-lightbulb"></i> 실무 관점 체크리스트</h2>
+            <ul>
+                <li><strong>엣지 추론 서버에서 멀티테넌시를 재검토:</strong> 같은 호스트에서 신뢰할 수 없는 사용자 코드가 돌고, 그 서비스가 iGPU zero-copy로 모델을 서빙한다면 이 위협 모델에 그대로 해당합니다.</li>
+                <li><strong>모델 로딩 시점을 신뢰 경계로:</strong> 공격은 “파일 → 페이지 캐시 → iGPU 바인딩” 구간에 끼어듭니다. 로딩 직후 1회 무결성 검증은 이 논문의 SHA-256 방식이 그대로 쓸 만한 최소선입니다.</li>
+                <li><strong>TRR은 답이 아니다:</strong> 상용 DDR4의 Target Row Refresh를 뚫은 패턴이 이미 공개돼 있습니다(Blacksmith, TRRespass). 하드웨어 완화에만 기대지 말 것.</li>
+                <li><strong>이상 탐지의 맹점:</strong> ASR 88.9%에도 정상 정확도가 86.3%로 유지되므로, 정확도 기반 모니터링으로는 잡히지 않습니다. 트리거 입력 분포를 모르는 상태에서의 조용한 실패입니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.34684" target="_blank" rel="noopener">BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer (arXiv:2611.34684, 2026-11-25)</a></li>
+                <li>HTML 전문: <a href="https://arxiv.org/html/2611.34684v1" target="_blank" rel="noopener">arXiv HTML v1</a> — 표 I, 절 III·V의 수치 출처</li>
+                <li>재현 코드: <a href="https://github.com/Yufei-Wang99/BridgeHammer" target="_blank" rel="noopener">github.com/Yufei-Wang99/BridgeHammer</a> (실험 코드 + 재현 매뉴얼)</li>
+                <li>채택: DATE 2027 (Design, Automation and Test in Europe)</li>
+                <li>배경 연구: <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/jattke" target="_blank" rel="noopener">Blacksmith (IEEE S&amp;P 2022)</a> · <a href="https://www.usenix.org/conference/usenixsecurity20/presentation/frigo" target="_blank" rel="noopener">TRRespass (IEEE S&amp;P 2020)</a></li>
+                <li>인용 수: <a href="https://api.openalex.org/works?search=BridgeHammer" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-11-28 조회 · 공개 이틀)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
