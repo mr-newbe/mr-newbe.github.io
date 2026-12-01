@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Autoware (Autoware Foundation, 2015~2026): '플래너를 고르지 말고, 후보를 안전 게이트에 통과시켜라' — 2.0의 generator–selector가 규칙 기반과 확산 플래너를 launch 인자 하나로 맞바꾼다 (⭐12,244 · Apache-2.0 · 릴리스 2.1.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Autoware (Autoware Foundation, 2015~2026): '플래너를 고르지 말고, 후보를 안전 게이트에 통과시켜라'</h1>
+            <p class="date">2026-11-13</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <a href="https://github.com/autowarefoundation/autoware" target="_blank">autowarefoundation/autoware</a> — "세계에서 가장 앞선 오픈소스 자율주행 프레임워크"를 자처하는 <em>메타 저장소</em>(코드 본체는 아래 서브 저장소들)</li>
+                    <li><strong>운영:</strong> <strong>Autoware Foundation(AWF)</strong> — 일본 발 비영리 재단. 상용화는 <strong>TIER IV</strong>가 주도(Robotaxi Working Group 스폰서)</li>
+                    <li><strong>스타/포크:</strong> <strong>⭐12,244</strong> · 🍴3,751 · 👀436 · 열린 이슈 72 (2026-11-13 조회)</li>
+                    <li><strong>라이선스:</strong> <strong>Apache-2.0</strong> — 연구·상용 모두 허용(파일 단위 고지 유지 조건)</li>
+                    <li><strong>연혁:</strong> 저장소 생성 <strong>2015-08-24</strong> → 최근 푸시 <strong>2026-11-12</strong>(어제). ROS 1 시절 Autoware.AI에서 출발해 지금은 <strong>ROS 2</strong> 전용</li>
+                    <li><strong>최신 릴리스:</strong> <strong>2.1.0 (2026-11-10)</strong> · 직전 <strong>2.0.0 (2026-10-29)</strong> · 그 전 1.9.0 (2026-07-16)</li>
+                    <li><strong>구성(2.1.0 기준):</strong> <code>repositories/autoware.repos</code> <strong>140줄</strong>짜리 매니페스트가 <code>autoware_core</code> 1.10.0(⭐191) · <code>autoware_universe</code> 0.53.2(⭐1,814) · <code>autoware_launch</code> 0.53.0(⭐60) · <code>autoware_msgs</code> 1.13.0 · <code>autoware_internal_msgs</code> 1.16.0 · <code>autoware_utils</code> 1.11.0 · 신규 <code>autoware_cuda</code> 1.0.0을 고정 버전으로 묶는다</li>
+                    <li><strong>기여자:</strong> Universe 기준 <strong>277명</strong>(익명 포함 집계), 메타 저장소 88명</li>
+                    <li><strong>배포 형태:</strong> 소스 빌드 + Docker(<code>ghcr.io/autowarefoundation/autoware:core-devel-cuda-jazzy-2.1.0</code> 같은 태그) — <strong>ROS 2 Humble / Jazzy × amd64 / arm64</strong> 매트릭스</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                Autoware는 <strong>센싱 → 지도 → 측위 → 인지 → 계획 → 제어 → 차량 인터페이스</strong>의 7개 컴포넌트를 ROS 2 노드 그래프로 묶은 <em>모듈형</em> 스택이다.
+                이 구조는 10년간 잘 돌았지만, 최근 3년의 end-to-end·확산 플래너 앞에서 구조적 문제를 만난다. E2E 모델은 "센싱→인지→계획" 파이프라인을 건너뛰거나 통째로 대체하므로, 정해진 파이프라인에 끼워 넣을 자리가 없다.
+            </p>
+            <p>
+                2026-10-29 <strong>Autoware 2.0</strong>의 답은 파이프라인을 버리는 게 아니라 <strong>앞단을 추상화</strong>하는 것이었다. 이름하여 <strong>generator–selector 아키텍처</strong>.
+                무엇이든 <code>CandidateTrajectories</code>를 내놓는 모듈은 <strong>생성기(generator)</strong>가 될 수 있고, <strong>선택기(selector)</strong>가 후보들을 안전 게이트에 통과시킨 뒤 순위를 매겨 하나를 고른다.
+            </p>
+
+            <table>
+                <tr><th>생성기 유형</th><th>입력</th><th>Autoware 2.0.0에서의 위치</th></tr>
+                <tr><td>규칙 기반 / 최적화 플래너</td><td>인지 결과 + Lanelet2 지도</td><td><span class="hl">기본값</span> <code>planning_setting:=rule_based</code></td></tr>
+                <tr><td>모듈형 E2E</td><td>학습된 인지 + 학습된 계획</td><td>Universe의 <code>e2e/</code> 패키지(<code>autoware_tensorrt_vad</code> 등)</td></tr>
+                <tr><td>단일망 E2E</td><td>센서 → 궤적</td><td>Index의 Vision Pilot(별도 저장소, L2 ADAS)</td></tr>
+                <tr><td>월드모델 E2E</td><td>장면 진화 예측 후 계획</td><td>로드맵 단계(AutoE2E의 slow layer 계열)</td></tr>
+                <tr><td>확산 플래너</td><td>지도 + 장애물 + 신호 + 한계속도</td><td><code>planning_setting:=diffusion_planner</code></td></tr>
+            </table>
+
+            <ul>
+                <li><strong>선택기는 "심사역"이다:</strong> 각 후보 궤적에 대해 플러그인들을 전부 돌린다. 내장 플러그인은 4개 — <code>safety::TrajectoryFeasibilityFilter</code>(최고속도·가속·감속·조향각·조향속도 초과 거부), <code>safety::UncrossableBoundaryDepartureFilter</code>(차량 footprint가 넘을 수 없는 지도 경계를 침범하면 거부), <code>traffic_rule::TrafficLightFilter</code>(적색·황색·미지 신호 정지선 통과 거부), <code>traffic_rule::CrosswalkFilter</code>(횡단보도 규칙 위반 거부).</li>
+                <li><strong>shadow mode가 있다:</strong> <code>shadow_mode_filter_names</code>에 올린 플러그인은 <em>평가·리포트만</em> 하고 궤적을 제거하지 않는다. 새 규칙을 상용 스택에 바로 걸지 않고 로그로만 관찰한 뒤 승격하는 운영 절차가 코드에 박혀 있는 셈이다.</li>
+                <li><strong>진단도 1급 시민:</strong> 전 후보 통과 시 <code>OK</code>, 하나라도 거부되면 <code>WARN</code>, 살아남은 후보가 없으면 <code>ERROR</code>. 후보별·플러그인별 처리시간을 <code>~/debug/processing_time_ms</code>로 따로 발행하므로, "왜 이 궤적이 떨어졌는가"를 런타임에 역추적할 수 있다.</li>
+                <li><strong>런치 인자 하나로 갈아끼운다:</strong> <code>planning_setting:=diffusion_planner</code>를 주면 생성기·검증기 입력 토픽·다이어그노스틱 그래프가 <em>같이</em> 스왑된다. launch 파일을 손대지 않아도 된다 — 같은 지도, 같은 차량 모델, 같은 센서 킷으로 규칙 기반과 학습 기반을 A/B 할 수 있다는 뜻이다.</li>
+                <li><strong>확산 플래너의 출처:</strong> Zheng et al., <em>Diffusion-Based Planning for Autonomous Driving with Flexible Guidance</em>(arXiv 2501.15564, 2025-01-26)의 transformer 기반 Diffusion Planner를 ROS 2 컴포넌트 노드로 이식한 것. 논문의 주장은 "규칙 기반 후처리(refinement) 없이도 다중모달 주행 행동을 모델링하고 궤적 품질을 보장한다"이다.</li>
+                <li><strong>모델은 Hugging Face에서 버전 고정으로:</strong> 2.0부터 AWF 조직의 Hugging Face가 기본 배포처가 됐고, <code>~/autoware_data/ml_models/</code> 아래 <code>diffusion_planner/v3.0·v3.1·v4.0·v5.0</code>처럼 <em>변형별 폴더</em>로 내려받는다(2.0.0은 v5.0 사용). Ansible <code>--tags artifacts</code>가 버전을 고정해 받아오므로 "어제는 되던 모델이 오늘 안 되는" 상황을 줄인다.</li>
+                <li><strong>Autoware Index + <code>aw-index-cli</code>:</strong> 본 워크스페이스 밖의 호환 패키지를 모아둔 레지스트리. <code>pipx install aw-index-cli</code> 후 <code>aw-index-cli compose --rosdistro jazzy --packages autoware_livox_tag_filter</code>처럼 쓰면 의존성까지 포함한 <code>.repos</code> 파일을 뽑아준다. 매일 밤 각 항목을 최신 릴리스에 대해 빌드·테스트하는 CI가 붙어 있다.</li>
+                <li><strong>Reference Design:</strong> "차량·운행조건·유스케이스"(Deployment Profile) + "모듈·모델 버전·파라미터"(Reference Software Stack)를 한 장의 청사진으로 묶는다. 운행 영역은 <strong>ASAM OpenODD</strong> 용어로 기술하고, 저속 셔틀 / 고속 보조 / 도심 로보택시 같은 패밀리로 묶는다. 같은 차량 프로필에 규칙 기반·E2E·하이브리드 스택을 각각 얹어 비교할 수 있다.</li>
+                <li><strong>2.1.0의 실속(3일 전):</strong> CUDA 기반 패키지가 Universe를 떠나 새 저장소 <code>autoware_cuda</code> 1.0.0으로 승격됐고(<code>cuda_blackboard</code>·<code>negotiated</code>는 <code>core/cuda</code>로 이동, 패키지명은 유지), Core용 CUDA 이미지 3종(<code>core-dependencies-cuda</code>·<code>core-devel-cuda</code>·<code>core-cuda</code>)이 추가됐다. Universe 전체를 안 받아도 CUDA 패키지를 빌드할 수 있게 된 것. 부수적으로 Ubuntu 24.04의 externally-managed Python 때문에 실패하던 <code>rosdep</code> pip 키를 위한 <code>python_venv</code> 역할, CARLA 1.0/나이틀리를 설치하는 <code>carla</code> 역할도 들어왔다.</li>
+                <li><strong>규모 감각:</strong> Universe에서 <code>autoware_*</code> 패키지 디렉터리만 세면 인지 <strong>50</strong>(<code>bevfusion</code>·<code>camera_streampetr</code>·<code>lidar_centerpoint</code>·<code>lidar_transfusion</code>·<code>bytetrack</code>·<code>multi_object_tracker</code>…), 계획 <strong>24</strong>(<code>diffusion_planner</code>·<code>path_optimizer</code>·<code>scenario_selector</code>·<code>trajectory_validator/ranker/selector</code>…), 제어 <strong>21</strong>(<code>mpc_lateral_controller</code>·<code>pure_pursuit</code>·<code>pid_longitudinal_controller</code>·<code>vehicle_cmd_gate</code>…), 측위 <strong>7</strong>(<code>yabloc</code>·<code>landmark_based_localizer</code>·<code>pose_estimator_arbiter</code>…). 어제 다룬 PETR 계보의 StreamPETR·BEVFormer 계열이 이미 인지 패키지로 들어와 있는 것도 눈에 띈다.</li>
+            </ul>
+
+            <blockquote>
+                여기서 정직하게 짚어야 할 부분: <strong>2.0.0에서 선택기는 아직 실행되지 않는다.</strong> 공식 문서는 "선택기 패키지는 Universe에 있지만 2.0.0은 그것을 launch하지 않는다. launch 파일에는 선택기가 들어갈 자리만 비어 있고, 당분간 <code>autoware_trajectory_modifier</code>가 <em>첫 번째</em> 후보 궤적을 검증기로 넘긴다. 한 번에 하나의 생성기만 돈다"고 명시한다. 즉 2.0의 간판 그림은 <em>설계</em>이고, 런타임은 아직 단일 생성기 + 기존 planning validator다.
+            </blockquote>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>11년 된 사실상의 표준:</strong> 저장소가 2015년 8월에 열렸고 지금도 매일 푸시된다(최근 푸시 2026-11-12). ROS 2 위에서 측위·인지·계획·제어·차량 I/F를 <em>전부</em> 갖춘 오픈소스 스택은 여전히 희소하다. 별 12,244 · 포크 3,751은 "읽는 사람"보다 "포크해서 얹는 사람"이 많다는 신호다.</li>
+                <li><strong>부품이 아니라 시스템을 판다:</strong> 2.0의 Reference Design은 "차량·ODD·유스케이스"까지 포함한 청사진이다. 로보택시·화물·로보버스·개인차 4개 유스케이스가 문서화돼 있어, 연구실 데모와 양산 사이의 빈칸을 메우는 역할을 한다.</li>
+                <li><strong>생태계가 저장소 밖으로 나갔다:</strong> Index와 <code>aw-index-cli</code>는 기여자가 자기 패키지의 소유권을 유지하면서도 사용자에게는 한 줄 설치 경로를 주는 구조다. 밤마다 최신 릴리스 대조 빌드가 돌아 "등록만 하고 방치된 패키지"를 걸러낸다.</li>
+                <li><strong>E2E를 "검증 가능한 형태"로 흡수:</strong> 블랙박스 모델을 스택 <em>뒤</em>가 아니라 <em>게이트 앞</em>에 두는 발상은 안전 인증(safety case) 관점에서 실무적이다. 모델이 이상한 궤적을 내도 경계 침범·신호 위반 필터에서 떨어진다.</li>
+                <li><strong>릴리스 속도:</strong> 1.9.0(7월) → 2.0.0(10-29) → 2.1.0(11-10). 메이저 릴리스 후 12일 만에 패치 릴리스가 나왔고, Docker 태그가 릴리스 버전과 1:1로 맞춰진다.</li>
+                <li><strong>최신 E2E 라인:</strong> 2026-11-11 AWF Robotaxi WG(TIER IV 스폰서)가 <strong>AutoE2E</strong>를 공개했다. <strong>79.9M 파라미터</strong>의 fast–slow 구조(빠른 층 = 궤적 계획, 느린 층 2개 = 장면 예측·행동 추론)로, KITScenes-Multimodal 검증에서 3초 지평 <strong>ADE 0.744 m</strong>로 오픈웨이트 8개 구성 중 2위. 코드는 Apache-2.0, v1.0 체크포인트는 Hugging Face에 있고, 아직 실차 폐루프 시험이 진행 중이다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <h3>한계와 반론</h3>
+            <ul>
+                <li><strong>별 개수와 코드의 괴리:</strong> ⭐12,244는 <em>메타 저장소</em>의 별이다. 실제 코드가 있는 Universe는 ⭐1,814, Core는 ⭐191. "Autoware가 1만 별인 코드베이스"라고 말하면 과장이다. 12k는 유입 관문(README·Docker·문서)의 인기다.</li>
+                <li><strong>간판과 런타임의 시차:</strong> 위 인용대로 2.0.0은 선택기를 띄우지 않고 생성기 하나만 돌린다. "여러 생성기 병렬 + 선택기 중재"는 2.0.0의 실행 기능이 아니라 다음 릴리스의 약속이다.</li>
+                <li><strong>기본값은 여전히 규칙 기반:</strong> <code>planning_setting</code>의 기본은 <code>rule_based</code>다. 확산 플래너는 옵션이고, 학습 모델 아티팩트(수 GB)를 따로 받아야 하며, 2.0에서 모델 폴더 레이아웃이 바뀌어 1.9.0 이하용 모델 파일은 동작하지 않는다.</li>
+                <li><strong>지도 의존:</strong> 측위는 NDT 매칭 + GNSS/IMU 오도메트리 조합이고, 계획은 Lanelet2 벡터 지도를 전제한다. 검증기 입력에도 <code>LaneletMapBin</code>이 <em>필수</em>다. mapless로 확장하려면 지도 없는 인지·측위 라인(yabloc 등)을 별도로 조합해야 한다.</li>
+                <li><strong>설치·빌드 부담:</strong> Universe 저장소만 수백 MB, ROS 2 배포판 의존, 센서 킷·차량 모델·캘리브레이션 파일이 전제다. 2.1.0에서 Ubuntu 24.04용 <code>python_venv</code> 역할이 새로 필요해졌다는 사실 자체가 개발환경 마찰의 증거다.</li>
+                <li><strong>이슈 부채:</strong> Universe 열린 이슈 472. 통합 규모가 큰 프로젝트의 숙명이지만, 특정 센서·차량 조합에서 막혔을 때 셀프서비스로 뚫기 어렵다는 뜻이기도 하다.</li>
+                <li><strong>경쟁 구도:</strong> Baidu <strong>Apollo</strong>(⭐26,903 · Apache-2.0)는 별 수가 두 배지만 최근 푸시가 2026-04-16으로 7개월 멈춰 있고, <strong>CARLA</strong>(⭐14,601 · MIT)는 시뮬레이터라 스택이 아니다. "지금 살아서 돌아가는 오픈소스 풀스택"이라는 칸에서는 Autoware가 사실상 유일하다.</li>
+            </ul>
+
+            <h3>그래서 무엇을 할 것인가</h3>
+            <p>
+                Autoware 2.0이 던진 답은 기술 선택이 아니라 <strong>경계 설정</strong>이다. "규칙 기반이냐 학습이냐"를 하나의 논쟁으로 두지 않고, <em>생성</em>은 자유롭게(규칙·E2E·월드모델·확산 전부 허용) 두고 <em>선택</em>만 검증 가능한 게이트로 묶었다. 이 분업은 안전 인증 문서에서 "블랙박스 모델이 무엇을 하더라도 차량이 경계를 넘지 않는다"는 주장을 만들 수 있게 해준다. 규칙을 지우지 않고 게이트로 옮긴 것이 핵심이다.
+            </p>
+            <p>
+                다만 지금 시점의 Autoware 2.0은 <strong>설계가 런타임보다 앞선 릴리스</strong>다. 선택기는 코드로 존재하지만 launch되지 않고, 생성기는 한 번에 하나만 돈다. 확산 플래너도 기본값이 아니다. 그러므로 "2.0이 E2E와 규칙 기반을 동시에 돌린다"고 소개하면 틀린 설명이 된다. 정확한 표현은 "2.0은 그 <em>그릇</em>을 만들었고, 2.1은 그릇의 CUDA 레이어를 정리했다"이다.
+            </p>
+            <p>
+                직접 써본다면 순서는 이렇다. ① <code>planning_simulator.launch.xml</code>에 <code>planning_setting:=rule_based</code>로 기준선을 잡고, ② 같은 지도·차량·센서 킷으로 <code>diffusion_planner</code>를 붙여 A/B하고, ③ <code>trajectory_validator</code>의 4개 필터를 <em>shadow mode</em>로 켜서 학습 플래너가 어떤 규칙을 얼마나 자주 위반하는지부터 로그로 센다. 검증기 패키지가 런타임에 붙는 다음 릴리스가 이 프로젝트의 진짜 분기점이 될 것이다.
+            </p>
+
+            <p>원문: <a href="https://github.com/autowarefoundation/autoware" target="_blank">https://github.com/autowarefoundation/autoware</a></p>
+            <p>참고: <a href="https://docs.autoware.org/main/design/autoware-architecture-v2/" target="_blank">Architecture 2.0 (docs.autoware.org)</a> · <a href="https://github.com/autowarefoundation/autoware/releases/tag/2.0.0" target="_blank">Autoware 2.0 릴리스 노트</a> · <a href="https://arxiv.org/abs/2501.15564" target="_blank">Diffusion Planner (arXiv:2501.15564)</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
