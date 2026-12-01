@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-06</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-06 | <i class="fa-solid fa-tags"></i> Daily News, AI 취약점 사냥, CERT-In Crafty Falcon, GhostMap, Apache OFBiz, iCloud 검사, NCSC 제로데이, Name.com DeFi, Entra ID MSP, HYFLOCK 랜섬웨어, DigiCert
+        </div>
+
+        <div class="content">
+            <h2>1. OpenAI, 30시간에 리눅스 권한상승 익스플로잇 948개 — '익스플로잇 한 개당 1,279달러'가 방어의 새 단가가 됐다</h2>
+            <p>OpenAI가 11월 4일(현지시간) <strong>사이버 보안 특화 모델</strong>을 얹은 에이전트 파이프라인으로 리눅스 <strong>로컬 권한상승(LPE) 취약점 948건</strong>을 검증·패치한 결과를 공개했다. 10월 중순 <strong>30시간</strong>짜리 실행 한 번의 성적표다. 후보 <strong>2,308건</strong>을 분석해 <strong>1,724건을 동적으로 재현</strong>했고, 그중 <strong>948건</strong>에서 실제로 root를 얻는 익스플로잇을 뽑아냈다. 정보 유출 PoC도 <strong>291건</strong> 나왔다. 비용은 API 크레딧 <strong>121만 3,430달러</strong>, 익스플로잇 한 건당 <strong>1,279달러</strong>다.</p>
+            <ul>
+                <li><strong>무엇이 달라졌나:</strong> 지난 6월 <strong>GPT-5.5-Cyber</strong>가 찾아낸 LPE 24건이 출발점이었다. 이번엔 5단계 <strong>에이전틱 파이프라인</strong>으로 바뀌어, 후보 수집 → 정적 분석 → 동적 재현 → PoC 생성 → 패치 검증까지 사람 개입 없이 돌았다. OpenAI는 "파이프라인의 에이전트가 <strong>최소 10개의 새로운 리눅스 공격 기법</strong>을 발견해 썼다"고 밝혔다.</li>
+                <li><strong>비용이 곧 억제력이라는 논리:</strong> OpenAI의 주장은 "수백만 달러를 써야 하는 익스플로잇을 <strong>공격자에게 비용상 비합리적</strong>으로 만든다"는 것이다. 하지만 같은 모델·같은 파이프라인이 방어자에게만 열려 있지 않다는 점이 이 논리의 약한 고리다. VulnCheck는 지난달 보고서에서 AI 보조 취약점 발견을 <strong>'성장하는 위험 범주'</strong>로 분류하며, "기술 지식이 거의 없는 초보자도 취약점을 찾을 수 있게 됐다"고 지적했다.</li>
+                <li><strong>숫자로 보는 압력:</strong> 구글 위협 인텔리전스(GTIG) 집계에 따르면 월별 공개 취약점은 2026년 1월 <strong>5,045건</strong>에서 8월 <strong>10,740건</strong>으로 두 배 이상 늘었고, 고위험군은 131건 → 350건(<strong>+167%</strong>)으로 뛰었다. 취약점 파이프라인의 입구가 넓어지면, 패치 팀의 출구도 같이 넓어져야 한다.</li>
+                <li><strong>실무 시사점:</strong> 이제 '익스플로잇 존재 여부'는 취약점 심각도의 함수가 아니라 <strong>모델 비용의 함수</strong>에 가까워진다. 커널·드라이버처럼 로컬 권한상승이 가능한 표면은, 공개 PoC가 없어도 공격당할 수 있다고 가정해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/openai-ai-pipeline-generates-948-linux.html" target="_blank">The Hacker News - OpenAI AI Pipeline Generates 948 Linux Root Escalation Exploits in 30-Hour Run</a></p>
+
+            <h2>2. 인도 CERT-In, 'Crafty Falcon' 경보 — AI 공격 도구가 '허용된 API' 안에서 돈을 옮긴다</h2>
+            <p>인도 컴퓨터긴급대응팀(CERT-In)이 <strong>Crafty Falcon</strong>으로 명명한 AI 보조 위협 행위자가 <strong>은행·금융·보험(BFSI)</strong> 부문과 암호화폐 거래소를 겨냥하는 <strong>진행 중인 캠페인</strong>을 공개했다. 사용된 도구는 공개된 AI 기반 공격 도구인 <strong>ARTEX, PentAGI, Cairn, CyberStrikeAI</strong>다. CERT-In은 이들이 "완전한 공격 체인을 기계 속도로 자율 실행하고, 표적 응답에 맞춰 페이로드를 스스로 조정한다"고 설명했다. 공격 인프라는 <strong>몇 시간에서 며칠 단위로 IP를 교체</strong>한다.</p>
+            <ul>
+                <li><strong>핵심은 '이체'다:</strong> 공격자는 인터넷에 노출된 애플리케이션과 API, 특권 엔드포인트에서 <strong>결제대행(PG)·파트너 은행 API 자격증명</strong>을 훔친 뒤, 피해 기관의 <strong>허용 목록(allow-list) 안에 있는 자기 인프라에서</strong> 자금이체 API를 직접 호출했다. 애플리케이션 계층 통제 — 대출 생성, KYC, 제재 심사, 수취인 검증, 잔액 확인, 거래당 한도 — 를 전부 우회하는 방식이다.</li>
+                <li><strong>자동화의 흔적:</strong> 코드베이스를 리버싱해 맞춤 익스플로잇을 만들고, <strong>변조한 앱 패키지</strong>로 "정품 클라이언트만 API를 호출한다"는 가정을 깼다. 큰 이체 전에는 <strong>1루피짜리 초소액 거래</strong>로 자금 흐름을 검증했다. 위조 커밋으로 소스 저장소에 침투하고, 설정 파일·DB의 평문 자격증명과 <strong>MFA 없는 원격 서비스</strong>를 악용했다.</li>
+                <li><strong>흔적 지우기:</strong> 탈취 자금은 여러 은행의 <strong>대포통장(mule)</strong>으로 분산되고, 운영자는 <strong>로그를 삭제</strong>하고 엔드포인트 보안 도구를 변조해 탐지·대응을 늦춘다. 클라우드 인프라에서 명령을 실행하고, <strong>공개된 비운영(non-prod) 환경</strong>에서 공유 자격증명·토큰·네트워크 경로를 얻어 프로덕션으로 넘어간다.</li>
+                <li><strong>맥락:</strong> CERT-In은 2026년 10월에도 NBFC·디지털 대출·핀테크·지갑 사업자를 겨냥한 캠페인을 경고한 바 있다. 이번 경보는 그 후속이자 확장이다. 같은 날 THN은 <strong>ARTEX 백도어 도커 이미지</strong>가 <strong>콘솔 62대에 root 접근</strong>을 열어줬다는 분석도 함께 전했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/backdoored-docker-image-for-artex-ai.html" target="_blank">The Hacker News - CERT-In Flags AI-Driven Attacks as Backdoored ARTEX Exposes 62 Consoles to Root Access</a></p>
+
+            <h2>3. GhostMap (Bitdefender) — 권한도 실행도 없이 '설치만'으로 부팅 루프, 구글은 '재현 불가'로 닫았다</h2>
+            <p>Bitdefender가 안드로이드 <strong>영구 부팅 루프 DoS</strong> 취약점 <strong>GhostMap</strong>을 공개했다. 악성 앱은 <strong>권한 요청 0건</strong>, <strong>실행 코드 0줄</strong>, 사용자가 <strong>앱을 열 필요조차 없다</strong>. 설치만 하면 <code>system_server</code>가 해당 리소스를 읽는 순간 <strong>SIGBUS</strong>로 죽고, 다시 읽고 다시 죽는 루프가 시작된다. 연구진은 <strong>Android 17(8월 5일 보안 패치)를 적용한 Pixel 10</strong>에서 설치 약 1초 뒤 루프가 시작됐고, 일반 부팅 모드에서 <strong>110회</strong>, 안전 모드에서 <strong>72회</strong> 반복됐다고 밝혔다.</p>
+            <ul>
+                <li><strong>원인:</strong> 안드로이드의 두 라이브러리가 <strong>ZIP 압축 방식 필드를 서로 다르게 해석</strong>한다. 이 틈으로 조작된 APK가 <strong>크기 검사를 통과</strong>해 실제 파일 내용보다 <em>바깥</em>의 미할당 메모리 영역에 매핑된다. 그 영역을 읽는 프로세스는 SIGBUS로 중단된다.</li>
+                <li><strong>왜 위험한가:</strong> 부팅 루프가 <strong>안전 모드 진입까지 막는다</strong>. 사용자가 스스로 문제를 진단·복구할 수단이 사라진다. 복구 방법은 <strong>초기화(로컬 데이터 전부 삭제)</strong> 또는 <strong>ADB로 변조 파일 삭제</strong>뿐인데, ADB는 디버깅이 미리 켜져 있어야 하고 시스템이 죽기 전에 스크립트가 개입해야 한다.</li>
+                <li><strong>공급자 대응:</strong> Bitdefender는 <strong>8월에 구글에 보고</strong>했지만, 구글은 <strong>"재현 불가(not reproducible)"</strong>로 분류하고 <strong>패치 없이 이슈를 닫았다</strong>. 흥미로운 발견 경로도 기록됐다 — 안드로이드 뱅킹 트로이 목마를 분석하던 에뮬레이터가 계속 크래시를 내면서 이 결함이 드러났다.</li>
+                <li><strong>실무 시사점:</strong> 이 취약점은 '권한'을 요구하지 않으므로 <strong>권한 기반 모바일 위협 탐지가 원리적으로 놓치는</strong> 유형이다. MDM 정책으로는 APK 설치 경로를, 사용자 지원 절차로는 ADB 복구 절차를 미리 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ghostmap-android-flaw-lets-malicious-app-trigger-persistent-boot-loop/" target="_blank">BleepingComputer - GhostMap Android flaw lets malicious app trigger persistent boot loop</a></p>
+
+            <h2>4. Apache OFBiz 46건 — 무인증 RCE CVE-2026-68524와 '인증 알고리즘' 계정 탈취 CVE-2026-109928</h2>
+            <p>Apache OFBiz 메인테이너가 <strong>보안 결함 46건</strong>을 한꺼번에 정리해 <strong>24.09.08</strong>에서 수정했다. 가장 무거운 두 건은 <strong>CVE-2026-68524</strong>(인증 전 원격 코드 실행, <strong>pre-auth RCE</strong>)와 <strong>CVE-2026-109928</strong>(<strong>인증 알고리즘 구현 오류</strong>로 관리자 계정을 통째로 탈취)다. OFBiz는 ERP·전자상거래·주문관리 백엔드로 쓰이는 자바 프레임워크라, 노출된 인스턴스는 곧 내부 주문·재무 데이터로 통하는 관문이 된다.</p>
+            <ul>
+                <li><strong>왜 이 조합이 나쁜가:</strong> pre-auth RCE는 <strong>자격증명 없이</strong> 서버에서 코드를 실행하고, 인증 로직 결함은 <strong>합법적인 관리자 세션</strong>을 만들어낸다. 앞의 결함으로 들어가 뒤의 결함으로 흔적을 정당화하는 2단 구성이 가능하다.</li>
+                <li><strong>46건이라는 숫자:</strong> 한 번의 릴리스에 46건이 묶였다는 것은 그동안 누적된 백로그가 한꺼번에 공개됐다는 뜻이다. 패치 diff를 보면 공격자는 <strong>수정 전 버전의 취약 지점을 그대로 역산</strong>할 수 있다.</li>
+                <li><strong>조치:</strong> <code>24.09.08</code> 이상으로 즉시 업그레이드. 외부에 관리·주문 인터페이스가 열려 있다면 업그레이드 전까지 <strong>접근 경로를 좁히는 것</strong>이 유일한 완화책이다(벤더가 별도 우회책을 제시하지 않았다).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay: Apache OFBiz RCE, DreamHost Breach, DeFi Site Hijacks + 17 More Stories</a></p>
+
+            <h2>5. Apple, '링크 공유' iCloud 콘텐츠 검사 예고 — E2EE는 꺼지고, 계정은 정지될 수 있다</h2>
+            <p>Apple이 <strong>iOS·iPadOS·macOS·visionOS 27.3</strong>부터 <strong>"링크가 있는 모든 사용자(Anyone with the Link)"</strong>로 공유된 iCloud 콘텐츠를 <strong>유해 콘텐츠 여부로 검사</strong>하겠다고 지원 문서에서 밝혔다. 대상은 iCloud 사진의 사진, iCloud Drive의 파일처럼 <strong>링크로 공개 공유</strong>된 항목이다. Apple은 이 옵션을 고르면 "링크를 가진 누구나, <strong>Apple을 포함해</strong>" 접근할 수 있게 된다고 명시했다.</p>
+            <ul>
+                <li><strong>암호화가 풀린다:</strong> Apple은 같은 문서에서 "링크가 있는 모든 사용자" 공유가 <strong>종단간 암호화(E2EE)를 비활성화</strong>한다고 못 박았다. 사용자가 <strong>고급 데이터 보호(ADP)</strong>를 켜 두었더라도 마찬가지다. 프라이버시 기능이 <em>공유 옵션 하나</em>로 무력화되는 구조다.</li>
+                <li><strong>제재 범위:</strong> 유해 콘텐츠 업로드 시도 시 콘텐츠는 <strong>언제든 삭제</strong>될 수 있고, Apple 계정 <strong>차단·비활성화</strong>, 동일 이메일·전화번호로 <strong>새 계정 생성 차단</strong>, 필요 시 <strong>수사기관 통보</strong>까지 가능하다고 경고했다.</li>
+                <li><strong>불명확한 부분:</strong> 무엇이 '유해 콘텐츠'인지, <strong>이미 만들어진 기존 링크에 소급 적용</strong>되는지, 27.3 배포(12월) 전에 만든 링크는 어떻게 되는지가 문서에 없다. 검사 방식(온디바이스 해시 매칭인지 서버 측 검사인지)도 공개되지 않았다.</li>
+                <li><strong>실무 시사점:</strong> 개인 사용자에게는 "공유 링크 = 공개 발행"이라는 인식 전환이, 조직에는 <strong>iCloud 링크로 자료를 주고받는 관행</strong>에 대한 재검토가 필요하다. 특히 ADP를 켜 두고도 E2EE가 꺼진 상태를 모르는 사용자가 많다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/apple-to-start-scanning-publicly-shared.html" target="_blank">The Hacker News - Apple to Start Scanning Publicly Shared iCloud Photos and Files for Harmful Content</a></p>
+
+            <h2>6. NCSC "AI가 제로데이를 폭증시킨다" + 383,000건 CVE 분석 — 네트워크 장비 패치 중앙값 '1년 초과'</h2>
+            <p>영국 국가사이버보안센터(<strong>NCSC</strong>)는 AI 기반 공격 도구의 보편화가 <strong>"거의 확실히(almost certainly)"</strong> 제로데이 취약점 발견의 유의미한 증가로 이어졌다고 경고했다. 동시에 <strong>1999년~2026년 9월</strong> 공개된 약 <strong>383,000건</strong>의 CVE를 분석한 결과가 공개됐는데, 결론은 불편하다. <strong>네트워크 장비의 패치 중앙값이 1년을 넘는다.</strong> 실제 악용과 연결된 CVE는 전체의 <strong>0.5%(약 2,000건)</strong>에 불과했다.</p>
+            <ul>
+                <li><strong>NCSC 원문의 핵심:</strong> "방어용 AI 도구는 제로데이가 n-day로 넘어가는 창을 줄이고 패치를 빠르게 만들었다. 그러나 <strong>이 기술이 올바르게, 널리 구성되지 않으면</strong> 여전히 많은 시스템이 AI 공격 도구에 취약하다." 그리고 "공격자들은 접근 권한을 잃는 것을 <strong>덜 두려워한다</strong>. 대체 비용이 최소이기 때문"이라고 덧붙였다.</li>
+                <li><strong>패치 격차의 지형:</strong> Windows 워크스테이션 약 <strong>2주</strong> → Windows 서버 <strong>1개월 이상</strong> → 리눅스 서버·macOS 애플리케이션 <strong>10주 이상</strong> → <strong>네트워크 장비 1년 초과</strong>. Microsoft는 "그 격차가 곧 위협 행위자의 창(window)이며, 가장 오래 노출된 핵심 시스템에서 가장 넓다"고 표현했다.</li>
+                <li><strong>표적 선택의 규칙성:</strong> 공격자는 영향력과 노출을 극대화하는 결함 — <strong>원격 코드 실행, 권한 상승, 인증 우회</strong> — 에 자원을 집중한다. 위의 4번(OFBiz)·2번(CERT-In) 사례가 정확히 같은 패턴이다.</li>
+                <li><strong>실무 시사점:</strong> '패치 우선순위'를 CVSS 점수로만 정하면 이 격차를 못 메운다. <strong>노출된 네트워크 장비·EOL 어플라이언스</strong>를 별도 목록으로 관리하고, 패치 중앙값을 <em>측정</em>해야 한다(측정하지 않는 조직은 항상 '곧 한다'고 답한다).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay (NCSC 경고 / 383,000 CVE 패치 기간 분석)</a></p>
+
+            <h2>7. Name.com 네임서버 45분 변조 → DeFi 15개 도메인, Step Drainer로 13.8만 달러 탈취</h2>
+            <p>10월 31일(UTC) 약 <strong>45분</strong> 동안 Name.com에 등록된 <strong>15개 도메인의 네임서버가 변조</strong>됐다. Name.com 사후 분석에 따르면 "연관 지원 팀 내부의 한 계정"이 변경을 가했고, 도메인들은 <strong>Step Drainer</strong> 악성 코드를 호스팅하는 페이지로 연결됐다. 피해 도메인에는 <strong>Flap, Kintsu, Pickle Finance, Origami Finance</strong> 등 DeFi 서비스가 포함됐고, 방문자가 지갑을 연결하면 <strong>자산 전송 승인</strong>을 유도하는 방식으로 약 <strong>13만 8,000달러</strong>가 빠져나갔다. Vercel은 자사와 연관된 <strong>9개 도메인</strong>이 영향을 받았다고 밝혔다.</p>
+            <ul>
+                <li><strong>공격면이 '코드'가 아니라 '등록기'다:</strong> DeFi 프로토콜은 컨트랙트 감사에 수백만 달러를 쓰지만, <strong>네임서버 한 줄</strong>이 바뀌면 사용자는 감사받은 사이트의 주소에서 공격자 페이지를 연다.</li>
+                <li><strong>45분의 의미:</strong> 도메인 하이재킹은 '짧게, 한 번에' 끝난다. DNS 변경 알림·레지스트리 잠금(registry lock)·다중 승인 같은 <strong>도메인 수준 통제</strong>가 없으면 탐지도 대응도 불가능한 시간 창이다.</li>
+                <li><strong>지갑 승인 UX의 구조적 문제:</strong> Step Drainer류 키트는 <strong>무제한 approve</strong>를 유도한다. 사용자 입장에서 '연결'과 '승인'의 차이를 구분하기 어렵다는 점이 그대로 악용된다.</li>
+                <li><strong>확인 사항:</strong> DeFi 프론트엔드를 운영한다면 ① 레지스트리/도메인 잠금 ② 네임서버 변경 알림 ③ 지원 데스크 계정의 도메인 권한 분리 ④ 서명 검증된 프론트엔드 배포(서브리소스 무결성·CSP)를 함께 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay: ... DeFi Site Hijacks ...</a></p>
+
+            <h2>8. Todyl — 훔친 Entra ID 앱 자격증명으로 MSP 27곳 침해, 정부·에너지 하위 고객까지</h2>
+            <p>MSP(관리형 서비스 제공업체) 보안 플랫폼 <strong>Todyl</strong>이 공개한 사고 분석에 따르면, 신원 미상의 위협 행위자가 <strong>탈취한 Microsoft Entra ID 애플리케이션 자격증명</strong>과 <strong>Azure DevOps 아이덴티티</strong>를 악용해 MSP들의 <strong>Microsoft 365·Azure 환경</strong>에 접근했고, 현재까지 <strong>27개 조직</strong>에 도달했다. 약 <strong>18개 조직의 앱 등록 45건</strong>이 표적이 됐고, 그중 <strong>33건 이상이 인증에 성공</strong>했다.</p>
+            <ul>
+                <li><strong>왜 조용한가:</strong> 앱 등록(app registration)은 <strong>사용자 계정이 아니므로</strong> MFA·조건부 액세스 정책의 사각에 놓이기 쉽다. 비밀번호 만료·퇴사자 계정 정리 같은 통제도 적용되지 않는다. 공격자는 '앱'으로 로그인하므로 사람처럼 보이지 않는다.</li>
+                <li><strong>하위 고객까지:</strong> 피해 범위에는 MSP의 다운스트림 고객이 포함됐고, 업종은 <strong>정부, 에너지, 식품·농업, 교통, 건설·엔지니어링, 법률, 교육, 비영리</strong> 등으로 넓다. MSP 한 곳의 앱 자격증명이 <strong>수십 개 조직의 신뢰 경로</strong>를 여는 전형적 구조다.</li>
+                <li><strong>대응:</strong> ① 테넌트 내 <strong>앱 등록·서비스 주체 전수 목록화</strong> ② 90일 이상 미사용·과도 권한(<code>Mail.Read</code>, <code>Directory.ReadWrite.All</code>, <code>full_access_as_app</code>) 축소 ③ 앱에도 <strong>워크로드 ID 조건부 액세스</strong> 적용 ④ 자격증명은 시크릿 대신 <strong>페더레이션(관리 ID·OIDC)</strong>으로 전환.</li>
+                <li><strong>맥락:</strong> 같은 날 <strong>DigiCert</strong>도 비즈니스 시스템 무단 접근을 공개했다(아래 10번). '신뢰 인프라'가 연속으로 표적이 된 하루다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay (Todyl Entra ID / Azure DevOps 자격증명 악용)</a></p>
+
+            <h2>9. HYFLOCK 랜섬웨어 — '앞 4KB만 암호화', 그리고 '키를 줘도 복구가 안 되는' 빌드</h2>
+            <p>Check Point가 <strong>HYFLOCK</strong> 랜섬웨어의 최신 빌드에서 암호화 결함을 찾아냈다. 이 조직은 2026년 3월 지하 포럼에 처음 등장했고, <strong>10월부터 피해자를 공개 명단에 올리기 시작</strong>해 현재 <strong>13곳</strong>을 게시했다. 문제는 두 가지다. <strong>10월 17일 빌드</strong>는 파일을 암호화하고 예약 작업을 등록하고 네트워크 공유에 접근하며 시스템 복구를 방해했지만, <strong>큰 파일은 앞 4,096바이트만 암호화</strong>해 나머지 내용이 그대로 남았다. 그 이전 10월 빌드는 <strong>처리 결함</strong>으로 파일 일부를 영구히 버려, <strong>올바른 복호화 키를 받아도 완전 복구가 불가능</strong>했다.</p>
+            <ul>
+                <li><strong>공격자도 실수한다:</strong> "암호화만 하면 된다"는 전제가 깨진 사례다. 하지만 이 결함이 <strong>피해자에게 유리하다는 뜻은 아니다</strong> — 앞 4KB만 암호화해도 파일은 사용할 수 없고, 데이터 일부가 소실된 빌드는 <strong>몸값을 내도 복구가 안 되는</strong> 최악의 결과를 만든다.</li>
+                <li><strong>복구 전략에 주는 교훈:</strong> '키를 받으면 복구된다'는 가정은 성립하지 않는다. <strong>불변(immutable) 백업</strong>과 <strong>복구 리허설</strong>만이 유일한 보증이다. 특히 공유 드라이브·백업 서버가 같은 도메인에 있으면 예약 작업 한 줄로 함께 무력화된다.</li>
+                <li><strong>행위자 프로파일:</strong> 신생 조직이 6개월여 만에 <strong>이중 협박(유출 협박)</strong>으로 이동하는 속도가 빠르다. 초기 접근은 VPN·RDP·노출된 원격 관리 도구에서 나오는 경우가 많다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay (Check Point, HYFLOCK 암호화 결함 분석)</a></p>
+
+            <h2>10. DigiCert 침해 공개 + 단속 두 건 — Europol 7명 체포, 미국 대학 해킹 캐나다인 2명 기소</h2>
+            <p>인증기관 <strong>DigiCert</strong>가 고객 담당자가 신원 확인용으로 제출한 정보를 저장하는 <strong>비즈니스 시스템에 무단 접근</strong>이 있었다고 공개했다. 회사는 <strong>인증서 발급·운영에는 영향이 없다</strong>고 밝혔고, 유출 범위는 대부분 <strong>업무용 연락처 정보</strong>(이름, 업무 이메일, 전화번호, 사업장 주소)이며 <strong>일부 계정에 추가 개인정보</strong>가 포함됐다. 해당 접근은 <strong>레코드 수정·검증 승인·인증서 발급 권한이 없었다</strong>고 한다. 한편 단속에서도 성과가 있었다.</p>
+            <ul>
+                <li><strong>Europol — 투자사기 네트워크:</strong> <strong>50개국 이상</strong> 피해자가 걸린 투자 사기 조직에서 <strong>7명 체포</strong>, <strong>서버 100여 대 압수</strong>. 손실액은 최소 <strong>450만 달러</strong>. 키프로스·이스라엘 법인이 <strong>범죄 서비스(CaaS)</strong> 형태로 거래 사이트와 콜센터를 공급했고, 콜센터는 알바니아·코소보·북마케도니아에서 운영됐다. 11월 3일 <strong>17개 장소 압수수색</strong>이 함께 이뤄졌다.</li>
+                <li><strong>DOJ — 대학 해킹·채굴:</strong> <strong>Ryan James Roach(35)</strong>와 <strong>Mathiew James Stubbings(41)</strong>가 2016~2019년 가짜 이름으로 등록한 다국적 VPS를 이용해 뉴욕·테네시·노스캐롤라이나·매사추세츠 대학들을 침해하고 <strong>암호화폐 채굴</strong>에 쓰고 자격증명을 탈취한 혐의로 기소됐다. 일부는 <strong>슈퍼컴퓨터</strong> 접근 권한까지 얻어 취약점 연구에 사용했다. 각각 최대 <strong>징역 10년·벌금 25만 달러</strong>. Roach는 10월 28일 캐나다에서 인도됐고 11월 3일 기소 사실을 확인받았다.</li>
+                <li><strong>공통점:</strong> 두 사건 모두 <strong>'신뢰'를 만들어 파는 사업</strong>이 표적이거나 수단이 됐다. 인증기관은 신원 확인의 신뢰를, 투자 사기 조직은 '그럴듯한 거래 플랫폼'이라는 신뢰를 팔았다. 단속은 사후적이지만, <strong>피해 회수·재발 방지의 기준점</strong>을 만든다는 점에서 의미가 있다.</li>
+                <li><strong>개인 사용자 관점:</strong> '빠른 수익'을 약속하는 광고 → 소액 입금 → 숫자만 오르는 화면 → 출금 지연. Europol이 설명한 이 4단계는 여전히 가장 흔한 손실 경로다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay (DigiCert / Europol)</a> / <a href="https://www.bleepingcomputer.com/news/security/us-charges-two-canadians-accused-of-hacking-us-universities/" target="_blank">BleepingComputer - US charges two Canadians accused of hacking US universities</a></p>
+
+            <h2>11. 오늘의 우선순위 — 'AI가 빨라진 만큼, 신뢰 경로를 좁혀라'</h2>
+            <p>오늘 하루의 뉴스는 서로 다른 사건처럼 보이지만 같은 방향을 가리킨다. <strong>공격의 병목이 '취약점 발견'에서 '신뢰 경로'로 옮겨갔다는 것</strong>이다. OpenAI의 파이프라인은 발견 비용을 익스플로잇당 1,279달러로 끌어내렸고, CERT-In의 Crafty Falcon은 <strong>허용된 API·허용된 인프라 안에서</strong> 돈을 옮겼다. Name.com은 <strong>네임서버 한 줄</strong>로, Todyl 사례는 <strong>앱 자격증명 하나</strong>로, GhostMap은 <strong>설치 버튼 한 번</strong>으로 통제를 우회했다.</p>
+            <ul>
+                <li><strong>① 자격증명 아닌 '앱'을 보라:</strong> Entra ID 앱 등록·서비스 주체 목록을 뽑고, 과도 권한·90일 이상 미사용·시크릿 기반 인증을 정리한다. 앱에도 조건부 액세스(워크로드 ID)를 적용한다. <em>Todyl 27개 조직 사례가 이유다.</em></li>
+                <li><strong>② 패치 격차를 측정하라:</strong> 노출된 어플라이언스·EOL 장비 목록과 <strong>패치 중앙값</strong>을 숫자로 관리한다. 네트워크 장비의 중앙값이 1년을 넘는다면, 그 1년이 곧 공격 창이다. <em>NCSC·383,000건 CVE 분석.</em></li>
+                <li><strong>③ 즉시 확인할 패치 3건:</strong> Apache OFBiz <code>24.09.08</code>(CVE-2026-68524 pre-auth RCE), 그리고 어제 다룬 Zyxel GS1900 <code>2.90 Patch 3</code>(CVE-2026-107441)와 WordPress Core(<code>CVE-2026-119977</code>, KEV 마감 <strong>11월 6일 = 오늘</strong>).</li>
+                <li><strong>④ 도메인·프론트엔드 신뢰:</strong> 레지스트리 잠금, 네임서버 변경 알림, 지원 데스크 권한 분리. DeFi·커머스 프론트엔드는 서명·SRI·CSP로 배포 무결성을 검증한다. <em>Name.com 45분 사건.</em></li>
+                <li><strong>⑤ 모바일 설치 경로:</strong> APK 사이드로드 정책과 <strong>ADB 복구 절차</strong>를 문서화한다. 권한을 요구하지 않는 DoS(GhostMap)는 권한 기반 탐지로 잡히지 않는다.</li>
+                <li><strong>⑥ 복구를 '검증'하라:</strong> 불변 백업 + 복구 리허설. HYFLOCK 사례는 <strong>키를 받아도 복구가 안 되는</strong> 빌드가 존재함을 보여준다.</li>
+                <li><strong>⑦ 공유 정책 재점검:</strong> iCloud '링크가 있는 모든 사용자'처럼 <strong>E2EE를 끄는 편의 기능</strong>을 조직 문서 공유에 쓰고 있지 않은지 확인한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/openai-ai-pipeline-generates-948-linux.html" target="_blank">The Hacker News - OpenAI 948 LPE exploits</a> / <a href="https://thehackernews.com/2026/11/backdoored-docker-image-for-artex-ai.html" target="_blank">The Hacker News - CERT-In Crafty Falcon</a> / <a href="https://www.bleepingcomputer.com/news/security/ghostmap-android-flaw-lets-malicious-app-trigger-persistent-boot-loop/" target="_blank">BleepingComputer - GhostMap</a> / <a href="https://thehackernews.com/2026/11/threatsday-apache-ofbiz-rce-dreamhost.html" target="_blank">The Hacker News - ThreatsDay</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
