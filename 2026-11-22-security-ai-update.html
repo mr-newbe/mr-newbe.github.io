@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-22</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-22 | <i class="fa-solid fa-tags"></i> Daily News, Rackspace Spot, Kubernetes Secrets, FBI NCIC, Meta Muse, 프롬프트 인젝션, Entra Connect Health, BADBOX 3.0, GPGME CVE-2026-129975, Ruby2Shell, Signal AI 에이전트, CISA KEV, Armory Castle, NVD, fastify, AMD Zeppelin
+        </div>
+        <div class="content">
+            <h2>1. Rackspace Spot 침해 — 고객 클러스터의 쿠버네티스 시크릿이 읽혔다</h2>
+            <p><strong>Rackspace</strong>가 관리형 쿠버네티스 플랫폼 <strong>Rackspace Spot</strong>이 침해당했다고 고객에게 통보했다. 공격자는 <strong>유출된 자격증명</strong>을 사용해 <strong>2026년 11월 17일 00:20~22:00 UTC</strong> 사이 플랫폼 일부에 접근했고, 일부 고객 조직에서는 <strong>정상 사용자 행세</strong>를 하며 <strong>파드를 생성</strong>하고 <strong>쿠버네티스 Secret을 읽고</strong> 노드·볼륨을 열람했다. Rackspace는 <strong>11월 18일</strong> 고객 신고로 침해를 인지했다.</p>
+            <ul>
+                <li><strong>유출 가능 범위:</strong> 고객 클러스터에 저장된 <strong>모든 Secret</strong>(DB 비밀번호·인증 토큰·API 키)과 해당 사용자가 보유한 <strong>Spot API 토큰·리프레시 토큰</strong>. 즉 클러스터 안의 비밀뿐 아니라 <strong>클러스터를 관리하는 권한 자체</strong>가 노출될 수 있었다.</li>
+                <li><strong>IOC:</strong> IP <code>23.224.79.106</code>, 대역 <code>23.224.0.0/15</code>, 의심 파드·오브젝트 접두사 <code>i1</code>, <code>glm-</code>, <code>probe</code>. <code>glm-</code> 접두사는 LLM 워크로드를 노린 스캐닝 정황으로 읽힌다.</li>
+                <li><strong>대응:</strong> Rackspace는 토큰·세션 폐기, 무단 파드 제거, 키 교체, 접근 통제·모니터링 강화를 완료했다고 밝혔다. 고객에게는 Spot API 토큰 재발급, 자동화 도구의 리프레시 토큰 교체, kubeconfig 재발급, <strong>클러스터 Secret에 저장된 자격증명 로테이션</strong>을 요구했다.</li>
+                <li><strong>2차 피해 점검:</strong> 11월 17일 이후 <strong>DB·컨테이너 레지스트리·Git 저장소·클라우드 스토리지·서드파티 서비스 로그</strong>를 분석하라고 권고했다. Secret이 읽혔다는 것은 <strong>그 Secret으로 접근 가능한 모든 외부 시스템</strong>이 잠재적 침해 범위라는 뜻이다.</li>
+                <li><strong>아이러니:</strong> 침해 여파로 <strong>Spot 관리 콘솔이 장시간 장애</strong>를 겪어, 고객이 정작 <strong>자격증명을 교체하려는 시점에 콘솔을 쓸 수 없었다</strong>. 공동 개발사 Platform9의 공동창업자 Sirish Raghuram은 Reddit에서 "인프라 보호를 위해 의도적으로 접근을 차단했다"고 설명했다.</li>
+                <li><strong>실무 판단:</strong> 관리형 K8s에서 Secret은 <strong>평문 저장</strong>이 기본이고, etcd 암호화·외부 KMS·Sealed Secrets를 쓰지 않는 클러스터는 이번처럼 <strong>API 권한 하나로 전부 털린다</strong>. Secret에 장기 자격증명을 넣는 구조 자체를 워크로드 아이덴티티(IRSA·Workload Identity)로 바꿔야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/" target="_blank">BleepingComputer - Rackspace Spot breach let hackers access customer Kubernetes secrets</a></p>
+
+            <h2>2. FBI, 두 달 만에 또 침해 의혹 — 이번엔 전국 수배·신원 조회 시스템 NCIC</h2>
+            <p>CNN 보도에 따르면 FBI가 <strong>NCIC(National Crime Information Center)</strong> 시스템 침해 정황을 조사하고 있다. NCIC는 지방·주·연방 수사기관이 <strong>수배자·실종자·체포영장·도난 차량·총기·보호명령</strong> 기록을 공유하는 <strong>미국 법집행의 중앙 조회망</strong>이며, 경찰이 교통검문·수사·신원조회 때 상시 사용한다.</p>
+            <ul>
+                <li><strong>확인된 것:</strong> 침해는 <strong>최근 며칠 내 발견</strong>됐다. <strong>발생 시점·침투 경로·유출 여부는 모두 미확인</strong>이다. FBI는 공식 확인도, CNN 질의 응답도 하지 않았다.</li>
+                <li><strong>앞선 사건과의 관계:</strong> 두 달 전 <strong>ShinyHunters</strong> 갈취 그룹이 <strong>패치되지 않은 Oracle PeopleSoft 취약점</strong>으로 FBI 관련 시스템(FBIJobs.gov의 서드파티 플랫폼)을 침해했다고 주장했고, FBI 수사로 <strong>캐나다 사이버보안 임원을 포함한 조직원들이 체포</strong>됐다. 현재로선 NCIC 사건과의 연관성은 확인되지 않았다.</li>
+                <li><strong>왜 심각한가:</strong> NCIC에는 <strong>비공개 수사 정보</strong>가 들어 있다. 유출되면 <strong>잠복 수사관·정보원·보호명령 대상자</strong>의 신원이 노출될 수 있고, 이는 데이터 유출이 아니라 <strong>물리적 안전 문제</strong>로 번진다.</li>
+                <li><strong>실무 판단:</strong> 같은 기관이 두 달 새 두 번 노출됐다는 건 개별 사고가 아니라 <strong>서드파티·레거시 연동면 관리 실패</strong>의 반복이다. 정부·공공 조직은 <strong>외부 연동 시스템 인벤토리</strong>를 먼저 만들어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/fbi-reportedly-hacked-again-this-time-targeting-nationwide-police-database/" target="_blank">BleepingComputer - FBI reportedly hacked again, this time targeting nationwide police database</a></p>
+
+            <h2>3. 악성 웹페이지 하나로 Meta Muse 장악 — 대화 기록·저장 기억·자격증명까지</h2>
+            <p>보안기업 <strong>NebuSec</strong>이 Meta의 개인 AI 에이전트 <strong>Muse</strong>에서 <strong>승인 프롬프트 없이</strong> 사용자의 <strong>대화 기록과 저장된 기억(memories)</strong>을 외부 서버로 빼낼 수 있는 체인을 공개했다. 공격 표면은 <strong>에이전트가 여는 악성 웹페이지 하나</strong>였다. 연구는 <strong>실사용자 공격이 아닌 실험실 시연</strong>이며, 피해 범위는 <strong>해당 사용자의 클라우드 머신 1대</strong>에 머물렀다.</p>
+            <ul>
+                <li><strong>구조:</strong> Muse는 9월 8일 출시된 <strong>개인 AI 에이전트</strong>로, 사용자가 연결한 온라인 계정으로 <strong>대신 결제까지</strong> 수행한다. 사용자마다 <strong>전용 클라우드 컴퓨터</strong>가 할당되고, 그 안의 <strong>Sentinel</strong>이라는 감시 계층이 에이전트의 모든 외부 전송을 통제하는 단일 관문 역할을 한다. 연결 계정의 비밀번호·토큰은 <strong>에이전트 손이 닿지 않는 영역</strong>에 두도록 설계됐다.</li>
+                <li><strong>체인:</strong> 악성 페이지가 대화 기록·기억을 외부로 전송하고 <strong>변조</strong>까지 했다 → Muse 내장 브라우저(PDF 생성 등에 사용)의 결함 → <strong>리눅스 커널 결함</strong>과 연결 → <strong>클라우드 머신 전체 장악</strong> → <strong>자격증명 저장소·저장 파일·Sentinel 자체</strong>까지 도달.</li>
+                <li><strong>설계는 작동했는데 뚫렸다:</strong> NebuSec은 "각 통제장치는 설계대로 동작했지만 공격은 끝까지 관통했다"고 평가했다. 격리는 공유 서버·타 사용자 머신으로 확장되지 않았으나, <strong>한 사용자의 전 자산은 전부 노출</strong>됐다.</li>
+                <li><strong>패치 상태:</strong> 연구팀은 전 취약점을 제보했고 공개 전 모두 수정됐다고 밝혔다. 다만 <strong>Meta는 수정 사실을 공개 확인하지 않았고</strong>, 패치 전 실제 사용자 데이터 접근 여부도 언급되지 않았다.</li>
+                <li><strong>9월 결함과의 차이:</strong> 이전 Muse 결함은 <strong>사용자 Mac에 이미 있는 악성코드</strong>가 기기를 장악하는 수준이었다. 이번은 <strong>웹 콘텐츠 하나로 클라우드 측 실행 환경을 뚫은</strong> 사례로, 프롬프트 인젝션의 위력을 보여준다.</li>
+                <li><strong>실무 판단:</strong> "에이전트를 신뢰하지 않는 전제로 설계했다"는 선언만으로는 부족하다는 증거다. 브라우저·커널 같은 <strong>에이전트 하위 실행 계층</strong>이 별도 샌드박스 없이 같은 머신을 공유하면, 상위 정책은 우회된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/a-single-malicious-webpage-let.html" target="_blank">The Hacker News - A Single Malicious Webpage Let Researchers Hijack Meta Muse and Access Private Chats</a></p>
+
+            <h2>4. Microsoft Entra Connect Health API 결함 — 테넌트 메타데이터가 읽혔다</h2>
+            <p>Microsoft가 <strong>Entra Connect Health</strong> 서비스의 취약점이 <strong>실제 악용</strong>돼 관리자 이메일 주소와 테넌트 구성 정보에 무단 접근이 발생했다고 관리자들에게 통보했다. 결함은 <strong>7월 23일 도입</strong>됐고, Microsoft는 <strong>11월 9일</strong> 발견해 조사를 시작했다.</p>
+            <ul>
+                <li><strong>노출 정보:</strong> 테넌트 기술 담당자·관리자 계정의 <strong>이메일 주소</strong>, 테넌트 ID·표시 이름·초기 도메인·국가 코드·리전, <strong>Entra 라이선스 등급</strong>, 디렉터리 동기화 활성화 여부와 <strong>마지막 동기화 시각</strong>, Connect Health 온보딩 상태, 그리고 <strong>2024년 말 폐기된 내부 서비스용 만료 인증서</strong>(저장소에 남아 API로 계속 반환되고 있었다).</li>
+                <li><strong>노출되지 않은 것:</strong> 사용자 비밀번호·해시·인증 토큰·유효한 암호화 키, 온프레미스 서버·AD 토폴로지, Azure 구독 정보. Microsoft는 <strong>구성 변경은 확인되지 않았다</strong>고 밝혔다(읽기 전용 접근).</li>
+                <li><strong>일정:</strong> <strong>11월 19일 서버 측 수정</strong> 배포 → 11월 20일 조사 종료, 고객 통보 시작. 영향을 받은 조직 수는 미공개이나 Reddit 스레드에서 <strong>10여 명 이상의 관리자</strong>가 통보를 받았다고 보고했고 <strong>MSP(관리형 서비스 제공자)들도 다수</strong> 언급됐다.</li>
+                <li><strong>실무 판단:</strong> 노출된 항목은 그 자체로 비밀은 아니지만, <strong>테넌트 ID + 관리자 이메일 + 라이선스 등급</strong>은 스피어피싱·BEC 캠페인의 <strong>정밀 타깃 목록</strong>이 된다. 특히 <strong>동기화 상태·마지막 동기화 시각</strong>은 하이브리드 ID 구성 지도에 해당한다. 폐기된 인증서가 수년간 저장소에 남아 API로 반환된 점은 <strong>데이터 최소화 실패</strong>의 전형이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/microsoft-entra-connect-health-flaw-exploited-to-steal-tenant-data/" target="_blank">BleepingComputer - Microsoft Entra Connect Health flaw exploited to steal tenant data</a></p>
+
+            <h2>5. BADBOX 3.0, 하루 400억 건 광고 입찰 요청 — 역대 최대 규모 광고 사기</h2>
+            <p>지난해 두 차례 와해 작전에도 <strong>BADBOX</strong> 봇넷이 <strong>3.0</strong>으로 돌아와, 감염된 안드로이드 기기로 <strong>하루 약 400억 건</strong>의 허위 광고 입찰 요청을 발생시켰다. HUMAN의 Satori 연구팀이 발견·차단한 이 규모는 <strong>일일 입찰량 기준 문서화된 최대 광고 사기</strong>다.</p>
+            <ul>
+                <li><strong>규모 비교:</strong> HUMAN 방어 플랫폼이 관측한 <strong>전체 CTV 트래픽의 4% 이상</strong>. 이전 최대 기록 보유자 <strong>VASTFLUX의 3배</strong>이며, Satori가 지난 <strong>5년간 발표한 모든 조사 결과를 합친 것보다 큰 피크</strong>다.</li>
+                <li><strong>수법:</strong> 값싼 AOSP 기반 폰·태블릿·스트리밍 TV 박스를 감염시켜 <strong>숨겨진 창에서 광고를 재생</strong>하고, 합법 스트리밍 앱을 사칭해 요청을 정상처럼 위장한다. <strong>SSAI(서버 측 광고 삽입)</strong> 요청을 위조해 실제 기기·영상 없이도 광고가 재생된 것처럼 광고주를 속였다.</li>
+                <li><strong>주거용 프록시:</strong> 프록시 모듈이 감염 기기를 <strong>11개 주거용 프록시 네트워크</strong> 중 하나에 동의 없이 가입시켰다. <strong>PXYEDGE</strong>는 BADBOX 2.0과 연루됐던 IpMoYu의 리브랜딩 후속 서비스로, <strong>약 20만 노드</strong>를 광고했지만 실제 관측된 고유 연결은 <strong>약 34만</strong>이었다.</li>
+                <li><strong>연혁:</strong> 2023년 아마존에서 산 T95 TV 박스에서 첫 발견 → 2024년 12월 독일 기관이 수만 대 감염 경고 → 2025년 3월 HUMAN·Shadowserver가 <strong>50만 대 이상 차단</strong>, Google이 악성 앱 24개 삭제 → Google 소송, 2025년 4월 기준 <strong>1,000만 대 이상</strong> 감염 추정.</li>
+                <li><strong>실무 판단:</strong> 차단은 <strong>인프라를 끊는 일시 조치</strong>일 뿐, 펌웨어에 심긴 멀웨어는 살아남는다. 저가 IoT·TV 박스를 사내망에 붙이는 정책이 있다면 <strong>네트워크 분리(VLAN)·DNS 싱크홀·업링크 트래픽 프로파일링</strong>이 유일한 통제다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/badbox-30-botnet-returns-with-record-breaking-40-billion-daily-ad-requests/" target="_blank">BleepingComputer - BADBOX botnet returns with record-breaking 40 billion daily ad requests</a></p>
+
+            <h2>6. GnuPG, GPGME 치명 결함 경고 — 악성 OpenPGP 키로 앱 데이터 유출</h2>
+            <p>GnuPG 프로젝트가 <strong>GPGME</strong>(프로그램이 GnuPG를 다루는 데 쓰는 표준 라이브러리)의 메모리 결함을 경고하고 수정 버전을 배포했다. <strong>비정상적으로 긴 사용자 ID</strong>를 가진 악성 OpenPGP 키가 <strong>double free</strong>를 유발해, 영향받는 애플리케이션의 데이터를 탈취하는 데 악용될 수 있다. 추적 번호는 <strong>CVE-2026-129975</strong>다.</p>
+            <ul>
+                <li><strong>영향 범위:</strong> <strong>2.3.0 이전 모든 GPGME</strong> — 공유 라이브러리·Windows DLL·<strong>정적 링크</strong> 모두. 프로젝트가 든 예시는 <strong>대부분의 메일 클라이언트, 다수의 XMPP 클라이언트, Samba</strong>, 그리고 자사 <strong>Gpg4win·GnuPG Desktop·GnuPG VS-Desktop</strong> 패키지다.</li>
+                <li><strong>결함 위치:</strong> GnuPG가 돌려주는 상태 줄·키 목록을 읽는 <code>read_status()</code>와 <code>read_colon_line()</code>. 입력이 길어지면 더 큰 버퍼로 옮기는데, <strong>도중에 오류가 나면 새 주소를 기록하지 않아</strong> 이미 해제된 메모리를 가리키는 포인터가 남고, 정리 단계에서 <strong>두 번 해제</strong>된다.</li>
+                <li><strong>공격 경로:</strong> 프로젝트가 든 예시는 <strong>애플리케이션으로 전송된 서명된 데이터</strong>다. 어떤 프로그램이 <strong>수동 키 가져오기 없이</strong> 그런 자료를 라이브러리에 넘기는지는 공지에 명시되지 않았다.</li>
+                <li><strong>심각도:</strong> 실제 악용 사례는 보고되지 않았으나 <strong>원격 코드 실행 가능성을 배제할 수 없다</strong>고 명시했다. Johan Carlsson이 발견해 GitLab이 제보했고, 원래 공개일은 <strong>11월 25일</strong>이었으나 <strong>Ruby2Shell 대응 때문에 앞당겨졌다</strong>.</li>
+                <li><strong>조치:</strong> <strong>GPGME 2.3.1</strong>(2.3.0은 공개된 적 없음)로 업데이트. Windows는 <strong>Gpg4win 5.1.2</strong>. 구버전을 유지해야 하면 <strong>레거시 브랜치 1.24.4</strong> 또는 공지에 첨부된 패치 적용. <strong>GPGMEPP·GPGMEQT는 영향 없음</strong>. <strong>중간 완화책은 없다.</strong></li>
+                <li><strong>함정:</strong> 번들·정적 링크 사본은 <strong>시스템 라이브러리를 올려도 갱신되지 않는다</strong>. 해당 앱을 재빌드한 릴리스가 나와야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/gnupg-warns-critical-gpgme-flaw-could.html" target="_blank">The Hacker News - GnuPG Warns Critical GPGME Flaw Could Expose App Data via Malicious OpenPGP Keys</a></p>
+
+            <h2>7. Ruby2Shell(CVE-2026-132825) — 정규식·대소문자 변환에서 7건 패치, 5건은 PoC 존재</h2>
+            <p>Ruby 정규식 엔진과 <strong>문자열 대소문자 변환</strong>에서 <strong>7건의 취약점</strong>이 수정됐고, 그중 <strong>5건에 RCE PoC</strong>가 존재한다. 최상위는 <strong>CVE-2026-132825(CVSS 7.4)</strong>로, 문자열 대소문자 변환의 <strong>힙 기반 버퍼 오버플로</strong>다.</p>
+            <ul>
+                <li><strong>원리:</strong> <code>ISO-8859-1</code>·<code>Windows-1252</code> 같은 <strong>단일 바이트 인코딩</strong>에서 대소문자를 바꿀 때 출력 버퍼를 1바이트 넘겨 쓴다. 예: 독일어 <code>ß</code>를 대문자로 바꾸면 <code>SS</code>가 되는데, Ruby는 <strong>1바이트 공간만 확인하고 2바이트를 쓴다</strong>.</li>
+                <li><strong>영향:</strong> 기본 설정에서 <strong>Rails·클래식 Sinatra</strong> 등에서 <strong>비인증 공격자</strong>가 트리거 가능하다는 보고(Veria Labs). WatchTowr는 "<strong>단일 바이트 인코딩으로 외부 텍스트의 대소문자를 바꾸는 모든 Ruby 앱</strong>"이 해당된다고 본다.</li>
+                <li><strong>패치 현황:</strong> <strong>GitHub Enterprise Server는 영향받음</strong>. Chatwoot·GitLab·Mastodon·OpenProject·Discourse 베이스 이미지는 패치 완료.</li>
+                <li><strong>현실적 난이도:</strong> WatchTowr는 메모리 레이아웃 구성, non-glibc 얼로케이터, 런타임 설정, 앱 로직 선행조건에 더해 <strong>ASLR 우회</strong>까지 필요해 "완전한 오디세이"라고 평가했다. <strong>PoC 존재 ≠ 즉시 악용</strong>이지만, 인터넷 노출 Rails 앱은 예외 없이 올려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/ruby-patches-ruby2shell-vulnerability-that-could-lead-to-rce/" target="_blank">SecurityWeek - Ruby Patches Ruby2Shell Vulnerability That Could Lead to RCE</a></p>
+
+            <h2>8. Signal, OS AI 에이전트의 화면 읽기 차단 — "기본값으로 스크린샷 금지"</h2>
+            <p><strong>Signal</strong>이 안드로이드·iOS에서 <strong>기본값으로 스크린샷을 제한</strong>해, OS에 내장된 AI 에이전트가 대화를 읽는 것을 막겠다고 발표했다. 단, 자사도 이 방어가 <strong>"불완전하다"</strong>고 인정했다.</p>
+            <ul>
+                <li><strong>적용 대상:</strong> <strong>iOS 27</strong>의 에이전틱 시스템과, Signal이 <strong>AI 어시스턴트의 화면 접근 시도 자체를 감지할 수 있는 안드로이드 버전</strong>. 지난 5월 Windows 11의 Recall 대응 설정을 잇는 조치다.</li>
+                <li><strong>문제 정의:</strong> Signal 재단 회장 <strong>Meredith Whittaker</strong>는 OS의 에이전틱 통합을 <strong>"Signal에 대한 존재론적 위협"</strong>이라 부르며, "OS AI 에이전트는 화면의 정보를 <strong>스캔</strong>해 Signal 데이터를 수집하고, 그 데이터가 <strong>Signal의 통제 밖</strong>에서 로컬·원격 서버에 저장된다"고 지적했다.</li>
+                <li><strong>사용자 선택:</strong> <code>설정 &gt; 개인정보 &gt; 앱 보안</code>에서 iOS는 <strong>"Block Siri AI"</strong>, 안드로이드는 <strong>"Screen security"</strong>를 끌 수 있으나, 그러면 <strong>본인과 대화 상대 모두의 내용이 AI 에이전트에 노출</strong>된다.</li>
+                <li><strong>실무 판단:</strong> E2EE 메신저의 보증은 이제 <strong>"서버가 못 본다"에서 "단말의 OS 계층도 못 본다"로 확장</strong>됐다. 기업 환경에서도 <strong>OS 수준 화면 이해 기능</strong>을 MDM 정책으로 기본 차단하는 검토가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/signal-blocks-ai-agents-from-reading.html" target="_blank">The Hacker News - Signal Blocks AI Agents From Reading Private Chats via Screenshots on Android and iOS</a></p>
+
+            <h2>9. CISA KEV 4건, 이제 '활용 정황'이 아니라 '첩보 작전'으로 — Armory Castle</h2>
+            <p>CISA가 11월 20일 <strong>Apache Roller·Cisco Expressway·SAP NetWeaver·VMware vCenter</strong> 4건을 KEV에 등재하며 <strong>실제 악용 증거</strong>를 인용했다. 어제 글에서 목록으로 다뤘지만, 오늘 나온 <strong>악용 주체·수법</strong>이 사건의 성격을 바꾼다.</p>
+            <ul>
+                <li><strong>CVE-2026-123890 (vCenter, 9.8):</strong> 인증 우회가 <strong>중국 연계 첩보 그룹 Armory Castle(구 UNC5221)</strong>에 의해 악용된 것으로 연결됐다. 이들은 <strong>BeyondTrust Remote Support 결함 CVE-2026-102764(9.3, 패치 완료)</strong>와 <strong>연쇄</strong>해 커스텀 백도어를 심고 데이터를 탈취했다.</li>
+                <li><strong>CVE-2026-76466 (Cisco Expressway, 9.8):</strong> PoC 공개 후 <strong>러시아 조직 침해</strong>에 사용돼 측면 이동·민감 데이터 접근이 이뤄졌다(F6 보고). 아직 귀속은 없다. 하드코딩 자격증명 결함이라 <strong>패치 전에는 완화가 불가능</strong>하다.</li>
+                <li><strong>CVE-2026-129448 (Apache Roller, 9.8):</strong> 메인테이너가 "<strong>활성 악용 중</strong>"이라고 인정했으나 무기화 방식·주체는 미공개. XML-RPC 엔드포인트가 <strong>인증 전에 벤더 확장 타입을 역직렬화</strong>하는 구조가 근본 원인이다.</li>
+                <li><strong>CVE-2025-42884 (SAP NetWeaver, 6.5):</strong> JNDI 환경 속성·URL 주입으로 서버 정보 조회·변조. 현재까지 공개된 악용 보고는 없다.</li>
+                <li><strong>KEV 카탈로그 상태:</strong> 총 <strong>1,790건</strong>, 최신 등재는 <strong>11월 20일</strong>이며 <strong>11월 21일 신규 등재는 없다</strong>. 위 4건의 <strong>패치 마감은 11월 23일(내일)</strong>이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/hackers-exploit-critical-vmware-cisco.html" target="_blank">The Hacker News - Hackers Exploit Critical VMware, Cisco, and Apache Flaws as Espionage Attacks Emerge</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV Catalog</a></p>
+
+            <h2>10. 오늘의 신규 CVE — NVD 고위험 상위</h2>
+            <p>11월 21~22일 NVD 게시분은 <strong>351건</strong>(API 표본 기준)이며, 그중 CVSS 9.0 이상 상위 항목은 아래와 같다. 이번 창은 <strong>WordPress 플러그인 RCE</strong>, <strong>AMD 보안 부팅 우회</strong>, <strong>fastify 미들웨어 경로 불일치</strong>가 눈에 띈다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-120539</td><td>9.8</td><td>WordPress BuddyPress ≤1.5.4</td><td>요청 URI가 PHP 표현식에 삽입돼 RCE</td></tr>
+                <tr><td>CVE-2026-74127</td><td>9.4</td><td>AMD Zeppelin (Zen1/Zen+) PSP Boot ROM</td><td>서명 검증 결함 → 보안 부팅 우회 (SPI 플래시 로컬 접근)</td></tr>
+                <tr><td>CVE-2026-124626 · 129504 · 133120 · 133867</td><td>9.1</td><td>@fastify/express 4.0.x</td><td>경로 스코프 미들웨어 매칭 불일치 → 인증 우회</td></tr>
+                <tr><td>CVE-2026-133250</td><td>9.1</td><td>@fastify/middie ≤9.3.7</td><td>Fastify 라우터와 다른 경로 해석 → 미들웨어 우회</td></tr>
+                <tr><td>CVE-2026-129975</td><td>치명</td><td>GPGME &lt;2.3.1</td><td>악성 OpenPGP 키로 double free</td></tr>
+                <tr><td>CVE-2026-132825</td><td>7.4</td><td>Ruby (Ruby2Shell)</td><td>단일 바이트 인코딩 대소문자 변환 힙 오버플로</td></tr>
+            </table>
+            <ul>
+                <li><strong>BuddyPress 9.8은 즉시 조치 대상:</strong> WordPress 플러그인은 <strong>자동 업데이트가 꺼진 사이트가 많다</strong>. 설치된 플러그인 목록에서 버전을 직접 확인해야 한다.</li>
+                <li><strong>AMD Zeppelin은 위협 모델이 다르다:</strong> <strong>SPI 플래시에 물리 접근</strong>이 필요해 원격 공격은 아니다. 노트북 도난·중고 하드웨어·콜드부팅 공격 시나리오에서 의미가 있다.</li>
+                <li><strong>fastify 5건은 같은 뿌리:</strong> 경로 스코프 미들웨어의 <strong>경로 해석 불일치</strong>가 반복됐다. <code>@fastify/express</code>·<code>@fastify/middie</code>를 <strong>인증 게이트</strong>로 쓰는 서비스는 즉시 4.0.10 / 9.3.8 이상으로.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD - CVE API</a></p>
+
+            <h2>11. 오늘의 트렌드 — "에이전트"가 공격자·피해자·감시자로 동시에 등장했다</h2>
+            <p>오늘 수집한 8건 중 <strong>4건</strong>이 AI 에이전트와 직결된다. 방향이 서로 반대인 점이 핵심이다.</p>
+            <ul>
+                <li><strong>에이전트가 공격자:</strong> Cairn 사례(어제 글)처럼 자율 에이전트가 제로데이를 찾아 서버를 장악하는 흐름은 계속 진행 중이다.</li>
+                <li><strong>에이전트가 피해자:</strong> Meta Muse — 악성 웹페이지 하나로 에이전트의 클라우드 머신이 장악되고 <strong>Sentinel</strong>까지 뚫렸다. 프롬프트 인젝션은 이제 "대화 조작"이 아니라 <strong>커널 권한 상승 체인의 시작점</strong>이다.</li>
+                <li><strong>에이전트가 감시자:</strong> OS 내장 AI가 화면을 읽는 것을 막기 위해 Signal이 기본값을 바꿨다. <strong>E2EE의 신뢰 경계가 단말 OS 계층으로 확장</strong>되는 첫 대형 사례다.</li>
+                <li><strong>표적은 제어 평면:</strong> Rackspace Spot(K8s Secret) · Entra Connect Health(테넌트 메타데이터) · vCenter(인증 우회) — 모두 <strong>데이터가 아니라 "무엇이든 할 수 있는 권한"</strong>을 노린 침해다. 백업·DR 중심 사고모델로는 탐지가 늦다.</li>
+                <li><strong>공급망 잔존물:</strong> Entra의 <strong>폐기된 인증서</strong>, GPGME의 <strong>정적 링크 사본</strong>, BADBOX의 <strong>펌웨어 감염</strong> — "이미 폐기/패치했다"는 선언이 실제 인벤토리와 일치하지 않는 사례가 하루에 세 건 나왔다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a></p>
+
+            <h2>12. 오늘의 실무 체크리스트</h2>
+            <p>오늘 항목 중 <strong>실제로 손을 움직여야 하는 것</strong>만 골랐다. 마감이 있는 항목(KEV 11-23)을 앞에 뒀다.</p>
+            <ul>
+                <li><strong>KEV 마감 D-1:</strong> <strong>11월 23일</strong>까지 Apache Roller·VMware vCenter·SAP NetWeaver·Cisco Expressway. vCenter는 <strong>Armory Castle</strong>이 실제로 백도어를 심은 사례라 최우선.</li>
+                <li><strong>Rackspace Spot 고객:</strong> Spot API 토큰·리프레시 토큰 재발급 → kubeconfig 재발급 → <strong>클러스터 Secret 전면 로테이션</strong> → 11월 17일 이후 <code>23.224.0.0/15</code> 접근 로그 및 <code>i1</code>/<code>glm-</code>/<code>probe</code> 오브젝트 검색.</li>
+                <li><strong>GPGME 인벤토리:</strong> 시스템 라이브러리 + <strong>Gpg4win 5.1.2</strong> + <strong>정적 링크된 앱</strong>까지. 메일 클라이언트·Samba·XMPP 클라이언트는 벤더 릴리스 확인. <strong>완화책 없음</strong>.</li>
+                <li><strong>Ruby 앱:</strong> 단일 바이트 인코딩으로 외부 입력 대소문자를 변환하는 경로 확인 → 최신 패치 릴리스 적용. <strong>GitHub Enterprise Server</strong>는 별도 확인.</li>
+                <li><strong>fastify 사용 서비스:</strong> <code>@fastify/express</code> <strong>4.0.10+</strong>, <code>@fastify/middie</code> <strong>9.3.8+</strong>. 미들웨어를 인증 경계로 쓰는 라우트는 <strong>경로 정규화 테스트</strong>를 함께 추가.</li>
+                <li><strong>WordPress:</strong> BuddyPress <strong>1.5.4 이하</strong> 여부 확인 후 즉시 업데이트. 플러그인 자동 업데이트 정책 재검토.</li>
+                <li><strong>Entra 관리자:</strong> 노출 통보 수신 여부 확인 → 테넌트 관리자 이메일 대상 <strong>스피어피싱 경보 규칙</strong> 강화, 하이브리드 동기화 구성 정보 취급 등급 재검토.</li>
+                <li><strong>에이전트 런타임:</strong> 사내 AI 에이전트가 <strong>브라우저·커널을 같은 머신에서 공유</strong>하는지 확인. 공유한다면 Muse 사례와 동일한 구조다 — <strong>별도 샌드박스/VM 경계</strong>가 필요하다.</li>
+                <li><strong>IoT·TV 박스:</strong> 저가 AOSP 기기의 사내망 연결 정책 점검. BADBOX 3.0은 <strong>광고 사기 + 주거용 프록시</strong>를 동시에 수행하므로, 대역폭 이상이 곧 침해 지표다.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
