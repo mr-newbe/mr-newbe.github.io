@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - LIO-SAM (MIT CSAIL·Stevens, IROS 2020): '필터를 버리고 과거를 다시 최적화하라' — 라이다-IMU를 팩터 그래프에 엮으면 루프가 닫히는 순간 192 m 드리프트가 0.12 m가 된다 (⭐4,981 · 피인용 2,438 · 스캔당 100 ms)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - LIO-SAM (MIT CSAIL·Stevens, IROS 2020): '필터를 버리고 과거를 다시 최적화하라'</h1>
+            <p class="date">2026-11-17</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <a href="https://arxiv.org/abs/2007.00258" target="_blank">LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping</a></li>
+                    <li><strong>저자:</strong> Tixiao Shan, Brendan Englot, Drew Meyers, Wei Wang, Carlo Ratti, Daniela Rus — <strong>MIT 도시계획학과(DUSP) · MIT CSAIL</strong> + <strong>스티븐스 공대(Stevens Institute of Technology)</strong></li>
+                    <li><strong>발표:</strong> <strong>IROS 2020</strong> (IEEE/RSJ International Conference on Intelligent Robots and Systems) · DOI 10.1109/IROS45743.2020.9341176</li>
+                    <li><strong>arXiv:</strong> 2007.00258 — v1 <strong>2020-07-01</strong>, v3 <strong>2020-07-14</strong> · 분야 cs.RO</li>
+                    <li><strong>피인용:</strong> <strong>2,438회</strong> (OpenAlex, 2026-11-17 조회) — 게재 6년 4개월 기준</li>
+                    <li><strong>저장소:</strong> <a href="https://github.com/TixiaoShan/LIO-SAM" target="_blank">github.com/TixiaoShan/LIO-SAM</a> — <span class="hl">⭐4,981</span> · 포크 <strong>1,533</strong> · 열린 이슈 <strong>186</strong> · <strong>BSD-3-Clause</strong></li>
+                    <li><strong>기간:</strong> 저장소 생성 2020-07-01 · 기본 브랜치(master) 최종 커밋 <strong>2023-04-17</strong> (ros2 브랜치는 별도 운영)</li>
+                    <li><strong>스택:</strong> C++ · ROS1 (Kinetic/Melodic) · <strong>GTSAM 4.0.2</strong>(iSAM2 증분 최적화) · Ubuntu + Dockerfile 제공</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>
+                라이다-IMU 오도메트리의 원조는 LOAM이다. 그런데 LOAM 계열 구현은 구조적으로 두 가지를 못 한다.
+                첫째, <strong>스캔을 전역 복셀맵에 계속 쌓는다</strong> — 맵이 커지면 정합 비용이 같이 커지고, 맵 자체가 "누적된 오차"라서 루프 클로저나 GPS 같은 절대 측정을 끼워 넣을 자리가 없다.
+                둘째, 필터(EKF/ESKF)로 상태를 추정하면 <strong>지나간 자세는 확정된다</strong> — 10분 뒤 루프가 닫혀 "출발점이 12 cm 옆이었다"는 사실이 드러나도, 그 10분치 궤적을 소급해서 고칠 방법이 없다.
+            </p>
+            <p>
+                LIO-SAM의 답은 알고리즘을 더 다듬는 게 아니라 <strong>추정의 형태를 바꾸는 것</strong>이다. 라이다-IMU 오도메트리를 <strong>팩터 그래프(factor graph) 위에</strong> 올린다.
+                IMU preintegration은 포인트 클라우드를 펴서(de-skew) 정합의 초기값을 만들고, 라이다 오도메트리 결과는 다시 IMU bias 추정에 쓰인다 — 이 상호 보정이 "tightly-coupled"의 실체다.
+                여기에 GPS 팩터와 루프 클로저 팩터가 같은 그래프에 붙기 때문에, <strong>루프가 닫히는 순간 과거 키프레임의 자세가 함께 재최적화된다.</strong>
+            </p>
+            <p>
+                구현은 <strong>그래프 두 개</strong>로 갈라져 있다. <code>imuPreintegration.cpp</code>는 IMU + 라이다 오도메트리 팩터로 bias를 추정하고 주기적으로 리셋되며 IMU 주기로 출력을 낸다.
+                <code>mapOptimization.cpp</code>는 라이다 오도메트리 + GPS + 루프 팩터를 들고 <strong>주행 내내 유지</strong>된다. 실시간성은 세 가지로 벌었다 — 전역맵 대신 <strong>최근 50개 서브키프레임(<code>surroundingKeyframeSize: 50</code>)에만 정합</strong>, 키프레임 선택적 추가, <code>mappingProcessInterval: 0.15</code>초로 맵 최적화 주기 제한.
+            </p>
+            <ul>
+                <li><strong>실시간 성능:</strong> Intel i7-10710U 노트북 CPU만으로(병렬화 없이) 10 Hz 라이다에서 스캔당 <strong>41.9~100.5 ms</strong>. 논문 스트레스 테스트 기준 <strong>실시간의 9~13배</strong>, LOAM 대비 같은 데이터셋에서 2.6배 빠르다(Park: 266.4 → 100.5 ms).</li>
+                <li><strong>드리프트 억제(종단 오차):</strong> MIT 캠퍼스 1.4 km 주행에서 LOAM <strong>192.43 m</strong> → LIO-SAM <strong>0.12 m</strong>. Park 데이터셋 121.74 m → <strong>0.04 m</strong>. GPS가 끊긴 암스테르담 운하 19 km 항로에서는 LOAM·LIOM·LIO-odom이 <em>전부 실패</em>했고 LIO-SAM만 <strong>0.17 m</strong>로 돌아왔다.</li>
+                <li><strong>GPS를 매번 믿지 않는다:</strong> <code>gpsCovThreshold: 2.0</code>(m²)보다 나쁜 GPS는 버리고, 자세 공분산이 <code>poseCovThreshold: 25.0</code>(m²)을 넘을 때만 그래프에 GPS 팩터를 추가한다. "측정이 들어올 때마다 반영"이 아니라 "불확실해졌을 때만 절대측정으로 당겨준다".</li>
+                <li><strong>고도 드리프트가 진짜 적:</strong> GPS 고도는 수십 m 오차가 나서, 루프 클로저가 없으면 LIO-GPS도 고도에서 표류한다(Park 종단 2.93 m vs LIO-SAM 0.04 m). 저자는 이 실패를 근거로 루프 팩터의 필요성을 주장한다.</li>
+                <li><strong>센서 전제가 빡빡하다:</strong> <strong>9축 IMU 필수</strong>(roll/pitch/yaw 제공, 200 Hz 이상 권장, 논문은 500 Hz Microstrain 3DM-GX5-25 사용). Ouster 내장 IMU는 6축이라 <em>동작하지 않는다</em> — 외부 IMU를 달아야 한다. 라이다는 기계식만 지원.</li>
+                <li><strong>입력 포맷 요구:</strong> 스캔 내 <strong>포인트별 상대 타임스탬프</strong>(<code>time</code> 채널, 10 Hz 회전 시 0~0.1초)와 <strong>ring 번호</strong>가 필수. 이게 없으면 de-skew 자체가 불가능하다. <code>N_SCAN: 16</code>, <code>Horizon_SCAN: 1800</code>으로 16×1800 이미지에 투영한 뒤 <code>edgeThreshold: 1.0</code> / <code>surfThreshold: 0.1</code>로 모서리·평면 특징점을 뽑는다(최소 edge 10개·surf 100개 미만이면 스캔 폐기).</li>
+                <li><strong>루프 클로저는 솔직히 "개념 증명":</strong> LeGO-LOAM에서 차용한 ICP 기반으로, 15 m·30초 이내 과거 키프레임 25개를 서브맵으로 묶어 정합한다(<code>historyKeyframeFitnessScore: 0.3</code>). README가 "ICP가 느리니 재생 속도를 <code>-r 1</code>로 낮추라"고 직접 인정한다.</li>
+                <li><strong>지도 저장:</strong> <code>/lio_sam/save_map</code> 서비스로 PCD 저장(<code>rosservice call /lio_sam/save_map 0.2 "/Downloads/LOAM/"</code>).</li>
+            </ul>
+
+            <table>
+                <tr><th>데이터셋 (종단 위치 오차, m)</th><th>LOAM</th><th>LIO-odom</th><th>LIO-GPS</th><th>LIO-SAM</th></tr>
+                <tr><td>Campus (1.4 km, MIT 캠퍼스)</td><td>192.43</td><td>9.44</td><td>6.87</td><td class="hl">0.12</td></tr>
+                <tr><td>Park (2.9 km, 고도 19 m)</td><td>121.74</td><td>36.36</td><td>2.93</td><td class="hl">0.04</td></tr>
+                <tr><td>Amsterdam (19 km, 운하 보트)</td><td>실패</td><td>실패</td><td>1.21</td><td class="hl">0.17</td></tr>
+            </table>
+
+            <table>
+                <tr><th>스캔 1프레임 처리 시간 (ms)</th><th>LOAM</th><th>LIO-SAM</th><th>실시간 배율</th></tr>
+                <tr><td>Rotation (실내 회전)</td><td>83.6</td><td class="hl">41.9</td><td>13×</td></tr>
+                <tr><td>Walking (보행 0.8 km)</td><td>253.6</td><td class="hl">58.4</td><td>13×</td></tr>
+                <tr><td>Campus</td><td>244.9</td><td class="hl">97.8</td><td>10×</td></tr>
+                <tr><td>Park</td><td>266.4</td><td class="hl">100.5</td><td>9×</td></tr>
+                <tr><td>Amsterdam</td><td>실패</td><td class="hl">79.3</td><td>11×</td></tr>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>피인용 2,438회 · ⭐4,981:</strong> IROS 2020 게재 후 6년간 라이다-IMU 오도메트리 논문의 기준선(baseline)으로 거의 모든 비교표에 등장한다. 후속 연구가 "LIO-SAM 대비"로 성능을 말하는 것 자체가 유명세의 증거다.</li>
+                <li><strong>포크 1,533개 = 스타의 30.8%:</strong> 이 비율은 "읽는 저장소"가 아니라 <strong>출발점으로 복사되는 저장소</strong>라는 뜻이다. 실제로 6축 IMU 지원을 추가한 <code>liorf</code> 같은 포크가 원본의 한계를 메웠다.</li>
+                <li><strong>설계 패턴을 대중화:</strong> "전역맵 대신 고정 크기 서브키프레임 슬라이딩 윈도 + GTSAM iSAM2 증분 최적화"는 이후 라이다 SLAM 구현의 사실상 표준 문법이 됐다. 루프·GPS를 <em>같은 그래프의 팩터로</em> 취급하는 사고방식도 여기서 널리 퍼졌다.</li>
+                <li><strong>검증의 폭:</strong> 데이터셋 5종(최대 107,656 스캔 · 19 km), 플랫폼 3종(핸드헬드, Clearpath Jackal UGV, Duffy 21 보트). 실내 회전부터 운하까지 같은 코드로 돈다.</li>
+                <li><strong>자율주행에서의 위치:</strong> 라이다-IMU 오도메트리는 도심 내 <strong>로컬라이제이션 1차 소스</strong>다. GPS/RTK가 죽는 터널·지하주차장·도심 캐년에서 dead-reckoning을 버티게 하는 부품이고, 인식(BEV/3D 검출)이 흔들릴 때 시간축을 붙잡아 주는 게 이 계층이다.</li>
+                <li><strong>재현 비용이 낮다:</strong> 샘플 bag(Walking/Park/Garden/Campus/Rotation/Ouster/Livox/KITTI)과 Dockerfile(Kinetic 기반)을 함께 배포하고, 센서 교체가 <code>config/params.yaml</code> 한 파일로 끝난다. "논문 재현"이 반나절인 드문 사례.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>
+                이 논문의 승부처는 수식이 아니라 <strong>"무엇을 상태로 남길 것인가"</strong>라는 선택이다. 필터는 현재 상태만 들고 다니므로 가볍지만 과거를 고칠 수 없고, 그래프는 측정 이력을 팩터로 남기므로 무겁지만 <strong>나중에 들어온 정보로 과거를 다시 쓴다</strong>.
+                자율주행에서 이 차이는 곧 "주차장을 나와 300 m를 달린 뒤 진입 위치를 정확히 알게 되는 순간, 그 300 m를 신뢰할 수 있는가"의 차이다. 0.12 m라는 숫자는 정합 알고리즘이 좋아서가 아니라 <em>루프를 닫았기 때문에</em> 나온 값이다 — 루프 없는 LIO-odom은 같은 주행에서 9.44 m다.
+            </p>
+            <p>
+                실무 체크리스트는 README의 이슈 항목이 거의 다 말해준다. <strong>지그재그·덜컹임</strong>은 라이다/IMU 타임스탬프 미동기, <strong>시작하자마자 상하로 점프</strong>는 IMU extrinsic 오류(중력이 음수로 들어오는 전형적 증상), <strong>서서히 밀리는 드리프트</strong>는 IMU 품질(200 Hz 미만, 6축 IMU) 문제다. 센서퓨전 디버깅의 8할은 알고리즘이 아니라 좌표계와 시간축이다.
+            </p>
+
+            <h3>한계와 반론</h3>
+            <p>
+                먼저 유지보수다. master 최종 커밋이 <strong>2023-04-17</strong>, 열린 이슈가 <strong>186개</strong>다. ROS1(Kinetic/Melodic) 전제라 최신 ROS2 스택에서는 <code>ros2</code> 브랜치나 포크를 써야 하고, <strong>9축 IMU + 기계식 라이다</strong>라는 하드웨어 조건은 Ouster 내장 6축 IMU만 있는 구성에서 곧바로 걸림돌이 된다.
+                대안은 분명히 있다. <strong>FAST-LIO</strong>(HKU MARS, <strong>⭐5,378</strong>, GPL-2.0)는 iterated EKF로 LIO-SAM보다 스타가 많고 2026-10까지 활발히 갱신되며 솔리드스테이트 라이다·6축 IMU를 받는다. <strong>KISS-ICP</strong>(⭐2,380, MIT)는 라이다 단독으로 파라미터를 거의 안 만지고, <strong>GLIM</strong>(⭐1,934, MIT)은 GPU 가속 글로벌 최적화를 내세운다.
+                그러니 "LIO-SAM이 최고"라는 결론은 틀렸다. 정확한 명제는 <strong>"팩터 그래프로 라이다-IMU를 묶는 설계의 교과서이자, 6축 IMU·ROS2 시대에는 더 가벼운 대안이 있다"</strong>이다.
+            </p>
+
+            <h3>그래서 무엇을 할 것인가</h3>
+            <ul>
+                <li><strong>개념 학습:</strong> 필터 기반(FAST-LIO)과 그래프 기반(LIO-SAM)을 나란히 읽어라. 두 편을 같이 보면 "왜 루프 클로저가 그래프에서만 자연스러운가"가 한 번에 정리된다.</li>
+                <li><strong>재현:</strong> <code>docker build -t liosam .</code> → 샘플 Walking/Park bag → <code>roslaunch lio_sam run.launch</code> + <code>rosbag play -r 3</code>. 30분 안에 궤적과 지도를 눈으로 확인할 수 있다.</li>
+                <li><strong>신규 프로젝트:</strong> ROS2 + 6축 IMU + 솔리드스테이트 라이다 조합이면 FAST-LIO2나 KISS-ICP로 시작하고, 멀티세션·글로벌 일관성이 필요해질 때 그래프 기반으로 올려라.</li>
+            </ul>
+
+            <p>원문: <a href="https://arxiv.org/abs/2007.00258" target="_blank">https://arxiv.org/abs/2007.00258</a></p>
+            <p>코드: <a href="https://github.com/TixiaoShan/LIO-SAM" target="_blank">https://github.com/TixiaoShan/LIO-SAM</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
