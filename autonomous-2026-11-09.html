@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - SMARTS (Huawei Noah's Ark Lab, CoRL 2020, arXiv 2010.09776): '배경 차가 전부 IDM이면 ego는 IDM을 이기는 법만 배운다' — 상호작용을 1급 시민으로 만든 MARL 시뮬레이터, 버블(bubble) 핸드오버로 도시 전체는 SUMO에 맡기고 교차로만 신경망에 (⭐1,135 · MIT · NeurIPS 2022/2023 Driving SMARTS 벤치마크)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - SMARTS (Huawei Noah's Ark Lab, CoRL 2020): '배경 차가 전부 IDM이면 ego는 IDM을 이기는 법만 배운다'</h1>
+            <p class="date">2026-11-09</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <a href="https://github.com/huawei-noah/SMARTS" target="_blank">huawei-noah/SMARTS</a> — <em>Scalable Multi-Agent Reinforcement Learning Training School</em></li>
+                    <li><strong>소유자/소속:</strong> Huawei Noah's Ark Lab (공저: 상하이교통대 SJTU · UCL) · Huawei <strong>XingTian</strong> RL 플랫폼 제품군의 일부</li>
+                    <li><strong>논문:</strong> <em>SMARTS: An Open-Source Scalable Multi-Agent RL Training School for Autonomous Driving</em> — <strong>CoRL 2020</strong> (PMLR 155:247–263) · <a href="https://arxiv.org/abs/2010.09776" target="_blank">arXiv:2010.09776</a> (cs.MA) · 최초 투고 <strong>2020-10-19</strong> · 저자 <strong>37명</strong></li>
+                    <li><strong>저장소:</strong> <strong>⭐1,135</strong> · fork 218 · <strong>MIT</strong> · 2020-10-07 생성 · 최근 push <strong>2025-01-31</strong> · 열린 이슈 231</li>
+                    <li><strong>배포:</strong> PyPI <code>smarts</code> <strong>2.0.1</strong> (2024-03-28) · <code>pip install smarts</code> · 문서 smarts.readthedocs.io</li>
+                    <li><strong>인용:</strong> OpenAlex 집계 <strong>179회</strong> (arXiv 프리프린트는 과소집계되는 경향이 있어 하한선으로 보는 것이 안전)</li>
+                    <li><strong>한 줄 정의:</strong> "다른 차들의 행동 정책"을 학습 대상으로 끌어올린, 자율주행 멀티에이전트 강화학습 전용 시뮬레이터</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 시뮬레이터는 대개 두 진영으로 갈린다. CARLA처럼 물리·센서를 정밀하게 재현하는 <strong>고충실도 렌더링형</strong>, SUMO처럼 도시 전체 교통류를 값싸게 돌리는 <strong>교통류형</strong>. SMARTS의 문제 제기는 그 사이에 있다. 강화학습으로 "끼어들기·비보호 좌회전·양보"를 배우려면 <strong>내 차가 반응할 상대가 진짜로 반응해야</strong> 하는데, SUMO 기본 배경 차량은 대부분 IDM(Intelligent Driver Model) 같은 손으로 쓴 규칙이다. 그런 환경에서 학습한 정책은 도로를 이해한 것이 아니라 <strong>IDM의 약점을 exploitation한 것</strong>일 수 있다.</p>
+
+            <p>저자들이 내놓은 답은 두 가지다. 첫째, 배경 차량의 행동 모델을 <strong>"Social Agent Zoo"</strong>라는 이름으로 수집·축적·교체 가능한 자산으로 만든다(휴리스틱 IDM, Bezier 곡선 플래너, OpEn 기반 상호작용 플래너, 학습된 RL 정책, 실제 주행 로그 재생까지). 둘째, 도시 전체를 고해상도로 돌리지 않기 위해 <strong>"버블(bubble)"</strong>이라는 시공간 구역을 도입한다.</p>
+
+            <ul>
+                <li><strong>버블 = 관심 구역만 고충실도로:</strong> 도시 전체 배경 교통은 트래픽 프로바이더(SUMO)가 값싸게 굴리고, ego 주변의 <strong>A Zone</strong> 안으로 사회적 차량이 들어오면 <strong>B Zone 경계(membrane)</strong>에서 제어권이 트래픽 프로바이더 → Social Agent Zoo의 신경망 에이전트로 <strong>핸드오버</strong>된다. 나가면 다시 배경 교통으로 되돌아간다. 즉 "계산이 비싼 지능"을 필요한 차량에만, 필요한 시간에만 붙인다.</li>
+                <li><strong>분산 실행이 1급 설계:</strong> 배경 교통 시뮬레이션은 한 대의 컴퓨터가 도시 전체를 맡고, 각 버블의 사회적 에이전트는 <strong>다른 컴퓨터(원격 프로세스)</strong>에서 돈다. 논문은 이 구조 덕분에 "상호작용 사실성을 희생하지 않고 스케일을 올린다"고 주장한다. 실제 코드에도 <code>bubble_manager.py</code>, <code>agent_buffer.py</code>, <code>traffic_history_provider.py</code>가 코어 모듈로 들어가 있다.</li>
+                <li><strong>프로바이더 3종 분리:</strong> ① 트래픽 프로바이더(SUMO) ② 차량 프로바이더(Bullet 물리 + 차량 동역학·컨트롤러) ③ 모션 플랜 프로바이더(Bezier, OpEn). 센서·물리·교통류를 서로 다른 프로세스로 갈아끼울 수 있게 만든 것이 이 플랫폼의 골격이다.</li>
+                <li><strong>시나리오는 DSL로 조립:</strong> 도로 구조(맵) + 미션(출발→목표) + 배경 교통 + 사회적 에이전트를 파이썬 DSL로 선언한다. <code>smarts/sstudio/</code>에 <code>scenario_builder</code>, <code>genscenario</code>, <code>genhistories</code>, <code>od2mesh</code>, <code>sumo2mesh</code>가 있어 OpenDRIVE·SUMO 맵에서 곧바로 시나리오를 찍어낸다. "Double Merge"처럼 사람이 설계한 상호작용 시나리오도 DSL로 재현된다.</li>
+                <li><strong>관측/행동 공간을 연구용으로 개방:</strong> <code>observations.py</code>에 <code>EgoVehicleObservation</code>, <code>VehicleObservation</code>, <code>RoadWaypoints</code>, <code>TopDownRGB</code>, <code>OccupancyGridMap</code>, <code>DrivableAreaGridMap</code>, <code>OcclusionRender</code>, <code>SignalObservation</code>, 경유점(<code>Vias</code>)이 구현돼 있다. 카메라·라이다·BEV·점유격자·차량 리스트 중 무엇을 쓸지 <code>AgentInterface</code>에서 고르면 전처리 없이 바로 학습에 들어간다. Gym API를 따르고, PyMARL·MAlib·Ray RLlib와 붙는다.</li>
+                <li><strong>벤치마크가 함께 온다:</strong> 논문은 <strong>7종 MARL 알고리즘</strong>을 <strong>3개 상호작용 시나리오</strong>(Two-Way 양방향 통행, Double Merge 이중 합류, Unprotected Intersection 비보호 교차로)에 올려 기준선을 제시한다. 평가 지표도 충돌률·완주율뿐 아니라 일반화·안전·민첩·안정·조종다양성·끼어들기 비율·확률성·협조/경쟁 성향까지 11종을 정의했다 — "잘 가는가"보다 <strong>"어떤 운전을 하는가"</strong>를 채점하려는 시도다.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr><th>SMARTS가 그대로 읽어들이는 맵/시나리오 소스</th><th>디렉터리</th><th>특징</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="hl">Waymo Open Motion Dataset</span></td><td><code>scenarios/waymo</code></td><td>waymo_map.py — 실주행 로그 기반 장면</td></tr>
+                    <tr><td>Argoverse</td><td><code>scenarios/argoverse</code></td><td>argoverse_map.py — HD 맵 + 궤적</td></tr>
+                    <tr><td>INTERACTION Dataset</td><td><code>scenarios/INTERACTION</code></td><td>국제 상호작용 데이터셋(교차로·합류)</td></tr>
+                    <tr><td>NGSIM</td><td><code>scenarios/NGSIM</code></td><td>미국 고속도로 궤적의 고전</td></tr>
+                    <tr><td>OpenDRIVE (.xodr)</td><td><code>scenarios/open_drive</code></td><td>opendrive_road_network.py — 산업 표준 맵 포맷</td></tr>
+                    <tr><td>SUMO (.net.xml)</td><td><code>scenarios/sumo</code></td><td>sumo_road_network.py — 도시 규모 교통류</td></tr>
+                </tbody>
+            </table>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>"상호작용을 환경의 일부로" 만든 레퍼런스:</strong> 2020년 당시 멀티에이전트 자율주행 연구는 CARLA 위에 차량 몇 대를 얹는 수준이었다. SMARTS는 <strong>사회적 차량의 행동 정책 자체를 연구 자산으로 관리</strong>하자는 관점을 제시했고, 이 프레임은 이후 인터랙티브 주행 벤치마크들이 공통으로 받아들인 전제가 됐다.</li>
+                <li><strong>경진대회 인프라로 검증:</strong> 논문은 "내부 첫 릴리스 이후 국제 자율주행 경진대회 3회를 지원했고, 수천 건의 에이전트 모델 제출이 자동 평가됐다"고 밝힌다. 저장소 CHANGELOG를 보면 <strong>NeurIPS 2022</strong> 벤치마크(<code>driving-smarts-v2022</code>)와 <strong>Driving SMARTS 2023.1/.2/.3</strong>(기본 모션 플래닝 → 회전 → 군집주행(platooning)) 트랙이 계속 추가됐다. 리더보드 운영 경험이 코드에 남아 있는 시뮬레이터는 드물다.</li>
+                <li><strong>규모와 사실성의 트레이드오프를 코드로 보여준다:</strong> "도시 전체는 값싼 규칙, 관심 구역만 신경망"이라는 버블 구조는 지금도 유효한 엔지니어링 패턴이다. 실제로 자율주행 월드모델·뉴럴 렌더링 계열(NVIDIA AlpaSim, nuRec 등)이 나중에 "로그를 되감아 관심 구역만 재구성"하는 방식으로 같은 문제를 푼다.</li>
+                <li><strong>MARL 연구의 실험대:</strong> Gym API·Ray RLlib·PyMARL·MAlib 연동, 11종 평가지표, 7종 알고리즘 기준선이 한 저장소에 있어 "새 MARL 알고리즘을 자율주행에 얹어보는" 최소 경로를 제공한다. 센서 병렬화도 <code>mp</code>/<code>ray</code> 중 선택 가능하고, <code>examples/e12_rllib</code>에 PPO·PBT 예제가 있다.</li>
+                <li><strong>재현성:</strong> MIT 라이선스, PyPI 배포, Docker 지원, 헤드리스 모드, 웹 기반 3D 시각화(envision)까지 포함해 "논문 그림을 내 화면에서 다시 돌려보는" 데까지의 마찰이 낮다.</li>
+            </ul>
+
+            <h2>한계와 반론 — 지금 새로 시작한다면 선택지는 다르다</h2>
+            <ul>
+                <li><strong>유지보수가 멈춰 있다:</strong> 마지막 push가 <strong>2025-01-31</strong>, 최신 PyPI 릴리스가 <strong>2.0.1(2024-03-28)</strong>, 열린 이슈가 <strong>231건</strong>. 2026년 기준으로는 "살아 있는 도구"라기보다 <strong>참조 구현</strong>으로 읽는 편이 맞다. 의존성(SUMO/TraCI, Bullet, 렌더러)이 무거워 새 환경에서 재현 비용도 만만치 않다.</li>
+                <li><strong>학습 결과의 해석 주의:</strong> 논문 스스로 "사회적 차량이 없는(No Social Vehicle) 설정에서 모든 알고리즘이 더 높은 완주율을 기록했다"고 적는다. 반대로 <strong>비보호 교차로</strong>라는 가장 어려운 설정에서는 추가 정보를 공유하는 MADDPG가 상대적으로 선전했다 — 즉 <strong>성능 순위는 배경 교통의 구성에 따라 뒤집힌다</strong>. SMARTS를 인용할 때 "배경 교통을 무엇으로 설정했는지"를 반드시 같이 봐야 하는 이유다.</li>
+                <li><strong>대안 비교:</strong> ① <strong>Waymax</strong>(google-research, JAX·GPU 배치, Waymo Open Motion Dataset 기반, ⭐1,114) — 실주행 로그 기반 sim-agent 평가에 강하고 최근까지 갱신된다. ② <strong>MetaDrive</strong>(절차적 맵 생성으로 무한 시나리오, RL 친화적). ③ <strong>CARLA</strong>(센서·렌더링 충실도). ④ <strong>nuPlan</strong>(폐루프 플래닝 벤치마크). "상호작용하는 사회적 에이전트의 다양성"이 핵심 질문일 때만 SMARTS의 버블+Zoo 설계가 값을 한다.</li>
+                <li><strong>규모 주장은 조건부:</strong> 분산 실행은 프로세스를 여러 대로 늘리는 구조이지, 한 프로세스에서 수천 에이전트를 도는 마법이 아니다. 노트북 한 대로 논문 그림을 재현하려면 시나리오·에이전트 수를 크게 줄여야 한다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>SMARTS의 기여는 시뮬레이터 성능표가 아니라 <strong>문제 정의</strong>다. "ego를 잘 학습시키는 환경"이 아니라 <strong>"ego가 상호작용할 상대를 어떻게 구성할 것인가"</strong>를 환경 설계의 중심에 놓았다. 버블로 계산을 국소화하고, 사회적 에이전트를 교체 가능한 자산으로 두고, 그 위에 경진대회 리더보드를 얹는 구성은 이후 인터랙티브 주행 연구의 표준 문법이 됐다.</p>
+            <p>실무적으로 이 저장소에서 가져갈 것은 세 가지다. 첫째, <strong>배경 교통 모델의 편향</strong>을 학습 결과 해석의 1급 변수로 취급할 것. 둘째, <strong>관심 구역만 고충실도</strong>로 돌리는 버블식 예산 배분 — 이는 오늘날 뉴럴 재구성 기반 폐루프 평가의 원형이다. 셋째, <strong>평가지표를 완주율 하나로 두지 말 것</strong> — SMARTS가 정의한 민첩·안정·끼어들기 비율·협조 성향 같은 행동 지표는 "목적지에 갔는가"와 별개로 <strong>다른 운전자에게 민폐인지</strong>를 묻는다.</p>
+            <p>2026년에 새 프로젝트를 시작한다면 Waymax나 CARLA+MetaDrive 조합이 더 실용적일 수 있다. 그러나 "내 정책이 IDM을 이기는 법을 배운 건 아닌가?"라는 질문을 처음 던지고, 그 질문을 코드 구조로 답한 사례를 찾는다면 여전히 SMARTS가 원점이다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2010.09776" target="_blank">https://arxiv.org/abs/2010.09776</a></p>
+            <p>코드: <a href="https://github.com/huawei-noah/SMARTS" target="_blank">https://github.com/huawei-noah/SMARTS</a> · 문서: <a href="https://smarts.readthedocs.io/" target="_blank">https://smarts.readthedocs.io/</a> · CoRL 2020: <a href="https://proceedings.mlr.press/v155/" target="_blank">PMLR v155</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
