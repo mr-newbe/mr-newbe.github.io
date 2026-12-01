@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-29</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-29 | <i class="fa-solid fa-tags"></i> Daily News, College Board, CSS Profile, Kenya, eCitizen, DIGIT, CVE-2026-136706, Erlang, CVE-2026-124286, Hex.pm, myColorado, Telegram, iOS, God Mode, Microsoft, MSRC, CISA KEV, NVD
+        </div>
+        <div class="content">
+
+            <h2>1. College Board 침해 — 공격자가 'AI 도구'로 가입 페이지 결함을 찾아냈다</h2>
+            <p>SAT·AP 시험을 운영하고 미국 대학 입시·재정지원 서비스를 제공하는 비영리기관 <strong>College Board</strong>가 침해를 확인했다. 추수감사절 연휴 기간에 학생들이 <em>예상치 못한 비밀번호 변경</em>을 보고하면서 드러났고, 기관은 <strong>계정 등록 시스템과 재정지원 신청 시스템(CSS Profile)</strong>에 공격자가 접근했다고 밝혔다.</p>
+            <ul>
+                <li><strong>침투 방식:</strong> 공격자는 <strong>전문가용(professional) 계정 가입 페이지의 취약점</strong>을 찾아 악용했다. College Board는 BleepingComputer에 <em>"최근 전 세계 주요 기관의 시스템 접근에 쓰인 정교한 AI 도구가 이번 활동에도 동원된 것으로 잠정 평가한다"</em>고 말했다. 즉 <strong>취약점 발견 단계가 자동화</strong>됐다는 뜻이다.</li>
+                <li><strong>영향:</strong> 공격자는 일부 사용자의 <strong>비밀번호 재설정을 직접 시작</strong>할 수 있었고, 가입 시 제출한 <strong>이름·이메일 주소</strong> 등 기본 계정 정보에 접근했다. 기관은 전체 사용자 중 <em>매우 일부</em>로 추정한다고 밝혔으나 정확한 규모는 아직 확정되지 않았다.</li>
+                <li><strong>2차 침해:</strong> 재정지원 정보를 보관하는 <strong>제3자 벤더</strong>도 같은 시기에 별도 침해를 당했다. College Board는 두 사건이 연관된 것으로 보고 조사 중이다. 학자금 지원 서류(IDOC)를 제출한 가구는 <em>벤더 측 유출 범위</em>를 별도로 확인해야 한다.</li>
+                <li><strong>실무 판단:</strong> 대학·교육기관은 ①가입·재설정 플로우의 취약점 스캔을 <em>AI 기반 자동 스캐너 기준</em>으로 재측정하고 ②재정지원 데이터를 위탁한 벤더의 사고 통지 의무를 계약에 명시하는 것이 현실적 대응이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" target="_blank">BleepingComputer - College Board confirms data breach after unauthorized password changes</a></p>
+
+            <h2>2. 케냐 eCitizen — 3,212만 명 신원기록 다크웹 유포 주장, 지문·세무 PIN까지</h2>
+            <p>케냐 정부의 통합 행정 포털 <strong>eCitizen</strong>에서 대규모 개인정보 유출이 보고됐다. 케냐 <em>Nation</em>이 유출 파일을 검토한 결과 <strong>32,128,394명</strong> 분의 신원 기록에 접근한 흔적이 확인됐다. 이는 <em>접근 규모</em>이며 전량이 공개됐다는 의미는 아니고, 케냐 당국은 총량을 아직 확인하지 않았다.</p>
+            <ul>
+                <li><strong>유출 항목:</strong> 주민등록번호, <strong>여권 사본</strong>, 생년월일, <strong>지문</strong>, 케냐 국세청(KRA) PIN, 그리고 사회건강보험청(SHA)의 디지털 건강식별번호까지 포함된 것으로 전해졌다. 생체정보와 세무 식별자가 함께 있으면 <em>재사용 가능한 신원</em>이 만들어진다.</li>
+                <li><strong>공격자 주장:</strong> <code>ByteToBreach</code>라는 이름의 위협 행위자가 <strong>약 740GB</strong>(신원 서류 600GB + DB 100GB + 소스코드 40GB)를 탈취했다고 주장했다. 당국 조사는 공격자 주장 수치와 검증된 범위를 구분해서 다루고 있다.</li>
+                <li><strong>미해결 지점:</strong> 공격자는 여러 정부 서비스에 <em>하나의 계정으로 로그인</em>하는 통합 인증 시스템 접근도 주장했다. 조사는 ①eCitizen이 보관한 파일만 가져갔는지 ②로그인을 관리하는 시스템까지 닿았는지를 갈라서 봐야 한다. 포털이 계속 정상 운영됐다는 사실은 <em>복사가 없었다는 증거가 아니다</em>.</li>
+                <li><strong>실무 판단:</strong> 자국민 신원 DB를 <em>서비스 중단 없이</em> 대량 조회하는 행위는 가용성 모니터링으로 잡히지 않는다. 대량 조회·다운로드 속도 제한과 <strong>읽기 감사 로그</strong>가 없으면 이번처럼 사후에야 드러난다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/kenya-ecitizen-data-breach/" target="_blank">CyberSecurityNews - Kenya eCitizen Data Breach: Hackers Reportedly Leak Identity Records of 32 Million Kenyans</a></p>
+
+            <h2>3. 인도 DIGIT 플랫폼 CVE-2026-136706 (9.3) — 20억 명이 쓰는 정부 인프라의 SQL 인젝션</h2>
+            <p>인도 정부의 모듈형 공공 인프라 <strong>DIGIT</strong>(Digital Infrastructure for Governance, Impact and Transformation)에서 <strong>CVSS 9.3</strong>의 SQL 인젝션 결함이 확인됐다. <strong>CVE-2026-136706</strong>으로 추적되며, 인도 <em>모든 주·연방직할지 정부</em>와 <strong>2만 개 이상 지방 정부 기관</strong>이 이 소프트웨어를 쓴다.</p>
+            <ul>
+                <li><strong>결함 내용:</strong> 무인증 원격 공격자가 <strong>API 엔드포인트에 조작된 입력</strong>을 보내 <em>임의 SQL 쿼리를 실행</em>할 수 있다. 결과적으로 민감한 DB 정보의 <strong>열람·변조·삭제</strong>가 가능하다.</li>
+                <li><strong>확산 범위:</strong> DIGIT은 인도가 <strong>디지털 공공재(digital public good)</strong>로 <em>나이지리아·인도네시아·스리랑카</em> 등 9개국에 수출한 플랫폼이다. 전 세계 <strong>20억 명</strong> 규모의 인구가 이 인증·요금 수납 계층에 의존한다. 자체 구축(self-hosted) 조직은 <strong>패치를 직접 적용</strong>해야 한다.</li>
+                <li><strong>맥락:</strong> 같은 연구 흐름에서 앞서 공개된 국경 통제 시스템 결함(아래 8번)과 함께, <em>정부 서비스의 API 계층</em>이 반복적으로 무인증 상태로 노출되고 있다는 점이 확인된다.</li>
+                <li><strong>실무 판단:</strong> DIGIT 도입 기관은 ①버전 확인 후 eGov India 업데이트 적용 ②API 게이트웨이에서 <strong>비정상 SQL 패턴 차단</strong> ③수납·인증 로그에서 대량 조회 흔적 점검 순으로 처리할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.scworld.com/brief/critical-sql-injection-flaw-discovered-in-indias-digit-platform" target="_blank">SC Media - Critical SQL injection flaw discovered in India's DIGIT platform</a></p>
+
+            <h2>4. Erlang/OTP CVE-2026-124286 (9.1) — 서버 인증서 없이 끝나는 TLS 1.2 핸드셰이크</h2>
+            <p>Erlang/OTP의 TLS 클라이언트에서 <strong>CVE-2026-124286</strong>(CVSS <strong>9.1</strong>)이 공개됐다. <strong>TLS 1.2</strong> 핸드셰이크가 <em>서버 인증서 없이도 완료</em>될 수 있어, 공격자가 신뢰된 서버를 사칭하고 암호화 트래픽을 가로채거나 변조할 수 있다.</p>
+            <ul>
+                <li><strong>왜 위험한가:</strong> 클라이언트가 <strong>서버 인증을 요구하도록 설정돼 있어도</strong> 일부 TLS 1.2 핸드셰이크가 인증서 검증 없이 끝난다. 연결은 암호화되지만 <em>"상대가 누구인지"가 증명되지 않은</em> 상태다. TLS 1.3은 영향받지 않는다.</li>
+                <li><strong>공격 시나리오:</strong> 중간자 위치를 확보한 공격자가 실제 서버 대신 자신과 핸드셰이크를 맺고, 그 연결로 오가는 <strong>API 토큰·요청·응답</strong>을 읽거나 바꾼다. 이미 저장된 과거 트래픽을 복호화하는 유형은 아니다.</li>
+                <li><strong>수정 버전:</strong> 결함은 <strong>OTP 17.0</strong>까지 거슬러 올라간다. <strong>OTP 29.0.3 / 28.5.0.9 / 27.3.4.14</strong>에서 수정됐고, 함께 배포되는 SSL 애플리케이션은 <strong>11.7.3 / 11.6.0.8 / 11.2.12.10</strong>이다. OTP 29·27 브랜치에는 이미 하드닝이 있었지만 <em>OTP 28 브랜치에 그 변경이 누락</em>돼 있었다.</li>
+                <li><strong>실무 판단:</strong> Erlang/OTP로 만든 서비스는 <em>서버라도 외부로 나가는 클라이언트 연결</em>이 있으면 노출된다(예: 결제·메일·API 연동). 의존성 잠금 파일에서 <code>ssl</code> 버전을 확인하고, TLS 1.3 우선 협상을 임시 완화책으로 쓸 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/critical-erlang-otp-flaw/" target="_blank">CyberSecurityNews - Critical Erlang/OTP Flaw Could Let Hackers Impersonate TLS Servers and Intercept Encrypted Traffic</a></p>
+
+            <h2>5. Hex.pm 후속 — "패키지 변조 없음"에서 "DB 읽기 배제 못함"으로</h2>
+            <p>지난 11월 23일 CVSS 10.0 결함(<strong>CVE-2026-129514</strong>)으로 프로덕션 서버 6대가 장악됐던 Elixir·Erlang 패키지 레지스트리 <strong>Hex.pm</strong>이 사후 분석을 내놨다. 이번에 새로 확인된 핵심은 <strong>"변조는 없었지만 읽혔는지는 모른다"</strong>는 점이다.</p>
+            <ul>
+                <li><strong>공격 타임라인:</strong> 18:16~18:29 UTC 사이 <strong>악성 요청 69건</strong>이 6대의 웹서버에 도달했다. 18:30에 전 서버를 패치 빌드로 교체했고 18:33에 방화벽 규칙으로 공격자 트래픽을 전면 차단했다. 결함 자체는 <strong>20분 내</strong> 수정됐다.</li>
+                <li><strong>모르는 것:</strong> Hex는 패키지 변조·DB 변경·상주 접근의 증거는 찾지 못했다고 밝혔지만, <em>이메일 주소·비밀번호 해시·API 키 해시·세션·2단계 인증 시크릿·감사 로그</em> 등 <strong>DB 내용 접근 가능성은 배제할 수 없다</strong>고 인정했다.</li>
+                <li><strong>조치:</strong> 공격자 명령이 서버 자격증명을 읽을 수 있었으므로 스토리지·CDN·메일·DB 자격증명과 <strong>세션·액세스 토큰 서명 키를 전부 교체</strong>했다. 그 결과 전 사용자가 hex.pm과 Hex 클라이언트에서 로그아웃됐다.</li>
+                <li><strong>실무 판단:</strong> ①전 계정 비밀번호 변경 + 2FA 재등록 ②새 클라이언트 배포 전까지 <strong>repo.hex.pm만</strong> 사용하고 제3자 미러 차단 ③"Hex에서 보냈다"는 메일의 링크를 hex.pm 도메인으로 직접 확인. 같은 결함 계열이 <strong>Ash Framework</strong>에도 영향을 줘 별도로 패치됐다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/" target="_blank">SecurityWeek - Hex Package Manager Warns of Potential Data Breach</a></p>
+
+            <h2>6. 콜로라도 myColorado 침해 — 신분증·차량등록증 PDF 10만 명분</h2>
+            <p>콜로라도 주정부 정보기술청(OIT)이 주 공식 모바일 앱 <strong>myColorado</strong>의 데이터 침해를 공개했다. 약 <strong>210만 명</strong>이 쓰는 이 앱은 디지털 신분증과 주정부 서비스, <strong>문서 보관</strong> 기능을 제공한다. OIT는 지난주 앱을 <strong>오프라인으로 전환</strong>했고 아직 복구일을 공지하지 않았다.</p>
+            <ul>
+                <li><strong>발견 경위:</strong> 침해는 <strong>AWS 환경에 배치된 자동 위협 탐지 시스템</strong>이 공격자를 감지하면서 드러났다. 즉 사람이 알아챈 것이 아니라 클라우드 텔레메트리가 잡았다.</li>
+                <li><strong>유출 범위:</strong> 공격자는 앱의 <strong>'myCards and Documents'</strong> 영역에 저장된 문서에 접근했다. 사용자가 직접 올린 <em>PDF와 사진</em>으로, <strong>정부 발급 신분증·차량 등록증·보험 카드</strong>가 포함된다. 잠재 영향 인원은 <strong>10만 명</strong>으로 추정되며 매칭 작업에 따라 변동될 수 있다.</li>
+                <li><strong>통지:</strong> 주정부는 11월 27일부터 해당 사용자에게 직접 통지를 시작했다. CIO 겸 OIT 청장 Sarah Tuneberg는 "보안 강화를 적용한 상태로 앱을 되살리는 것이 목표"라고 밝혔다.</li>
+                <li><strong>실무 판단:</strong> 신분증 사본을 <em>클라우드 문서함</em>에 보관하는 서비스는 사고 시 <strong>대체 불가능한 신원 자료</strong>가 통째로 노출된다. 앱 사용자는 ①신분증 재발급 필요 여부 확인 ②신용 동결·모니터링 등록 ③같은 사진을 쓰는 다른 서비스의 계정 점검을 진행할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/" target="_blank">SecurityWeek - 100,000 Potentially Impacted by Colorado Data Breach</a></p>
+
+            <h2>7. Telegram, 구형 iOS 대규모 해킹 경고 — "웹사이트를 여는 것만으로"</h2>
+            <p>Telegram이 <strong>구버전 iOS</strong>를 쓰는 아이폰 사용자에게 보안 경고를 대량 발송했다. CEO <strong>Pavel Durov</strong>는 11월 27일 X에 "아이폰 사용자들이 <em>대규모로</em> 해킹당하고 있다. iOS가 조금이라도 낡았다면 모든 데이터가 위험하다. <strong>웹사이트를 여는 것만으로</strong> 침해당할 수 있다"고 적고 최신 iOS 업데이트를 설치하라고 권고했다.</p>
+            <ul>
+                <li><strong>확인되지 않은 부분:</strong> Durov는 <em>몇 대가 침해됐는지, 어느 iOS 버전이 경고 대상인지, 특정 캠페인과 연결됐는지</em>를 밝히지 않았다. 경고를 받았다는 사실이 <strong>내 기기가 이미 침해됐다는 증거는 아니다</strong>.</li>
+                <li><strong>공격 원리:</strong> 브라우저 기반 공격은 가짜 로그인 페이지나 파일 다운로드가 필요 없다. 페이지에 <strong>취약점을 겨냥한 코드</strong>가 심겨 있고 기기에 해당 결함이 있으면, <em>페이지가 로딩되는 동안</em> 공격이 시작된다.</li>
+                <li><strong>알려진 익스플로잇 킷:</strong> <strong>Coruna</strong>는 iOS 13.0~17.2.1, 구글 위협 인텔리전스 그룹이 분석한 <strong>DarkSword</strong>는 결함 6개를 엮어 iOS 18.4~18.7을 겨냥했다. 이 범위는 <em>확인된 공격 사례</em>이지 Telegram 경고 대상 목록은 아니다.</li>
+                <li><strong>실무 판단:</strong> 개인 사용자는 자동 업데이트를 켜고 구형 기기를 격리할 것. 조직은 <strong>MDM 최소 OS 버전 정책</strong>을 iOS 최신 마이너 버전 기준으로 올리고, 메신저 인앱 브라우저에서 임의 링크 열기를 제한하는 정책을 검토할 만하다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/iphone-users-are-being-hacked/" target="_blank">CyberSecurityNews - Telegram Warns iPhone Users Are Being Hacked on a Massive Scale</a></p>
+
+            <h2>8. 'God Mode' 국경 결함 — 6개국 비자·여권 API에서 입국 승인 권한까지</h2>
+            <p>보안 연구자 <strong>Eaton Zveare</strong>가 <strong>나이지리아·에티오피아·피지·잠비아·스리랑카·가나</strong> 6개국의 온라인 비자·여권 플랫폼에서 치명적 API 결함을 발견했다. 그는 이 수준의 접근을 <strong>"국경의 God mode"</strong>라고 표현했다.</p>
+            <ul>
+                <li><strong>결함 유형:</strong> <strong>객체 수준 인가 실패(BOLA)</strong>와 <strong>인증 누락</strong>이 핵심이다. 다른 사람의 객체 ID를 바꿔 넣는 것만으로 <em>타인의 신청서·서류</em>에 접근할 수 있었다.</li>
+                <li><strong>노출 가능 범위:</strong> 수백만 건의 기록과 <strong>생체정보</strong>가 영향권에 있었고, 공격자는 <strong>입국 허가·거부를 직접 승인</strong>할 수 있었다. 고위 인사의 이동 기록 추적이나 여행 기록 조작도 가능한 구조다.</li>
+                <li><strong>원인:</strong> Zveare는 <em>제3자 계약업체에 대한 검증 부재</em>와, 일부 사례에서는 <strong>인프라를 AI로 구축하는 데 과도하게 의존한 점</strong>을 지적했다. 생성형 도구로 만든 API에서 인가 검사가 빠지는 패턴이 반복된다.</li>
+                <li><strong>현황:</strong> 일부 국가는 대응이 느렸지만 대부분은 계약업체·국가 CERT와의 직접 조율로 <strong>수정이 완료</strong>됐다. 전체 내용은 <strong>12월 10일 Black Hat Europe</strong>에서 발표된다.</li>
+                <li><strong>실무 판단:</strong> 자체 API를 운영하는 조직은 <strong>모든 객체 조회에 소유자 검사</strong>가 있는지, 그리고 <em>인증은 있지만 인가가 없는</em> 엔드포인트가 남아 있는지 확인해야 한다. 이 두 가지는 스캐너가 잘 잡지 못하는 영역이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.scworld.com/brief/security-researcher-uncovers-critical-vulnerabilities-in-international-border-control-systems" target="_blank">SC Media - Security researcher uncovers critical gaps in international border control systems</a> / <a href="https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc" target="_blank">Dark Reading - 'God Mode' Flaws Could Wreak Border-Control Havoc</a></p>
+
+            <h2>9. Microsoft "AI 공격 공장" 경고 — MSRC 취약점 신고가 9배로</h2>
+            <p>Microsoft의 AI 보안 담당 부사장 <strong>David Weston</strong>이 인터뷰에서 <strong>"공격 공장(attack factories)"</strong>이라는 표현으로 현재 상황을 요약했다. 핵심 근거는 숫자다. <strong>지난 3월</strong> 프론티어 AI 모델에 고급 보안 능력이 등장한 이후, <strong>MSRC(Microsoft Security Response Center)에 접수되는 자사 소프트웨어 취약점 신고가 평균 9배</strong>로 늘었다.</p>
+            <ul>
+                <li><strong>공격자 측 변화:</strong> AI는 혁명적 공격 기법을 만든 것이 아니라 <em>생산성 배수</em>로 작동한다. 공격자는 더 빠르게 움직이고 <strong>개별 표적·네트워크에 맞춘 도구</strong>를 저비용으로 찍어낸다. 소프트웨어 개발자가 얻은 생산성 이득을 공격자가 그대로 가져간 셈이다.</li>
+                <li><strong>수비 측 선택지:</strong> Weston은 <strong>자율 AI 에이전트</strong>가 24시간 모니터링 교대조를 대체하고, 공격자와 수비자 사이의 오래된 격차를 좁힐 수 있다고 본다. 다만 <em>인간 전문가의 역할은 남는다</em>는 입장이다.</li>
+                <li><strong>해석 주의:</strong> 신고 9배는 <em>AI가 취약점을 더 많이 만들어서</em>일 수도, <em>더 많이 발견해서</em>일 수도 있다. 어느 쪽이든 패치 처리량과 취약점 심사(triage) 역량이 병목이 된다는 결론은 같다.</li>
+                <li><strong>실무 판단:</strong> 취약점 관리 KPI를 <em>"발견 건수"</em>에서 <strong>"신고→판정→패치 완료 리드타임"</strong>으로 바꿔야 한다. 건수가 9배가 되면 사람 손만으로는 큐를 소화할 수 없다.</li>
+            </ul>
+            <p>출처: <a href="https://www.ynetnews.com/tech-and-digital/article/rjmig900yxg" target="_blank">Ynetnews - Microsoft warns of AI-powered 'attack factories' as vulnerability reports surge ninefold</a></p>
+
+            <h2>10. CVE 동향 — 72시간 937건, 상단은 TOTOLINK 공유기와 Joomla 확장</h2>
+            <p>NVD 기준 <strong>2026-11-26 ~ 11-29</strong> 구간에 공개된 CVE는 <strong>937건</strong>이다. 이 창에서 <strong>등급이 부여된 항목은 CRITICAL 21건 / HIGH 145건</strong>이다. 최근 24~48시간분은 아직 CVSS v3 채점 전인 경우가 많아 <em>등급 카운트는 구조적으로 과소집계</em>되므로, 등급 숫자를 전일과 증감 비교해서는 안 된다. 총량(937건)도 창이 하루 밀리면 달라지므로 <strong>72시간 고정 창의 절대값</strong>으로만 읽어야 한다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-137043</td><td>10.0</td><td>TOTOLINK N350RT (9.3.5u.6468)</td><td><code>/cgi-bin/cstecgi.cgi</code> setLanguageCfg의 lan 인자 처리 결함</td></tr>
+                <tr><td>CVE-2026-136706</td><td>9.3</td><td>eGov India DIGIT</td><td>API 무인증 SQL 인젝션 — 임의 쿼리 실행 (본문 3번)</td></tr>
+                <tr><td>CVE-2026-124286</td><td>9.1</td><td>Erlang/OTP TLS 1.2 클라이언트</td><td>서버 인증서 없이 핸드셰이크 완료 → 서버 사칭 (본문 4번)</td></tr>
+                <tr><td>CVE-2026-123910</td><td>9.8</td><td>VMware ESX I/O filter 서비스</td><td>힙 아웃오브바운드 쓰기 — Broadcom Critical 등급</td></tr>
+                <tr><td>CVE-2026-123911</td><td>9.8</td><td>VMware ESX I/O filter 서비스</td><td>use-after-free — 123910과 같은 배치</td></tr>
+                <tr><td>CVE-2026-133336</td><td>9.5</td><td>Joomla ChronoForms 8.0.0~8.0.53</td><td>파일 필드 Filename Provider 사용 시 확장자 검사 우회 → 무인증 임의 업로드</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴:</strong> 상단은 <em>소형 네트워크 장비의 CGI 인자 검증 실패</em>와 <em>가상화 계층(I/O filter)</em>, 그리고 <em>CMS 확장 플러그인</em> 세 갈래로 갈린다. 셋 다 "본체는 최신인데 부속 구성요소가 낡은" 유형이다.</li>
+                <li><strong>실무 판단:</strong> TOTOLINK·Joomla 확장은 인터넷에 직접 노출되기 쉽다. 펌웨어·확장 업데이트 전이라면 <strong>관리 콘솔 원격 접근 차단</strong>이 먼저다. ESX는 I/O filter를 쓰는 구성인지부터 확인할 것.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NVD - CVE Search</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD API 2.0</a></p>
+
+            <h2>11. 패치·마감 체크리스트 — 11-28 기한 7건이 이미 경과했다</h2>
+            <p>CISA KEV 카탈로그는 현재 <strong>1,808건</strong>이다. 오늘(11-29) 기준으로 <strong>11월 28일 마감 7건이 기한을 넘겼고</strong>, <strong>11월 30일 마감이 3건</strong> 남았다. 미적용 상태라면 기한 준수가 아니라 <em>미해결 사고</em>로 취급해야 한다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>요지</th></tr>
+                <tr><td><strong>⚠️ 11-28 경과</strong></td><td>CVE-2026-103406</td><td>HPE Juniper Session Smart Conductor/Router</td><td>OS 명령 주입 — 원격에서 root 권한 임의 명령 실행</td></tr>
+                <tr><td><strong>⚠️ 11-28 경과</strong></td><td>CVE-2026-133469</td><td>Vates Xen Orchestra</td><td>입력 타입 검증 미흡 — 무인증 인증 우회 후 관리자 권한 행위</td></tr>
+                <tr><td><strong>⚠️ 11-28 경과</strong></td><td>CVE-2026-133323 / 133303</td><td>Mitel MiCollab (AWV)</td><td>OS 명령 주입 · XML 인젝션 — 무인증 임의 명령 실행</td></tr>
+                <tr><td><strong>⚠️ 11-28 경과</strong></td><td>CVE-2026-133324 / 133275</td><td>Mitel MiCollab (AWV)</td><td>인증 우회 · 위험 파일 무제한 업로드</td></tr>
+                <tr><td><strong>⚠️ 11-28 경과</strong></td><td>CVE-2023-25914</td><td>Danfoss AK-SM 800A Series</td><td>XML 인터페이스 경로 순회 — 서버 시스템 파일 읽기</td></tr>
+                <tr><td><strong>11-30</strong></td><td>CVE-2026-120705</td><td>OSGeo GeoServer</td><td>XML 인젝션 — 로컬 텍스트 파일 읽기·공격자 지정 HTTP 요청</td></tr>
+                <tr><td><strong>11-30</strong></td><td>CVE-2026-129243</td><td>OSGeo GeoServer</td><td>부적절한 인가 — 서비스 역할 검사 우회로 보호된 작업 호출</td></tr>
+                <tr><td><strong>11-30</strong></td><td>CVE-2026-136716</td><td>Drupal Core</td><td>설치자 노출 시 무인증 사이트 탈취</td></tr>
+                <tr><td>12-09</td><td>CVE-2025-41450 / 133311</td><td>Danfoss AK-SM 800A · Mitel MiCollab</td><td>부적절한 인증 — 내부 IP·계정·매장명 노출 / 취약 인증</td></tr>
+            </table>
+            <ul>
+                <li><strong>GeoServer가 급한 이유:</strong> 11월 27일 KEV에 등재된 두 결함은 <em>실제 악용이 확인</em>된 것이다. 최근 남중국해 정보 수집 캠페인(WeaveLotus)도 <strong>인터넷에 노출된 GeoServer</strong>를 초기 진입점으로 썼다. 패치 버전은 3.0.2 이상이다.</li>
+                <li><strong>우선순위:</strong> ①Juniper Session Smart·Xen Orchestra·Mitel MiCollab(기한 경과, 원격 root·인증 우회) ②GeoServer 3.0.2 + Drupal <code>/core/install.php</code> 차단 ③DIGIT·Erlang/OTP 의존 서비스 버전 확인.</li>
+                <li><strong>주말 점검:</strong> 외부 노출 자산 목록에서 <em>CMS 확장·공유기 관리 콘솔·모니터링 도구</em>를 다시 훑고, 노출된 GeoServer·Joomla·TOTOLINK가 있는지 확인할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - KEV Catalog</a></p>
+
+            <h2>12. 트렌드 — AI가 공격과 수비의 속도를 동시에 끌어올렸다</h2>
+            <p>오늘 사건들을 관통하는 축은 <strong>자동화의 대칭성</strong>이다. College Board는 공격자가 <em>AI 도구로 가입 페이지 결함을 찾았다</em>고 밝혔고, Microsoft는 AI 확산 이후 <strong>취약점 신고가 9배</strong>로 늘었다고 말한다. 같은 도구가 수비 측에도 쓰이지만, <em>패치·심사·검증은 여전히 사람의 큐</em>에 걸린다.</p>
+            <ul>
+                <li><strong>정부·공공 인프라가 반복 표적:</strong> 케냐 eCitizen(3,212만 명), 콜로라도 myColorado(10만 명), 인도 DIGIT(20억 명 규모), 6개국 국경 시스템이 모두 <em>시민 신원 데이터</em>를 다루는 계층이다. 공격자는 서비스 중단 없이 <strong>읽기만</strong> 수행하므로 가용성 모니터링으로는 잡히지 않는다.</li>
+                <li><strong>인가 결함이 인증 결함보다 흔해졌다:</strong> DIGIT의 SQL 인젝션, 국경 API의 BOLA·인증 누락, College Board의 가입 페이지 결함은 모두 <em>"로그인은 되는데 남의 것을 볼 수 있는"</em> 유형이다. MFA를 아무리 잘 붙여도 이 구멍은 막히지 않는다.</li>
+                <li><strong>공급망 후속 피해가 길어진다:</strong> Hex.pm은 "변조 없음"을 확인했지만 <strong>DB 읽기 가능성</strong>을 배제하지 못해 자격증명과 서명 키를 전부 교체했다. 침해 공지 후 <em>2차 조사에서 결론이 뒤집히는</em> 패턴이 반복된다.</li>
+                <li><strong>플랫폼 계층의 단일 결함이 국가 단위로 확산:</strong> DIGIT은 10개국에 수출된 <em>디지털 공공재</em>다. 하나의 API 결함이 20억 명 규모 인구의 인증 계층에 걸린다는 뜻이며, 오픈소스 공공 인프라의 패치 전파 속도가 곧 국가 리스크가 된다.</li>
+                <li><strong>올해의 결론:</strong> 자산 목록에 <em>API 엔드포인트·부속 확장·위탁 벤더</em>를 넣지 않으면, 취약점 패치만으로는 이번 주 사건의 절반도 막을 수 없다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" target="_blank">BleepingComputer - College Board breach</a> / <a href="https://www.ynetnews.com/tech-and-digital/article/rjmig900yxg" target="_blank">Ynetnews - Microsoft AI attack factories</a> / <a href="https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/" target="_blank">SecurityWeek - Hex.pm</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
