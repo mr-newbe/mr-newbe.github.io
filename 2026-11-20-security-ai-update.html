@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-11-20</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-11-20 | <i class="fa-solid fa-tags"></i> Daily News, VMware vCenter CVE-2026-123890, phpAfterShell, PHP 18건, CISA KEV, Ruby RCE, DB 엔진 RCE, ASUS CVSS 10.0, N-able, Splunk, Cisco Expressway, BADBOX 3.0, Gentlemen, NVD
+        </div>
+        <div class="content">
+            <h2>1. VMware vCenter CVE-2026-123890(9.8) — 패치 전에 이미 中 연계 APT가 썼다</h2>
+            <p>Broadcom이 <strong>VMSA-2026-0009</strong>로 vCenter 인증 우회 취약점 <strong>CVE-2026-123890</strong>(CVSS <strong>9.8</strong>)을 공개했다. 결함은 <strong>VMware Directory Service</strong>에 있고, vCenter에 네트워크로 접근할 수 있는 공격자가 <strong>로그인 없이</strong> 시스템 접근 권한을 얻는다. 문제는 이 취약점이 <strong>패치 공개 전에 이미 악용</strong>됐다는 점이다. Google은 중국 연계 첩보 그룹이 제로데이로 먼저 사용했다고 밝혔고, 신고 공로는 <strong>Mandiant</strong>에 돌아갔다.</p>
+            <ul>
+                <li><strong>영향 범위:</strong> vCenter <strong>8.0·9.0·9.1</strong>, 그리고 VMware Cloud Foundation·vSphere Foundation·Telco Cloud Platform에 내장된 vCenter 빌드. 구형 <strong>Cloud Foundation 5.x</strong> 라인도 포함된다. <strong>Enhanced Linked Mode 사용 여부와 무관</strong>하다.</li>
+                <li><strong>지원 종료 버전:</strong> Broadcom은 EOS 이후 버전을 평가하지 않는다. <strong>vSphere 6.5·6.7은 취약으로 간주</strong>하라고 명시했고, 2025년 10월 일반 지원이 끝난 <strong>7.0</strong>은 확장 지원 계약 고객이 패치를 요청할 수 있다.</li>
+                <li><strong>워크어라운드 없음:</strong> 어드바이저리에 우회 설정이 없다. Broadcom은 이 건을 ITIL 기준 <strong>'긴급 변경(emergency change)'</strong>으로 분류하고 보안 담당자와 즉시 적용 시점을 협의하라고 권고했다.</li>
+                <li><strong>경계 조건:</strong> 같은 어드바이저리의 5개 결함 중 <strong>VM 안에서 ESX 호스트로 코드를 실행</strong>할 수 있는 것은 없다. ESX 자체는 영향받지 않는다 — 즉 이 건은 <strong>관리 평면(vCenter) 장악</strong> 문제다.</li>
+                <li><strong>실무 판단:</strong> vCenter는 모든 ESX 호스트와 VM의 중앙 콘솔이다. 여기가 뚫리면 가상 인프라 전체의 <strong>권한·스냅샷·복제본</strong>이 공격자 손에 들어간다. 인터넷에 노출된 vCenter를 먼저 찾고, 패치 전에는 관리 네트워크 접근을 <strong>점프호스트·VPN 대역으로 축소</strong>하는 것이 유일한 완화책이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/critical-vmware-vcenter-flaw-cvss-98.html" target="_blank">The Hacker News - Critical VMware vCenter Flaw (CVSS 9.8) Lets Network Attackers Bypass Authentication</a> / <a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/" target="_blank">SecurityWeek - Newly Patched VMware vCenter Flaw Exploited as Zero-Day by Chinese APT</a> / <a href="https://cybersecuritynews.com/vmware-vcenter-authentication-bypass/" target="_blank">Cyber Security News - Critical VMware vCenter Flaws Let Hackers Bypass Authentication</a></p>
+
+            <h2>2. phpAfterShell CVE-2026-126714 — 10월 PHP2Shell 패치를 설치해도 뚫린다</h2>
+            <p>PHP 기본 세션 저장 방식(<strong>파일 기반</strong>)을 악용하는 새 결함 <strong>phpAfterShell</strong>이 공개됐다. 추적 번호는 <strong>CVE-2026-126714</strong>, PHP 유지관리팀이 매긴 CVSS 4.0 점수는 <strong>9.2</strong>다. 핵심은 <strong>10월 21일 배포된 PHP2Shell 수정본에 이 결함이 포함되지 않았다</strong>는 것이다. 즉 그때 패치를 끝냈다고 판단한 서버도 오늘 릴리스 전까지는 그대로 취약하다. 발견·신고는 <strong>Depthfirst</strong>가 했고, 아직 실제 악용 정황은 보고되지 않았다.</p>
+            <ul>
+                <li><strong>공격 원리:</strong> 세션 쓰기를 <strong>적절한 시점에 끊으면</strong> PHP가 공격자가 고른 객체를 되돌려주게 만들 수 있다. 여기에 앱의 <strong>가젯 체인</strong>이 하나라도 있으면 그 객체가 코드 실행으로 이어진다. 세션 저장소를 Redis·DB로 바꾼 구성은 이 결함의 직접 영향권 밖이지만, <strong>중단된 업데이트 처리 방식</strong>은 저장소별로 따로 점검해야 한다.</li>
+                <li><strong>가장 현실적인 경로 — 업로드 진행률:</strong> PHP의 <code>upload progress</code> 기능이 켜져 있으면, 멀티파트 폼 업로드만으로 <strong>앱 코드가 실행되기 전에</strong> PHP가 세션에 값을 쓴다. 업로드 페이지가 없어도, 세션을 늦게 여는 페이지가 하나라도 있으면 성립한다. 인증 필요 여부는 앱이 세션 처리 로직을 어떻게 노출하는지에 달렸다.</li>
+                <li><strong>수정 버전:</strong> 8.2.36 / 8.3.37 / 8.4.28 / 8.5.13. 같은 날 배포된 <strong>8.6.0</strong>에는 수정이 포함돼 있다. 수정 전 버전은 8.2.36 미만, 8.3.37 미만, 8.4.28 미만, 8.5.13 미만 전부.</li>
+                <li><strong>실무 판단:</strong> "PHP2Shell 패치 완료" 체크박스에 이미 체크가 되어 있는 조직이 정확히 이 취약점의 표적이다. <strong>10월 이후 패치 이력만 있는 서버를 다시 인벤토리</strong>하고, 업로드 진행률 기능을 쓰지 않는 앱은 <code>session.upload_progress.enabled=0</code>으로 끄는 것이 2차 방어가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/phpaftershell-explained-how-hackers.html" target="_blank">The Hacker News - phpAfterShell Explained: How Hackers Could Turn a PHP Session Flaw Into Code Execution</a> / <a href="https://cybersecuritynews.com/phpaftershell-rce/" target="_blank">Cyber Security News - New phpAfterShell Attack Bypasses PHP2Shell Fix</a></p>
+
+            <h2>3. PHP 18건 동시 패치 — PHP-FPM 요청 밀수(CVE-2026-129289)가 최고점</h2>
+            <p>같은 날 PHP는 <strong>18개 CVE</strong>를 한꺼번에 고쳤다. 범위는 코어 엔진, 세션 처리, PHP-FPM, CGI 등이다. Aikido 분석에 따르면 가장 무거운 것은 <strong>CVE-2026-129289</strong>(CVSS <strong>9.2</strong>) — <strong>PHP-FPM 요청 밀수(request smuggling)</strong>로, 조건이 맞으면 <strong>무인증 원격 코드 실행</strong>으로 이어진다.</p>
+            <ul>
+                <li><strong>조건이 중요한 이유:</strong> 백엔드 PHP-FPM 연결을 <strong>재사용(keep-alive)</strong>하는 nginx·Apache·HAProxy·LSAPI 구성에서만 성립한다. 표준 nginx/Apache 구성처럼 연결을 재사용하지 않으면 이 공격 경로는 해당되지 않는다. 무조건 전면 취약이 아니라 <strong>아키텍처 의존</strong>이라는 뜻이다.</li>
+                <li><strong>함께 고친 RCE 계열:</strong> <code>CVE-2026-129474</code>(매직 메서드 백트레이스 use-after-free), <code>CVE-2026-129496</code>(타임존 캐시 use-after-free), <code>CVE-2026-126714</code>(phpAfterShell — 부분 덮어쓴 세션 파일), <code>CVE-2026-115560</code>(세션 직렬화 불일치).</li>
+                <li><strong>권한 상승·서명 우회:</strong> <code>CVE-2026-129291</code> PHP-FPM epoll use-after-free는 <strong>로컬 권한 상승</strong>, <code>CVE-2026-128090</code>은 PHAR OpenSSL 서명 검증을 <strong>알고리즘 다운그레이드</strong>로 우회한다.</li>
+                <li><strong>실무 판단:</strong> PHP는 CMS·프레임워크·레거시 사내툴까지 <strong>가장 넓게 깔린 런타임</strong>이다. 18건을 개별 추적하는 대신 <strong>브랜치 단위로 4개 버전(8.2.36·8.3.37·8.4.28·8.5.13)만 확인</strong>하면 끝난다. 컨테이너 이미지는 태그가 아니라 <strong>다이제스트</strong>로 재빌드 여부를 판단할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs/" target="_blank">BleepingComputer - PHP security updates fix 18 flaws, including critical RCE bugs</a> / <a href="https://thehackernews.com/2026/11/php-fixes-7-critical-flaws-including.html" target="_blank">The Hacker News - PHP Fixes 7 Critical Flaws, Including Bugs That Could Allow Remote Code Execution</a></p>
+
+            <h2>4. CISA KEV 4건 — Axis·REDCap·LiteLLM·Synology, 코인마이너와 LLMjacking에 쓰였다</h2>
+            <p>CISA가 <strong>11월 18일</strong> KEV 카탈로그에 4개 취약점을 추가했다. 단순 예고가 아니라 <strong>이미 악용 증거</strong>가 확인된 건들이다. 눈에 띄는 것은 악용 목적의 다양성 — 채굴, 랜섬웨어, 그리고 <strong>LLMjacking</strong>(탈취한 LLM API 쿼터 재판매)까지 한 배치에 섞여 있다.</p>
+            <ul>
+                <li><strong>CVE-2026-90436 (9.8, Apache Axis):</strong> 안전하지 않은 리플렉션. 무인증 원격 코드 실행이 가능하다. <strong>Atlassian Confluence Data Center</strong>가 XML-RPC·SOAP API 구현에 Axis를 쓰기 때문에 실제 침해가 확인됐다(Rapid7, 고객 환경). 조건은 <strong>'Remote API (XML-RPC &amp; SOAP)' 활성화</strong> — Confluence 3.0 이후 신규 설치에서는 기본 비활성이지만, 오래 운영한 인스턴스는 다르다. 같은 결함이 <strong>N-able N-central</strong>의 4EverAble2Shell과 결합해 <strong>암호화폐 채굴기</strong>를 심는 데도 쓰였다.</li>
+                <li><strong>CVE-2026-90817 (9.8, Vanderbilt REDCap):</strong> 코드 인젝션. <strong>공개 설문(survey) 해시</strong>를 아는 것만으로 데이터 가져오기 처리에서 조작된 파일 경로·스트림 파라미터를 넘겨 <strong>무인증 RCE</strong>가 성립한다. 임상·연구 데이터 플랫폼이라 노출 시 민감정보 영향이 크다.</li>
+                <li><strong>CVE-2026-40217 (8.8, BerriAI LiteLLM):</strong> <code>/guardrails/test_custom_code</code> URI에서 <strong>바이트코드 재작성</strong>으로 원격 코드 실행. LLM 게이트웨이가 표적이 된 대표 사례이며, 탈취한 API 키·쿼터를 재판매하는 <strong>LLMjacking</strong>과 직결된다.</li>
+                <li><strong>CVE-2024-10441 (9.8, Synology DSM):</strong> 출력 인코딩·이스케이프 미흡. 시스템 플러그인 데몬 경로로 원격 코드 실행이 가능하다. <strong>2024년 번호</strong>가 지금 KEV에 오른 것은 그만큼 뒤늦게 악용이 확인됐다는 뜻이다 — NAS는 백업·파일 서버라 뚫리면 2차 피해가 크다.</li>
+                <li><strong>기한:</strong> Axis·REDCap·Synology 3건은 <strong>2026-11-21</strong>, LiteLLM은 <strong>2026-12-02</strong>까지 조치해야 한다. 즉 <strong>내일이 마감</strong>이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html" target="_blank">The Hacker News - CISA Warns of 4 Exploited Flaws Linked to Ransomware, Cryptomining, and LLMjacking Attacks</a> / <a href="https://cybersecuritynews.com/flaws-in-synology-litellm-apache-axis-and-redcap/" target="_blank">Cyber Security News - CISA Warns Hackers Are Actively Exploiting Four Flaws</a></p>
+
+            <h2>5. Ruby 7건 정규식·문자열 결함 — 5건에 RCE PoC, 수정본 3개 브랜치 배포</h2>
+            <p>Ruby 정규식 엔진과 문자열 대소문자 변환 코드에서 <strong>메모리 안전성 결함 7건</strong>이 나왔다. 유지관리팀은 그중 <strong>5건에 대해 "조작된 입력으로 코드 실행이 가능함을 입증하는 PoC가 있다"</strong>고 명시했다. 수정 버전은 <strong>Ruby 4.0.10 / 3.4.13 / 3.3.14</strong>. 아직 실제 공격은 보고되지 않았다.</p>
+            <ul>
+                <li><strong>Critical 3건 (모두 RCE PoC):</strong> <code>GHSA-34m4-m9fh-gqp5</code> — ISO-8859-1·Windows-1252 같은 <strong>단일 바이트 인코딩</strong>에서 대소문자 변환 시 <strong>1바이트 힙 오버플로</strong>. <code>GHSA-7x2q-68qv-6p8x</code> — 문자 클래스 교집합(<code>&amp;&amp;</code>)을 쓴 정규식을 컴파일할 때 <strong>double free</strong>. <code>GHSA-3p8q-wmhx-vm2w</code> — 컴파일된 정규식 크기가 넘칠 때 <strong>힙 오버플로</strong>.</li>
+                <li><strong>High 3건:</strong> 대소문자 변환 결과가 <strong>4GiB</strong>를 넘을 때의 힙 오버플로(RCE PoC이나 요청 크기상 현실성 낮음), <code>Regexp#to_s</code>로 컴파일된 정규식을 문자열로 되돌릴 때의 힙 오버플로(RCE PoC), 대소문자 무시 매칭 중 <strong>범위 밖 읽기</strong>.</li>
+                <li><strong>Moderate 1건:</strong> 메모리를 공격자 통제 하에 오염시키는 PoC는 있으나 코드 실행까지는 입증되지 않은 건, 그리고 잘못된 메모리를 읽거나 크래시를 내는 건.</li>
+                <li><strong>실무 판단:</strong> "정규식에 사용자 입력이 들어가는가"가 유일한 판단 기준이다. Rails 앱의 <strong>동적 라우팅 제약·검색 필터·마스킹</strong>이 대표 경로다. 사용자 입력이 패턴이 되는 코드는 <code>Regexp.escape</code>로도 막히지 않으므로 <strong>런타임 업그레이드가 답</strong>이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/ruby-releases-fixes-for-7-regex-and.html" target="_blank">The Hacker News - Ruby Releases Fixes for 7 Regex and String Flaws, Warns 5 Have Proof-of-Concept RCE</a></p>
+
+            <h2>6. DB 계정 하나로 서버 장악 — PostgreSQL·MySQL·Oracle 엔진 RCE 시연</h2>
+            <p>애플리케이션 테이블을 <strong>한 개도 읽을 수 없는</strong> 저권한 DB 계정으로도 데이터베이스 서버 자체에서 코드를 실행할 수 있다는 연구 결과가 나왔다. Depthfirst의 <strong>Zheng Yu</strong>가 PostgreSQL·MySQL·ClickHouse에 대한 PoC와, <strong>로그인조차 필요 없는</strong> Oracle 체인을 공개했다. 아직 실공격 정황은 없다. 핵심 논지는 <strong>"DB 권한 모델은 테이블·스키마 접근만 통제할 뿐, 쿼리를 파싱·실행하는 C/C++ 엔진의 메모리 안전성은 통제하지 않는다"</strong>는 것이다.</p>
+            <ul>
+                <li><strong>PostgreSQL — CVE-2026-116331:</strong> 객체를 생성할 수 있는 계정이 <strong>DB를 구동하는 OS 사용자 권한</strong>으로 코드를 실행한다. 평범한 로그인 롤이 <strong>자기 임시 스키마</strong>에 필요한 객체를 만들고, 타입 혼동(type confusion) 버그를 서버 장악으로 연결한다. 애플리케이션 데이터는 건드리지 않는다.</li>
+                <li><strong>MySQL — CVE-2026-101786:</strong> 쿼리 옵티마이저 결함. Server·Cluster <strong>26.7.0~26.7.1</strong>이 영향 범위다. Oracle 10월 권고는 '고권한 필요'로 평가했지만, 연구자는 <strong>임시 테이블 생성 권한만 있고 기존 테이블은 읽을 수 없는 계정</strong>으로 26.7.0 이미지에서 코드 실행에 성공했다 — 실제 위험이 권고 등급보다 넓다는 뜻이다.</li>
+                <li><strong>Oracle — 계정 불필요:</strong> Oracle Text 결함과 <strong>Oracle REST Data Service의 GraphQL 인터페이스</strong> 결함을 조합해 <strong>로그인 없이</strong> 서버에 도달한다. 이번 연구에서 유일하게 무인증 경로다.</li>
+                <li><strong>전제 권한이 흔하다는 점:</strong> PostgreSQL의 기본 <code>TEMPORARY</code> 권한, MySQL·ClickHouse의 임시 테이블 생성 권한이면 충분하다. <strong>기본값이 곧 공격면</strong>이다.</li>
+                <li><strong>실무 판단:</strong> 5개 결함 모두 벤더 수정본이 나왔고 4건에 CVE가 붙었다. 완화책은 <strong>앱 계정에서 임시 객체 생성 권한 회수</strong>, DB 서버의 <strong>아웃바운드·파일 쓰기 경로 차단</strong>, 그리고 DB 계정을 '데이터 접근'이 아니라 <strong>'코드 실행 경계'</strong>로 재분류하는 것이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/researcher-demonstrates-database-rce.html" target="_blank">The Hacker News - Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle</a></p>
+
+            <h2>7. ASUS Control Center Express CVSS 10.0 — 하드코딩 키로 관리 콘솔 전체 장악</h2>
+            <p>ASUS가 <strong>Control Center Express v1.7.29</strong>를 배포하며 치명 취약점 3건을 고쳤다. 그중 <strong>CVE-2026-114202</strong>는 CVSS <strong>10.0</strong> — 제품에 <strong>암호화 키가 하드코딩</strong>돼 있어, 무인증 원격 공격자가 <strong>인증 토큰을 위조</strong>해 관리자 권한을 얻는다. 권한도, 사용자 상호작용도 필요 없다.</p>
+            <ul>
+                <li><strong>10.0인 이유:</strong> ASUS Control Center Express는 IT 관리자가 <strong>PC 대수 단위로 원격 관리</strong>하는 중앙 대시보드다. ASUS는 비즈니스·워크스테이션·CSM 메인보드 <strong>200종 이상</strong>을 지원 대상으로 홍보한다. 콘솔 하나가 뚫리면 관리 중인 단말 전체가 공격자의 원격 제어 하에 들어간다.</li>
+                <li><strong>나머지 2건:</strong> <code>CVE-2026-114204</code>도 하드코딩 키 문제로, 저권한 공격자가 <strong>최근 로그인한 계정</strong>의 세션 토큰을 위조한다. <code>CVE-2026-114205</code>는 권한 검증 결함으로 저권한 사용자가 <strong>관리자 계정을 생성</strong>할 수 있다.</li>
+                <li><strong>버전 공백:</strong> ASUS 공지문은 "v1.7.29 미만 전부 취약"이라고 하지만, CVE 레코드는 영향 버전을 <strong>v1.7.27까지만</strong> 적었다. <strong>v1.7.28의 상태는 불명확</strong>하다. 안전한 판단은 "v1.7.29 미만은 모두 업데이트"다.</li>
+                <li><strong>같은 날 추가 패치:</strong> Control Center Enterprise·Datacenter의 <code>CVE-2026-126574</code>(치명, 저권한 Viewer 역할이 <strong>관리자 비밀번호를 바꿔 계정 탈취</strong>, 4.0.0.2 / 3.1.0.8 이하 영향), Armoury Crate의 <code>CVE-2026-112115</code>(높음, 권한 상승).</li>
+                <li><strong>실무 판단:</strong> 서버만 업데이트하면 끝이 아니다. <strong>관리 대상 단말의 에이전트</strong>도 <code>Select Function → Client Agent Updater</code>로 갱신하고 버전을 확인해야 한다. 하드코딩 키 결함은 <strong>키 교체 없이 패치만으로 끝나는지</strong>를 벤더에 확인할 가치가 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/asus-warns-of-critical-hard-coded-key-flaw-in-control-center-express/" target="_blank">BleepingComputer - ASUS warns of critical hard-coded key flaw in Control Center Express</a></p>
+
+            <h2>8. N-able 클라우드 서버 침해 — 3개 리전 6개 서비스 관리 콘솔·API 오프라인</h2>
+            <p>N-able이 <strong>Mail Assure·Spam Experts Hosted Cloud</strong>의 서버 한 대에 <strong>비인가 접근</strong>이 있었다고 공개했다. 회사는 위협을 차단하고 <strong>관리 인터페이스와 API를 스스로 내렸다</strong>. 영향 범위는 <strong>Mail Assure(미주·APAC·유럽)</strong>과 <strong>SpamExperts(미주·APAC·유럽)</strong> — 3개 리전, 6개 서비스다.</p>
+            <ul>
+                <li><strong>경위가 바뀌었다:</strong> N-able은 <strong>11월 16일</strong> 서비스 장애를 조사하기 시작했고, 처음에는 "플랫폼 구성과 서비스 의존성 문제"로 판단했다. 조사 과정에서 원인이 <strong>보안 사고</strong>였음이 확인됐다. 장애로 보였던 것이 침해였다는 전형적 패턴이다.</li>
+                <li><strong>현재 상태(11-19 08:00 UTC 기준):</strong> 메일 흐름과 인·아웃바운드 필터링은 유지. <strong>관리 포털(UI)·API·격리함(quarantine)·로깅은 검증 완료까지 오프라인</strong>. 복구는 진행 중이다.</li>
+                <li><strong>데이터 영향:</strong> 현재까지 <strong>고객 데이터·테넌트 메일박스 접근 증거는 없다</strong>고 밝혔다. 다만 조사가 진행 중이라 결론은 유동적이다.</li>
+                <li><strong>실무 판단:</strong> 메일 보안 관리 plane이 내려가면 <strong>격리함 확인·정책 변경·오탐 해제</strong>가 전부 멈춘다. MSP·리셀러는 파트너 공지를 확인하고, <strong>격리된 메일이 자동 만료되는지</strong>를 벤더에 확인해야 한다. 관리 UI가 없는 동안 <strong>비상 연락 채널</strong>을 미리 확보해 두는 것이 이번 사건의 교훈이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/n-able-confirms-hackers-accessed-cloud.html" target="_blank">The Hacker News - Hackers Breach N-able Cloud Server, Disrupting Email Security Management Across 3 Regions</a></p>
+
+            <h2>9. Splunk 140건 · 서드파티 160건 — 빈 클러스터링 시크릿이 Critical</h2>
+            <p>Splunk이 <strong>Enterprise·Enterprise Security·SOAR</strong> 세 제품에 걸쳐 <strong>약 140개</strong> 취약점을 고쳤다. 별도로 Enterprise 계열의 <strong>서드파티 패키지 결함 약 160건</strong>도 함께 정리했다. 어느 것도 실제 악용 정황은 언급되지 않았다.</p>
+            <ul>
+                <li><strong>Enterprise 38건 (Critical 2 / High 13):</strong> 핵심은 <code>CVE-2026-76536</code>·<code>CVE-2026-76535</code>. <strong>클러스터링 공유 시크릿이 비어 있을 때</strong> 클러스터링 구성을 읽고 수정할 수 있고, 임의의 <strong>SPL(Search Processing Language)</strong> 검색을 실행해 데이터와 구성을 읽거나 바꿀 수 있다. 수정 버전은 <strong>10.6.1 / 10.4.5 / 10.2.9 / 10.0.12 / 9.4.17</strong>.</li>
+                <li><strong>Enterprise Security + PCI App 8.7.0 — 42건:</strong> Critical <code>CVE-2026-131202</code>(RCE). <strong><code>ess_admin</code> 역할</strong>을 가진 공격자가 <strong>조회 파일 업로드 + Configuration Checker</strong> 기능을 조합하면 원격 코드 실행이 된다. High 11건은 코드 인젝션·권한 상승으로 데이터 변조·서비스 중단·상승된 권한의 명령 실행으로 이어진다.</li>
+                <li><strong>SOAR 8.8.0 — 59건:</strong> Critical 2건 <code>CVE-2026-131253</code>·<code>CVE-2026-131287</code>(모두 RCE, <strong>인증 필요</strong>). High 27건은 정보 노출·인가 누락·경로 순회·XSS·권한 상승 등.</li>
+                <li><strong>추가:</strong> App for Stream 3건, <strong>AI Assistant 4건</strong>, 서드파티 패키지 약 160건.</li>
+                <li><strong>실무 판단:</strong> SIEM/SOAR은 <strong>모든 로그와 경보가 모이는 지점</strong>이다. 여기가 뚫리면 탐지 자체가 무력화되고, 보안팀이 보는 데이터를 공격자가 고칠 수 있다. '빈 공유 시크릿' 같은 <strong>설정 결함형 Critical</strong>은 패치만으로 끝나지 않으니, 업그레이드 후 <strong>클러스터링 시크릿이 실제로 설정돼 있는지</strong> 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/splunk-patches-nearly-140-flaws-across-three-core-products/" target="_blank">SecurityWeek - Splunk Patches Nearly 140 Flaws Across Three Core Products</a></p>
+
+            <h2>10. Cisco Expressway CVE-2026-76466 — PoC 공개 직후 러시아 기관 침해, 도구는 AI가 썼다</h2>
+            <p>F6에 따르면 공격자들이 <strong>Cisco Expressway</strong> 취약점 <strong>CVE-2026-76466</strong>(CVSS <strong>9.8</strong>)을 악용해 <strong>러시아 조직</strong>을 침해했다. <strong>GitHub에 PoC가 공개된 직후</strong>의 일이다. Cisco는 10월 21일 이 결함을 공개했고, 아직 "공개된 악용 코드나 악의적 사용을 인지하지 못했다"는 문구를 권고문에서 수정하지 않았다.</p>
+            <ul>
+                <li><strong>결함 성격:</strong> Expressway 데이터베이스 서비스의 <strong>영속 쿠키(persistent cookies)</strong> 문제다. 해당 쿠키를 가진 공격자가 DB 서비스에 도달해 특정 <strong>RPC 명령</strong>을 보내면 <strong>OS 루트 권한</strong>으로 명령을 실행할 수 있다. 가상·어플라이언스 양쪽의 Expressway Core·Edge가 영향받으며, 조건은 <strong>클러스터 구성</strong>이다.</li>
+                <li><strong>공격 흐름:</strong> 인터넷에 노출된 <strong>X15.5.3</strong> 장비 2대를 먼저 침해 → 그중 하나에서 <strong>내부망의 클러스터 노드 2대</strong>로 횡이동 → 루트 확보 후 측면 이동 도구 준비. 도구는 <strong>네트워크 스캔, SMB 자원 탐색, SQL Server·WinRM 접속, GitLab 저장소 검색</strong>용 커스텀 Python 스크립트였고, 목적은 자격증명 탈취였다.</li>
+                <li><strong>AI 흔적:</strong> F6는 공격자가 스크립트를 <strong>공격 중 실시간으로 수정</strong>했고, 소스코드에 <strong>"AI 어시스턴트 사용을 시사하는 주석과 수정 설명"</strong>이 있었다고 밝혔다. 공격 도구 제작에도 AI가 들어온 사례다.</li>
+                <li><strong>탐지·완화:</strong> Expressway의 <strong>Erlang 시스템 로그</strong>를 확인할 것. 패치가 불가능하면 <strong>TCP 4371~4372</strong>를 방화벽에서 차단하되 <strong>신뢰하는 클러스터 노드 IP만 예외</strong>로 둔다. 수정 버전은 <strong>X15.5.20</strong>이며 워크어라운드는 없다. X14 이하는 수정 릴리스로 올려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/" target="_blank">SecurityWeek - Hackers Exploit Cisco Expressway Vulnerability Soon After PoC Release</a> / <a href="https://www.securityweek.com/critical-apache-roller-axis-vulnerabilities-exploited-in-attacks/" target="_blank">SecurityWeek - Critical Apache Roller, Axis Vulnerabilities Exploited in Attacks</a></p>
+
+            <h2>11. 유출 라운드업 — SBC메디컬 162만, TfL 오이스터 26.5만, JPMorgan 서드파티</h2>
+            <p>하루에 세 건의 규모 있는 유출이 겹쳤다. 공통점은 <strong>직접 침해가 아니라 '주변'에서 뚫렸다</strong>는 것이다 — 예약 플랫폼, 메일 시스템, 마케팅 벤더.</p>
+            <ul>
+                <li><strong>SBC Medical Group — 162만 4,000명:</strong> 일본 중심의 클리닉 관리 회사(나스닥 상장, 연 700만 진료). SEC 8-K에 따르면 <strong>11월 16일</strong> 자사 웹 시스템 DB에서 <strong>비인가 접근·추출</strong>이 있었고, 같은 날 <strong>제3자 예약 플랫폼 Tribeau</strong>의 클리닉 관리자 계정 침해도 통보받았다. 노출 규모는 예약 요청 <strong>255,416건</strong>, 웹 문의 <strong>217,769건</strong>, 직원 계정 <strong>약 2만 건</strong>(이름·ID·비밀번호), 그중 <strong>459명</strong>은 계좌·세무 정보까지. Tribeau 쪽은 <strong>56개 클리닉</strong>이 사용하며 예약정보 <strong>12,641명</strong>, 진료명·일자·금액 <strong>6,804명</strong>이 노출됐다.</li>
+                <li><strong>Transport for London — 26만 5,000명:</strong> Oyster 포토카드 고객의 계정 정보가 노출됐다. <strong>11월 16일</strong> 고객 신고로 발견됐는데, 하필 <strong>TfL 자체 메일 시스템에서 발송된</strong> '계정 생성' 요청 메일이 단서였다 — 메일 인프라가 침해됐다는 뜻이다. Oyster 포토카드 사이트는 <strong>현재 오프라인</strong>. 비밀번호·카드정보·이동 이력·아동(Zip Oyster) 이름·생년월일은 노출되지 않은 것으로 잠정 평가된다. 특히 <strong>보안 질문·답변 유출</strong>이 문제인데, 계정 복구 절차에 쓰이기 때문이다. ICO에 신고했고, 복구 후 전 고객에게 <strong>비밀번호·보안질문 변경</strong>을 요구할 예정이다.</li>
+                <li><strong>JPMorgan Chase — 서드파티 마케팅 데이터:</strong> 은행이 직접 뚫린 것이 아니다. 서비스 제공업체들이 공격받아 <strong>마케팅 데이터</strong>가 접근됐고, 고객 <strong>이름·이메일</strong>이 포함될 수 있다고 밝혔다. 규모·벤더명·침투 경로는 미공개. 은행 서비스는 중단되지 않았고 무료 신용 모니터링을 제공할 예정이다. 실무적 위험은 <strong>이름·이메일로 정교해진 피싱</strong>이다 — '무료 신용 모니터링 신청'을 유도하는 가짜 안내가 예상된다.</li>
+                <li><strong>실무 판단:</strong> 세 사건 모두 <strong>벤더·예약·메일 플랫폼</strong>이 시작점이다. 사내 자산 목록만 관리하면 놓친다. <strong>고객 데이터를 보관·처리하는 외부 SaaS</strong>를 자산 목록에 넣고, 각 벤더의 <strong>관리자 계정 MFA</strong>와 <strong>메일 발송 권한</strong>을 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-steal-data-of-16-million-sbc-medical-group-customers/" target="_blank">BleepingComputer - Hackers steal data of 1.6 million SBC Medical Group customers</a> / <a href="https://www.bleepingcomputer.com/news/security/transport-for-london-breach-exposes-265-000-oyster-card-users-data/" target="_blank">BleepingComputer - Transport for London breach exposes 265,000 Oyster card users' data</a> / <a href="https://cybersecuritynews.com/jpmorgan-third-party-data-breach/" target="_blank">Cyber Security News - JPMorgan Chase Confirms Third-Party Cyberattack</a></p>
+
+            <h2>12. BADBOX 3.0 — 감염된 안드로이드 TV 박스가 하루 400억 건 입찰 요청</h2>
+            <p>HUMAN Security의 Satori 위협정보팀이 <strong>BADBOX 3.0</strong>을 공개(11-18)하고 중단시켰다. 저가 안드로이드 스트리밍 박스가 <strong>광고 사기 인프라</strong>로 쓰여, 최고조에 <strong>하루 약 400억 건</strong>의 입찰(bid) 요청을 만들어냈다. HUMAN이 관측한 <strong>CTV 트래픽의 4% 이상</strong>을 차지했고, 이전 기록 보유자였던 <strong>VASTFLUX의 3배 이상</strong>이다.</p>
+            <ul>
+                <li><strong>숫자의 의미:</strong> 400억 건은 <strong>광고 지면 입찰 요청</strong> 수치다. 시청된 광고·결제·감염 기기 수와는 다르다. 이 구분을 놓치면 규모를 오독하게 된다.</li>
+                <li><strong>수법:</strong> 화면 <strong>밖(보이지 않는 위치)</strong>에 투명 플레이어를 띄워 광고를 재생하고, 트래픽은 <strong>정상 스트리밍 앱에서 나온 것처럼</strong> 위장했다. 일부 사기 요청은 <strong>실기기가 아예 없어도</strong> 생성됐다. 감염 박스는 정품 <strong>Android TV OS가 아니라 AOSP</strong> 기반이며 <strong>Play Protect 인증을 받지 않은</strong> 제품이다.</li>
+                <li><strong>지속성 설계:</strong> 시스템 앱으로 위장한 백도어가 C2에 접속해 추가 소프트웨어를 내려받는다. 다운로드 대상은 유지관리되는 <strong>광고 사기·프록시 모듈 모음</strong>이고, <strong>별도 호스팅에 백업본</strong>을 둬 한 곳을 지워도 감염 기기가 다시 받아간다. 연구진은 <strong>Vo1d</strong> 안드로이드 TV 봇넷 코드도 함께 발견해 연관성을 강화했다.</li>
+                <li><strong>탐지 단서:</strong> 거의 같은 시각에 반복되는 트래픽 급증, 그리고 <strong>내부 테스트 빌드의 브라우저 식별자</strong> 사용. 다만 사칭된 앱의 정상 트래픽까지 함께 차단할 위험이 있어 <strong>앱 단위 차단은 위험</strong>하다.</li>
+                <li><strong>실무 판단:</strong> 이 사건은 <strong>IoT·엣지 디바이스가 곧 광고 사기 인프라</strong>라는 점을 보여준다. 사내·매장·행사장에 저가 박스형 플레이어를 쓰고 있다면 <strong>Play Protect 인증 여부</strong>를 확인하고, 광고 지면을 사는 쪽은 <strong>CTV 인벤토리 검증(ads.txt·sellers.json·SPO)</strong>을 강화해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/badbox-3-0-malware/" target="_blank">Cyber Security News - BADBOX 3.0 Malware Infects Android TV Boxes to Generate 40 Billion Fraudulent Ad Requests Daily</a></p>
+
+            <h2>13. NVIDIA, Gentlemen 랜섬웨어 유출 사이트 등재에 "자사 시스템 영향 없음"</h2>
+            <p>Gentlemen 랜섬웨어 조직이 다크웹 유출 사이트에 <strong>NVIDIA를 피해자로 등재</strong>했다. NVIDIA는 "제3자 파트너에 영향을 줬을 수 있는 사건을 조사 중이며, <strong>자사 시스템·네트워크가 영향받았다는 징후는 없다</strong>"고 밝혔다. 파트너 신원과 사건 성격은 공개하지 않았다.</p>
+            <ul>
+                <li><strong>등재의 실체:</strong> 유출 사이트 항목에는 NVIDIA 로고와 회사 일반 설명만 있고, 공격 설명도 없으며 <strong>"훔친 정보는 나중에 공개하겠다"</strong>는 문구만 있다. 즉 <strong>침해나 데이터 탈취를 입증하는 근거는 아직 없다</strong>.</li>
+                <li><strong>조직 프로파일:</strong> Gentlemen은 2025년 중반 등장해 폐쇄 조직으로 시작, 같은 해 말 <strong>어필리에이트 프로그램</strong>을 열었다. Microsoft는 이들을 <strong>Storm-2697</strong>로 추적한다. 이중 갈취(데이터 탈취 + 암호화) 모델을 쓰고, 유출 사이트에는 <strong>1,100건 이상</strong>의 피해 주장이 올라 있다.</li>
+                <li><strong>속도가 무기:</strong> Sophos에 따르면 어필리에이트들은 <strong>탈취한 자격증명과 정상 관리 도구</strong>를 쓰며, 조사된 한 사건에서는 <strong>최초 침해 후 24시간 이내에 랜섬웨어가 배포</strong>됐다.</li>
+                <li><strong>실무 판단:</strong> 대형 제조사가 유출 사이트에 오르면 사실 확인보다 <strong>주가·평판 대응</strong>이 먼저 달려든다. 하지만 방어자에게 중요한 것은 등재 여부가 아니라 <strong>"파트너 경유 침해"라는 경로</strong>다. 협력사 계정의 <strong>MFA·세션 토큰 수명·관리 도구(PsExec·RMM) 남용 탐지</strong>를 다시 볼 시점이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/nvidia-responds-to-gentlemen-ransomware-claim/" target="_blank">SecurityWeek - Nvidia Responds to Gentlemen Ransomware Claim</a> / <a href="https://www.bleepingcomputer.com/news/security/nvidia-investigating-gentlemen-ransomware-breach-claims/" target="_blank">BleepingComputer - NVIDIA investigating Gentlemen ransomware breach claims</a></p>
+
+            <h2>14. ThreatsDay — 5억 달러 갈취범 인도, PNG 두 장으로 무기화하는 BubbleLoader</h2>
+            <p>이번 주 모음 기사에서 실무적으로 의미 있는 네 갈래를 골랐다. 눈에 띄는 흐름은 <strong>"평범한 것을 무기화"</strong>다 — 정상 실행 파일, 정상 메일, 정상 이미지.</p>
+            <ul>
+                <li><strong>BubbleLoader — PNG 2장으로 실행 파일을 로더로 바꾼다:</strong> ReversingLabs가 분석한 신종 로더. <strong>WinRAR, x64dbg, Windows Media Player, Firefox Launcher, virtiofs</strong> 같은 정상 소프트웨어를 <strong>후킹·패치</strong>하고 <strong>PNG 2개를 덧붙여</strong> 악성 페이로드 배포 수단으로 전환한다. 초기 산출물은 <strong>2026년 2월</strong>, 최근 관측은 지난달. 이미지 파일이 검사망을 통과하는 점을 노린 설계다.</li>
+                <li><strong>8-Digits Team — 5억 달러 갈취 주장, 카자흐 국적자 인도:</strong> 43세 <strong>Roman Khlynovskiy</strong>가 이탈리아에서 미국으로 인도됐다. FBI 국장 Kash Patel에 따르면 이 조직은 병원·학교를 반복 표적으로 <strong>5억 달러 이상의 몸값을 요구</strong>했다. INC·Lynx 랜섬웨어와 연계된 것으로 평가되며 최소 <strong>6개 주</strong>가 피해 지역이다. 그는 2025년 7월 가족 여행 중 이탈리아에서 체포됐다.</li>
+                <li><strong>TheMailer — AI로 스팸 필터를 통과할 때까지 다시 쓴다:</strong> Varonis가 추적한 스팸 도구. 'Inbox Loop' 기능은 <strong>테스트 메일을 보내 스팸 분류 여부를 확인하고, 걸리면 AI로 문구를 고쳐 재시도</strong>한다. 짧은 프롬프트로 HTML 유인 페이지를 만들고, 실제 브랜드 메일을 템플릿으로 변환하며, 메일함 제공자별 필터에 맞춰 내용을 조정하고 <strong>'AI 티'를 지우는</strong> 기능까지 있다. 2026년 3월부터 범죄 네트워크에서 판매 중이며 <strong>평생 라이선스 3,000~6,000달러</strong>(암호화폐).</li>
+                <li><strong>불가리아 — 5년간 정부 DB 6,200만 페이지 유출:</strong> 2021년 이후 <strong>130GB, 6,200만 페이지</strong> 분량이 내려받힌 것으로 추정된다. 2026년 8월 새 국가 사이버 모니터링 체계를 도입한 뒤에야 발견됐고, <strong>여러 국제 해킹 그룹</strong> 소행으로만 밝히고 특정 조직은 지목하지 않았다.</li>
+                <li><strong>패치·AI 안전 소식:</strong> <strong>WordPress 7.1.5</strong> 보안 릴리스(4.7까지 백포트, 즉시 업데이트 권고). 영국 <strong>AISI</strong>는 OpenAI <strong>GPT-6.2 Astra</strong> 사전 버전 2종에 대한 <strong>범용 탈옥(jailbreak)</strong>을 개발했고, GPT-6 Astra 대비 <strong>절반의 질의</strong>로 성공해 "탈옥 견고성의 실질적 퇴행"이라고 평가했다. OpenAI는 이를 수정했다고 밝혔다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/11/threatsday-gpt-62-jailbreak-flaws.html" target="_blank">The Hacker News - ThreatsDay: GPT-6.2 Jailbreak Flaws, BubbleLoader PNG Malware, $500M Ransom Demands + 17 More Stories</a></p>
+
+            <h2>15. Edge, 'Lockdown Mode' 실험 — GPU API 끄고 권한 상승 공격 60% 차단</h2>
+            <p>Microsoft가 Edge에 <strong>Lockdown Mode</strong>를 실험 중이다. Apple의 동명 기능에서 착안했고, 내부적으로 <strong>Super Duper Secure Mode(SDSM)</strong>라 불린 기존 Enhanced Security Mode 위에 얹힌다. <strong>WebGL·WebGL2·WebGPU API를 끄는</strong> 방식으로 공격면을 줄인다.</p>
+            <ul>
+                <li><strong>1차 목표는 GPU 프로세스:</strong> 브라우저 코드·서드파티 라이브러리·디바이스 드라이버가 얽히는 <strong>고권한 컴포넌트</strong>가 GPU 프로세스다. 여기서의 권한 상승과 <strong>샌드박스 탈출</strong> 시도를 막는 것이 이번 완화책의 핵심이다.</li>
+                <li><strong>효과 추정:</strong> Microsoft는 이 기능이 실제 공격에서 Edge 사용자를 겨냥한 <strong>권한 상승 공격의 약 60%</strong>를 차단했을 것으로 본다.</li>
+                <li><strong>대상 사용자:</strong> 언론인·임원·보안 연구자·관리자처럼 <strong>표적이 될 위험이 높은</strong> 사용자, 그리고 호환성 저하를 감수할 수 있는 제한 환경.</li>
+                <li><strong>직접 켜보기:</strong> Canary 채널 → <code>#edge-sdsm-plus</code> 플래그 활성화 → 재시작 → 'Enhance your security on the web'에서 Strict 모드 → WebGL·WebGPU 그래픽 차단. 활성화되면 주소창에 <strong>"Lockdown Enabled"</strong> 표시가 뜬다. 게임·지도처럼 대화형 그래픽을 쓰는 사이트는 오동작할 수 있다.</li>
+                <li><strong>실무 판단:</strong> 브라우저 취약점 대응은 "업데이트 기다리기"가 기본이지만, 표적형 공격에서는 <strong>기능을 줄이는 것</strong>이 더 빠른 방어다. 다만 이번 완화는 GPU 경로만 덮으므로 <strong>JIT·웹 API 전반으로 확장되기 전까지는 만능이 아니다</strong>.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-tests-new-edge-lockdown-mode-that-disables-gpu-apis/" target="_blank">BleepingComputer - Microsoft tests new Edge Lockdown Mode that disables GPU APIs</a></p>
+
+            <h2>16. CVE 동향 — 3,015건, 다만 최근분은 아직 채점 전</h2>
+            <p>NVD 기준 <strong>2026-11-17~11-20</strong> 사흘 창에 <strong>3,015건</strong>이 publish됐다. 전날 글의 3일 창(2,062건)보다 <strong>약 46% 늘어난</strong> 수치다. 반면 <code>cvssV3Severity</code> 필터로 센 등급 분포는 <strong>CRITICAL 14 / HIGH 113</strong>으로 어제(48 / 300)보다 크게 줄었다 — 이는 위험 감소가 아니라 <strong>최근 24시간분이 아직 CVSS v3 채점 전</strong>이기 때문이다. 등급 카운트를 추세로 읽으면 안 되는 이유다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th><th>상태</th></tr>
+                <tr><td>CVE-2026-120387</td><td>10.0</td><td>CIRCUTOR PowerStudio SCADA WAVE</td><td>JWT 서명 검증 미흡 — <code>alg: none</code> 무서명 토큰으로 인증 우회</td><td>패치 확인 필요</td></tr>
+                <tr><td>CVE-2026-123890</td><td>9.8</td><td>VMware vCenter 8.0/9.0/9.1</td><td>Directory Service 인증 우회</td><td><strong>제로데이 악용 확인</strong> · VMSA-2026-0009</td></tr>
+                <tr><td>CVE-2026-130587</td><td>9.9</td><td>OpenFunction ≤ 1.2.0</td><td>무제한 PodSpec 템플릿으로 네임스페이스 테넌트가 호스트 접근 파드 생성</td><td>패치 확인 필요</td></tr>
+                <tr><td>CVE-2026-79614</td><td>9.8</td><td>Zyxel DX3301-T0 / EX3301-T0</td><td><code>libclinkc.so</code> 범위 밖 쓰기 — 무인증 권한 상승·명령 실행</td><td>펌웨어 5.50(ABVY.8.3)C0 이하</td></tr>
+                <tr><td>CVE-2026-107904</td><td>9.8</td><td>Joomla Easy File Uploader &lt; 2.9.7</td><td>멀티파트 POST 1회로 PHP 실행 파일 업로드</td><td>익스텐션 업데이트</td></tr>
+                <tr><td>CVE-2026-129448</td><td>9.8</td><td>Apache Roller 4.0.0~6.1.4</td><td>XML-RPC 역직렬화 — 무인증 RCE</td><td><strong>실제 악용 중</strong> (11-19 글 5번)</td></tr>
+                <tr><td>CVE-2026-119623</td><td>9.4</td><td>Drupal core installer</td><td><code>FIRST_INSTALL</code> 파일로 설치 마법사 재활성화</td><td>Drupal 보안 릴리스 적용</td></tr>
+                <tr><td>CVE-2026-129289</td><td>9.2</td><td>PHP-FPM</td><td>요청 밀수 — 연결 재사용 구성에서 무인증 RCE</td><td>8.2.36/8.3.37/8.4.28/8.5.13</td></tr>
+                <tr><td>CVE-2026-126714</td><td>9.2</td><td>PHP 파일 세션</td><td>phpAfterShell — 부분 덮어쓴 세션 파일</td><td>동일 릴리스</td></tr>
+            </table>
+            <p><strong>KEV 마감 현황</strong> (카탈로그 1,786건):</p>
+            <ul>
+                <li><strong>D-1 (2026-11-21):</strong> <code>CVE-2026-90436</code> Apache Axis, <code>CVE-2026-90817</code> REDCap, <code>CVE-2024-10441</code> Synology DSM — <strong>내일이 마감</strong>이다.</li>
+                <li><strong>진행 중:</strong> <code>CVE-2026-40217</code> LiteLLM(12-02), <code>CVE-2026-115731</code> Puppet Enterprise(12-01), <code>CVE-2026-124194</code> Microsoft Outlook(11-24).</li>
+                <li><strong>⚠️ 기한 경과:</strong> <code>CVE-2026-114713</code> UnrealIRCd(11-16), <code>CVE-2026-123039</code> Check Point 복수 제품(11-16). 미적용 자산이 있으면 오늘 최우선으로 처리해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD CVE API 2.0</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>17. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>vCenter:</strong> 8.0/9.0/9.1 및 Cloud Foundation 5.x 내장 vCenter 전수 확인 → 수정본 적용. 불가 시 <strong>인터넷 노출 vCenter 즉시 차단</strong>. 6.5/6.7은 취약으로 간주.</li>
+                <li><strong>PHP:</strong> 8.2.36 / 8.3.37 / 8.4.28 / 8.5.13 확인. <strong>10월 PHP2Shell 패치만 적용한 서버</strong>를 별도 목록으로 뽑아 재패치. 불필요하면 <code>session.upload_progress.enabled=0</code>.</li>
+                <li><strong>KEV D-1:</strong> Confluence의 <strong>'Remote API (XML-RPC &amp; SOAP)'</strong> 비활성 여부, REDCap 노출 범위, Synology DSM 버전을 <strong>오늘 안에</strong> 확인.</li>
+                <li><strong>LiteLLM 게이트웨이:</strong> <code>/guardrails/test_custom_code</code> 엔드포인트 노출 차단, LLM API 키 <strong>사용량 이상 징후</strong>(야간 급증·낯선 모델) 모니터링 — LLMjacking 대비.</li>
+                <li><strong>Ruby:</strong> 4.0.10 / 3.4.13 / 3.3.14로 업그레이드. <strong>사용자 입력이 정규식 패턴이 되는 코드</strong>를 먼저 목록화.</li>
+                <li><strong>DB:</strong> 앱 계정에서 <strong>임시 객체 생성 권한 회수</strong>, PostgreSQL CVE-2026-116331·MySQL CVE-2026-101786 수정본 적용, Oracle REST Data Services의 GraphQL 인터페이스 노출 점검.</li>
+                <li><strong>ASUS:</strong> Control Center Express <strong>v1.7.29</strong> + 관리 대상 단말 <strong>에이전트 업데이터</strong>까지. Enterprise/Datacenter는 <code>CVE-2026-126574</code> 수정본.</li>
+                <li><strong>Splunk:</strong> Enterprise 10.6.1/10.4.5/10.2.9/10.0.12/9.4.17, ES·PCI 8.7.0, SOAR 8.8.0. 업그레이드 후 <strong>클러스터링 공유 시크릿 설정 여부</strong> 확인.</li>
+                <li><strong>Cisco Expressway:</strong> X15.5.20 적용. 불가 시 <strong>TCP 4371–4372</strong> 차단(신뢰 노드 예외), <strong>Erlang 시스템 로그</strong>에서 침해 흔적 확인.</li>
+                <li><strong>서드파티 관리:</strong> 고객 데이터를 다루는 외부 SaaS(예약·메일·마케팅) 목록화, 벤더 관리자 계정 <strong>MFA</strong>와 <strong>메일 발송 권한</strong> 점검.</li>
+                <li><strong>브라우저:</strong> 표적 고위험 사용자(임원·연구자·관리자)에게 <strong>Edge Lockdown Mode</strong> 파일럿 검토 — 권한 상승 공격 약 60% 차단 기대.</li>
+            </ul>
+            <p>출처: <a href="https://feeds.feedburner.com/TheHackersNews" target="_blank">The Hacker News</a> / <a href="https://www.bleepingcomputer.com/feed/" target="_blank">BleepingComputer</a> / <a href="https://www.securityweek.com/feed/" target="_blank">SecurityWeek</a> / <a href="https://cybersecuritynews.com/feed/" target="_blank">Cyber Security News</a> / <a href="https://services.nvd.nist.gov/rest/json/cves/2.0" target="_blank">NVD</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></p>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
