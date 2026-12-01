@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [최신] Small Leaks Sink Great Ships (arXiv 2611.33595 · NDSS 2027) — '4바이트씩 걸치는 다운그레이드': 블루투스 클래식 128비트 세션 키가 2^128에서 2^12로, Tamarin이 스스로 찾아낸 UMD 공격</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [최신] Small Leaks Sink Great Ships — '작은 새는 배를 가라앉힌다'</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-11-29 · 카테고리: Research (최신 논문 · 형식 검증 · 프로토콜 보안 · 블루투스 클래식/WPA2)</div>
+        </header>
+
+        <div class="content">
+            <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+            <div class="paper-info">
+                <strong>제목:</strong> Small Leaks Sink Great Ships: Automated Analysis of Protocols That Tolerate Low-Entropy Keys<br>
+                <strong>저자:</strong> Yongkang Xiao, Jing Chen, Min Shi, Kun He, Mei Wang, Ruiying Du — 우한대학교(Wuhan University) 사이버과학공학부 · 산둥대학교(Shandong University) 사이버과학기술대학/국가암호·디지털경제보안중점연구소<br>
+                <strong>출처:</strong> arXiv:2611.33595 (cs.CR, 2026-11-25 제출) · <strong>NDSS 2027</strong> 채택 (2027년 3월 22–26일, 서울) · 17페이지<br>
+                <strong>분야:</strong> 형식 검증(formal verification) · 암호 프로토콜 · 블루투스 BR/EDR(BT Classic) · WPA2-PSK · 저엔트로피 키<br>
+                <strong>키워드:</strong> Tamarin · Dolev–Yao · MDerive · Brute-force · KNOB · PMKID · Method Confusion · UMD<br>
+                <strong>인용:</strong> 0회 (OpenAlex 조회 · 2026년 arXiv 신규 레코드) — 대신 NDSS 2027 채택과 "공격을 도구가 스스로 찾아냈다"는 결과로 무게를 잡는 논문<br>
+                <strong>원문:</strong> <a href="https://arxiv.org/abs/2611.33595" target="_blank" rel="noopener">arXiv:2611.33595</a> · <a href="https://arxiv.org/pdf/2611.33595" target="_blank" rel="noopener">PDF</a>
+            </div>
+
+            <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 형식 검증기의 눈에는 '키의 길이'가 보이지 않는다</h2>
+            <p>형식 검증 도구 Tamarin, ProVerif는 지난 20년간 TLS 1.3, 5G AKA, EMV, WPA2 같은 프로토콜에서 실제 취약점을 잡아냈습니다. 그런데 이 도구들이 공통으로 딛고 서 있는 가정이 하나 있습니다. <strong>"암호화는 완벽하다"</strong> — 즉 암호문에서 키를 역산하는 것은 불가능하고, 공격자는 메시지를 위조·재조립할 수만 있다는 <em>Dolev–Yao 모델</em>입니다(1983).</p>
+            <p>그 가정이 무너지는 지점이 바로 <strong>저엔트로피 키(low-entropy key)</strong>입니다. WPA2-PSK의 공유 비밀번호, 블루투스의 짧은 암호화 키, IoT 기기의 기본 패스키 — 이들은 '완벽한 암호'가 아니라 <strong>2<sup>n</sup>번 돌려보면 열리는 자물쇠</strong>입니다. 그런데 기호적 모델에서는 키가 그냥 상수 기호 하나라서, 길이가 4바이트인지 16바이트인지 구분할 방법이 없습니다.</p>
+            <p>지금까지의 우회법은 프로토콜마다 손으로 <em>reveal rule</em>(공격자가 이 키를 알아낸다)을 박아 넣는 것이었습니다. 논문의 표현을 빌리면 "특정 공격 하나를 재현하기 위해 모델을 손으로 고쳐 쓰는" 수준이고, <strong>합성 키(compound key)를 조각내 공격하는 발상은 아예 표현할 수 없었습니다</strong>. 이 논문은 그 구멍을 메우고, 그 결과로 <strong>아직 보고되지 않은 블루투스 클래식 공격을 도구가 자동으로 찾아냅니다</strong>.</p>
+
+            <h2><i class="fa-solid fa-layer-group"></i> 방법 — 세 가지 추상화로 '무차별 대입'을 기호 세계에 들여놓다</h2>
+            <p>핵심 아이디어는 "공격자가 후보 키를 <em>앞으로 계산해서</em> 관측값과 일치하는지 확인한다(forward brute-force)"는 행위를 기호 규칙으로 표현하는 것입니다. 함수를 역산하는 것이 아니라, 후보를 넣어 f(k)를 계산해 비교하는 방식이라 기존 Dolev–Yao 공격자와 자연스럽게 합성됩니다.</p>
+            <ul>
+                <li><strong>① MDerive (message-derivation fact):</strong> "메시지 x로부터 y가 계산된다"는 사실을 <code>MDerive(x, y)</code>로 표현합니다. 구체적 함수 기호에 묶이지 않으므로, 어떤 프로토콜의 어떤 함수든 같은 규칙으로 다룰 수 있습니다. 합성 함수는 <code>MDerive(x, f(g(x)))</code>처럼 재귀적으로 이어집니다.</li>
+                <li><strong>② 3계층 breaking oracle:</strong> (a) <em>value-breaking</em> — 저엔트로피 키 하나만 입력으로 받는 함수 출력에서 키를 되찾음, (b) <em>relationship-breaking</em> — 두 메시지의 유도 관계를 추적해 부분 키를 확보, (c) <em>message-derivation</em> — 확보한 조각들을 다시 조합. 이 세 층이 겹쳐져 <strong>키를 조각내서 하나씩 깨는</strong> 공격을 표현할 수 있게 됩니다.</li>
+                <li><strong>③ 등급화된 공격자 모델(graded attacker):</strong> '무한한 계산력'을 주지 않고 비트 예산을 겁니다. <strong>SA(semi-attacker) = 64비트</strong>(최대 8바이트 키, KNOB 공격의 실제 계산 규모에 맞춤), <strong>QA(quart-attacker) = 32비트</strong>(최대 4바이트). 이 예산 안의 키만 "깰 수 있다"고 판정합니다.</li>
+                <li><strong>구현 — EntropyVerif:</strong> Tamarin의 <strong>syntax sugar 확장</strong>으로, 커널은 전혀 건드리지 않고 표준 multiset-rewriting 규칙을 뱉는 소스-투-소스 프런트엔드입니다. 모델에 저엔트로피 라벨만 붙이면 <code>EntropyLow(key)</code>·<code>MDerive</code> 사실이 자동 생성됩니다.</li>
+            </ul>
+            <blockquote>"키를 되찾는 데 드는 비용은 전체 증명 단계의 0.28%였다. 나머지는 '이 메시지가 어떤 규칙으로 만들어졌는가'를 따지는 유도(derivation) 목표를 닫는 비용이다." — 성능 절</blockquote>
+
+            <h2><i class="fa-solid fa-rotate-right"></i> 결과 1 — 손으로 넣은 규칙 없이, 알려진 공격 3종을 다시 찾아내다</h2>
+            <ul>
+                <li><strong>WPA2-PSK:</strong> 기존 형식 모델(문헌 [21])은 KRACK(Key Reinstallation Attack, 2017)만 찾아냈습니다. 여기에 저엔트로피 라벨을 붙이자 <strong>PMKID 공격(2018, hashcat의 Jens Steube)</strong>이 추가로 나왔습니다 — RSN IE의 PMKID로 오프라인 사전 공격을 하는 그 공격입니다.</li>
+                <li><strong>BLE 페어링:</strong> 가장 정교한 기존 모델([9], USENIX Security 2023)을 보완해 세션 수립·키 전달까지 모델링하자, <strong>KNOB(Key Negotiation of Bluetooth, USENIX Security 2019)</strong>과 <strong>Method Confusion(ESORICS 2023)</strong>이 모두 자동으로 검출됐습니다. 기존 모델은 Method Confusion을 놓쳤습니다.</li>
+                <li>중요한 점은 <strong>프로토콜별 reveal rule을 한 줄도 쓰지 않았다</strong>는 것입니다. 같은 방법론이 세 프로토콜에 그대로 적용됐습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-scissors"></i> 결과 2 — UMD: 128비트 키를 4바이트 조각 네 개로 쪼개다</h2>
+            <p>논문의 하이라이트는 블루투스 클래식(BR/EDR) 세션 수립 분석에서 나온 새 공격 <strong>UMD(Unilateral Multi-Downgrade)</strong>입니다. 전제는 이렇습니다. 중앙 기기(Central)는 16바이트 키만 받고, 주변 기기(Peripheral)는 1~16바이트를 모두 받습니다. 협상 결과는 항상 16바이트이므로 무차별 대입은 불가능해 보입니다.</p>
+            <p>그런데 블루투스 클래식은 <strong>레거시 방식으로 키 길이를 협상</strong>할 수 있고, 세션 키를 <em>양쪽이 따로 합의한 길이의 조각</em>으로 조립합니다. 공격자는 이 점을 이용해 <strong>한쪽만 계속 다운그레이드</strong>합니다.</p>
+            <table>
+                <tr><th>단계</th><th>공격자가 하는 일</th></tr>
+                <tr><td>1</td><td>양쪽을 레거시 세션으로 다운그레이드 → 주변 기기가 <strong>4바이트 세션 키</strong>를 쓰도록 유도</td></tr>
+                <tr><td>2</td><td>SK′[1:4]를 무차별 대입 (2<sup>32</sup>) → 첫 조각 확보</td></tr>
+                <tr><td>3</td><td>연결을 끊고 다시 연결, <strong>KeySize=8</strong> 협상, <code>EnRand</code> 재사용 → SK′[5:8] 대입</td></tr>
+                <tr><td>4</td><td>KeySize=12, 16으로 반복 → SK′[9:12], SK′[13:16] 확보</td></tr>
+                <tr><td>5</td><td>네 조각을 이어 붙여 <strong>128비트 세션 키 전체 복원</strong></td></tr>
+            </table>
+            <p>n번의 다운그레이드 단계를 쓰면 계산량은 <code>C(n) = n · 2<sup>128/n</sup></code>이 됩니다. n이 커질수록 지수는 작아지고, <strong>n=16에서 16·2<sup>8</sup> = 2<sup>12</sup></strong> — 2<sup>128</sup> 대비 <strong>2<sup>116</sup>배</strong> 감소입니다.</p>
+            <table>
+                <tr><th>다운그레이드 단계 n</th><th>계산량 C(n)</th><th>체감</th></tr>
+                <tr><td>1 (다운그레이드 없음)</td><td>2<sup>128</sup></td><td>우주의 나이보다 오래 걸림</td></tr>
+                <tr><td>4</td><td>4 · 2<sup>32</sup> ≈ 2<sup>34</sup></td><td>GPU 수십 대·수 시간</td></tr>
+                <tr><td>8</td><td>8 · 2<sup>16</sup> ≈ 2<sup>19</sup></td><td>노트북으로 수 초</td></tr>
+                <tr><td>16</td><td>16 · 2<sup>8</sup> = 2<sup>12</sup></td><td>4,096회 — 사실상 즉시</td></tr>
+            </table>
+            <p>핵심은 <strong>"결국 다운그레이드되지 않는 기기"도 안전하지 않다</strong>는 것입니다. 중앙 기기가 16바이트만 받아도, 상대가 레거시 협상을 허용하는 순간 조각별 공격의 발판이 생깁니다. 저자들은 이를 블루투스 SIG에 책임 공개했습니다.</p>
+
+            <h2><i class="fa-solid fa-gauge-high"></i> 결과 3 — 비용은 얼마인가: 18초에서 27.5시간까지</h2>
+            <p>BC 기기 6종(ScOn/ScLg/LgOn × Secure/Enhanc/Legacy) 조합으로 만든 <strong>11개 시나리오</strong>를 AMD 7950X3D·192GB RAM에서 검증했습니다.</p>
+            <table>
+                <tr><th>시나리오 (중앙 × 주변)</th><th>공격자</th><th>판정</th><th>검증 시간</th></tr>
+                <tr><td>LgOn-Legacy × LgOn-Legacy</td><td>QA</td><td>KNOB</td><td>18.43초</td></tr>
+                <tr><td>LgOn-Secure × LgOn-Legacy</td><td>QA</td><td><strong>UMD</strong></td><td>81.19초</td></tr>
+                <tr><td>ScLg-Secure × ScLg-Legacy</td><td>QA</td><td><strong>UMD</strong></td><td>150.13초</td></tr>
+                <tr><td>ScOn-Secure × ScOn-Legacy</td><td>QA</td><td>KNOB(주변만)</td><td>3,993.54초</td></tr>
+                <tr><td>ScLg-Secure × ScLg-Enhanc</td><td>QA</td><td>안전</td><td>83,574초 (≈23.2시간)</td></tr>
+                <tr><td>LgOn-Legacy × LgOn-Enhanc</td><td>QA</td><td>안전</td><td>99,172초 (≈27.5시간)</td></tr>
+            </table>
+            <p>비용 구조도 정직하게 공개합니다. 저엔트로피 라벨을 붙이는 것만으로는 증명 단계의 <strong>86.4%</strong>가 유도 목표에 쓰이고, 키 복원 자체는 0.28%에 불과합니다. 공격이 없는 모델(Alipay 결제 3종)에서는 결과가 바뀌지 않으면서 <strong>+11.6초 / +12.1초 / +928.1초</strong>의 순수 오버헤드가 붙었습니다. 즉 "공짜 도구"는 아니고, <strong>가장 느린 설정에서는 하루를 넘기는</strong> 도구입니다.</p>
+
+            <h2><i class="fa-solid fa-shield-halved"></i> 책임 공개와 한계 — 과장하지 않은 결론</h2>
+            <ul>
+                <li><strong>공개 타임라인:</strong> 2024년 7월 15일 블루투스 SIG 보안팀에 "단방향 키 다운그레이드"로 신고 → 2025년 2월 7일 SIG가 내부 분석 결과와 함께 <strong>"이 시나리오는 실용적(practical)"</strong>이라고 회신. 특정 제품 결함이 아니라 <strong>블루투스 클래식 명세가 키 길이 협상을 허용하는 방식의 약점</strong>이므로, 제조사 개별 통보 대신 SIG를 통해 회원사에 전달됐습니다.</li>
+                <li><strong>전제 조건:</strong> 레거시 방식으로 키 길이를 협상하고 <strong>8옥텟 이하 세션 키를 받아들이는</strong> 피어가 필요합니다. 이는 이미 공개된 KNOB 다운그레이드 공격과 <strong>동일한 전제</strong>입니다. 즉 UMD는 <em>새로운 위험군을 만들지 않고</em>, 원래 위험하던 구형 기기의 위험을 "얼마나 싸게 악용되는가"로 다시 쓴 것입니다.</li>
+                <li><strong>완화:</strong> KNOB 공개 후 SIG는 BR/EDR 최소 암호화 키 길이를 <strong>7옥텟 이상 권고</strong>하도록 명세를 갱신했습니다. 다만 권고일 뿐 강제가 아니며, UMD가 필요로 하는 키 길이를 배제하지 못합니다. 사용자 측 완화는 (i) 신뢰할 수 없는 기기와의 페어링 회피, (ii) Secure Connections를 강제하는 기기 선호, (iii) 키 길이 다운그레이드 흔적을 능동적 공격 신호로 모니터링.</li>
+                <li><strong>실험 범위:</strong> 실제 블루투스 기기는 사용하지 않았고, 모든 공격 트레이스는 Tamarin이 생성한 기호적 트레이스입니다. 물리적 근접도 필요하지 않습니다. 저자들도 "물리 기기에서 시연하지 않았다"는 점을 한계로 명시합니다.</li>
+                <li><strong>모델의 한계:</strong> (a) 사례가 3개 프로토콜 계열·BC 6종 조합이라 일반화는 추가 평가가 필요, (b) 공격자는 후보를 <em>순방향 재계산</em>해 정확히 일치할 때만 키를 인정(부분 정보·확률적 증거는 사용하지 않음), (c) 비트 예산은 모델러가 정하므로 과대 설정하면 기호 모델에서는 유효하지만 실제로는 불가능한 공격이 보고될 수 있음.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> 오늘의 관점 — '작은 새'가 의미하는 것</h2>
+            <ul>
+                <li><strong>계보:</strong> Dolev–Yao(1983) → ProVerif/Tamarin → 이 논문. 40년 된 "완벽한 암호" 가정에 <em>비트 예산</em>이라는 현실의 축을 하나 더한 셈입니다. 특히 <strong>KNOB(2019)과 PMKID(2018)를 같은 틀에서 재발견</strong>했다는 점이 방법론의 일반성을 가장 설득력 있게 보여줍니다.</li>
+                <li><strong>실무적 교훈:</strong> "16바이트 키를 쓰니까 안전하다"는 말은 <em>협상 과정 전체</em>를 봐야 합니다. 하위 호환을 위해 남겨둔 레거시 경로 하나가 전체 키 공간을 조각조각 열어줄 수 있습니다. 이는 블루투스만의 문제가 아니라, TLS 다운그레이드·WPA3 전환 모드·구형 IoT 프로토콜 전반에 같은 형태로 존재합니다.</li>
+                <li><strong>도구의 성숙도:</strong> 공격을 찾는 것과 <em>증명이 끝나는 것</em>은 다른 문제입니다. 최악 27.5시간은 자동화 도구로서 아직 무겁고, 저자들도 "다중 세션 모델에서 종료되지 않거나 과도하게 오래 걸릴 수 있다"고 인정합니다. 반면 공격이 없는 모델에서 ~10초대 오버헤드는 실용적입니다.</li>
+                <li><strong>한 줄 요약:</strong> <em>엔트로피를 형식 모델에서 지우면, 공격자도 같이 지워진다.</em> 이 논문은 지워진 공격자를 되돌려 놓고, 그 대가로 블루투스 명세의 20년 된 가정 하나를 흔들었습니다.</li>
+            </ul>
+
+            <h2><i class="fa-solid fa-link"></i> 출처</h2>
+            <ul>
+                <li>원문: <a href="https://arxiv.org/abs/2611.33595" target="_blank" rel="noopener">arXiv:2611.33595 — Small Leaks Sink Great Ships (PDF 포함)</a></li>
+                <li>발표: NDSS Symposium 2027, 2027년 3월 22–26일, 서울 (채택 논문)</li>
+                <li>선행 연구: Antonioli et al., <em>The KNOB is Broken</em> (USENIX Security 2019) · Steube, <em>New attack on WPA/WPA2 using PMKID</em> (2018) · Claverie et al., <em>Method Confusion</em> (ESORICS 2023)</li>
+                <li>함께 읽기: <a href="security-research-2026-10-30.html">Key Reinstallation Attacks (CCS 2017)</a> — WPA2 논스 재사용, 그리고 <a href="security-research-2026-09-21.html">Dolev–Yao (1983)</a>로 이어지는 형식 모델의 뿌리</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+    </div>
+</body>
+</html>
