@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - SECOND (Chongqing University, Sensors 2018): '복셀의 99.5%는 빈칸이다' — rule table 하나로 3D conv를 0.23s→0.05s(20fps)에 묶고 KITTI 3D Car 65.11→73.66 (인용 3,361회 · spconv ⭐2,303)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - SECOND (Chongqing University, Sensors 2018): '복셀의 99.5%는 빈칸이다' — rule table 하나로 3D conv를 0.23s→0.05s(20fps)에 묶고 KITTI 3D Car 65.11→73.66 (인용 3,361회 · spconv ⭐2,303)</h1>
+            <p class="date">2026-11-06</p>
+        </header>
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>SECOND: Sparsely Embedded Convolutional Detection</em></li>
+                    <li><strong>저자:</strong> Yan Yan (Chongqing University · TrunkTech), Yuxing Mao (Chongqing University, State Key Lab. of Power Transmission Equipment &amp; System Security), Bo Li (TrunkTech)</li>
+                    <li><strong>게재:</strong> <em>Sensors</em> 2018, 18(10), 3337 (MDPI, Open Access, CC BY) · <strong>게시일</strong> 2018-10-06</li>
+                    <li><strong>DOI:</strong> <a href="https://doi.org/10.3390/s18103337" target="_blank">10.3390/s18103337</a> · <strong>인용</strong> OpenAlex <strong>3,361회</strong> / Semantic Scholar <strong>3,784회</strong> (2026-11 기준)</li>
+                    <li><strong>공식 코드:</strong> <a href="https://github.com/traveller59/second.pytorch" target="_blank">traveller59/second.pytorch</a> ⭐<strong>1,778</strong> · MIT — 제1저자 Yan Yan이 직접 공개</li>
+                    <li><strong>파생 라이브러리:</strong> <a href="https://github.com/traveller59/spconv" target="_blank">traveller59/spconv</a> ⭐<strong>2,303</strong> · Apache-2.0 · 최근 푸시 2024-12-15 — 오늘날 3D 검출 프레임워크의 사실상 표준 sparse conv 커널</li>
+                    <li><strong>분야:</strong> LiDAR 3D 객체 검출 · 희소 합성곱 · KITTI 벤치마크 · 자율주행 인지</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>2018년 LiDAR 검출의 병목은 정확도가 아니라 <strong>속도</strong>였다. VoxelNet(Apple, CVPR 2018)은 점군을 3D 복셀로 바꿔 end-to-end로 특징을 뽑는 길을 열었지만, 조밀(dense) 3D 합성곱을 쓰는 탓에 KITTI 한 프레임에 <strong>0.23초</strong>가 걸렸다. 문제는 그 복셀 격자의 대부분이 <span class="hl">텅 빈 공간</span>이라는 점이다. SECOND는 KITTI에서 전경 점군을 복셀화하면 <strong>5,000~8,000개 복셀만 활성화되고 점유율(sparsity)은 약 0.005 — 즉 99.5%가 빈칸</strong>이라고 측정한다. 저자들의 질문은 단순했다. "빈칸을 0으로 채워 곱할 이유가 있는가?"</p>
+            <ul>
+                <li><strong>Rule matrix (색인 테이블):</strong> 합성곱의 각 커널 오프셋마다 "출력 j에 기여하는 입력 i"를 미리 계산해 <code>R[k, i, t]</code> (커널 크기 × 입력 수 × 2) 테이블로 굳힌다. 추론 시에는 이 테이블로 필요한 특징만 <strong>gather → GEMM → scatter</strong> 한다. 조밀 텐서를 만들지 않으므로 메모리와 연산이 활성 복셀 수에만 비례한다.</li>
+                <li><strong>Algorithm 1 — 3D rule 생성:</strong> ① 입력 색인과 공간 색인을 모아 중복 출력 위치를 찾고 ② 공간 색인에 병렬 unique를 걸어 출력 색인을 확정한 뒤 ③ 희소 데이터와 같은 공간 크기의 버퍼를 만들어 테이블 룩업으로 각 입력의 출력 색인을 채운다. 이 "룰 생성"을 런타임이 아니라 <strong>한 번만</strong> 수행하는 것이 1세대 희소 합성곱과의 차이다.</li>
+                <li><strong>Submanifold convolution:</strong> 출력 위치를 "입력이 활성인 곳"으로 제한한다. 일반 희소 합성곱을 층층이 쌓으면 활성 위치가 번져(edge of active region) 후속 층이 다시 느려지는데, submanifold 규칙으로 <strong>희소 구조를 그대로 유지</strong>한 채 깊게 쌓는다.</li>
+                <li><strong>Sparse middle extractor → BEV:</strong> 3D 희소 특징을 z축으로 접어 2D 조감도 특징맵으로 변환하고(sparse-to-dense), 그 위에 RPN을 올려 7-자유도 박스(중심 x·y·z, 크기 w·l·h, yaw)를 회귀한다.</li>
+                <li><strong>각도 손실 (angle loss):</strong> yaw를 그냥 회귀하면 예측과 정답이 <strong>π만큼 반대</strong>일 때 큰 손실이 생긴다 — 차체는 좌우 대칭이라 박스는 사실상 같은데도. SECOND는 이 불연속을 없애는 <strong>sin 기반 각도 손실</strong>과 보조 <strong>방향 분류기(direction classifier)</strong>를 함께 쓴다. KITTI val Car moderate가 벡터 인코딩 74.79 → <strong>76.48</strong>로 올라간다.</li>
+                <li><strong>Ground-truth sampling 증강:</strong> 학습 점군에서 객체와 그 점들을 잘라 DB로 만들고, 이를 다른 프레임 점군에 <strong>복사해 넣는</strong> 방식. LiDAR만 쓰는 검출기에서 수렴 속도와 최종 성능을 함께 끌어올린, 이후 거의 모든 LiDAR 검출기(PointPillars·CenterPoint·PV-RCNN)가 그대로 쓰는 표준 증강이 됐다.</li>
+            </ul>
+
+            <table>
+                <tr><th>구현 (GTX 1080 Ti)</th><th>SECOND</th><th>SparseConvNet</th><th>조밀(Dense)</th></tr>
+                <tr><td>Sparse conv 1층 · 64×64</td><td class="hl">8.6</td><td>21.2</td><td>567</td></tr>
+                <tr><td>Sparse conv 1층 · 512×512</td><td class="hl">58.7</td><td>86.0</td><td>—</td></tr>
+                <tr><td>Submanifold 4층 · 256×256</td><td class="hl">20.4</td><td>37.0</td><td>—</td></tr>
+            </table>
+            <p style="color:var(--muted-text);font-size:0.85rem;margin-top:-8px;">표 1 (논문): 동일 조건 실행 시간 비교, 낮을수록 빠름. 64×64에서 조밀 구현 대비 약 <strong>66배</strong> 빠르다.</p>
+
+            <table>
+                <tr><th>KITTI test · 3D AP (%)</th><th>시간(s)</th><th>Car Easy</th><th>Car Mod.</th><th>Car Hard</th></tr>
+                <tr><td>MV3D (LiDAR)</td><td>0.24</td><td>66.77</td><td>52.73</td><td>51.31</td></tr>
+                <tr><td>VoxelNet (LiDAR)</td><td>0.23</td><td>77.47</td><td>65.11</td><td>57.73</td></tr>
+                <tr><td>F-PointNet</td><td>0.17</td><td>81.20</td><td>70.39</td><td>62.19</td></tr>
+                <tr><td>AVOD-FPN</td><td>0.10</td><td>81.94</td><td>71.88</td><td>66.38</td></tr>
+                <tr><td><strong>SECOND</strong></td><td class="hl">0.05</td><td class="hl">83.13</td><td class="hl">73.66</td><td>66.20</td></tr>
+            </table>
+            <p style="color:var(--muted-text);font-size:0.85rem;margin-top:-8px;">표 2 (논문): KITTI test set 3D 검출. VoxelNet 대비 <strong>4.6배 빠르면서</strong> Car moderate +8.55점. KITTI val에서는 87.43 / 76.48 / 69.10, BEV val moderate 87.07(VoxelNet 84.81).</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>인용 3,361회(OpenAlex)의 이유는 "연산자"를 정의했기 때문:</strong> SECOND는 하나의 검출기로 끝나지 않고 <code>spconv</code>라는 <strong>재사용 가능한 희소 합성곱 커널</strong>을 남겼다. 이후 PointPillars·PV-RCNN·CenterPoint·VoxelNeXt·PartA2 등 거의 모든 LiDAR 검출기가 이 연산자 위에서 돌아갔고, <a href="https://github.com/open-mmlab/OpenPCDet" target="_blank">OpenPCDet</a>(⭐5,757, Apache-2.0)의 설정 파일에 <code>SECOND</code>가 기본 베이스라인으로 들어 있다.</li>
+                <li><strong>저자가 직접 구현을 공개:</strong> <code>second.pytorch</code>(⭐1,778, MIT)는 제1저자 Yan Yan의 저장소다. 논문·코드·커널이 한 사람 손에서 나와 재현 장벽이 낮았고, 이것이 산업계 채택 속도를 결정했다. 뒤에 나온 <code>spconv v2</code>는 CUDA/TensorRT 백엔드와 INT8까지 확장돼 양산 인지 스택에 그대로 들어간다.</li>
+                <li><strong>KITTI 리더보드 시대의 사실상 표준 베이스라인:</strong> 2018~2021년 KITTI 3D 검출 논문의 비교표에는 거의 예외 없이 SECOND가 등장한다. "VoxelNet 계열 = SECOND"라는 등식이 만들어지며, 이후 BEV/쿼리 기반(BEVFormer·DETR3D·CenterPoint)으로 흐름이 바뀐 뒤에도 <strong>sparse conv는 백본 연산자로 살아남았다</strong>.</li>
+                <li><strong>실무적 가치 — 엣지에서의 20Hz:</strong> 큰 모델 20fps, 작은 모델 40fps. LiDAR 10Hz 센서 기준으로 <strong>한 프레임 예산 안에 검출이 끝난다</strong>는 뜻이라, 2018년 당시 양산 ADAS·자율주행 트럭(TrunkTech는 중국 자율주행 트럭 회사)에서 곧바로 쓸 수 있는 수치였다.</li>
+                <li><strong>학습 교재로서의 완결성:</strong> "희소 자료구조 → 색인 테이블 → gather/GEMM/scatter → submanifold → sparse-to-dense → RPN → 각도 손실 → GT 증강"까지, 3D 검출 파이프라인의 모든 층을 한 편에서 다룬다. PyTorch 커스텀 CUDA 확장을 읽는 연습으로도 이만한 논문이 드물다.</li>
+            </ul>
+
+            <blockquote>
+                주의: 여기 인용한 KITTI 수치는 <strong>2018년 test 서버 리더보드(11-point AP)</strong> 기준이다. 이후 KITTI는 40-point AP로 재채점됐고, nuScenes/Waymo·스트리밍 인지로 평가 축이 옮겨가면서 <strong>지금의 SOTA 논문이 아니다</strong>. 또 인용 수는 인덱스마다 다르다(OpenAlex 3,361 / S2 3,784). SECOND의 현재 가치는 "검출기 1등"이 아니라 <strong>희소 합성곱이라는 연산자와 그 구현</strong>에 있다.
+            </blockquote>
+
+            <h2>시사점 및 결론</h2>
+            <p>SECOND의 승리는 모델 구조가 아니라 <strong>표현(representation)에 대한 판단</strong>이었다. 라이다 점군의 99.5%가 빈칸이라는 사실을 인정하고, 그 빈칸을 계산하지 않도록 <em>색인 테이블을 미리 굽는</em> 쪽을 택했다. 결과는 4.6배 빠른 추론과 +8.55점의 정확도였고, 무엇보다 <span class="hl">다른 모든 검출기가 재사용할 수 있는 커널</span>이 남았다. 논문 한 편이 인용 3,000회를 넘기는 전형적인 경로 — "성능 1등"이 아니라 "다음 연구의 기본 부품"이 되는 경로 — 를 보여준다.</p>
+            <p>연구 관점의 교훈은 세 가지다. 첫째, <strong>데이터의 희소성은 곧 연산 예산</strong>이다. 센서 특성을 자료구조로 번역하는 순간 속도가 공짜로 따라온다. 둘째, <strong>각도·방향 같은 기하학적 대칭</strong>은 손실 함수 설계로 풀어야 한다 — π 대칭을 무시한 회귀는 조용히 성능을 깎는다. 셋째, <strong>재현 가능한 커널 공개</strong>가 학술 인용을 산업 채택으로 바꾼다. 지금 자율주행 인지를 공부한다면 BEV 논문을 읽기 전에 <code>spconv</code>의 룰 생성 코드와 GT-sampling 증강을 먼저 읽어보길 권한다. 그 200줄이, 이후 5년의 인지 스택이 딛고 선 바닥이기 때문이다.</p>
+
+            <p>원문: <a href="https://www.mdpi.com/1424-8220/18/10/3337" target="_blank">https://www.mdpi.com/1424-8220/18/10/3337</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
