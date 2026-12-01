@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - PointPainting (Waymo, CVPR 2020): '퓨전은 구조가 아니라 입력이다' — 라이다 점에 카메라의 의미를 발라 KITTI BEV 69.86 mAP 신기록</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - PointPainting (Waymo, CVPR 2020): '퓨전은 구조가 아니라 입력이다'</h1>
+            <p class="date">2026-12-01</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>PointPainting: Sequential Fusion for 3D Object Detection</em></li>
+                    <li><strong>저자:</strong> Sourabh Vora, Alex H. Lang, Bassam Helou, Oscar Beijbom (Waymo)</li>
+                    <li><strong>발표:</strong> CVPR 2020 · arXiv 1911.10150 (2019-11-22 제출)</li>
+                    <li><strong>분야:</strong> cs.CV — 카메라-라이다 센서 융합 · 3D 객체 검출</li>
+                    <li><strong>피인용:</strong> <span class="hl">1,680회</span> (OpenAlex, 2026-12-01 조회)</li>
+                    <li><strong>한 줄 요약:</strong> 라이다 점을 이미지에 투영해 <em>시맨틱 세그멘테이션 클래스 점수</em>를 점마다 덧붙이고, 그 점군을 기존 라이다 검출기에 그대로 넣는다</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>2019년까지 3D 검출 리더보드의 이상한 사실은 <strong>융합이 단독 센서를 이기지 못한다</strong>는 것이었다. KITTI와 nuScenes에서 라이다 단독 검출기가 카메라-라이다 융합 논문들보다 mAP가 높았다. 저자들은 원인을 "융합의 위치"로 본다. 객체 단위 융합(MV3D, F-PointNet)은 ROI마다 두 모달리티를 맞춰야 해 느리고 복잡하며, BEV 변환 융합은 이미지를 조감도로 접을 때 깊이 오차가 생긴다. PointPainting은 이 둘을 모두 피해, <strong>융합을 검출기 앞단의 전처리 한 단계</strong>로 옮긴다.</p>
+
+            <h3>방법: 점 하나에 클래스 벡터 하나를 붙인다</h3>
+            <ul>
+                <li><strong>1) 세그멘테이션:</strong> 이미지 전용 시맨틱 세그멘테이션 네트워크(KITTI는 DeepLabv3+, nuScenes는 ResNet-FCN)로 픽셀별 클래스 점수를 먼저 뽑는다.</li>
+                <li><strong>2) 투영·페인팅:</strong> 라이다 점 <code>(x, y, z, r)</code>을 외부보정·카메라 행렬로 이미지 좌표에 투영하고, 그 픽셀의 클래스 점수 벡터 <code>C</code>차원을 점에 이어 붙인다. 결과는 <code>(x, y, z, r, s₁…s_C)</code> — 즉 점의 차원이 <span class="hl">7차원에서 18차원</span>으로 늘어난 것뿐이다.</li>
+                <li><strong>3) 검출:</strong> 이 "칠해진(painted)" 점군을 아무 라이다 검출기에나 넣는다. 네트워크 구조 변경은 입력 차원을 받아주는 것 외에 없다.</li>
+                <li><strong>4) 파이프라이닝:</strong> 실시간 시스템에서 세그멘테이션을 기다리지 않도록 <em>직전 프레임</em>의 세그멘테이션을 쓰고 자차 운동보상으로 점군을 정합한다. 논문은 이 방식이 성능을 떨어뜨리지 않는다고 보고한다.</li>
+            </ul>
+
+            <blockquote>"PointPainting works by projecting lidar points into the output of an image-only semantic segmentation network and appending the class scores to each point. The appended (painted) point cloud can then be fed to any lidar-only method." — 논문 초록</blockquote>
+
+            <h3>숫자: 세 아키텍처가 전부 올라간다 (KITTI val, BEV mAP, moderate)</h3>
+            <table>
+                <tr><th>검출기 (구조)</th><th>원본</th><th>Painted</th><th>Δ</th></tr>
+                <tr><td>PointPillars (필라, 1-stage)</td><td>73.78</td><td>76.27</td><td class="hl">+2.50</td></tr>
+                <tr><td>VoxelNet (복셀, 1-stage)</td><td>71.83</td><td>73.55</td><td class="hl">+1.71</td></tr>
+                <tr><td>PointRCNN (포인트, 2-stage)</td><td>72.42</td><td>75.80</td><td class="hl">+3.37</td></tr>
+            </table>
+            <p>구조가 서로 다른 세 검출기(필라·복셀·포인트, 1-stage·2-stage)가 모두 향상됐다는 점이 이 논문의 논지다. 개선은 쉬운 클래스보다 <strong>어려운 클래스</strong>에 몰린다. PointPillars의 보행자 moderate AP는 67.84 → 72.41(+4.57), PointRCNN의 사이클리스트 hard AP는 63.06 → 70.17(+7.11)이다. 라이다만으로는 보행자와 전봇대, 사이클리스트와 배경을 구분하기 어렵고, 카메라의 외형 정보가 정확히 그 지점을 메운다.</p>
+
+            <h3>리더보드와 실시간성</h3>
+            <ul>
+                <li><strong>KITTI test BEV:</strong> Painted PointRCNN이 <span class="hl">69.86 mAP</span>로 당시 1위. 기존 1위 라이다 단독 STD(68.38)와 융합 계열 최고 F-ConvNet(67.89)을 동시에 넘겼다.</li>
+                <li><strong>nuScenes test:</strong> 강화 베이스라인 PointPillars+(40.1 mAP / 55.0 NDS)에 페인팅을 얹어 <span class="hl">46.4 mAP / 58.1 NDS</span>. 10개 클래스 전부 향상, 합계 +6.3 mAP.</li>
+                <li><strong>지연:</strong> 연속 매칭 기준 추가 지연은 <span class="hl">0.75 ms</span> — 투영 0.15 ms + 18차원 인코딩 0.6 ms(둘 다 TensorRT 측정). 카메라를 붙였는데 비용은 사실상 공짜에 가깝다.</li>
+                <li><strong>Ablation:</strong> 27개 비교(3모델×3클래스×3난이도) 중 24개가 개선. 반대로 정답 3D 박스로 칠한 "오라클"은 <span class="hl">+27 mAP</span>까지 올라간다 — 즉 성능 상한은 세그멘테이션 품질이 정한다.</li>
+            </ul>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>"융합 = 새 네트워크"라는 통념을 깼다:</strong> 두 센서를 섞으려면 특징 단을 합치는 복잡한 아키텍처가 필요하다는 전제를 버리고, 입력 텐서에 의미를 실어 보내는 것만으로 SOTA를 만들었다. 후속 융합 연구들이 비교 기준으로 삼는 베이스라인이 됐다.</li>
+                <li><strong>검출기 불가지론(model-agnostic):</strong> 라이다 검출기를 고르지 않는다. 이미 운영 중인 파이프라인이 있으면 세그멘테이션 하나만 앞에 붙여 즉시 이득을 본다. 실제로 산업 현장에서 "값싼 융합 업그레이드"로 자주 인용되는 이유다.</li>
+                <li><strong>비용 구조가 유리하다:</strong> 0.75 ms 지연, 메모리 증가도 점당 11개 float. 별도 융합 브랜치를 두는 BEV 융합 계열보다 튜닝 표면이 훨씬 작다.</li>
+                <li><strong>한계 1 — 세그멘테이션에 종속된다:</strong> 오라클 실험의 +27 mAP 격차가 이 방법의 천장을 그대로 보여준다. 2D 픽셀 라벨이 없는 데이터셋에서는 추가 학습 데이터가 필요하고, 세그멘테이션 오류가 그대로 검출 오류로 흘러간다. 야간·역광처럼 카메라가 약한 조건에서는 페인팅이 오히려 오염원이 될 수 있다.</li>
+                <li><strong>한계 2 — 시간·보정 오차에 민감:</strong> 점을 이미지에 투영하는 순간 카메라-라이다 외부보정과 타임스탬프 정합 오차가 성능에 직접 반영된다. 파이프라이닝(직전 프레임 사용)은 지연을 없애지만 자차 운동보상 정확도에 의존한다.</li>
+                <li><strong>한계 3 — 지금의 주류는 깊은 융합:</strong> 이후 BEVFusion·TransFusion 계열의 특징 단 융합이 nuScenes에서 더 높은 수치를 냈다. PointPainting은 "가장 싸게 얻는 융합"의 기준점으로 남았고, 카메라 세그멘테이션 붐(SAM 계열)이 다시 이 계열을 밀어올리는 중이다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>PointPainting의 교훈은 "무엇을 합치느냐"보다 <strong>"어디서 합치느냐"</strong>가 크다는 것이다. 객체 단위에서 합치면 유연성이 죽고, BEV에서 합치면 깊이 추정 오차가 끼고, 점 단위 입력에서 합치면 검출기를 그대로 재사용할 수 있다. 논문이 실제로 제안한 것은 알고리즘이 아니라 <em>인터페이스</em>였다 — 점군의 차원을 하나 늘리는 규약 하나가 세 개의 서로 다른 검출기를 동시에 끌어올렸다.</p>
+            <p>실무적으로 이 논문은 여전히 유효한 체크리스트를 준다. (1) 융합을 붙이기 전에 라이다 단독 베이스라인을 충분히 강화하라 — 저자들도 PointPillars를 mAP 30.5 → 40.1로 먼저 끌어올린 뒤 페인팅을 얹었다. (2) 세그멘테이션 품질을 성능 상한으로 보고, 그쪽 개선을 로드맵에 넣어라. (3) 지연은 파이프라이닝으로 숨길 수 있지만, 그 대가는 시간 정합 정확도다. 2026년의 기준으로 보면 PointPainting은 "SOTA"가 아니라 <strong>가성비 융합의 원형</strong>이고, 그 원형은 아직도 양산 ADAS의 센서 퓨전 설계도에 남아 있다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/1911.10150" target="_blank">https://arxiv.org/abs/1911.10150</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/1911.10150v2" target="_blank">https://arxiv.org/pdf/1911.10150v2</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
