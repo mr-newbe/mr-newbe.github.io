@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - VINS-Mono (HKUST Aerial Robotics, IEEE T-RO 2018): '센서는 두 개면 충분했다' — 카메라 한 대 + 200Hz IMU로 5.62km 캠퍼스를 걸어 지도에 붙였고, 실내 700m 드리프트 2.36%→0.88% (⭐6,091 · 피인용 5,552)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - VINS-Mono (HKUST Aerial Robotics, IEEE T-RO 2018): '센서는 두 개면 충분했다'</h1>
+            <p class="date">2026-12-02</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>프로젝트:</strong> <em>VINS-Mono — A Robust and Versatile Monocular Visual-Inertial State Estimator</em></li>
+                    <li><strong>저장소:</strong> HKUST-Aerial-Robotics/VINS-Mono (C++, GPL-3.0)</li>
+                    <li><strong>저자:</strong> Tong Qin, Peiliang Li, Zhenfei Yang, Shaojie Shen (HKUST Aerial Robotics Group)</li>
+                    <li><strong>논문:</strong> IEEE Transactions on Robotics (T-RO) 2018 · DOI 10.1109/TRO.2018.2853729 · arXiv 1708.03852</li>
+                    <li><strong>규모:</strong> ⭐<span class="hl">6,091</span> stars · 포크 2,242 · 오픈 이슈 293 · 2017-05-20 생성, 최근 푸시 2024-08-14</li>
+                    <li><strong>피인용:</strong> <span class="hl">5,552회</span> (OpenAlex, 2026-12-02 조회)</li>
+                    <li><strong>한 줄 요약:</strong> 카메라 한 대와 저가 IMU만으로 미터 단위 6-DoF 상태추정을 실시간으로 — 슬라이딩 윈도우 최적화 + 4-DoF 포즈그래프로 GPS·라이다 없이 5.62km를 걷는다</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 스택에서 "내가 어디에 있는가"를 푸는 가장 값싼 조합은 <strong>모노 카메라 + IMU</strong>다. 두 센서 모두 수천 원~수만 원대이고, 차량에 이미 들어 있다. 문제는 이 조합에 <em>거리 측정이 없다</em>는 점이다. 카메라는 스케일을 모르고, IMU는 적분하면 몇 초 만에 발산한다. VINS-Mono는 이 둘을 <strong>타이트 결합(tightly-coupled) 비선형 최적화</strong>로 묶어, 미터 단위 스케일이 복원된 6자유도 자세를 초당 10회 이상 뽑아낸다. 2018년 T-RO 논문과 동시에 GPL-3.0 코드를 통째로 공개했고, 이후 모노 VIO/SLAM 연구의 사실상 표준 베이스라인이 됐다.</p>
+
+            <h3>파이프라인: 다섯 단계로 끊어 놓은 "끊기지 않는" 추정기</h3>
+            <ul>
+                <li><strong>1) 측정 전처리:</strong> 이미지는 KLT 광류 추적으로 특징점을 프레임 간 전달(최소 30개 이상 유지될 때 안정), IMU는 버퍼에 쌓아 두고 <strong>사전적분(pre-integration)</strong>으로 압축한다. 자세가 바뀔 때마다 IMU를 다시 적분하지 않도록, 선형화 오차만 1차 근사로 갱신하는 것이 계산량의 핵심이다.</li>
+                <li><strong>2) 강건한 초기화 + 실패 복구:</strong> "정지 상태에서 시작한다"는 가정을 버렸다. 순수 비전 SfM으로 구조와 자세를 먼저 세우고, 그 결과와 IMU 사전적분을 정렬해 <strong>스케일·자이로 바이어스·속도·중력 방향</strong>을 복원한다. 추적이 깨지면 이 절차를 다시 돌려 스스로 살아난다.</li>
+                <li><strong>3) 지역 VIO (슬라이딩 윈도우):</strong> 최근 N개 키프레임만 남기고 과거 상태는 주변화(marginalization)로 소거한 뒤, 비전 재투영 오차 + IMU 사전적분 오차를 한 번에 최소화한다. IMU 바이어스도 상태 벡터에 넣어 매 최적화마다 갱신한다.</li>
+                <li><strong>4) 루프 검출 + 4-DoF 포즈그래프:</strong> DBoW2 백오브워즈로 과거 장면을 찾아내면, 그 제약을 포즈그래프에 넣어 전역 일관성을 되살린다. 여기서 VINS-Mono의 트릭이 나온다 — IMU가 <strong>롤·피치를 관측 가능하게</strong> 만들기 때문에 전역 드리프트는 6-DoF가 아니라 <em>yaw + 3D 병진</em>의 4-DoF로 줄어든다. 최적화 차원이 줄고, 중력 방향이 흔들리지 않는다.</li>
+                <li><strong>5) 온라인 캘리브레이션:</strong> 카메라-IMU 외부 파라미터를 몰라도 <code>estimate_extrinsic=2</code>로 두고 몇 초 돌리면 스스로 추정·저장한다. 카메라와 IMU의 <strong>시간 오프셋</strong>(<code>estimate_td=1</code>)과 <strong>롤링 셔터</strong>(<code>rolling_shutter=1</code>)까지 온라인으로 다룬다. 이 시간 캘리브레이션 논문은 IROS 2018 <strong>최우수 학생논문상</strong>을 받았다.</li>
+            </ul>
+
+            <blockquote>"A monocular visual-inertial system (VINS), consisting of a camera and a low-cost inertial measurement unit (IMU), forms the minimum sensor suite for metric six degrees-of-freedom (DOF) state estimation." — 논문 초록 첫 문장</blockquote>
+
+            <h3>숫자: 실내 700m에서 드리프트 0.88%, 온보드 MAV 0.29%</h3>
+            <table>
+                <tr><th>실험</th><th>조건</th><th>결과</th></tr>
+                <tr><td>실내 700m (10분)</td><td>OKVIS vs VINS-Mono</td><td>OKVIS <strong>2.36%</strong> → VINS VIO만 <span class="hl">0.88%</span>, 루프 후 수 cm</td></tr>
+                <tr><td>MAV 온보드 비행</td><td>61.97m · i7-5500U 3.0GHz</td><td>최종 드리프트 <span class="hl">0.18m = 0.29%</span> (루프 없이)</td></tr>
+                <tr><td>캠퍼스 일주</td><td>5.62km · 710×240×60m · 1시간 34분</td><td>Google 지도 정합 시 육안상 거의 무드리프트</td></tr>
+                <tr><td>iPhone 7 Plus vs Tango</td><td>30Hz 영상 + 100Hz IMU</td><td>264m 후 출발점 복귀 — Tango는 마지막 랩에서 이탈</td></tr>
+            </table>
+            <p>주목할 점은 <strong>실내 실험의 비교 대상이 스테레오까지 동원한 OKVIS</strong>라는 것이다. 모노 카메라 하나로 스테레오 VIO보다 드리프트가 작게 나온 이유는 센서가 아니라 <em>루프 폐합 + 4-DoF 전역 최적화</em>다. 즉 VINS-Mono의 우위는 프레임당 정밀도가 아니라 "틀어지면 되돌아오는 능력"에서 나온다.</p>
+
+            <h3>실시간성: i7-4790에서 25Hz 추적 유지</h3>
+            <table>
+                <tr><th>모듈</th><th>소요 시간</th><th>주기</th></tr>
+                <tr><td>특징 검출</td><td>15 ms</td><td>25 Hz</td></tr>
+                <tr><td>KLT 추적</td><td>5 ms</td><td>25 Hz</td></tr>
+                <tr><td>윈도우 최적화</td><td>50 ms</td><td>10 Hz</td></tr>
+                <tr><td>루프 검출</td><td>100 ms</td><td>이벤트</td></tr>
+                <tr><td>포즈그래프 최적화</td><td>130 ms</td><td>이벤트</td></tr>
+            </table>
+            <p>추적은 25Hz, 최적화는 10Hz, 루프 관련 작업은 이벤트로 분리돼 있다. 이 분리가 실무에서 중요한 이유는 <strong>비싼 연산이 저가형 보드에서 언제 터질지 예측 가능</strong>해지기 때문이다. 논문은 캠퍼스 데이터에서 루프 정보를 충분히 얻기 위해 키프레임 DB 크기를 2,000으로 올렸다고 밝힌다 — 반대로 말하면 루프 검출이 이 시스템의 유일한 메모리 병목이다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>⭐6,091 · 포크 2,242 · 피인용 5,552회:</strong> 모노 VIO 분야에서 "먼저 비교해야 하는" 구현체다. 2017년 공개 후 9년이 지난 지금도 주간 업데이트가 관측될 만큼(<code>updated_at</code> 2026-12-01) 참조가 끊기지 않는다.</li>
+                <li><strong>ROS 완전 통합 + Docker:</strong> <code>roslaunch vins_estimator euroc.launch</code> 세 줄이면 EuRoC 데이터로 바로 돌아간다. 저장소에 Dockerfile까지 들어 있어 "빌드가 안 된다"는 진입 장벽을 크게 낮췄다. (단, Ceres는 <strong>1.14.0</strong>을 요구한다 — 2.0 이상에서 컴파일 문제가 있다고 README가 명시한다.)</li>
+                <li><strong>VINS-Fusion으로 이어진 계보:</strong> 2019년 스테레오/스테레오+IMU/모노+IMU를 모두 지원하는 VINS-Fusion이 공개되며 자율주행·로봇 플랫폼으로 확장됐다. 오늘날 학습 기반 VIO(DeepVIO, TartanVIO 등)와 고전 최적화 VIO를 비교하는 논문들이 여전히 VINS-Mono를 기준선으로 놓는다.</li>
+                <li><strong>드론에서 자율주행으로:</strong> 원래 목적은 <em>MAV(소형 쿼드콥터)의 상태 피드백 제어</em>였다. GPS가 닿지 않는 실내에서 100Hz 자세 추정으로 8자 궤적을 장애물 사이로 4바퀴 도는 실험을 논문이 직접 보여준다. 이 구조는 GPS 음영 구간(터널·지하주차장·도심 협곡)을 가진 자율주행차의 <strong>데드레커닝 대체재</strong>로 그대로 이식된다.</li>
+                <li><strong>한계 1 — 스케일은 초기화에 달려 있다:</strong> 모노 VIO의 미터 스케일은 초기 모션에서 복원된다. 차량이 오래 정지하거나 순수 회전만 하면 초기화가 늦어지고, 그 사이에는 스케일 없는 궤적만 나온다.</li>
+                <li><strong>한계 2 — 조명과 텍스처에 취약:</strong> KLT 특징점 기반이라 어두운 터널, 젖은 노면, 반복 무늬(터널 타일·주차장 기둥)에서 추적이 끊긴다. 논문도 실내 실험에서 "저조도·무텍스처·유리 반사"를 어려운 조건으로 따로 제시한다. 이 지점이 이후 라이다-관성(LIO) 계열과 학습 기반 특징이 파고든 구멍이다.</li>
+                <li><strong>한계 3 — 유지보수 정체:</strong> 최근 커밋이 2024-08이고 오픈 이슈가 293개다. 신규 프로젝트라면 상위 확장판(VINS-Fusion)이나 OpenVINS·Kimera 같은 후속 계보를 검토하는 편이 낫다. 다만 <em>읽을 교과서</em>로서의 가치는 여전히 최상위다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>VINS-Mono의 진짜 기여는 정확도 숫자가 아니라 <strong>"관측 가능성으로 문제를 줄인" 설계</strong>다. IMU를 붙이면 센서가 하나 늘어 복잡해진다고 생각하기 쉽지만, 실제로는 롤·피치가 관측 가능해지면서 전역 드리프트의 자유도가 6에서 4로 떨어진다. 최적화해야 할 변수가 줄고, 중력 방향이 고정되면서 포즈그래프가 가벼워지고 강건해진다. 센서 추가가 <em>문제 축소</em>로 이어진 대표 사례다.</p>
+            <p>실무 관점의 체크리스트도 남는다. (1) 모노 카메라 + IMU로 시작하려면 <strong>초기화 시나리오를 먼저 설계하라</strong> — 정지 출발을 가정하지 말고 충분한 병진 운동을 확보해야 스케일이 산다. (2) 외부 파라미터와 시간 오프셋을 손으로 맞추려 하지 말고 온라인 추정을 켜라. 실제 양산 센서는 동기화가 어긋나 있고, 그 오차는 특징 추적이 아니라 <em>자세 추정</em>을 망친다. (3) 루프 폐합은 정확도가 아니라 <strong>복구 능력</strong>으로 평가하라. 이 시스템이 스테레오 OKVIS를 이긴 지점이 정확히 거기다. 2026년의 기준에서 VINS-Mono는 "최신 SOTA"가 아니라, GPS 없는 구간을 견디는 <strong>최소 센서 구성의 원형</strong>이다.</p>
+
+            <p>원문: <a href="https://github.com/HKUST-Aerial-Robotics/VINS-Mono" target="_blank">https://github.com/HKUST-Aerial-Robotics/VINS-Mono</a></p>
+            <p>논문 PDF: <a href="https://arxiv.org/pdf/1708.03852" target="_blank">https://arxiv.org/pdf/1708.03852</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
