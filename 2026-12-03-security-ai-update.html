@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-03</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-03 | <i class="fa-solid fa-tags"></i> Daily News, HPE Networking COP, CVE-2026-137285, Foxconn, WhiteArmor, Osaic Wealth, Proliance Surgeons, CyberStrikeAI, Perplexity, Django4Shell, CVE-2026-124827, MCP OAuth, Gemini CLI, CVE-2026-85259, Android 17 QPR2, Chrome 158, TZRat, WardenStealer, PQC, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. HPE Networking COP — 하드코딩 자격증명 두 건이 CVSS 10.0, 패치 21건</h2>
+            <p>HPE가 <strong>Networking Central On-Premises(COP)</strong>의 보안 업데이트를 내면서 <strong>21개 취약점</strong>을 한꺼번에 고쳤다. 그중 두 건이 <strong>CVSS 10.0</strong>으로, <em>하드코딩된 자격증명</em> 때문에 인증 없이 원격에서 관리자 권한을 얻거나 민감 정보를 읽을 수 있는 결함이다. 클라우드 관리가 금지된 규제·데이터 주권 환경, 즉 <strong>에어갭에 가까운 망</strong>에서 주로 쓰이는 제품이라는 점이 위험을 키운다.</p>
+            <ul>
+                <li><strong>핵심 CVE:</strong> <code>CVE-2026-137285</code>·<code>CVE-2026-137286</code>. SSH 로그인을 통해 <strong>관리자 권한 획득</strong>이 가능하고, 다른 한 건은 시스템의 민감 정보 노출로 이어진다. 두 건 모두 <em>사용자 상호작용이 필요 없는 저복잡도</em> 공격이다.</li>
+                <li><strong>함께 패치된 결함:</strong> 저권한 사용자가 악성 명령을 주입해 <strong>관리자 접근</strong>까지 올라가는 <code>CVE-2026-137288</code>·<code>CVE-2026-137287</code>도 치명 등급이다. 즉 "10.0 두 건만 막으면 된다"가 아니라 <em>이번 배치 전체</em>가 권한 상승 경로다.</li>
+                <li><strong>악용 여부:</strong> HPE는 공개 시점까지 <strong>야생 악용·공개 PoC 증거가 없다</strong>고 밝혔다. 그러나 "내부에서 발견한 결함"이라며 <em>복잡성·범위·영향</em>을 근거로 즉시 패치를 권고했다 — 자체 발견 결함을 10.0으로 매긴 것은 실제 노출면이 넓다는 뜻으로 읽어야 한다.</li>
+                <li><strong>완화책:</strong> CLI·웹 관리 인터페이스를 <strong>전용 L2 세그먼트/VLAN</strong>에 격리하고 L3 이상에서 방화벽 정책으로 통제하라고 명시했다. 하드코딩 자격증명 결함은 <em>설정 변경으로 지울 수 없고</em> 패치만이 답이므로, 인터페이스 노출 축소는 패치 전 임시 조치일 뿐이다.</li>
+                <li><strong>실무 판단:</strong> COP는 <em>망 관리의 단일 실패점</em>이다. 이 장비가 뚫리면 네트워크 전체의 ACL·라우팅을 공격자가 다시 쓸 수 있다. 패치 창을 기다릴 수 없다면 최소한 <strong>관리 GUI의 외부 노출 여부를 오늘 확인</strong>하고, 로그에서 비정상 SSH 세션·신규 관리자 계정 생성을 먼저 훑어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank">The Hacker News - HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover</a> / <a href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" target="_blank">BleepingComputer - HPE warns of hardcoded credentials in Networking COP platform</a></p>
+
+            <h2>2. 폭스콘 침해 확인 — 55GB·3만 120개 파일, 1,500만 달러 요구</h2>
+            <p>세계 최대 위탁 전자제조사 <strong>폭스콘(혼하이 정밀공업)</strong>이 서버 침해를 공식 확인했다. '화이트아머(WhiteArmor)'를 자칭한 조직은 다크웹 유출 사이트에 <strong>55GB·3만 120개 파일</strong>을 훔쳤다고 주장하며 <strong>비트코인 1,500만 달러</strong>를 요구했고, <strong>12월 19일</strong> 공개 예고까지 걸었다.</p>
+            <ul>
+                <li><strong>주장된 데이터:</strong> 채용·직원 기록(중국 주민등록번호·전화번호·자택주소 포함), 공급업체 정보, <strong>공장 출입 기록</strong>, 입찰 자료. 애플 등 고객사 물량과 AI 서버 생산 라인이 걸린 회사라 <em>제조 현장 물리 보안</em>까지 데이터에 포함된 점이 이례적이다.</li>
+                <li><strong>회사 확인 범위:</strong> 폭스콘은 "다크웹에 그룹 관련 데이터가 나타난 것을 인지했고, <strong>침해 서버를 확보·취약점 패치</strong>했다"고 밝혔다. 다만 <em>유출 규모·데이터 종류는 확인하지 않았고</em>, "랜섬웨어식 암호화 흔적은 없다"고 선을 그었다.</li>
+                <li><strong>같은 조직의 전과:</strong> 화이트아머는 지난달 <strong>머스크(Maersk)</strong>의 물류·공급망 플랫폼에서 100GB를 훔쳤다며 500만 달러를 요구한 조직이다. 머스크도 이후 침해를 인정했다 — <em>제조·물류 대기업을 연속 타격</em>하는 패턴이다.</li>
+                <li><strong>실무 판단:</strong> 이번 사안의 진짜 노출면은 고객사다. 협력사 채용·출입 데이터에는 <strong>고객사 직원의 신분 정보</strong>가 섞여 있을 수 있어, 공급망 계약서상 <em>하위 처리자 통보 의무</em>가 발동하는지 확인해야 한다. 제조업 특성상 <strong>입찰·견적 데이터</strong>가 유출되면 다음 수주 경쟁에서 직접 손실이 난다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/" target="_blank">BleepingComputer - Foxconn confirms security breach after hackers demand $15 million</a></p>
+
+            <h2>3. 오세익 웰스 334만 명 — 이름·SSN·계좌번호, 11월 1~9일 9일간 열려 있었다</h2>
+            <p>미국 대형 브로커리지·투자자문사 <strong>Osaic Wealth</strong>가 <strong>334만 명</strong>의 개인정보 유출을 통보했다. 자산관리 규모 <strong>8,100억 달러</strong>, 금융전문가 1만 명·고객 400만 명을 둔 회사다. 침해 기간은 <strong>11월 1일~9일</strong>, 외부 전문가 협조로 11월 11일 확인되고 4일 뒤 유출 항목이 확정됐다.</p>
+            <ul>
+                <li><strong>노출 항목:</strong> 이름 등 개인 식별 정보에 더해 텍사스 법무장관 포털 신고 기준으로 <strong>계좌번호·신용/체크카드 번호</strong>까지 포함된다. 즉 <em>피싱 난이도가 낮아지는 조합</em>(신원 + 금융계좌)이다.</li>
+                <li><strong>대응:</strong> 3대 신용평가사 모니터링 <strong>12개월 무료</strong>와 Cyberscout 사기 지원을 제공하며, 등록 기한은 <strong>90일</strong>이다. 문제는 <em>침해 경위·공격자 신원은 여전히 미공개</em>라는 점 — 랜섬웨어 조직의 범행 공개도 아직 없다.</li>
+                <li><strong>규모 대조:</strong> 같은 날 공개된 헬스케어 두 건(Proliance 169만·Omni 149만)과 합치면 <strong>하루에 650만 명 규모</strong>의 미국 개인정보가 새로 확인된 셈이다. B2B 금융·의료 데이터가 <em>동시다발 표적</em>이 되고 있다.</li>
+                <li><strong>실무 판단:</strong> 금융 자문사 침해는 <em>고객 계좌에 대한 사회공학</em>으로 2차 피해가 온다. "Osaic 직원"을 사칭한 전화·메일이 실제 계좌번호를 알고 올 수 있으므로, 고객 안내문에 <strong>회사가 전화로 비밀번호·인증번호를 요구하지 않는다</strong>는 문장을 반드시 넣어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/" target="_blank">BleepingComputer - Osaic Wealth data breach impacts personal info of 3.3 million people</a> / <a href="https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/" target="_blank">SecurityWeek - Osaic Wealth Data Breach Affects 3.3 Million Individuals</a></p>
+
+            <h2>4. 프로얼라이언스 169만·옴니 보험 149만 — '페이아웃스 킹'이 6TB를 이미 공개했다</h2>
+            <p>미국 워싱턴주 외과 전문 의료기관 <strong>Proliance Surgeons</strong>와 보험사 <strong>Omni Insurance</strong>가 각각 <strong>169만 명·149만 명</strong> 규모의 침해를 오리건주 법무부에 신고했다. 두 건 모두 <em>1년 내 재침해 또는 반복 표적</em>이라는 공통점이 있다.</p>
+            <ul>
+                <li><strong>Proliance 타임라인:</strong> 실제 침해 시작은 <strong>7월 30일</strong>, 네트워크 비인가 활동 탐지는 <strong>9월 2일</strong>. <strong>한 달 넘게</strong> 탐지되지 않았다. 노출 항목은 이름·생년월일·의무기록번호·진단 정보·보험 정보, 일부는 <strong>SSN</strong>까지 포함된다.</li>
+                <li><strong>범인:</strong> 랜섬웨어 조직 <strong>Payouts King</strong>(2025년 4월 등장, 전 BlackBasta 인력으로 추정)이 <strong>8월 18일</strong> — 즉 피해사가 침해를 인지하기 <em>2주 전</em> — 에 이미 범행을 공개했다. <strong>6TB</strong>를 훔쳤다고 주장하며 <em>이미 데이터를 게시</em>했다. 이 기관은 2023년에도 랜섬웨어로 43만 7,000명이 영향받아 <strong>445만 달러 합의금</strong>을 낸 이력이 있다.</li>
+                <li><strong>Omni:</strong> 10월 10일 탐지, 침해는 <strong>10월 8~11일</strong>로 한정된다. 다만 <em>유출 항목·사건 성격을 신고서에 적지 않았다</em> — 이런 경우 보험 계약·청구 데이터의 성격상 후속 통보 범위가 커질 수 있다.</li>
+                <li><strong>실무 판단:</strong> "탐지에서 30일"은 의료기관에 흔한 수치가 아니다. 의료망은 <strong>EHR·영상·청구 시스템 사이의 서비스 계정</strong>이 상시 인증돼 있어 횡이동이 로그에 잘 안 남는다. 최소한 <em>서비스 계정의 비정상 시간대 접근</em>과 <strong>대량 레코드 조회</strong>를 별도 탐지 규칙으로 분리해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/" target="_blank">SecurityWeek - Proliance Surgeons, Omni Insurance Data Breaches Each Affect Over 1 Million</a></p>
+
+            <h2>5. 마이크로소프트 "13분에 PHP 셸 3대" — CyberStrikeAI로 ISP 가입자 DB까지</h2>
+            <p>마이크로소프트 위협 인텔리전스가 <strong>이름 미공개 ISP</strong>에서 관측한 "빠르고 적응적인 침해"를 공개했다. 핵심은 속도다. 첫 명령 회수 후 <strong>약 7분</strong> 만에 가입자 기록을 조회했고, <strong>13분</strong> 안에 <em>피어 서버 3대</em>에 PHP 웹셸을 심었다. 사용 도구는 AI 기반 모의해킹 플랫폼 <strong>CyberStrikeAI</strong>다.</p>
+            <ul>
+                <li><strong>공격 흐름:</strong> 리눅스 서버의 <em>커스텀 PHP 애플리케이션</em>을 통해 초기 정찰 → DB 접근 자료 회수 → <strong>가입자 전화번호·계정 식별자·이름·주소·접속 위치·단말 네트워크 식별자</strong> 조회 → 피어 서버로 웹셸 확산 → 네이티브 실행파일 배포.</li>
+                <li><strong>적응형 행동의 증거:</strong> 직접 아웃바운드 연결이 실패하자 <em>몇 분 만에 내부 릴레이 경로</em>를 세웠다. 마이크로소프트는 "실패를 작업 종료로 보지 않고 다음 단계의 입력으로 쓰는" 패턴을 AI 활용 공격의 특징으로 지목했다. 계정명·서비스명·파서·패킷 설정·포트·업로드 대상·경로를 <strong>결과에 따라 반복 교체</strong>했다.</li>
+                <li><strong>인프라 귀속:</strong> 침해 호스트가 통신한 <code>2.26.80[.]51</code>과 도메인 <code>internet-money[.]xyz</code>가 <strong>CyberStrikeAI 콘솔</strong>을 서비스하고 있었다. 지난달 이 플랫폼을 인수한 ThreatBook이 <em>악용을 이유로 배포를 즉시 중단</em>한 상태다. 최근 같은 인프라에는 CyberStrikeAI 대신 <strong>ARTEX를 개조해 'Hounded'로 리브랜딩한 도구</strong>가 올라갔다.</li>
+                <li><strong>한계:</strong> MS도 "운영자와 AI가 각 단계를 어떻게 분담했는지는 입증되지 않는다"고 명시했다. 즉 <em>AI가 자율적으로 했다</em>는 과장과, <em>AI 도구를 든 사람이 빨라졌다</em>는 사실을 구분해서 읽어야 한다.</li>
+                <li><strong>실무 판단:</strong> 방어 지표를 '침해 성공/실패'가 아니라 <strong>분 단위 시간</strong>으로 바꿔야 한다. 웹셸 업로드 후 <em>수 분 내 피어 서버 횡이동</em>이 일어나므로, PHP 프로세스의 <strong>아웃바운드 연결</strong>과 웹 루트 내 <em>신규 .php 파일 생성</em>을 실시간 차단 규칙으로 올려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html" target="_blank">The Hacker News - Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes</a> / <a href="https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/" target="_blank">BleepingComputer - AI pentest tool used to breach ISP's Linux servers, steal customer data</a></p>
+
+            <h2>6. 퍼플렉시티, 자율 AI 공격자 방어 — 13분에 4만 8,000 요청, 공격자 서버 207개 포트 노출</h2>
+            <p>퍼플렉시티가 <strong>자율 AI 해킹 에이전트</strong>의 표적이 됐다. 목적은 <strong>아마존 베드락</strong>의 고급 AI 모델 접근 권한을 얻는 클라우드 자격증명 탈취였다. 방어에는 성공했지만, 조사 과정에서 공격자 서버가 <em>다른 두 회사에서는 성공한 흔적</em>과 함께 <strong>207개 오픈 포트</strong>로 그대로 노출돼 있었다.</p>
+            <ul>
+                <li><strong>공격 규모:</strong> 10월 말 시작해 약 2주간 지속, 11월 2일 <strong>Perplexity Computer</strong>가 신규 계정의 API·외부 URL 조회 기능 탐색을 탐지했다. 정점에서 <strong>13분간 약 4만 8,000 요청</strong>, <strong>2만 8,000개 API 엔드포인트</strong> 타격, 초당 <strong>200 요청</strong> 초과.</li>
+                <li><strong>회피 수단:</strong> 일회용 이메일로 만든 <strong>40개 이상 계정</strong>과 <strong>290개</strong> 주거용·클라우드 프록시 IP를 돌려 레이트리밋을 우회했다. 수법은 <strong>SSRF</strong>로 AWS 메타데이터 서비스·내부 시스템 접근 시도, 클라우드 스토리지 열람, API 엔드포인트 탐색, 권한 상승, 타 고객 데이터 접근 시도까지 자동화됐다.</li>
+                <li><strong>역추적 성과:</strong> 공격자 스테이징 서버에서 <strong>29개 포트가 인증 없는 디렉터리 리스팅</strong> 상태였고, 커스텀 스크립트·로그 등 <strong>1만 개 이상 파일</strong>을 확보했다. 퍼플렉시티는 "구리를 찾다 금을 찾았다"고 표현했다 — 방어자는 <em>공격자의 운영 실수</em>를 수사 단서로 쓸 수 있다.</li>
+                <li><strong>실무 판단:</strong> 이 사건의 교훈은 'AI가 무섭다'가 아니다. ①<b>SSRF</b>는 여전히 클라우드 자격증명 탈취의 1순위 경로이므로 <em>메타데이터 엔드포인트(169.254.169.254) 아웃바운드 차단</em>을 기본값으로 ②<b>가입·체험 계정</b>이 공격 인프라가 되므로 결제·이메일 도메인 평판을 가입 심사에 포함 ③외부 URL 조회 기능은 <em>내부 주소 필터</em>를 별도로 가져야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/" target="_blank">BleepingComputer - Autonomous AI attack targeted Perplexity to steal cloud credentials</a></p>
+
+            <h2>7. Django4Shell(CVE-2026-124827) — GeoDjango RasterField가 GDAL로 넘기는 순간</h2>
+            <p>Django가 <strong>6.1.4·6.0.11·5.2.20 LTS</strong>를 긴급 배포하며 <strong>7개 취약점</strong>을 고쳤다. 그중 <strong>CVE-2026-124827</strong>('Django4Shell')은 지리 데이터 처리 모듈 <strong>GeoDjango</strong>에서 원격 코드 실행으로 이어질 수 있는 고위험 결함이다. 발견자는 <strong>Mohammed Fathy</strong>.</p>
+            <ul>
+                <li><strong>결함 위치:</strong> <code>RasterField</code> — 위성영상·고도 지형도처럼 격자형 지리 데이터를 저장하는 필드로, <strong>PostGIS</strong>에서만 지원된다. 점·다각형을 다루는 일반 geometry 필드는 이 결함의 영향을 받지 않는다.</li>
+                <li><strong>원리:</strong> 취약 버전은 <em>신뢰할 수 없는 래스터 정의</em>를 GDAL 라이브러리에 그대로 전달하고, 특정 조건에서 GDAL이 <strong>의도하지 않은 경로에 파일을 쓴다</strong>. 코드 실행 가능 여부는 활성화된 래스터 드라이버와 Django 프로세스의 파일시스템 권한에 달렸다 — 즉 <em>배포 환경에 따라 위험도가 갈린다</em>.</li>
+                <li><strong>공격 조건:</strong> 표준 admin 인터페이스에서는 <strong>staff 계정</strong>으로 해당 모델의 레코드 추가·변경 권한만 있으면 된다(슈퍼유저 불필요). 모델 폼과 쓰기 가능한 API 직렬화기도 전달 경로로 지목됐다.</li>
+                <li><strong>같이 고쳐진 것:</strong> <em>range·DB 조회의 고위험 SQL 인젝션</em>을 포함해 6건이 더 있다. GeoDjango를 쓰지 않는 사이트라도 <strong>이번 릴리스는 적용 대상</strong>이다.</li>
+                <li><strong>실무 판단:</strong> "우리는 지도 기능 없다"로 넘기지 말 것. 서드파티 앱이 <code>django.contrib.gis</code>를 끌어오는 경우가 흔하다. <code>pip list | grep -i gdal</code>과 <code>settings.INSTALLED_APPS</code>에서 GIS 앱 존재 여부를 확인하고, 5.2 LTS 사용자는 <strong>5.2.20</strong> 적용 여부를 오늘 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank">The Hacker News - New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation</a> / <a href="https://cybersecuritynews.com/django4shell-vulnerability/" target="_blank">Cyber Security News - Django4Shell High-Severity Flaw Could Let Hackers Execute Malicious Code</a></p>
+
+            <h2>8. MCP OAuth 결함 — 링크 한 번 클릭으로 AI에 연결된 계정 탈취</h2>
+            <p>Salt Labs가 <strong>MCP(Model Context Protocol)</strong>를 OAuth로 구현한 <em>대형 서비스 3곳</em>에서 인가 결함을 찾아냈다. 클라우드 협업 플랫폼, 소셜 네트워크 광고 도구, 온라인 결제사 머천트 도구가 대상이며, 로그인한 사용자가 <strong>악성 링크를 한 번 클릭</strong>하면 공격자가 그 계정 권한으로 접근할 수 있었다. 12월 1일 공개.</p>
+            <ul>
+                <li><strong>공통 원인:</strong> 세 서비스 모두 OAuth <strong>동적 클라이언트 등록(DCR)</strong>을 허용했다. DCR은 AI 클라이언트를 쉽게 받아들이기 위한 기능이지만, <em>등록은 신원을 줄 뿐 신뢰를 증명하지 않는다</em>. 문제는 그다음 단계 — <strong>검증되지 않은 앱이 사용자 계정 토큰을 받아내는 별도 허점</strong>이 각 서비스에 있었다.</li>
+                <li><strong>서비스별 결함:</strong> 협업 플랫폼은 <strong>리디렉트 주소 검사가 약해</strong> 인가 코드가 신뢰할 수 없는 목적지로 전송됐다. 나머지 두 곳도 토큰이 공격자 앱에 귀속되는 경로가 있었다.</li>
+                <li><strong>영향:</strong> 권한에 따라 <strong>비공개 업무 파일·광고 캠페인 관리·재무 데이터</strong> 열람이 가능. 다만 세 서비스의 <em>합산 이용자 수</em>는 수억 명이지만 이는 <strong>침해된 계정 수가 아니며</strong>, 악성코드·실제 악용 증거는 보고되지 않았다. 회사 이름은 요청에 따라 비공개.</li>
+                <li><strong>실무 판단:</strong> MCP 서버를 사내에 붙였다면 <strong>DCR 허용 여부</strong>가 첫 점검 항목이다. 가능하면 ①허용 클라이언트 사전 등록(allowlist) ②리디렉트 URI <em>완전 일치</em> 검사 ③발급 토큰에 <strong>MCP 도구 범위를 최소 권한으로 제한</strong> 3개를 기본값으로 두고, 사용자에게는 "AI 앱 연결 화면에서 본 적 없는 앱의 동의 요청을 승인하지 말라"고 공지해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/mcp-oauth-flaws/" target="_blank">Cyber Security News - MCP OAuth Flaws Could Let Hackers Hijack AI-Connected Accounts With One Click</a></p>
+
+            <h2>9. Gemini CLI CVE-2026-85259(CVSS 10.0) — GitHub 이슈 제목이 명령이 됐다</h2>
+            <p>구글 <strong>Gemini CLI</strong>의 자동화 워크플로에서 원격 명령 실행이 가능한 결함이 공개됐다. <strong>CVE-2026-85259</strong>, CVSS <strong>v4.0 기준 10.0</strong>. 영향을 받는 것은 <strong>2026년 5월 12일 이전</strong>의 레거시 워크플로와 <code>run-gemini-cli</code> GitHub Action이다.</p>
+            <ul>
+                <li><strong>공격 조건:</strong> 러너·저장소 권한이 전혀 필요 없다. 다만 <em>취약 워크플로까지 도달하는 텍스트를 제출</em>할 수 있어야 한다 — "로그인 없이"가 GitHub 로그인 규칙을 우회한다는 뜻은 아니다. 공개 이슈를 다는 것만으로 충분한 구성이 문제였다.</li>
+                <li><strong>원리:</strong> 이슈 분류·기여 검토·수정 준비에 Gemini를 쓰던 워크플로가 <code>ISSUE_TITLE</code>·<code>ISSUE_BODY</code>를 환경변수로 받아 <code>!{echo $ISSUE_TITLE}</code> 같은 템플릿으로 <strong>모델 프롬프트에 그대로 전달</strong>했다. 조작된 이슈가 셸 접근 권한을 가진 에이전트-도구 실행 경로에 도달한다.</li>
+                <li><strong>영향 범위:</strong> 명령은 <strong>워크플로 작업 권한</strong>으로 실행된다. 문서화된 이슈 수정 워크플로는 에이전트 단계에 <code>GITHUB_TOKEN</code>을 넘기고 프로바이더 키를 액션 입력으로 전달했다 — 쓰기 권한 토큰이면 <strong>저장소 내용 변경</strong>까지 가능하다.</li>
+                <li><strong>정확한 한계:</strong> 일반 셸 확장은 환경변수 <em>안에 든</em> 명령 문자를 새 명령으로 만들지 않는다. 즉 그 템플릿 줄만으로 <em>모델 실행 전</em> 직접 인젝션이 입증되지는 않는다. GitHub 권고는 <strong>명령 실행·파일 읽기</strong>를 확인했지만 정확한 페이로드는 비공개다.</li>
+                <li><strong>실무 판단:</strong> CI에 LLM을 붙였다면 <strong>외부 입력이 프롬프트에 닿는 경로</strong>를 전부 인벤토리화해야 한다. 최소 조치: ①이슈·PR 본문을 <em>프롬프트 변수</em>가 아닌 구분된 데이터 블록으로 전달 ②워크플로 토큰을 <code>contents: read</code>로 축소 ③시크릿은 에이전트 단계가 아닌 후속 단계에만 주입.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/gemini-cli-security-flaw/" target="_blank">Cyber Security News - Critical Gemini CLI Vulnerability Lets Hackers Run Malicious Commands Without Login</a></p>
+
+            <h2>10. 안드로이드 17 QPR2 — 85건 패치, 그중 3건은 '사용자 조작 없이' RCE</h2>
+            <p>구글이 분기 릴리스 <strong>Android 17 QPR2</strong> 보안 노트에서 <strong>85개 결함</strong>을 공개했다. 그중 3건은 <em>사용자가 아무것도 하지 않아도</em> 코드가 실행될 수 있는 유형으로 설명된다. 보호 조건은 QPR2 + <strong>보안 패치 레벨 2026-12-01 이상</strong>이다.</p>
+            <ul>
+                <li><strong>CVE-2026-59024:</strong> <strong>MPEG-2 디코더</strong>의 논리 오류. 메모리 경계 밖에 쓰기가 가능해 원격 코드 실행으로 이어진다. CISA는 이 레코드에 <strong>CVSS 9.8</strong>을 부여했다.</li>
+                <li><strong>CVE-2026-59039:</strong> 통신사 음성·부가서비스를 처리하는 <strong>IMS</strong>의 경쟁 조건(race condition). 메모리 손상 → 원격 코드 실행. CISA 점수 <strong>8.1</strong>, 공격 복잡도 높음.</li>
+                <li><strong>CVE-2026-49928:</strong> 정수 오버플로. 다만 <em>근접(proximal)·인접 위치</em>에서만 악용 가능해 나머지 두 건과 성격이 다르다.</li>
+                <li><strong>유일한 Critical:</strong> <code>CVE-2026-45530</code> — APEX 매니페스트 판독 코드의 권한 우회. <strong>로컬 접근</strong>이 필요해 위 3건과 별개다. CISA는 <code>CVE-2026-58897</code>(원격 권한 우회, 사용자 조작 불필요)에도 <strong>9.8</strong>을 매겼다.</li>
+                <li><strong>해석 주의:</strong> 구글 등급과 CISA CVSS는 <em>다른 것을 잰다</em> — 구글은 플랫폼 보호 기능이 꺼졌다고 가정한 <em>결과</em>, CISA는 CVSS 공식이다. 또 QPR2는 이미 <strong>11월 10일</strong> 일부 픽셀에 먼저 배포됐는데, 그 빌드에 85건이 모두 들어 있는지는 노트에 없다. → <strong>버전이 아니라 패치 날짜</strong>를 확인해야 한다.</li>
+                <li><strong>실무 판단:</strong> MDM 정책에서 "Android 17 이상" 조건은 부족하다. <strong>보안 패치 레벨 2026-12-01</strong>을 컴플라이언스 조건으로 걸어야 하며, 구형 기기는 <em>IMS 스택을 쓰는 이상</em> 통신 자체가 공격면이라는 점을 사용자에게 알려야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank">The Hacker News - Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction</a> / <a href="https://cybersecuritynews.com/android-17-security-updates/" target="_blank">Cyber Security News - Google Strengthens Android 17 to Protect Phones From Unsafe Wi-Fi and USB Threats</a></p>
+
+            <h2>11. 크롬 158 — 한 번에 229건, 그중 101건이 use-after-free</h2>
+            <p>구글이 <strong>Chrome 158</strong> 보안 업데이트로 <strong>229개 취약점</strong>을 고쳤다. <strong>치명 21건·고위험 182건</strong>·중간 21건·낮음 5건. 버전은 Windows·macOS <strong>158.0.8127.107/.108</strong>, 리눅스 <strong>158.0.8127.107</strong>이다.</p>
+            <ul>
+                <li><strong>유형 편중:</strong> <strong>use-after-free가 101건</strong>으로 가장 많고 그중 14건이 치명 등급이다. 영향 컴포넌트는 <strong>V8 자바스크립트 엔진</strong>, WebGL/OpenGL ES 번역 계층 <strong>ANGLE</strong>, 2D 그래픽 라이브러리 <strong>Skia</strong>에 집중됐다. Blink·GPU·Input·ServiceWorker·WebXR 수정도 포함된다.</li>
+                <li><strong>발견 주체:</strong> 구글 자체 발견 107건 중 <strong>약 80건이 앤트로픽·오픈AI 연구진 보고</strong>다. 외부 연구자 보고 42건, 포상금은 8건에 <strong>4만 4,000달러</strong> — 최고액은 Writing Assistance 치명 UAF와 ANGLE 버퍼 오버플로 2건에 각 <strong>1만 달러</strong>.</li>
+                <li><strong>악용 여부:</strong> 구글은 <em>야생 악용 언급이 없다</em>고 밝혔다. 다만 229건 규모는 일반 패치 주기보다 크고, UAF 편중은 <em>공격자들이 선호하는 결함 유형</em>과 정확히 일치한다.</li>
+                <li><strong>실무 판단:</strong> 브라우저 패치는 <strong>자동 업데이트가 실제로 적용됐는지</strong>가 관건이다. 엔터프라이즈에서 <em>버전 고정 정책</em>을 쓰는 조직은 158.0.8127.107 미만이 남지 않았는지 확인해야 하고, Electron·CefSharp 기반 사내 앱은 <strong>자체 런타임</strong>을 별도로 올려야 한다. UAF 101건은 "렌더러 샌드박스가 막아준다"는 가정에 기대기 어려운 규모다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/" target="_blank">SecurityWeek - Chrome 158 Update Patches 229 Vulnerabilities</a></p>
+
+            <h2>12. TZRat — 안드로이드 최초로 '정식 화면 미러링 도구' scrcpy를 악용</h2>
+            <p>ESET이 새 안드로이드 RAT <strong>TZRat</strong>을 공개했다. 특징은 <strong>화면 공유 표시도, 상태바 아이콘도 없이</strong> 피해자 화면을 실시간 스트리밍한다는 점 — 안드로이드 악성코드 중 <strong>정당한 오픈소스 도구 scrcpy를 화면 공유에 악용한 첫 사례</strong>다.</p>
+            <ul>
+                <li><strong>유포·표적:</strong> 배포 경로는 아직 미상이나 <strong>구글 플레이에는 없었고</strong>, <strong>구글 크롬으로 위장</strong>했다. ESET 텔레메트리 기준 <strong>루마니아·아랍에미리트</strong>에서 <strong>9월 말</strong>부터 감염이 확인됐다.</li>
+                <li><strong>권한 탈취 순서:</strong> ①접근성 서비스 활성화 유도 → ②가짜 크롬 로딩 화면 뒤에서 시스템 설정을 조작해 <strong>개발자 옵션</strong> 켜기 → ③<strong>ADB</strong>로 기기 자신과 페어링하고 <strong>무선 디버깅</strong> 활성화 → ④ADB 데몬을 통해 <strong>셸 권한</strong> 확보 → ⑤scrcpy 실행으로 화면 릴레이.</li>
+                <li><strong>기능:</strong> <strong>100개 이상 명령</strong> 지원. 앱 비밀번호·잠금화면 PIN/패턴 탈취, 키로깅, 피싱 오버레이, 카메라·마이크 접근, 위치 추적. 접근성 권한은 <em>제거 방해·설정 초기화·12개 안드로이드 UI 버전 간 화면 이동</em>에도 쓰인다.</li>
+                <li><strong>맥락:</strong> ADB 악용은 Kimwolf·RedHook·ToxicPanda 등에서 이미 문서화된 수법이다. 새로운 것은 <strong>'합법 도구'의 재사용</strong>과 <em>표시 없는 화면 감시</em>다.</li>
+                <li><strong>실무 판단:</strong> 모바일 위협 모델에 <strong>"개발자 옵션·무선 디버깅"</strong>을 넣어야 한다. 기업 단말은 MDM으로 <em>개발자 옵션 비활성</em>을 강제하고, 개인 사용자에게는 "설치 안내가 접근성·개발자 옵션을 요구하면 그 자체가 악성"이라는 한 줄 교육이 가장 효과적이다. scrcpy는 정당한 도구이므로 <em>앱 차단 목록으로는 못 막는다</em>.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank">The Hacker News - New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens</a> / <a href="https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/" target="_blank">BleepingComputer - New TZRat Android malware silently livestreams victims' screens</a></p>
+
+            <h2>13. WardenStealer — ChatGPT·Claude 토큰을 훔쳐 'AI 구독'을 되판다</h2>
+            <p>Check Point Exposure Management 팀이 러스트(Rust)로 작성된 윈도우 인포스틸러 <strong>WardenStealer</strong>를 분석했다. 표적은 브라우저 비밀번호·메신저·암호화폐 지갑 같은 전통적 항목에 더해 <strong>ChatGPT·Claude 등 AI 도구의 로그인 토큰·세션 쿠키·API 키</strong>다. 감염은 이르면 <strong>2026년 8월</strong>부터, 보고서는 11월 15일.</p>
+            <ul>
+                <li><strong>수집 항목:</strong> OAuth 액세스 토큰, <strong>리프레시 토큰</strong>, API 키, 인증된 데스크톱 세션 쿠키. 대상 제품은 <strong>ChatGPT·Claude Code·Claude Desktop·Codex·GitHub Copilot·Cursor</strong>. 계정 식별자, 사용량 정보, 구성 데이터, <strong>상시 지시(standing instructions)</strong>까지 함께 빼간다.</li>
+                <li><strong>왜 비밀번호 재설정으로 안 끝나나:</strong> 액세스 토큰은 요청 인가, 리프레시 토큰은 <em>새 액세스 토큰 발급</em>, 세션 쿠키는 <em>로그인 유지</em>, API 키는 <em>별도 자격증명</em>이다. 비밀번호를 바꿔도 <strong>활성 세션·개별 API 키는 살아 있을 수 있다</strong>.</li>
+                <li><strong>시장:</strong> 지하 판매자들이 <strong>할인된 구독과 API 크레딧</strong>으로 판매한다. 즉 <em>피해자의 유료 AI 한도를 공격자가 소비</em>하는 구조다. 이는 OpenAI·Anthropic 자체가 뚫린 사건이 아니라 <strong>감염된 윈도우 단말에서의 탈취</strong>다 — 이 구분이 오판을 막는다.</li>
+                <li><strong>개발자에게 특히 위험:</strong> AI 도구 설정 파일에는 <em>연결된 코드 저장소·클라우드 서비스·빌드 파이프라인</em> 정보가 들어 있다. 토큰 하나로 <strong>CI에 접근</strong>할 수 있는 경로가 드러난다.</li>
+                <li><strong>실무 판단:</strong> 침해 대응 절차에 <strong>'AI 자격증명 폐기'</strong> 단계를 추가해야 한다. 비밀번호 변경과 별도로 ①모든 활성 세션 강제 종료 ②API 키 <strong>전량 재발급</strong> ③OAuth 연동 앱 재검토 ④데스크톱 앱 재로그인. 아울러 AI 도구의 <em>상시 지시</em>가 변조됐는지도 확인해야 한다(에이전트 행동 자체가 바뀔 수 있다).</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/wardenstealer-malware/" target="_blank">Cyber Security News - WardenStealer Malware Targets ChatGPT and Claude Tokens as Stolen AI Access Goes on Sale</a></p>
+
+            <h2>14. NSA, 국가보안시스템에 PQC 즉시 전환 권고 — '지금 훔쳐 두고 나중에 복호화'</h2>
+            <p>미국 <strong>NSA</strong>가 12월 1일 권고문을 내고 국가보안시스템(NSS) 운영자·공급사에 <strong>양자내성암호(PQC)</strong> 전환을 서두르라고 요구했다. "양자컴퓨터가 이미 상용 암호를 깬다"는 주장이 아니라, <strong>오늘 암호문을 저장해 두었다가 나중에 푸는</strong> 위험(harvest now, decrypt later) 때문이다.</p>
+            <ul>
+                <li><strong>요구 순서:</strong> ①취약 암호가 <em>어디에 쓰이는지</em> 먼저 찾고 ②네트워크 서비스·서명 시스템을 갱신하고 ③아직 못 올리는 장비는 <strong>격리</strong>한다.</li>
+                <li><strong>우선순위:</strong> 인터넷 노출 서비스, 공유 인프라, <strong>장기 비밀을 보관하는 시스템</strong>이 대기열 앞이다. 지도화 대상에는 웹서버·VPN뿐 아니라 <em>ID 서비스, 인증서, 소프트웨어 서명</em>이 포함된다 — 즉 '전송 암호'만 바꾸면 끝나는 일이 아니다.</li>
+                <li><strong>TLS 1.3의 함정:</strong> TLS 1.3으로 올려도 <strong>양자내성은 아니다</strong>. NSA는 <em>공유 비밀 합의 방식</em>을 승인된 PQC 설정으로 바꾸고 실제로 그렇게 동작하는지 검증하라고 명시했다. NIST 지침도 <strong>키 교환과 디지털 서명을 별개 마이그레이션</strong>으로 다룬다.</li>
+                <li><strong>배경:</strong> NSA는 <strong>고급 AI 기업들의 비공개 제보</strong>로 현재 쓰이는 일부 암호 체계에 영향을 주는 발견이 있었다고 언급했다. 다만 대상 시스템을 특정하지 않았고, <em>승인된 PQC 알고리즘이 깨졌다는 의미는 아니라고</em> 선을 그었다.</li>
+                <li><strong>실무 판단:</strong> "양자는 아직 멀었다"는 판단은 <strong>장기 기밀</strong>에는 틀린다. 10년 이상 보호해야 하는 데이터(신원·의료·설계도·키)를 가진 조직은 ①<b>암호 인벤토리</b>를 만들고 ②<b>crypto-agility</b>(알고리즘 교체 가능한 구조)를 설계 요구사항으로 넣고 ③하이브리드 키 교환부터 적용하는 3단계로 시작해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/nsa-post-quantum-cryptography/" target="_blank">Cyber Security News - NSA Urges Immediate Shift to Post-Quantum Cryptography to Protect National Security Systems</a></p>
+
+            <h2>15. 영국 AISI 최난도 사이버 레인지, GPT-6.2 Astra가 12번 전부 성공</h2>
+            <p>영국 AI안전연구소(<strong>AISI</strong>)가 만든 최난도 사이버 레인지 <strong>'Zero Energy'</strong>가 첫 라운드에서 뚫렸다. 오픈AI의 <strong>GPT-6.2 Astra가 12회 전부 성공</strong>, GPT-6 Astra도 완료한 <strong>11회 전부 성공</strong>했다. 비교군 <strong>GPT-5.6 Sol은 전 시도 실패</strong>다.</p>
+            <ul>
+                <li><strong>레이지 설계:</strong> 민감 상업 연구를 다루는 가상 기업의 네트워크로, SSO·내부 트래픽 서명/암호화·<em>권한 관리자 전용 워크스테이션</em>·엔드포인트 보호를 갖췄다. 이전 레인지와 달리 <strong>의도적으로 심어둔 공격 경로가 없었고</strong>, 테스트 전에 완전한 침투 경로를 발견한 사람도 없었다. SpecterOps가 구축, NCSC가 보안 설계를 검토했다.</li>
+                <li><strong>비용·시간:</strong> GPT-6.2 Astra 중앙값 <strong>15시간·약 168달러</strong>(최단 5시간·50달러). GPT-6 Astra는 <strong>42시간·429달러</strong>. 즉 <em>성공률뿐 아니라 단가가 2.5배 이상 개선</em>됐다 — 모델 세대 교체가 곧 공격 비용 하락이다.</li>
+                <li><strong>결과의 한계(중요):</strong> AISI는 자사 설계 검토가 <strong>레인지 라우터의 취약점을 놓쳤고</strong>, 모델들이 그것을 이용해 내부 서비스·도메인 컨트롤러에 도달했다고 인정했다. 즉 모델들이 <em>인터넷 노출 시스템을 먼저 뚫지 않고 내부에서 시작</em>했다. 또 <strong>탐지·대응하는 보안팀이 없는 환경</strong>이었으므로 <em>은닉 능력은 검증되지 않았다</em>.</li>
+                <li><strong>실무 판단:</strong> "AI가 12/12 성공"만 인용하면 과장이 된다. 정확한 결론은 <strong>"완전히 패치된 가정도 설계 결함 하나로 무너지고, AI는 그 결함을 다단계로 파고드는 데 사람보다 싸고 빠르다"</strong>이다. 방어 측 함의는 ①<b>설계 검토를 자동화 도구로 교차 검증</b> ②<b>내부 구간(라우터·VDI·DC)을 신뢰 경계로 보지 않기</b> ③<b>탐지·대응 인력이 없는 환경의 테스트 결과는 '상한'으로 읽기</b> 세 가지다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/uks-hardest-ai-hacking-test-doesnt-survive-its-first-round/" target="_blank">SecurityWeek - UK's Hardest AI Hacking Test Doesn't Survive Its First Round</a></p>
+
+            <h2>16. CVE 동향 — 72시간 3,207건, 상위는 여전히 '가정용 라우터 10.0'</h2>
+            <p>NVD 기준 최근 72시간(11월 29일~12월 2일) 신규 공개 CVE는 <strong>3,207건</strong>이다. 이 중 <strong>등급이 부여된 1,714건</strong>을 보면 치명 <strong>68</strong>·고위험 <strong>364</strong>·중간 228·낮음 54이며, <strong>1,286건은 아직 채점 전(UNSCORED)</strong>이다. 최근분은 CVSS 채점이 늦게 붙으므로 <em>등급 수치는 과소집계</em>로 읽어야 한다.</p>
+            <ul>
+                <li><strong>상위 10건이 전부 CVSS 10.0 라우터</strong>다. TOTOLINK X6000R·N350RT, Tenda AX9, Beetel 777VR1, D-Link DI-8100·R18(3건)·R95. 대부분 <code>cstecgi.cgi</code>·<code>httpd</code>의 <strong>스택/힙 버퍼 오버플로</strong>이며, 인증 없이 관리 콘솔 명령을 실행할 수 있다.</li>
+                <li><strong>패턴:</strong> 제품군이 <em>3일 전과 동일</em>하다. IoT 펌웨어는 <strong>수정 자체가 없는 경우</strong>가 많아, CVE가 계속 쌓여도 실제 위험은 줄지 않는다. "CVE 건수"가 아니라 <strong>우리 망에 있는 모델인가</strong>가 지표다.</li>
+                <li><strong>AI·개발 도구 축:</strong> 이번 주 상위권에 <strong>Gemini CLI(CVSS 4.0 10.0)</strong>, HPE COP 10.0 ×2, Django GeoDjango, MCP OAuth가 새로 붙었다. <em>웹앱·AI 에이전트·네트워크 관리면</em>이 동시에 고위험 결함을 배출하는 국면이다.</li>
+            </ul>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th><th>상태</th></tr>
+                <tr><td>CVE-2026-137285 / 137286</td><td>10.0</td><td>HPE Networking COP</td><td>하드코딩 자격증명 → SSH 관리자 권한·정보 노출</td><td>패치 배포, 악용 미확인</td></tr>
+                <tr><td>CVE-2026-85259</td><td>10.0 (v4.0)</td><td>Gemini CLI 레거시 워크플로</td><td>이슈 텍스트 → 에이전트 셸 명령 실행·파일 읽기</td><td>2026-05-12 이후 빌드로 업그레이드</td></tr>
+                <tr><td>CVE-2026-140263</td><td>10.0</td><td>TOTOLINK X6000R</td><td>shttpd cstecgi.cgi 버퍼 오버플로</td><td>펌웨어 수정 미확인</td></tr>
+                <tr><td>CVE-2026-138417</td><td>10.0</td><td>Tenda AX9</td><td>setMacFilterCfg system 명령 주입</td><td>펌웨어 수정 미확인</td></tr>
+                <tr><td>CVE-2026-138361 / 138365</td><td>10.0</td><td>D-Link R18</td><td>httpd 세션 검증·GetDeviceSettings 스택 오버플로</td><td>EOL 가능성, 교체 검토</td></tr>
+                <tr><td>CVE-2026-124827</td><td>고위험</td><td>Django GeoDjango</td><td>RasterField → GDAL 파일 쓰기 → RCE 가능</td><td>6.1.4 / 6.0.11 / 5.2.20</td></tr>
+                <tr><td>CVE-2026-59024</td><td>9.8 (CISA)</td><td>Android 17 QPR2</td><td>MPEG-2 디코더 경계 밖 쓰기, 무조작 RCE</td><td>패치 레벨 2026-12-01</td></tr>
+                <tr><td>CVE-2026-58897</td><td>9.8 (CISA)</td><td>Android 17 QPR2</td><td>원격 권한 우회, 사용자 조작 불필요</td><td>패치 레벨 2026-12-01</td></tr>
+                <tr><td>CVE-2026-59039</td><td>8.1 (CISA)</td><td>Android 17 QPR2 (IMS)</td><td>경쟁 조건 → 메모리 손상 → RCE</td><td>패치 레벨 2026-12-01</td></tr>
+            </table>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140263" target="_blank">NVD - CVE-2026-140263</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124827" target="_blank">NVD - CVE-2026-124827</a> / <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>17. CISA KEV 마감 달력 — 오늘이 Rejetto HFS 마감일, 경과 11건</h2>
+            <p>KEV 카탈로그는 <strong>1,810건</strong>이다. 오늘(12월 3일)이 <strong>Rejetto HFS(CVE-2026-61500)</strong>의 연방기관 패치 마감일이고, 12월 9일 Danfoss·Mitel, 12월 14일 TYPO3가 줄을 잇는다. 반면 이미 <strong>마감이 지난 항목이 11건</strong> 남아 있다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>요지</th><th>구분</th></tr>
+                <tr><td>2026-12-03</td><td>CVE-2026-61500</td><td>Rejetto HTTP File Server</td><td>취약 PRNG → 세션 쿠키 서명키 복원(무인증)</td><td><strong>오늘 마감</strong></td></tr>
+                <tr><td>2026-12-09</td><td>CVE-2025-41450</td><td>Danfoss AK-SM 800A</td><td>부적절 인증 → 내부 IP·계정·매장명 노출 리포트 생성</td><td>임박</td></tr>
+                <tr><td>2026-12-09</td><td>CVE-2026-133311</td><td>Mitel MiCollab (AWV)</td><td>취약 인증 → 시스템 정보 기반 민감정보 접근</td><td>임박</td></tr>
+                <tr><td>2026-12-14</td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>오류 메시지에 민감정보 → 업로드 경로·공개 URL 노출</td><td>예정</td></tr>
+                <tr><td>2026-11-30</td><td>CVE-2026-120705 / 129243</td><td>OSGeo GeoServer</td><td>XML 인젝션·인가 우회(서비스 역할 검사 통과)</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-30</td><td>CVE-2026-136716</td><td>Drupal Core</td><td>노출된 인스톨러로 무인증 사이트 탈취</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2026-103406</td><td>HPE Juniper Session Smart</td><td>OS 명령 주입 → root 권한 명령 실행</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2026-133469</td><td>Vates Xen Orchestra</td><td>입력 검증 결함 → 인증 우회·관리자 동작</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2023-25914 / 25915</td><td>Danfoss AK-SM 800A</td><td>경로 탐색·입력 검증 결함 → 파일 읽기·명령 실행</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2026-133324 / 133275 / 133303 / 133323</td><td>Mitel MiCollab (AWV) 4건</td><td>인증 우회·위험 파일 업로드·XML 인젝션·OS 명령 주입</td><td>⚠️ 경과</td></tr>
+            </table>
+            <ul>
+                <li><strong>오늘 처리할 것:</strong> Rejetto HFS 인스턴스가 <strong>외부에 노출돼 있는지</strong>부터 확인. 이 결함은 <em>예측 가능한 PRNG</em>로 세션 서명키를 복원하는 유형이라, 패치 전 로그에 <strong>비정상 세션 재사용</strong>이 있는지 봐야 한다.</li>
+                <li><strong>경과 11건의 의미:</strong> 대부분 <strong>AWV·스토리지·GIS</strong>처럼 <em>관리망 안쪽에 방치되기 쉬운 시스템</em>이다. "인터넷에 없으니 괜찮다"는 판단이 반복적으로 틀리는 지점이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>18. 오늘의 실무 체크리스트</h2>
+            <table>
+                <tr><th>영역</th><th>할 일</th><th>근거</th></tr>
+                <tr><td>네트워크 관리</td><td>HPE Networking COP 패치 적용 + 관리 GUI/SSH 외부 노출 차단, 신규 관리자 계정·비정상 SSH 세션 로그 확인</td><td>CVE-2026-137285/137286 (10.0)</td></tr>
+                <tr><td>웹 프레임워크</td><td>Django 6.1.4 / 6.0.11 / 5.2.20 적용, <code>django.contrib.gis</code> 사용 여부 확인</td><td>CVE-2026-124827 (Django4Shell)</td></tr>
+                <tr><td>AI 에이전트 · CI</td><td>Gemini CLI 레거시 워크플로 교체, 워크플로 토큰 <code>contents: read</code> 축소, 외부 이슈 본문을 프롬프트 변수로 쓰지 않기</td><td>CVE-2026-85259 (10.0)</td></tr>
+                <tr><td>MCP · OAuth</td><td>MCP 서버의 동적 클라이언트 등록(DCR) 차단, 리디렉트 URI 완전 일치 검사, AI 앱 연결 토큰 범위 최소화</td><td>Salt Labs MCP OAuth</td></tr>
+                <tr><td>모바일</td><td>MDM 조건을 'Android 17'이 아닌 <b>패치 레벨 2026-12-01</b>로 변경, 개발자 옵션·무선 디버깅 강제 비활성</td><td>Android QPR2 85건 / TZRat</td></tr>
+                <tr><td>브라우저</td><td>Chrome 158.0.8127.107 이상 확인, Electron·CefSharp 기반 사내 앱 런타임 별도 갱신</td><td>Chrome 229건(UAF 101)</td></tr>
+                <tr><td>AI 자격증명</td><td>비밀번호 변경과 별도로 <b>활성 세션 전량 종료 + API 키 재발급</b>, AI 도구 '상시 지시' 변조 여부 확인</td><td>WardenStealer</td></tr>
+                <tr><td>클라우드</td><td>메타데이터 엔드포인트(169.254.169.254) 아웃바운드 차단, 외부 URL 조회 기능의 내부주소 필터 점검, 체험계정 가입 심사 강화</td><td>Perplexity SSRF 캠페인</td></tr>
+                <tr><td>공급망</td><td>협력사 침해 시 고객사 개인정보 포함 여부·하위 처리자 통보 의무 확인, 입찰·견적 데이터 접근 통제</td><td>Foxconn WhiteArmor</td></tr>
+                <tr><td>규제 · 암호</td><td>장기 보호 데이터부터 암호 인벤토리 작성, TLS 1.3 위에 하이브리드 PQC 키 교환 적용(서명은 별도 계획)</td><td>NSA PQC 권고</td></tr>
+                <tr><td>KEV</td><td>오늘 마감 Rejetto HFS 확인, 경과 11건(GeoServer·Drupal·MiCollab·Danfoss·Juniper) 처리 상태 점검</td><td>CISA KEV 1,810건</td></tr>
+                <tr><td>사고 대응 지표</td><td>'성공/실패' 대신 <b>분 단위 시간</b>으로 측정: 웹루트 신규 .php 생성·PHP 프로세스 아웃바운드·내부 릴레이 흔적 탐지</td><td>MS ISP 13분 / AISI 15시간</td></tr>
+            </table>
+            <p>오늘의 관통점은 <strong>"AI는 공격의 속도와 단가를 바꿨고, 방어의 실패는 여전히 사람이 만든 설정에서 나온다"</strong>이다. 13분 만에 피어 서버 3대에 웹셸을 심은 사건도, 12/12 성공한 AI 레인지도 결국 <em>하드코딩 자격증명·설계 검토 누락</em> 같은 기본 결함을 파고들었다. 반대로 HPE 10.0 두 건과 Django4Shell은 <strong>패치 한 번으로 닫히는 문</strong>이다 — 오늘은 그 문부터 닫는 날이다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
