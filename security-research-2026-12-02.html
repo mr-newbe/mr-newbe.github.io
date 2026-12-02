@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 [클래식] Why Johnny Can't Encrypt (Whitten &amp; Tygar, USENIX Security 1999) — 90분에 12명 중 4명만 성공, 3명은 '암호화했다'고 믿으며 평문을 보냈다 (인용 1,404회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 [클래식] '암호는 수학이 아니라 사람에서 무너진다' — PGP 5.0 사용성 실험, Why Johnny Can't Encrypt</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-02 · 카테고리: Research (클래식 논문 · 사용성 보안(usable security) · 이메일 암호화 · PGP 5.0)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Why Johnny Can't Encrypt: A Usability Evaluation of PGP 5.0<br>
+        <strong>저자:</strong> Alma Whitten (Carnegie Mellon University), J. D. Tygar (UC Berkeley — EECS &amp; SIMS)<br>
+        <strong>출처:</strong> 8th USENIX Security Symposium, Washington D.C., 1999년 8월 23–26일<br>
+        <strong>분야:</strong> 사용성 보안(usable security) · 보안 사용자 인터페이스 · 이메일 암호화 · 공개키 신뢰 모델<br>
+        <strong>키워드:</strong> usable security · cognitive walkthrough · laboratory user test · public-key model · key server · trust/validity label · barn door property<br>
+        <strong>인용:</strong> OpenAlex 기준 <strong>1,404회</strong> (USENIX Security 1999 레코드) — 사용성 보안 분야의 사실상 창립 문서<br>
+        <strong>원문:</strong> <a href="https://www.usenix.org/legacy/events/sec99/full_papers/whitten/whitten.pdf" target="_blank" rel="noopener">USENIX legacy PDF</a> · <a href="https://www.usenix.org/conference/8th-usenix-security-symposium/presentation/why-johnny-cant-encrypt-usability-evaluation-pgp-50" target="_blank" rel="noopener">USENIX 발표 페이지</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 1999년의 질문이 2026년에도 그대로 남아 있다</h2>
+    <p>보안 사고의 상당수는 암호가 뚫려서가 아니라 <strong>사람이 잘못 써서</strong> 일어납니다. 그런데 1990년대 말까지 보안 소프트웨어의 사용성은 "UI 디자이너가 표준 기법만 잘 적용하면 되는 문제"로 취급됐습니다. 이 논문은 그 가정을 정면으로 반박합니다. <strong>"효과적인 보안은 별도의 사용성 기준을 요구하며, 표준 UI 설계 모델로는 결코 달성되지 않는다"</strong>는 것이 저자들의 주장입니다.</p>
+    <p>실험 대상은 당시 가장 야심찬 소비자용 암호 소프트웨어였던 <strong>PGP 5.0</strong>입니다. PGP는 마케팅 자료에서 "크게 개선된 그래픽 인터페이스가 복잡한 수학적 암호를 초보 컴퓨터 사용자도 쓸 수 있게 만든다"고 자랑했습니다. 저자들은 그 문장을 문자 그대로 받아들여 시험대에 올렸고, 결과는 처참했습니다. <strong>90분이 주어진 12명 중 4명(1/3)만이 서명과 암호화를 올바르게 수행</strong>했고, <strong>3명(1/4)은 암호화했다고 믿으면서 비밀을 평문으로 전송</strong>했습니다.</p>
+    <p>27년이 지난 지금도 이 논문의 질문은 유효합니다. 열두 단어 시드구문, 지갑 주소 앞뒤 4자리 확인, 메신저의 60자리 안전 번호, 패스키 등록 — 우리는 여전히 <em>사용자에게 위협 모델을 위임하는</em> 설계와 싸우고 있습니다. 이 논문은 그 논쟁의 출발점입니다.</p>
+
+    <h2><i class="fa-solid fa-flask"></i> 실험 설계 — 90분, 참가자 12명, '정치 캠페인'이라는 현실적인 시나리오</h2>
+    <p>저자들은 두 가지 방법을 썼습니다. 먼저 보안·사용성 양쪽 전문성이 필요한 <strong>인지적 워크스루(cognitive walkthrough)</strong>로 PGP 5.0 인터페이스의 학습 경로를 정적 분석하고, 이어서 실험실 <strong>사용자 테스트</strong>로 실제 사람을 관찰했습니다. 실험 설정은 이렇습니다.</p>
+    <ul>
+        <li><strong>참가자 12명</strong> — 모두 이메일 숙련자였고, 최소 대학 재학 이상(대학원 졸업자 포함), 나이 20~49세, 직업은 그래픽 아티스트·프로그래머·의대생·행정직·작가 등으로 다양했습니다. 결정적으로 <strong>단 한 명도 실험 전에 공개키와 개인키 암호의 차이를 설명하지 못했습니다.</strong></li>
+        <li><strong>시나리오</strong> — 참가자는 정치 캠페인에 자원봉사를 해서 <em>캠페인 코디네이터</em> 역할을 맡았고, 후보의 비밀 일정(제안된 여행 동선)을 팀원 5명에게 <strong>서명하고 암호화한</strong> 이메일로 보내야 합니다. 캠페인에 개인적 투자가 있다고 가정해, 참가자가 비밀을 진짜로 지키고 싶어 하도록 유도했습니다.</li>
+        <li><strong>환경</strong> — PGP가 이메일을 직접 다루지 않으므로 Eudora를 함께 제공했고(플러그인 평가 목적), Eudora 사용법만 간단히 교육했습니다. PGP·Eudora 매뉴얼과 포맷된 플로피 디스크가 제공됐고, 원하는 만큼 참고하도록 허용했습니다.</li>
+        <li><strong>90분 하드 스톱</strong> — 작업 설명을 받은 시점부터 세션 종료까지 90분. 시간 제한은 "몇 시간의 합리적 노력 안에 성공하는가"라는 기준을 실제로 측정하기 위한 장치였습니다.</li>
+        <li><strong>테스트 모니터의 역할극</strong> — 모니터는 캠페인 매니저나 팀원 행세로 더미 계정에서 답장을 보냈습니다. 참가자가 위험한 실수를 하면(예: 평문 전송) "암호화가 중요하다"는 최소한의 정보만 주고, "복호화가 안 된다"고 알려 주는 식으로 <strong>현실의 도움 요청과 같은 조건</strong>을 만들었습니다. 팀원 5명의 키는 캠페인 매니저 키로 서명된 뒤 MIT 기본 키서버에 올려 두었습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 결과 ① — 4/12만 성공, 3/12는 '암호화된 줄 알고' 평문을 보냈다</h2>
+    <p>논문의 결론부에 정리된 핵심 수치입니다.</p>
+    <ul>
+        <li><strong>성공률 1/3</strong>: 12명 중 4명(P6, P8, P10, P12)만이 팀원들에게 올바르게 암호화된 이메일을 보내는 데 성공했습니다. P3는 캠페인 매니저 한 명에게만 성공했고 팀 전체에는 실패했습니다.</li>
+        <li><strong>위험한 오류 1/4</strong>: 3명(P4, P9, P11)이 <strong>암호화하지 않은 채 비밀을 그대로 전송</strong>했습니다. P9와 P11은 곧 알아차렸지만, <strong>P4는 보안이 '투명하게' 자동 적용되는 줄 믿고</strong> 그대로 진행했습니다. 세 사례 모두 참가자가 시스템을 이리저리 탐색하며 기능을 알아보던 중에 발생했습니다.</li>
+        <li><strong>탐색 비용</strong>: P4는 암호화를 아예 "켜는" 방법을 찾지 못했고, Preferences를 바꾸면 암호화가 켜진 줄 착각했습니다. P2는 암호화 방법을 찾는 데만 30분 이상 걸렸고(그 방법은 PGP 설정을 바꿔 Eudora 안에 PGPMenu를 표시하는 것이었습니다), P3는 25분 동안 테스트 메시지를 반복 전송하며 실패하다가 결국 플러그인 버튼을 쓰라는 힌트를 받고 나서야 성공했습니다.</li>
+        <li><strong>패스프레이즈</strong>: 참가자들은 대부분 <strong>공백 없는 8~10자</strong>의, 사실상 표준 비밀번호 수준의 패스프레이즈를 골랐습니다. 한 명(P12)은 세션 도중 패스프레이즈를 잊어버려 <strong>새 키쌍을 생성</strong>해야 했습니다.</li>
+        <li><strong>서명·검증</strong>: 암호화에 성공한 참가자는 서명도 할 수 있었지만, 서명에 큰 의미를 부여했는지는 확인되지 않았습니다. PGP 5.0의 복호화 버튼이 검증까지 함께 수행했기 때문에 <strong>검증이 일어나고 있다는 사실 자체를 인지하지 못한</strong> 경우가 많았습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-key"></i> 결과 ② — 11명 중 7명이 '자기 공개키'로 암호화했다: 모델의 붕괴</h2>
+    <p>가장 흥미로운 실패는 기능 미숙이 아니라 <strong>공개키 모델 자체에 대한 오해</strong>였습니다.</p>
+    <ul>
+        <li>암호화 방법을 알아낸 11명 중 <strong>7명(P1, P2, P7, P8, P9, P10, P11)이 자기 자신의 공개키로만</strong> 암호화했습니다. 받는 사람의 공개키로 암호화해야 한다는 사실을 몰랐던 것입니다. 이 7명 중 실제로 성공한 사람은 P8과 P10뿐이었고, 그것도 테스트 모니터가 팀원 행세로 꽤 노골적인 힌트를 준 뒤였습니다.</li>
+        <li><strong>P5는 모델을 완전히 뒤집어 이해</strong>했습니다. 자기 키쌍을 만드는 대신 <em>팀원 각자의 키쌍을 대신 생성</em>한 뒤, 자기가 만든 5개의 공개키로 비밀을 암호화해 보냈습니다. "팀원들이 복호화할 수 없다"는 피드백을 두 번 받고도 오류에서 빠져나오지 못했습니다.</li>
+        <li><strong>P1, P7, P11</strong>은 팀원의 공개키가 필요하다는 것을 어렴풋이 깨달았지만 끝내 올바르게 암호화하지 못했고, <strong>P2는 두 번의 피드백 뒤에도 무엇이 잘못됐는지 이해하지 못했습니다.</strong></li>
+    </ul>
+
+    <h2><i class="fa-solid fa-diagram-project"></i> 결과 ③ — 키 배포·복호화·신뢰: 단계마다 다른 벽</h2>
+    <ul>
+        <li><strong>공개키 배포</strong>: 12명 중 10명이 팀원에게 키를 공개했습니다(5명은 키서버, 3명은 이메일, 2명은 둘 다). 나머지 2명(P4, P5)은 앞 단계에서 너무 막혀 키 배포까지 가지 못했습니다. P1·P11·P12는 <strong>키쌍 아이콘이 공개키와 개인키를 구분하지 못해</strong>, 키서버로 보내면 개인키까지 공개될까 봐 두려워했습니다.</li>
+        <li><strong>상대 키 획득</strong>: 8명이 팀원의 공개키를 얻었고 <strong>전원이 키서버를 사용</strong>했습니다(그중 5명은 이메일 힌트 후). P1은 이메일에서 키를 가져오려다 25분을 허비했는데, 클립보드에 복사한 키를 <em>가져오기(import)</em> 하는 대신 계속 <em>복호화</em>하려고 시도했습니다. P7은 키서버 조회가 한 번 실패하자(아마 이름 오타) 곧바로 포기했습니다.</li>
+        <li><strong>복호화</strong>: 암호문을 받은 5명 중 P10은 25분을 시도하고도 실패했고, P9는 <strong>암호문 블록을 '키'로 착각</strong>해 발신자에게 "키를 보낸 적 없다"는 답장을 받고 나서야 복호화했습니다. P6은 복호화 결과를 보는 방법을 몰라 10분을 헤맸습니다.</li>
+        <li><strong>신뢰 판단</strong>: 키를 얻은 8명 중 <strong>3명(P1, P6, P11)만이</strong> "이 키를 믿어도 되나"라는 의문을 표했습니다. P6은 팀원 키가 캠페인 매니저 키로 서명돼 있다는 것을 알아채고 신뢰 근거로 삼았지만, <strong>세 명 모두 PGPKeys가 제공하는 trust/validity 라벨은 전혀 사용하지 않았습니다.</strong> P11은 남은 10분을 "믿어도 되는지 모르겠다"는 고민으로 보냈습니다.</li>
+        <li><strong>백업·폐기</strong>: 백업 폐기 인증서(revocation certificate) 생성은 직접 프롬프트를 줘도 제대로 측정하기 어려웠습니다. P6은 테스트 키를 만들고 폐기했지만 키서버에 아무것도 올리지 않은 채 "과업을 완료했다"고 생각했습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-ruler-combined"></i> 진단 — '보안을 위한 사용성'의 4가지 기준과 보안의 5가지 고유 성질</h2>
+    <p>이 논문이 오늘날까지 인용되는 이유는 실험 수치보다 <strong>개념 틀</strong>입니다. 저자들은 보안 소프트웨어의 사용성을 이렇게 정의합니다. 사용자가 <strong>(1) 수행해야 할 보안 작업을 확실히 인지하고, (2) 그 방법을 알아낼 수 있으며, (3) 위험한 오류를 저지르지 않고, (4) 계속 쓰고 싶을 만큼 편안해야</strong> 한다. PGP 5.0은 네 가지 모두에서 실패했습니다.</p>
+    <p>그리고 보안이 일반 UI와 다른 이유로 <strong>다섯 가지 성질</strong>을 듭니다.</p>
+    <ul>
+        <li><strong>동기 없는 사용자(unmotivated user)</strong> — 사람들은 보안을 관리하려고 컴퓨터를 켜지 않습니다. 이메일을 보내려고 켜지죠. 보안은 항상 부차적 목표이고, 어려우면 포기됩니다.</li>
+        <li><strong>추상성(abstraction)</strong> — 보안 정책은 추상적 규칙의 체계이고, 프로그래머에게는 당연한 이 추상화가 일반 사용자에게는 낯설고 반직관적입니다.</li>
+        <li><strong>피드백 부재(lack of feedback)</strong> — 보안 설정의 상태는 복잡해서 요약이 어렵고, "사용자가 진짜 원하는 것"은 사용자만 알기 때문에 오류 검사도 제한적입니다.</li>
+        <li><strong>헛간 문(barn door)</strong> — 비밀이 잠깐이라도 보호 없이 노출되면 이미 읽혔는지 알 수 없습니다. 되돌릴 수 없으므로 <em>사전</em> 예방이 필수입니다.</li>
+        <li><strong>최약 고리(weakest link)</strong> — 한 곳만 뚫리면 끝이므로, 사용자가 모든 측면에 주의하도록 <em>안내</em>해야 합니다. 워드프로세서처럼 탐색하며 배우게 두면 안 됩니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> 27년 후 — 'Why Johnny Still, Still Can't Encrypt' (2015)</h2>
+    <p>이 논문이 일회성 비판이 아니라는 증거가 후속 연구입니다. Ruoti·Andersen·Zappala·Seamons는 2015년 <em>Why Johnny Still, Still Can't Encrypt: Evaluating the Usability of a Modern PGP Client</em>(arXiv:1510.08555)에서 웹메일과 통합되는 현대적 PGP 클라이언트 <strong>Mailvelope</strong>를, 역시 <strong>참가자 두 명이 짝을 이뤄</strong> 서로 안전하게 통신하는 과업으로 시험했습니다. 초록의 결론은 이렇습니다.</p>
+    <p style="border-left:3px solid var(--accent-color); padding-left:12px; color:var(--muted-text);">"<em>Why Johnny Can't Encrypt</em>로부터 15년이 훨씬 지난 뒤에도, 현대적인 PGP 도구는 여전히 대중이 쓸 수 없는 수준이다(modern PGP tools are still unusable for the masses)."</p>
+    <p>같은 팀의 CHI 2016 논문(arXiv:1510.08554, "We're on the Same Page: A Usability Study of Secure Email Using Pairs of Novice Users")은 짝 단위 실험 방법론까지 이어받아, 문제가 특정 제품의 버그가 아니라 <strong>PGP 패러다임 자체의 인지 부하</strong>임을 보여줍니다.</p>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 관점 — 이 논문에서 가져갈 것</h2>
+    <ul>
+        <li><strong>사용성 실패는 '사용자 탓'이 아니라 계량 가능한 설계 결함입니다.</strong> 성공률(1/3), 위험 오류율(1/4), 단계별 소요 시간을 숫자로 제시한 이 논문의 방식은 오늘날 보안 제품 평가에도 그대로 유효한 방법론입니다.</li>
+        <li><strong>위협 모델을 사용자에게 위임하지 마세요.</strong> "받는 사람의 키를 골라라", "키서버에서 키를 가져와 신뢰도를 판단하라", "폐기 인증서를 백업하라" — 이 세 가지를 평범한 사용자에게 맡기면 12명 중 4명이 남습니다. 그래서 지금의 해법은 <em>키 관리의 회수</em>입니다. 종단간 암호화의 기본화, 키 투명성 로그, 자동 키 교체, 그리고 기기 간 동기화되는 패스키가 그 방향입니다.</li>
+        <li><strong>'헛간 문' 원칙은 기본값 설계로 구현됩니다.</strong> 비밀은 한 번 새면 되돌릴 수 없으므로, 안전한 기본값과 <em>사전</em> 경고가 사후 경고보다 중요합니다. 암호화가 '투명하다'고 믿게 만드는 UI는 편리함이 아니라 위험입니다.</li>
+        <li><strong>실험 설계 자체가 교훈입니다.</strong> 지킬 가치가 있는 비밀을 주고, 동료에게 도움을 청할 수 있게 하고, '힌트 없이 성공'을 측정하는 방식은 오늘날 LLM 에이전트의 보안 평가에도 그대로 옮겨 쓸 수 있는 틀입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://www.usenix.org/legacy/events/sec99/full_papers/whitten/whitten.pdf" target="_blank" rel="noopener">Why Johnny Can't Encrypt: A Usability Evaluation of PGP 5.0</a> (Whitten &amp; Tygar, 8th USENIX Security Symposium, 1999) — PDF, 82쪽(슬라이드 포함)</li>
+        <li>USENIX 발표 페이지: <a href="https://www.usenix.org/conference/8th-usenix-security-symposium/presentation/why-johnny-cant-encrypt-usability-evaluation-pgp-50" target="_blank" rel="noopener">usenix.org — 8th USENIX Security Symposium</a></li>
+        <li>후속 연구: <a href="https://arxiv.org/abs/1510.08555" target="_blank" rel="noopener">Why Johnny Still, Still Can't Encrypt: Evaluating the Usability of a Modern PGP Client</a> (Ruoti, Andersen, Zappala, Seamons · arXiv:1510.08555, 2015)</li>
+        <li>관련 연구: <a href="https://arxiv.org/abs/1510.08554" target="_blank" rel="noopener">"We're on the Same Page": A Usability Study of Secure Email Using Pairs of Novice Users</a> (CHI 2016 · arXiv:1510.08554)</li>
+        <li>인용 수: OpenAlex 기준 1,404회 (USENIX Security 1999 레코드, 2026-12-02 조회)</li>
+    </ul>
+    <p>※ 이 글은 1999년 공개 실험 연구를 요약한 것입니다. 실험은 PGP 5.0(1999)과 Eudora 환경에서 수행됐으며, 오늘날의 PGP 구현·UI와는 다릅니다. 다만 키 관리·신뢰 판단·백업을 사용자에게 위임하는 설계 문제는 지금도 동일하게 반복되고 있습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
