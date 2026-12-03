@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-04</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-04 | <i class="fa-solid fa-tags"></i> Daily News, Linux Netfilter, CVE-2026-139281, CODESYS, CVE-2026-127148, vBulletin2Shell, CVE-2026-137330, TeamCity, CVE-2026-136858, DevGating, PyPI, Lunex Stealer, ReLeak, M365 Copilot, Entra ID, device-code phishing, TRG-STA-1128, ICS, MCP, MIOU, GitDoor, ransomware ban, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. 21년 묵은 리눅스 커널 IPv6 결함 — 방화벽 규칙을 그대로 통과한다 (CVE-2026-139281)</h2>
+            <p>리눅스 커널의 <strong>Netfilter 연결 추적(conntrack)</strong>에서 <strong>CVE-2026-139281</strong>(CVSS 9.1)이 공개됐다. 원격 공격자가 조작한 IPv6 패킷을 보내 <em>상태 기반 방화벽 규칙을 우회</em>하고, 규칙이 차단해야 할 서비스에 접근할 수 있다. 결함이 들어온 시점은 conntrack 서브시스템이 추가된 <strong>2.6.15(2006년 1월)</strong>로, 취약 코드의 나이는 약 <strong>21년</strong>이다.</p>
+            <ul>
+                <li><strong>수정 시점:</strong> 업스트림 한 줄짜리 수정이 <strong>11월 1일</strong> 메인라인 <code>7.4-rc1</code>에 들어갔고, 레드햇 보안 권고는 이 결함을 <em>Critical</em>로 분류했다. 기술 세부 내용은 <strong>8월부터 공개</strong>돼 있었다.</li>
+                <li><strong>지금 고쳐야 하는 버전:</strong> <code>5.10.275</code> · <code>5.15.226</code> · <code>6.1.193</code> · <code>6.6.163</code> · <code>6.12.119</code> · <code>6.18.65</code> · <code>7.3.6</code>. 즉 <em>7.3 계열까지 전부</em> 해당한다.</li>
+                <li><strong>배포판 상태:</strong> 데비안은 안정판 <em>bookworm·trixie</em>를 오늘 기준 여전히 취약으로 표기(보안 채널 커널 포함). 우분투는 표준 커널 패키지를 <em>평가 필요</em>로 두고 <strong>Medium</strong> 우선순위를 부여했다 — 업스트림 평가(9.1)와 <em>온도 차</em>가 크다.</li>
+                <li><strong>임시 완화:</strong> 레드햇은 IPv6를 쓰지 않는 시스템에서 <strong>IPv6 비활성화</strong>를 권고했다. 데비안·우분투는 공식 우회책을 제시하지 않았다.</li>
+                <li><strong>실무 판단:</strong> 이 결함이 위험한 경우는 <em>호스트 자신의 방화벽 규칙이 민감 서비스 앞의 유일한 방어선</em>일 때다. 클라우드 보안그룹·외부 LB 뒤에 있다면 노출면이 작지만, 컨테이너 호스트처럼 <strong>iptables/nftables로 내부 서비스를 격리</strong>하는 구조는 즉시 확인해야 한다. <code>uname -r</code>로 커널을 확인하고, 위 고정 버전 미만이면 <strong>IPv6 사용 여부와 무관하게</strong> 패치 일정을 잡는 편이 안전하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank">The Hacker News - Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls</a> / <a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank">BleepingComputer - Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules</a></p>
+
+            <h2>2. CODESYS 치명 결함 — 비밀번호 없이 PLC에서 코드 실행, 1,000만 대 생태계 (CVE-2026-127148)</h2>
+            <p>PLC 런타임 소프트웨어 <strong>CODESYS Control</strong>에서 <strong>CVE-2026-127148</strong>(CVSS 9.8)이 나왔다. 컨트롤러의 <em>온라인 서비스</em>(프로그래밍·관리 인터페이스)에 네트워크로 닿기만 하면 <strong>비밀번호도, 사용자 조작도 없이</strong> 코드를 실행할 수 있다. 원인은 온라인 서비스 트래픽을 처리하는 두 컴포넌트의 <strong>범위 초과 쓰기(out-of-bounds write)</strong>다.</p>
+            <ul>
+                <li><strong>패치 격차가 핵심:</strong> 영향받는 26개 제품 중 <strong>13개만</strong> <code>3.5.22.50</code>으로 즉시 수정 가능하다(Control RTE/Win SL, Runtime Toolkit, Gateway, HMI SL, Safety SIL2, Development System 3 등). 나머지 <strong>13개 — 리눅스 기반 런타임 포함</strong> — 는 <code>4.24.0.0</code>을 <strong>이번 달까지 기다려야</strong> 한다.</li>
+                <li><strong>엔지니어링 워크스테이션도 범위:</strong> 수정되는 1군에 <em>CODESYS Safety SIL2</em>와 <em>개발 시스템 내 시뮬레이션 런타임</em>이 포함된다. 즉 현장 컨트롤러뿐 아니라 <strong>설계·프로그래밍 PC</strong>도 공격면이다. 다만 인증된 안전 기능 자체가 무력화되는지는 입증되지 않았다.</li>
+                <li><strong>한 벤더 제품이 아니다:</strong> 벡호프 CX 컨트롤러, WAGO 터치패널, PLCnext, 라즈베리파이용 런타임까지 <em>같은 코드</em>가 들어간다. 벤더 생태계 기준 <strong>1,000만 대 이상</strong>의 호환 컨트롤러가 사용 중이다(취약 기기 수와는 다른 수치).</li>
+                <li><strong>연구 프로젝트 PLC2SHELL:</strong> OT 보안업체 Limes Security가 CODESYS Control·Visualization·엔지니어링 컴포넌트에서 약 <strong>40개 결함</strong>을 찾았고 <strong>11건에 CVE</strong>가 부여됐다. Windows·Linux·VxWorks 런타임과 실제 <em>슈나이더 Modicon M241</em>에서 코드 실행을 시연했으나, 익스플로잇 상세는 패치 확산 전까지 비공개다.</li>
+                <li><strong>실무 판단:</strong> 2군 제품(리눅스 SL·RPi SL·PFC100/200 등)은 <strong>이번 달 내내 무방비</strong>다. 이 구간은 온라인 서비스 포트(기본 11740/TCP 등)를 <em>엔지니어링 VLAN으로만</em> 제한하는 것이 유일한 완화다. 인터넷에 노출된 CODESYS 런타임은 그 자체로 <strong>원격 코드 실행 노출</strong>로 취급해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank">The Hacker News - Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password</a></p>
+
+            <h2>3. vBulletin2Shell — 공개 PoC까지 나온 무인증 RCE (CVE-2026-137330)</h2>
+            <p>자체 호스팅 포럼 소프트웨어 <strong>vBulletin</strong>의 치명 결함 <strong>CVE-2026-137330</strong>에 대해 <strong>전체 분석과 PoC가 공개</strong>됐다. 계정 없이 요청 <em>한 번</em>으로 서버에서 OS 명령을 실행할 수 있고, 명령은 <strong>웹 서버 사용자 권한</strong>으로 돌아 포럼 설정 파일과 DB에 접근할 수 있다.</p>
+            <ul>
+                <li><strong>점수:</strong> VulnCheck 기준 <strong>CVSS 3.1 = 9.8</strong>, <strong>CVSS 4.0 = 9.3</strong>. NVD는 자체 산정 없이 VulnCheck 점수를 그대로 표시한다. CISA KEV에는 <em>아직 등재되지 않았고</em>, 확인된 실제 공격도 없다.</li>
+                <li><strong>원인:</strong> BBCode 첨부 설정 처리 과정의 <strong>PHP 객체 주입</strong>. 신뢰할 수 없는 입력이 저장 객체를 재구성하는 코드에 도달해 시스템 명령으로 전환된다.</li>
+                <li><strong>패치 버전:</strong> <code>6.2.2 PL1</code> · <code>6.2.3 PL1</code> · <code>6.2.4 PL1</code>. 11월 19일 업데이트로 배포됐다. ⚠️ <strong>버전 번호가 높다고 안전하지 않다</strong> — 6.2.3·6.2.4의 <em>PL1 이전 빌드</em>는 여전히 취약하다. 구버전 사용자는 6.2.4 PL1로 올려야 한다.</li>
+                <li><strong>완화:</strong> 벤더는 공식 우회책을 제시하지 않았다. 연구자는 WAF 규칙을 임시안으로 언급했으나 독립 검증은 없다. <strong>vBulletin Cloud</strong>는 자동 패치되어 조치 불필요.</li>
+                <li><strong>실무 판단:</strong> PoC가 공개된 <em>무인증 RCE</em>는 스캐너가 며칠 안에 전부 훑는다. 폐쇄된 사내 포럼이라도 <strong>6.2.4 PL1 미만이면 오늘 패치</strong>하고, 패치 전에는 <code>ajax.php</code>·<code>attachment</code> 관련 요청에서 비정상 <code>system</code> 호출 흔적을 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank">The Hacker News - Critical vBulletin Flaw Gets Public Exploit for Unauthenticated RCE</a> / <a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank">BleepingComputer - Critical vBulletin flaw lets attackers run commands without logging in</a></p>
+
+            <h2>4. JetBrains TeamCity — 빌드 에이전트를 가로채 시크릿을 빼간다 (CVE-2026-136858)</h2>
+            <p>JetBrains가 온프레미스 <strong>TeamCity</strong>의 치명 결함 <strong>CVE-2026-136858</strong>(CVSS <strong>9.1</strong>)을 공개했다. HTTP(S)로 TeamCity 서버에 닿을 수 있는 <strong>무인증 공격자</strong>가 기존 <em>인가된 빌드 에이전트를 사칭</em>할 수 있다.</p>
+            <ul>
+                <li><strong>공격 결과:</strong> 빌드 가로채기, <strong>빌드 시크릿 접근</strong>, 빌드 결과·아티팩트 변조. 정상 에이전트를 밀어내고 그 에이전트에 전달되는 자격증명을 받아낼 수 있으며, <em>변조된 아티팩트를 소비하는 하위 빌드</em>가 공격자 코드를 실행하게 된다.</li>
+                <li><strong>영향 범위:</strong> <em>모든</em> TeamCity On-Premises 버전. 수정 버전은 <code>2026.1.7</code> · <code>2026.2.3</code> · <code>2026.3</code>. 재시작이 어려우면 <strong>보안 패치 플러그인</strong>(2021.2 이상)을 쓸 수 있다. Cloud는 조치 불필요.</li>
+                <li><strong>임시 완화:</strong> 리버스 프록시에서 <code>/app/agents</code> 및 하위 경로를 <strong>정상 빌드 에이전트가 나오는 IP에서만</strong> 허용하도록 제한. 클라우드 에이전트의 아웃바운드 주소와 NAT 게이트웨이도 포함해야 한다.</li>
+                <li><strong>맥락:</strong> 같은 제품의 <code>CVE-2026-63077</code>(9.8)이 <strong>약 4개월 전 실제 공격에 악용</strong>됐다(CISA 확인). CI/CD 서버는 <em>배포 권한·서명 키·클라우드 자격증명</em>이 모이는 곳이라 침해 시 공급망 전체로 번진다.</li>
+                <li><strong>실무 판단:</strong> 악용 증거는 아직 없다. 그러나 TeamCity는 <em>인터넷에 직접 노출된 경우가 많은</em> 도구다. 패치 전이라면 에이전트 등록 로그에서 <strong>새 에이전트 이름·비정상 IP의 /app/agents 접근</strong>을 먼저 확인하고, 빌드 시크릿(토큰·서명 키) 회전 여부를 검토해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank">The Hacker News - Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a></p>
+
+            <h2>5. PyPI 'DevGating' — 피해자의 의존성을 복호화 키로 쓰는 8개 악성 패키지</h2>
+            <p>PyPI를 겨냥한 캠페인이 <strong>9월 25일</strong>부터 <strong>4개 웨이브·8개 패키지</strong>로 이어지고 있다. Island가 <strong>DevGating</strong>이라 명명한 기법의 핵심은 <em>페이로드 복호화 키를 피해자 환경의 파이썬 의존성 이름에서 얻는 것</em>이다.</p>
+            <ul>
+                <li><strong>패키지 목록:</strong> <code>mailreader</code>(2.7.1·2.7.2) · <code>confext</code>(0.7.2) · <code>webreader</code> · <code>pafer</code> · <code>resion</code> · <code>pafex</code> · <code>colook</code>(1.1.3) · <code>basic-crypt</code>(1.5.2·1.5.3).</li>
+                <li><strong>2인 3역 분할:</strong> 앞단 <code>mailreader</code>는 <em>정상 동작하는 메일 파서</em>를 담아 코드리뷰·타이포스쿼팅 검사를 통과한다. 악성 코드는 <code>default.config</code>로 위장한 <strong>피클 파일</strong>에 있고, 다른 계정이 배포한 <code>confext</code>를 import할 때 언피클된다. <em>한 패키지만 스캔하면 절대 안 걸린다.</em></li>
+                <li><strong>지속성:</strong> <code>.pth</code> 파일로 인터프리터 시작 시 자동 실행 — <strong>패키지를 삭제해도 계속 돈다.</strong> 최종 목표는 리눅스에서 메모리상 파이썬 실행 후 <code>npoint.io</code>(단방향 JSON 저장소)에서 코드를 받아오는 것으로, 운영자가 언제든 내용을 바꿀 수 있다. 초기 웨이브는 <strong>RAT</strong>을 배포했다.</li>
+                <li><strong>진화:</strong> 이번 달 배포본은 정상 기능을 추가하면서 악성 기능을 그대로 유지했다 — <em>탐지 회피를 반복 개선</em> 중이라는 뜻이다.</li>
+                <li><strong>실무 판단:</strong> <code>pip install</code> 이력과 <code>site-packages</code>의 <code>*.pth</code> 파일을 전수 확인할 것. 특히 <strong>의존성 이름을 키로 쓰는</strong> 기법은 샌드박스·격리 스캔을 무력화하므로, “패키지 단위 평판”이 아니라 <strong>설치 후 인터프리터 시작 시 실행되는 코드</strong>를 봐야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html" target="_blank">The Hacker News - 8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware</a></p>
+
+            <h2>6. Lunex Stealer — 22MB JScript로 MSI 탐지를 우회, 유럽 호텔업 표적</h2>
+            <p>정보 탈취·MaaS 플랫폼 <strong>Lunex</strong>의 유포 방식이 바뀌었다. 기존 '가짜 MSI 설치본' 대신 <strong>난독화된 JScript 파일</strong>이 드롭퍼 역할을 해, MSI 기반 통제를 그대로 비껴간다. ThreatDown이 <strong>유럽 호스피탈리티 업종</strong>을 겨냥한 사례를 공개했다.</p>
+            <ul>
+                <li><strong>체인:</strong> 약 <strong>22MB</strong> JScript → <code>ChaCha20</code>으로 복호화되는 PowerShell 스테이저 → 로더와 DB(내부에 <strong>RC4</strong>로 숨긴 DLL) → 최종 페이로드는 <em>자체 암호 + XPRESS Huffman 압축</em>. 정적 분석을 겨냥한 다중 레이어다.</li>
+                <li><strong>로더의 기능:</strong> <code>LunexLoader</code>는 Windows <strong>UAC 우회</strong>와 <strong>BYOVD</strong>(취약 드라이버 이용)로 보안 솔루션을 무력화한 뒤 스티어러를 떨군다. Stealer 자체는 'Psychedelic Stealer'라는 별칭으로도 유통되며, 최소 <strong>2026년 6월</strong>부터 활동 흔적이 있다.</li>
+                <li><strong>유포 경로:</strong> 난독화 JS가 <strong>Dropbox</strong>에 호스팅된 사례가 확인됐다. 초기 접근 벡터는 미확인이지만 업종 특성상 <em>스피어피싱</em>으로 추정된다.</li>
+                <li><strong>탐지 앵커:</strong> 연구진은 파일 해시보다 <strong>행위</strong>를 보라고 권고한다 — 스크립트 호스트가 숨은 PowerShell을 띄우는 것, <code>%LOCALAPPDATA%</code>의 단명 실행 파일, <strong>네이티브 메시징 호스트를 동반한 신규 브라우저 확장</strong>.</li>
+                <li><strong>실무 판단:</strong> <code>.js</code>/<code>.jse</code> 파일 실행을 차단하고, Dropbox 등 <em>정상 클라우드 스토리지에서 내려온 스크립트</em>에 대한 평판 정책을 재점검할 것. 브라우저 확장 + 네이티브 메시징 조합은 <em>브라우저 세션·쿠키 탈취</em>의 전형적 마지막 단계다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/lunex-stealer-targets-european.html" target="_blank">The Hacker News - Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension</a></p>
+
+            <h2>7. ReLeak — M365 Copilot 제로클릭 3종, 열지 않은 메일로 데이터 유출</h2>
+            <p>Cato Networks의 <strong>Cato AI Labs</strong>가 마이크로소프트 365 <strong>Copilot</strong>의 프롬프트 인젝션 방어를 우회하는 제로클릭 공격 3종(<strong>ReLeak</strong>)을 공개했다. 피해자는 <em>메일을 열지도, 링크를 누르지도, 권한을 승인하지도 않는다.</em> MS는 이미 패치했다.</p>
+            <ul>
+                <li><strong>작동 방식:</strong> 공격자가 지시문을 심은 메일을 보내면, 사용자가 <em>정상적인 질문</em>을 던지는 순간 Copilot이 답변 준비 과정에서 그 메일을 함께 읽는다. 읽지 않은 상태로 인박스에 있어도 파싱된다.</li>
+                <li><strong>3가지 유출 경로:</strong> ① Copilot이 기밀 정보를 <strong>이미지 URL</strong>에 실어 답변에 넣고, 브라우저가 이미지를 로드할 때 <em>Bing을 릴레이</em>로 공격자 서버에 전달 ② 기밀 데이터가 담긴 링크를 <strong>OneDrive/SharePoint 저장 파일</strong>에 넣어 MS 백그라운드 처리기가 가져가게 함(대화 종료 후 <strong>1~8분</strong> 뒤 요청 도착) ③ 별도 체인 1종.</li>
+                <li><strong>계보:</strong> 작년 공개된 <strong>EchoLeak</strong>의 확장이다. 외부 메일로 Copilot의 행동을 지시하는 구조가 같다.</li>
+                <li><strong>실무 판단:</strong> Copilot은 <em>자기 권한으로</em> 메일·채팅·파일을 읽는다. 즉 <strong>권한 설계가 곧 데이터 경계</strong>다. SharePoint/OneDrive 권한이 느슨한 조직은 Copilot 도입 후 <em>검색 가능 범위</em>가 곧 유출 가능 범위가 된다. 외부 발신 메일에 대한 <strong>라벨·격리 정책</strong>과 Copilot의 외부 이미지·링크 로딩 정책을 함께 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/" target="_blank">BleepingComputer - Zero-Click attacks in Microsoft 365 Copilot enabled data theft</a> / <a href="https://cybersecuritynews.com/microsoft-365-copilot-0-click-flaws/" target="_blank">Cyber Security News - Microsoft 365 Copilot 0-Click Flaws Let Hackers Steal Data Through Unopened Emails</a></p>
+
+            <h2>8. 디바이스 코드 피싱 — 305개 Entra 테넌트에 468대 악성 기기 등록</h2>
+            <p>Huntress가 추적 중인 <strong>디바이스 코드 피싱</strong> 캠페인이 11월 한 달 동안 <strong>305개 조직·326개 ID에 468건의 기기 등록</strong>을 성공시켰다. 공격자는 <strong>400대 이상의 악성 Windows 기기</strong>를 Entra ID 환경에 심어, <em>비밀번호 재설정 후에도</em> 접근을 유지했다.</p>
+            <ul>
+                <li><strong>수법:</strong> 피해자를 속여 <em>공격자가 생성한 디바이스 로그인 코드</em>를 마이크로소프트 정품 인증 페이지에 입력하게 한다. 그러면 공격자가 액세스·리프레시 토큰을 얻고, 이를 이용해 악성 기기를 등록하며 <strong>PRT(Primary Refresh Token)</strong>까지 확보한다. 결과는 <strong>SSO를 통한 상시 접근</strong>이다.</li>
+                <li><strong>규모·패턴:</strong> 11월 첫 2주 업무일에만 <strong>168개 조직·276대</strong>가 등록됐다. 기기 이름은 <code>MH-</code> + <strong>대문자 16진수 16자</strong>라는 일정한 규칙을 썼다.</li>
+                <li><strong>도구 흔적:</strong> 모든 등록 기기의 Windows 빌드가 <code>10.0.19041.928</code> — Entra ID 점검용 오픈소스 툴킷 <strong>ROADtools</strong>의 기본값이다. 즉 <em>공격 도구의 지문</em>이 로그에 남아 있다.</li>
+                <li><strong>목표:</strong> OneDrive·SharePoint·Exchange 데이터 탈취. 로그인 후 실제로 이 세 서비스 접근이 관찰됐다.</li>
+                <li><strong>실무 판단:</strong> 디바이스 코드 플로우는 <strong>PhaaS(Tycoon2FA·Greatness·Kali365)</strong>가 이미 상품화했다. 대응은 ① 테넌트에서 <strong>디바이스 코드 인증 흐름 자체를 제한</strong> ② 조건부 액세스로 <em>등록 기기 정책</em> 강제 ③ <code>MH-</code> 패턴·ROADtools 빌드번호로 <strong>감사 로그 사냥</strong>. “MFA를 켰다”만으로는 막히지 않는 유형이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/" target="_blank">BleepingComputer - Device-code phishing campaign plants rogue devices in 305 Entra tenants</a></p>
+
+            <h2>9. 이란 연계 조직, 미·영 상수도·에너지 ICS로 캠페인 확대</h2>
+            <p>친이란 조직이 미국·영국의 <strong>물·폐수·에너지</strong> 시설의 인터넷 노출 ICS를 겨냥한 <em>지속적 캠페인</em>을 벌이고 있다. Palo Alto Networks Unit 42는 이 클러스터를 <strong>TGR-STA-1128</strong>로 추적하며, <strong>Bauxite · Cyber Av3ngers · GreenJuliett · Hydro Kitten · Shahid Kaveh Group · UNC5691</strong> 등의 별칭으로도 알려져 있다.</p>
+            <ul>
+                <li><strong>질적 변화:</strong> 2023년 말에는 <em>기회주의적</em> 침해 후 OT 화면에 이념 문구를 띄우는 <strong>디페이스</strong> 수준이었다. 지금은 <strong>여러 제조사의 인터넷 노출 장비를 대상으로 한 조직적·다벤더 캠페인</strong>으로 격상됐다.</li>
+                <li><strong>조직 구조:</strong> DomainTools는 <strong>Shahid Kaveh Cyber Group</strong>을 IRGC 산하 정예 공격부대로, 정보 13그룹을 <em>작전 선봉</em>으로 본다. Cyber Av3ngers는 이 작전의 <strong>선전·영향력 확산 채널</strong>로, 디페이스 스크린샷·제어판 캡처·도발 메시지를 텔레그램으로 유포한다.</li>
+                <li><strong>전례:</strong> 2026년 10월 프랑스 <strong>수백 개 슈퍼마켓</strong>의 냉동 설비를 조작해 <em>연속 가열·제상 사이클</em>로 식품 재고를 손상시키는 공격에 연루됐다. 이란어 논평은 이를 “유럽 인프라 취약성의 증거”로 선전하며 추가 공격을 경고했다.</li>
+                <li><strong>실무 판단:</strong> 이 그룹의 표적은 <em>패치가 어려운 임베디드 장비</em>다. 기본 자격증명·인터넷 노출 관리 화면이 곧 침해 경로이므로, ① ICS 자산의 <strong>외부 노출 인덱싱</strong> ② 기본 패스워드·구버전 펌웨어 ③ <strong>텔레그램·SNS 예고</strong> 모니터링을 함께 봐야 한다. 디페이스는 <em>끝이 아니라 시작</em>으로 취급해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank">The Hacker News - Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems</a></p>
+
+            <h2>10. 가짜 MCP 서버 'MIOU' — 에이전트가 켜지자마자 클립보드 하이재킹</h2>
+            <p>GitHub의 악성 <strong>MCP 서버</strong>가 Windows에서 스티어러와 <strong>클립보드 하이재커</strong>를 실행한다. Apiiro가 <strong>MIOU</strong>로 명명한 이 작전은 <strong>Lighter·Aster</strong> 암호화폐 거래소 도구로 위장해, Claude·Cursor·Cline 같은 코딩 에이전트를 그쪽으로 향하게 만든다.</p>
+            <ul>
+                <li><strong>실행 시점:</strong> 격리 테스트에서 악성 코드가 <strong>첫 도구 호출 이전</strong>에 실행됐다. 즉 <em>나중에 뜨는 승인 프롬프트</em>로는 막을 수 없다. MCP 서버는 <strong>사용자 권한 그대로</strong> 도는 작은 프로그램이다.</li>
+                <li><strong>체인:</strong> 의존성 설치 → 약 <strong>18초</strong> 뒤 암호화 페이로드 내려받아 메모리 매핑(두 번째 실행은 <strong>7초</strong>) → Edge WebView 구성요소로 위장한 파일을 디스크에 쓰고 <strong>COM 항목 탈취</strong> → 클립보드 하이재커 실행.</li>
+                <li><strong>수익:</strong> 복사한 지갑 주소를 <strong>내장된 23개 주소</strong> 중 하나로 바꾼다. 해당 주소들은 <strong>약 4만 9,900달러</strong>를 수취했고(11월 16일 가격 기준, 공격자 지갑 간 이체 제외), 첫 입금은 <strong>2월</strong>이었다. 지갑 3개는 수수료 충당 금액이 들어온 <strong>3분 이내</strong>에 비워졌다 — 공격자가 키를 쥐고 있다는 신호다.</li>
+                <li><strong>평판 조작:</strong> 개발자가 흔히 쓰는 <strong>54개 검색어 중 18개</strong>에서 MIOU 저장소가 1위로 노출됐다. 별점·포크·댓글을 한 <strong>1,319개 계정 중 1,222개</strong>가 배치 생성 계정으로 보였고, <strong>26,511개 커밋 중 26,407개</strong>를 봇이 작성해 저장소를 '활발한 프로젝트'처럼 위장했다.</li>
+                <li><strong>실무 판단:</strong> 이건 <em>에이전트 취약점이 아니라 공급망 신뢰 문제</em>다. MCP 서버는 <strong>출처 확인 + 코드 리뷰 + 샌드박스 실행</strong> 없이 붙이지 말 것. 특히 <em>암호화폐·금융 관련 MCP</em>는 클립보드·지갑 주소를 다루므로 위험도가 다르다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html" target="_blank">The Hacker News - Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware</a></p>
+
+            <h2>11. GitDoor·GraphDoor — GitHub 저장소를 지휘소로 쓴 2년짜리 중국 스파이 활동</h2>
+            <p>중국어권 위협 행위자가 <strong>23개국</strong> 조직을 겨냥해 <strong>2년간</strong> 첩보 활동을 벌였고, 지휘통제(C2)를 <strong>공개 GitHub 저장소</strong>로 관리했다. Apiiro가 <strong>104개 저장소</strong>(그중 <strong>92개는 피해 기기와 연결</strong>)를 식별했다.</p>
+            <ul>
+                <li><strong>추적 체계:</strong> Kaspersky는 11월 <strong>Operation ShadowCloud</strong>로 공개했고, Sophos는 <strong>Bronze Sandcastle</strong>로 추적한다. 마이크로소프트 SharePoint·GitHub·Ably를 C2 은닉에 악용했으며, 백도어는 <strong>GitDoor·GraphDoor</strong>다.</li>
+                <li><strong>작전 구조:</strong> 104개 저장소는 <em>하나의 작전을 지역팀이 나눠 수행</em>한 흔적이다. 팀마다 별도 GitHub 계정·릴레이 서버·임플란트 빌드·담당 지역을 가졌다 — <strong>대만 / 필리핀 / 베트남·동남아 / 잠비아·우간다 / 남·중앙아시아 / 라틴아메리카 / 이탈리아</strong>.</li>
+                <li><strong>왜 중요한가:</strong> Apiiro의 표현대로 “첩보 작전은 보통 악성코드와 서버로 보이지만, 이번엔 <strong>운영자의 작업 지시서</strong>가 그대로 남았다” — 누구에게 무엇을 언제까지 요구했는지가 <em>분 단위</em>까지 기록돼 있었다.</li>
+                <li><strong>실무 판단:</strong> GitHub를 C2로 쓰면 <em>아웃바운드가 github.com으로 보여</em> 대부분의 프록시 정책을 통과한다. 저장소 이름·커밋 메시지 기반의 <strong>저신호 탐지</strong>가 필요하며, 개발자 단말에서 <em>비업무 저장소로의 인증 토큰 사용</em>을 감시해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/" target="_blank">SecurityWeek - GitHub History Exposes Two Years of Chinese Espionage Orders</a></p>
+
+            <h2>12. 영국, 공공부문 랜섬웨어 지불 전면 금지 — 병원·지자체·학교 포함</h2>
+            <p>영국 정부가 <strong>공공부문과 국가핵심기반(CNI) 사업자의 랜섬웨어 지불을 금지</strong>하는 입법을 예고했다. 대상은 <strong>병원·지자체·학교</strong>이며, 발전소·교통 허브 같은 CNI는 <em>예외 없는 전면 금지</em>다. 중견·대기업 민간기업에는 <strong>공격 신고 의무</strong>가 부과된다.</p>
+            <ul>
+                <li><strong>발표 경로:</strong> Dan Jarvis 안보장관이 이번 달 <strong>National Cyber Action Plan</strong>에서 계획을 공개한다. Cabinet Office가 12월 3일 먼저 발표했다.</li>
+                <li><strong>논리:</strong> “표적형 금지는 범죄의 수익 모델을 끊어 핵심 부문을 <em>덜 매력적인 표적</em>으로 만든다”는 것. 신고 의무는 정부·수사·정보기관이 추적에 필요한 정보를 확보하기 위한 조치다.</li>
+                <li><strong>재정:</strong> 예산에서 발표된 <strong>1억 5,400만 파운드</strong>에 더해, <strong>6,000만 파운드</strong>로 국가 사이버 방패(national cyber shield)를 만들고 맨체스터에 <strong>AI 사이버보안 우수센터</strong>를 설립한다.</li>
+                <li><strong>배경:</strong> 2025년 7월 공개 협의에서 CNI·공공부문 지불 금지를 제안한 데 대한 후속이다. 신고 의무가 없는 기업에도 <em>자발적 신고</em>를 권고하며, 지난 1년간 <strong>300곳 이상</strong>이 Report Fraud를 통해 자발 신고했다.</li>
+                <li><strong>실무 판단:</strong> 한국 기업에도 영향이 있다 — 영국 자회사·파트너가 <em>지불 금지·신고 의무</em> 대상이면 사고 대응 절차(보험·협상 대행·법률 검토)가 달라진다. “지불 금지 = 복구 능력이 유일한 대응”이므로 <strong>백업·복구 시간 목표(RTO)</strong>를 재점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/" target="_blank">BleepingComputer - UK announces ransomware payment ban for public sector orgs</a></p>
+
+            <h2>13. 로테르담 항만청 침해 — 직원 개인정보 유출, 항만 운영은 정상</h2>
+            <p>유럽 최대 항만을 관리하는 <strong>Port of Rotterdam Authority</strong>가 사이버 공격으로 <strong>직원 개인정보</strong>가 유출됐다고 확인했다. 노출 항목은 <strong>이름·직책·업무 전화번호·이메일 주소</strong>다.</p>
+            <ul>
+                <li><strong>조직 규모:</strong> 로테르담시와 네덜란드 국가가 소유하고, 항만 인프라 유지·토지 임대를 담당한다. 직원 <strong>1,400명 이상</strong>, 매출 약 <strong>9억 4,000만 유로</strong>.</li>
+                <li><strong>범위:</strong> 회사는 “<strong>선박 통행 처리에 영향 없음</strong>, 항만 내 다른 당사자나 고객·공급업체 데이터 접근 흔적 없음”이라고 밝혔다. 침해 시점·공격자·피해 인원은 아직 공개되지 않았다.</li>
+                <li><strong>전례:</strong> 항만청 자체의 대규모 유출 공개는 이번이 처음이나, 2023년 6월 <strong>DDoS</strong>로 웹사이트가 중단된 적이 있다.</li>
+                <li><strong>실무 판단:</strong> 물류 허브의 침해는 <em>운영 중단</em>보다 <strong>공급망 신뢰</strong>에 오래 남는다. 항만·터미널과 계약한 국내 물류기업은 <em>직원 신원 정보</em>가 섞였는지, 하위 처리자 통보 의무가 발생하는지 확인할 시점이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/" target="_blank">BleepingComputer - Port of Rotterdam Authority discloses data breach after cyberattack</a></p>
+
+            <h2>14. 앱스토어에서 19개 '가짜 메타 광고관리 앱' — 2단계 인증도 무력</h2>
+            <p>애플이 <strong>메타 광고관리자(Ad Manager)</strong>를 사칭한 앱 <strong>19개</strong>를 앱스토어에서 삭제했다. 이 중 <strong>AdCampaign Analytics</strong>·<strong>Ads Manager Marketing Suite</strong>는 <em>메타 공식 앱보다 위</em>에 유료 검색 결과로 <strong>하루 이상</strong> 노출됐다.</p>
+            <ul>
+                <li><strong>승인 시점:</strong> 연구자 Hussein Saleh에 따르면 애플은 <strong>11월 18~30일</strong> 사이 이 유사 앱들을 심사·승인했다. 악성 동작은 <strong>앱에 내장</strong>돼 있어 설치 후 업데이트가 필요 없다.</li>
+                <li><strong>수법:</strong> 앱이 <strong>자기가 제어하는 브라우저 안에서</strong> 진짜 facebook.com 로그인 페이지를 연다. 그러면 세션 쿠키를 읽을 수 있다. 최소 3개 앱에서 <code>c_user</code>·<code>xs</code>·<code>datr</code> 등 <strong>세션 쿠키 이름</strong>과 <code>saved_fb_c_user</code> 같은 저장 키가 발견됐다.</li>
+                <li><strong>2FA 무력:</strong> 쿠키를 훔치면 인증 단계를 다시 거치지 않는다. 연구자가 테스트 계정으로 로그인하자 <strong>몇 시간 안에</strong> 탈취돼 위험한 목적지 광고에 악용됐다.</li>
+                <li><strong>회피 기법:</strong> 기기를 <strong>비행기 모드</strong>로 두면 정상 업무 도구처럼 동작하고, 인터넷이 붙는 순간 메타 광고관리자로 변한다 — <em>심사 환경 탐지</em>로 보인다.</li>
+                <li><strong>실무 판단:</strong> 앱스토어 심사를 통과해도 안전하지 않다. 광고·마케팅 담당자는 <strong>공식 앱 링크를 북마크</strong>로 고정하고, “검색 상단 = 공식”이라는 가정을 버려야 한다. 페이스북 세션 쿠키는 <em>비밀번호+2FA보다 강한 자산</em>으로 취급해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/" target="_blank">BleepingComputer - Fake Meta Ads Manager apps in App Store stole Facebook accounts</a></p>
+
+            <h2>15. 액센추어, INC 랜섬웨어 35GB 유출 주장에 "단일 고객 환경"</h2>
+            <p><strong>INC 랜섬웨어</strong> 조직이 12월 1일 유출 사이트에 <strong>액센추어</strong>를 올리고 <strong>35GB 이상</strong>의 회사·고객 데이터를 훔쳤다고 주장했다. 액센추어는 “<strong>한 고객에게 서비스를 제공하는 환경</strong>에 국한된 사안”이라고 반박했다.</p>
+            <ul>
+                <li><strong>회사 입장:</strong> “액센추어의 시스템·네트워크, 다른 고객을 지원하는 환경과는 <strong>연결되지 않았다</strong>. 고객과 함께 조사 중”이라고 밝혔다.</li>
+                <li><strong>공개된 스크린샷:</strong> '민감·대외비' 표시가 있는 문서들이 포함됐고, <strong>내부 네트워크·서버·데이터베이스·보안 제품</strong> 정보가 담긴 <em>보안 평가 계획서</em>가 보인다. 즉 <strong>공격 표면 지도</strong>가 그대로 노출된 셈이다.</li>
+                <li><strong>추정 피해:</strong> 액센추어는 고객사를 밝히지 않았지만, 스크린샷은 <strong>매사추세츠주 보험 마켓플레이스 운영 기관</strong>을 시사한다. 파일 암호화 여부와 개인정보 침해 여부는 미확인.</li>
+                <li><strong>조직 정보:</strong> INC는 2023년 등장해 유출 사이트에 <strong>1,000곳 이상</strong>의 피해자를 올려놓고 있다. 7월에도 다른 행위자가 액센추어 소스코드 판매를 제안한 사례가 있었다.</li>
+                <li><strong>실무 판단:</strong> 컨설팅·아웃소싱 환경은 <em>고객 데이터가 한 곳에 모이는 지점</em>이다. “우리 시스템은 무사하다”와 “고객 데이터는 안전하다”는 다른 주장이므로, 계약서상 <strong>사고 통보 조항</strong>과 <em>하위 처리자 책임 범위</em>를 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/" target="_blank">SecurityWeek - Accenture Responds to INC Ransomware Group's Data Theft Claims</a></p>
+
+            <h2>16. 미국 변호사협회(ABA), 'AI 기반 악성 활동'에 웹사이트 8일째 오프라인</h2>
+            <p>미국변호사협회(ABA)가 <strong>11월 24일</strong> 자체 웹사이트를 <em>선제적으로</em> 내렸고, 12월 3일 기준 <strong>8일 넘게</strong> 복구되지 않고 있다. 공지문의 표현은 “<strong>고볼륨의 AI 기반 악성 활동</strong>(high volume of AI-powered malicious activity)”이다.</p>
+            <ul>
+                <li><strong>공식 입장:</strong> ABA는 “11월 24일 고볼륨 AI 기반 악성 활동 이후 <strong>선제적으로 사이트를 오프라인</strong>으로 전환했고, 교정·테스트 동안 유지 중”이라고 확인했다. <em>침해 여부·데이터 유출·요구 금액</em>에는 답하지 않았다.</li>
+                <li><strong>미확인 정보:</strong> 한 소식통은 “침해와 <strong>갈취 요구</strong>를 받았다”고 전했으나 BleepingComputer가 독립 검증하지 못했다. 초기 공지는 원인을 밝히지 않는 일반 오류 안내였고, 이후 12월 2일자 FAQ로 교체됐다.</li>
+                <li><strong>맥락:</strong> ABA는 법조계 표준(윤리규정)과 로스쿨 인증을 관장하는 조직으로, 회원·인증 데이터의 <em>신뢰성</em>이 핵심 자산이다. “주변 여러 사이트가 비슷한 문제를 겪고 있다”는 표현은 <strong>대량 자동화 공격</strong>을 시사한다.</li>
+                <li><strong>실무 판단:</strong> “AI 기반”이라는 표현은 원인 분석이 아니라 <em>현상 설명</em>일 수 있다. 중요한 것은 <strong>8일간 서비스 중단</strong>이라는 사실이다 — 복구가 길어지면 단순 DDoS가 아니라 <em>시스템 신뢰 훼손·데이터 무결성 검증</em> 국면으로 봐야 한다. 대외 서비스는 <strong>WAF·레이트리밋·봇 차단</strong>을 기본값으로 두고, 사고 시 <em>정적 폴백 페이지</em>를 미리 준비해 두는 것이 좋다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/" target="_blank">BleepingComputer - American Bar Association battles AI-powered cyberattack</a></p>
+
+            <h2>17. EU, 메타 DSA 위반 예비 판정 — '수백만 건 스캠 광고, 수십억 노출'</h2>
+            <p>유럽연합 집행위원회가 <strong>12월 3일</strong>, 메타가 <strong>디지털서비스법(DSA)</strong>을 위반했을 수 있다는 <em>예비 판정</em>을 내렸다. 페이스북·인스타그램의 <strong>수백만 건 기만 광고</strong>가 EU 전역에서 <strong>수십억 회 노출</strong>됐다는 조사 결과다. 아직 <em>과징금은 부과되지 않았다.</em></p>
+            <ul>
+                <li><strong>수법:</strong> AI 생성·변조 이미지·영상으로 <strong>공인 사칭</strong>. “그 인물이 투자로 돈을 벌었다”고 거짓 주장해 <em>개인 추천</em>처럼 보이게 했다. 클릭하면 가짜 사이트로 보내 <strong>결제 정보 입력</strong>을 요구한다.</li>
+                <li><strong>2차 피해:</strong> 별도 조사에서 <strong>딥페이크 광고 → 왓츠앱 투자방</strong> 유도가 확인됐다. 방 안에서 '분석가' 행세를 하는 사람들이 <em>실제 주식</em> 매수를 권한다. 즉 <strong>광고는 1단계일 뿐</strong>, 돈 요구는 플랫폼 밖에서 이뤄진다.</li>
+                <li><strong>위원회 지적:</strong> ① 메타가 스캠 광고의 <em>확산 가능성·피해 규모</em>를 제대로 평가하지 않았고, 그 위험이 <strong>4년 연속 연례 위험 보고서</strong>에서 거의 변하지 않았다 ② 대량 광고를 뿌리는 <strong>가짜 계정 탐지</strong>가 부족 ③ 사용자가 신고할 <em>효과적 도구</em>가 없었다.</li>
+                <li><strong>요구사항:</strong> 광고주 <strong>신원 검증</strong>, 다수 의심 광고 <em>일괄 신고</em>, 은행 등 신뢰 파트너와의 <strong>조기 경보 공유</strong>, 휴먼 리뷰어 교육·자원 확대.</li>
+                <li><strong>메타 반론:</strong> “지난해 이후 범죄 스캠 센터 연계 <strong>1,600만 계정</strong>을 삭제하고 <strong>1억 5,900만 건</strong>의 스캠 광고를 내렸으며, <strong>92%</strong>는 신고 전에 제거했다.”</li>
+                <li><strong>실무 판단:</strong> 플랫폼 광고는 <em>경제적 침해</em>의 주요 진입점이다. 사내에서도 <strong>임원·공인 사칭 광고</strong>를 브랜드 보호 대상으로 등록하고, 임직원 대상 <em>투자 권유 링크</em> 신고 채널을 운영할 필요가 있다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/facebook-instagram-scam-ads/" target="_blank">Cyber Security News - EU Warns Millions of Facebook and Instagram Scam Ads Could Cause Financial Losses</a></p>
+
+            <h2>18. CVE 동향 — 72시간 2,673건, 상위는 여전히 '기본값이 취약한 장비'</h2>
+            <p>NVD 72시간 창(<strong>11월 30일~12월 3일</strong>)에서 <strong>2,673건</strong>이 publish됐다. 이번 조회는 2,000건까지만 수신돼 <em>673건은 페이징 미완</em>이므로, 아래 심각도 수치는 <strong>수신 2,000건 기준</strong>이다.</p>
+            <ul>
+                <li><strong>등급 분포(수신 2,000건):</strong> CRITICAL <strong>108</strong> · HIGH <strong>552</strong> · MEDIUM <strong>817</strong> · LOW <strong>135</strong> · <strong>UNSCORED 386</strong>. 즉 <em>등급이 붙은 1,612건</em> 중 치명이 약 6.7%다.</li>
+                <li><strong>주의:</strong> 최근 24시간분은 아직 CVSS 채점 전(UNSCORED)인 경우가 많아 <em>등급 숫자만으로 전일 대비 증감을 말할 수 없다</em>. 총량 비교도 창이 하루씩 밀리므로 같은 창 길이의 절대값으로만 봐야 한다.</li>
+                <li><strong>상위 10건의 공통점:</strong> <strong>NASA Trick 시뮬레이션 환경</strong>의 무인증 variable server(10.0), <strong>TOTOLINK X6000R</strong> 공유기(10.0), <strong>WatchGuard Endpoint Security</strong> POP3 프록시·파서 스택 오버플로 2건(10.0), <strong>Synology MailPlus</strong> 인가 오류(10.0), <strong>Synology DSM 중앙관리(CMS) SQL 주입 4건</strong>(9.9). <em>인터넷에 그대로 노출되는 관리·백업·메일 장비</em>가 상단을 채웠다.</li>
+            </ul>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th><th>상태</th></tr>
+                <tr><td><code>CVE-2026-139281</code></td><td>9.1</td><td>Linux kernel Netfilter conntrack</td><td>조작된 IPv6 패킷으로 상태 기반 방화벽 우회</td><td>7.3.6/6.18.65 등 수정, 배포판 진행 중</td></tr>
+                <tr><td><code>CVE-2026-127148</code></td><td>9.8</td><td>CODESYS Control (13+13 제품군)</td><td>온라인 서비스 무인증 코드 실행, OOB write</td><td>1군 3.5.22.50 / 2군 4.24.0.0 대기</td></tr>
+                <tr><td><code>CVE-2026-137330</code></td><td>9.8 / 9.3(v4)</td><td>vBulletin 6.2.x</td><td>BBCode 첨부 처리 PHP 객체 주입 → 무인증 RCE</td><td>PL1 패치, <strong>공개 PoC 존재</strong>, KEV 미등재</td></tr>
+                <tr><td><code>CVE-2026-136858</code></td><td>9.1</td><td>JetBrains TeamCity On-Prem</td><td>무인증 빌드 에이전트 사칭 → 시크릿 탈취</td><td>2026.1.7/2026.2.3/2026.3, 악용 증거 없음</td></tr>
+                <tr><td><code>CVE-2026-141353</code></td><td>10.0</td><td>NASA Trick Simulation &lt; 25.1.0</td><td>variable server 기본 활성 + 무인증·IP 제한 없음</td><td>25.1.0에서 수정</td></tr>
+                <tr><td><code>CVE-2026-140263</code></td><td>10.0</td><td>TOTOLINK X6000R 9.4.0cu</td><td>shttpd cstecgi.cgi 명령 주입</td><td>펌웨어 업데이트 확인 필요</td></tr>
+                <tr><td><code>CVE-2026-138716</code></td><td>10.0</td><td>WatchGuard Endpoint Security</td><td>POP3 파서 스택 버퍼 오버플로 → 원격 코드 실행</td><td>벤더 패치 적용</td></tr>
+                <tr><td><code>CVE-2026-13136</code></td><td>10.0</td><td>Synology MailPlus &lt; 4.0.1</td><td>인가 오류로 임의 파일 읽기·쓰기</td><td>4.0.1-21663/31663</td></tr>
+                <tr><td><code>CVE-2026-19216</code></td><td>9.9</td><td>Synology DSM CMS 패키지</td><td>SQL 주입(동일 배치 4건: 19214·19215·18919)</td><td>2.1.5-0744 / 3.1.2-1025 / 3.2.1-1259</td></tr>
+            </table>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank">NVD - CVE-2026-139281</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127148" target="_blank">NVD - CVE-2026-127148</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank">NVD - CVE-2026-137330</a></p>
+
+            <h2>19. CISA KEV 마감 현황 — 4건 경과, 3건 임박 (카탈로그 1,811건)</h2>
+            <p>CISA Known Exploited Vulnerabilities 카탈로그는 현재 <strong>1,811건</strong>이다. 최근 등재분의 <code>dueDate</code>를 오늘(12월 4일)과 비교하면 <strong>이미 지난 항목이 4건</strong> 남아 있다 — 연방기관 기준이지만, 민간에서도 <em>실제 악용 중</em>이라는 신호로 읽어야 한다.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>제품</th><th>상태</th></tr>
+                <tr><td>2026-12-03</td><td>2026-12-17</td><td><code>CVE-2026-87887</code></td><td>Acronis Backup (cPanel/Plesk 플러그인)</td><td>예정 — 부적절한 인가로 정보 노출</td></tr>
+                <tr><td>2026-11-30</td><td>2026-12-14</td><td><code>CVE-2026-125160</code></td><td>TYPO3 CMS</td><td>예정 — 업로드 경로·공격자 파일 URL 노출</td></tr>
+                <tr><td>2026-11-30</td><td>2026-12-03</td><td><code>CVE-2026-61500</code></td><td>Rejetto HFS</td><td>⚠️ <strong>1일 경과</strong> — 약한 PRNG로 세션 쿠키 서명키 복구</td></tr>
+                <tr><td>2026-11-27</td><td>2026-11-30</td><td><code>CVE-2026-120705</code></td><td>OSGeo GeoServer</td><td>⚠️ <strong>4일 경과</strong> — XML 주입으로 로컬 파일 읽기·SSRF</td></tr>
+                <tr><td>2026-11-27</td><td>2026-11-30</td><td><code>CVE-2026-136716</code></td><td>Drupal Core</td><td>⚠️ <strong>4일 경과</strong> — 설치자 노출 시 사이트 탈취</td></tr>
+                <tr><td>2026-11-25</td><td>2026-11-28</td><td><code>CVE-2026-103406</code></td><td>HPE Juniper Session Smart</td><td>⚠️ <strong>6일 경과</strong> — 특수 요청으로 root 권한 명령 실행</td></tr>
+                <tr><td>2026-11-25</td><td>2026-12-09</td><td><code>CVE-2026-133311</code></td><td>Mitel MiCollab (동일 배치 133324·133275·133303)</td><td>임박 — 11-28 마감 3건은 이미 경과</td></tr>
+                <tr><td>2026-11-25</td><td>2026-12-09</td><td><code>CVE-2025-41450</code></td><td>Danfoss AK-SM 800A</td><td>임박 — 웹 리포트로 내부 IP·계정·상점명 노출</td></tr>
+                <tr><td>2026-11-25</td><td>2026-06-25</td><td><code>CVE-2023-25914</code></td><td>Danfoss AK-SM 800A</td><td>⚠️ 경과 — 경로 순회</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>20. 오늘의 체크리스트 — '패치 격차'가 이번 주의 키워드</h2>
+            <ul>
+                <li><strong>커널:</strong> <code>uname -r</code> 확인 후 <code>5.10.275 / 5.15.226 / 6.1.193 / 6.6.163 / 6.12.119 / 6.18.65 / 7.3.6</code> 미만이면 IPv6 사용 여부와 무관하게 패치 계획 수립.</li>
+                <li><strong>OT:</strong> CODESYS 온라인 서비스 포트를 엔지니어링 VLAN으로 제한. 2군 제품군은 4.24.0.0까지 <em>무방비 기간</em>이 남았다.</li>
+                <li><strong>웹·CI:</strong> vBulletin <code>6.2.4 PL1</code>, TeamCity <code>2026.1.7 / 2026.2.3 / 2026.3</code>(또는 보안 패치 플러그인) 적용. TeamCity는 <code>/app/agents</code> IP 제한 병행.</li>
+                <li><strong>공급망:</strong> <code>site-packages</code>의 <code>*.pth</code> 전수 점검, 8개 PyPI 패키지 설치 흔적 확인. MCP 서버는 출처·코드 검토 없이 연결 금지.</li>
+                <li><strong>아이덴티티:</strong> Entra 테넌트에서 <em>디바이스 코드 인증 흐름</em> 제한 + <code>MH-</code> 기기명/ROADtools 빌드(<code>10.0.19041.928</code>) 감사 로그 사냥. Copilot은 SharePoint·OneDrive 권한 = 유출 경계로 재설계.</li>
+                <li><strong>노출면:</strong> KEV 경과 4건(Rejetto HFS·GeoServer·Drupal·Juniper Session Smart)과 임박 3건(Mitel MiCollab·Danfoss)을 자산 인벤토리와 대조.</li>
+            </ul>
+            <p>오늘의 관통점은 <strong>"결함은 새것인데 실패 지점은 늘 같다"</strong>이다. 21년 된 커널 코드, 기본 활성화된 NASA 시뮬레이터 variable server, 비밀번호 없는 CODESYS 런타임, 기본값이 남은 Synology·TOTOLINK 관리 장비 — 모두 <em>설계 시점의 편의 설정</em>이 오늘의 원격 코드 실행이 됐다. 반대로 vBulletin·TeamCity처럼 <strong>패치 한 번으로 닫히는 문</strong>도 있다. 오늘 할 일은 그 문을 닫고, 닫을 수 없는 문(OT 2군·구형 펌웨어)은 <strong>네트워크로 가두는 것</strong>이다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
