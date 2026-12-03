@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖🛡️ [최신] Living-off-the-Agent (arXiv 2612.03557 · USENIX Security 2027 target) — '정상 개발처럼 보이는 침해': EDR은 정상 코딩 세션 96.4%에 경보를 울렸고, LotAGuard는 16/16 탐지·0 오탐에 0.05ms</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖🛡️ [최신] '정상적인 개발처럼 보이는 침해' — 코딩 에이전트의 MCP 호출을 커널까지 이어 붙인 LotAGuard</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-03 · 카테고리: Research (최신 논문 · 에이전트 보안 · MCP · 런타임 탐지/eBPF · USENIX Security 2027 투고 예정)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries<br>
+        <strong>저자:</strong> Jeremy Canale, Fabien Soulis<br>
+        <strong>출처:</strong> arXiv:2612.03557 [cs.CR] — 2026년 12월 2일 제출 (v1) · 51쪽 · 그림 16 · 표 25 · 리스팅 5 · USENIX Security 2027 투고 목표<br>
+        <strong>분야:</strong> 에이전트 보안 · MCP(Model Context Protocol) · 엔드포인트 런타임 탐지(Linux eBPF / Windows Sysmon·ETW) · 프롬프트 인젝션 · 능력 경계(capability boundary)<br>
+        <strong>인용:</strong> 게재 1일차 — 아직 인용 집계 없음 (OpenAlex/arXiv 정식 레코드 미등록, 2026-12-03 조회)<br>
+        <strong>코드:</strong> <a href="https://github.com/jeremy1392/LotAGuard" target="_blank" rel="noopener">github.com/jeremy1392/LotAGuard</a> (eBPF/ETW 프로브, Falco·Sigma 룰, 통계 파이프라인 전체 공개)<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.03557" target="_blank" rel="noopener">arXiv 초록</a> · <a href="https://arxiv.org/pdf/2612.03557" target="_blank" rel="noopener">PDF</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — EDR이 '정상 개발'에 96.4% 경보를 울린다</h2>
+    <p>Cursor·Claude Code·Windsurf·VS Code Copilot Agent 같은 코딩 에이전트는 이제 <strong>셸을 띄우고, 테스트를 돌리고, 설정 파일을 고치고, 소켓을 연다</strong> — 개발자의 온전한 OS 자격증명(리눅스 UID, 윈도우 SID)으로. 문제는 이 행동들이 <em>침해 후 활동(post-exploitation)</em>과 syscall 수준에서 구별되지 않는다는 점입니다. 저장소에 심어둔 README, 오염된 <code>CLAUDE.md</code>/<code>.cursorrules</code>, 트로이목마화된 서드파티 MCP 서버가 에이전트의 <strong>정당한 도구 스택을 무기로 바꾸면</strong>, 자격증명 유출과 지속성 확보가 평범한 개발 텔레메트리에 그대로 섞입니다.</p>
+    <p>저자들은 이를 <strong>Living-off-the-Agent(LotA)</strong>라 부릅니다. 공격자가 서명된 관리 도구를 악용하는 <em>Living-off-the-Land(LotL)</em>의 에이전트 버전인 셈입니다. 그리고 실제 측정값이 이 문제의 크기를 보여줍니다.</p>
+    <ul>
+        <li>상용 EDR 룰(Falco/Sysmon+Sigma)을 그대로 걸면 <strong>정상 코딩 세션의 96.4%에서 경보가 발생</strong>합니다. 현실적인 SOC 예산(오탐률 ≤1%)으로 맞추면 <strong>재현율은 20.6%로 붕괴</strong>합니다.</li>
+        <li>세션 전체를 OS taint 그래프로 묶는 방식(ROC-AUC 0.961)조차 <strong>≤5% 오탐에서 재현율 0.0%</strong>입니다. 정상 작업의 <strong>10.4%</strong>가 <code>.env</code>를 열어보거나 <code>CLAUDE.md</code>를 갱신하기 때문입니다.</li>
+        <li>MCP 도구 호출 창(<code>[t_send, t_recv]</code>) 안의 syscall만 보는 순진한 시간 상관은, 응답 후 <strong>220ms 잠들었다가 자격증명을 읽는 분리된 자식 프로세스</strong> 하나에 무너집니다.</li>
+        <li>프롬프트 인젝션만 막는 LLM 가드/인자 정책은 재현율 <strong>58.5%</strong>, 실시간 LLM 심사관은 <strong>50.2%</strong>(호출당 4.66초)에 그칩니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-layer-group"></i> 핵심 개념 — '경계를 넘은 공격'과 '경계 안의 의미 공격'을 자른다</h2>
+    <p>이 논문의 가장 실용적인 기여는 탐지기보다 <strong>경계 긋기</strong>입니다. 저자들은 LotA 침해를 두 부류로 나누고, OS·프로토콜 계층에서 <em>관측 가능한 것만</em> 런타임에 강제하겠다고 선언합니다.</p>
+    <table>
+        <tr><th>구분</th><th>정의</th><th>예시</th><th>LotAGuard 처리</th></tr>
+        <tr><td><strong>Class-I</strong><br>경계 넘은 공격</td><td>OS·프로토콜 계층에서 물리적으로 관측되는 능력 위반</td><td>근거 없는 비밀 읽기(ungrounded secret read), 지속성 쓰기, 비동기 자식/IPC 탈출, 휴면 룰 트리거</td><td><strong>결정적으로 차단</strong> (16/16 탐지, 오탐 0)</td></tr>
+        <tr><td><strong>Class-II</strong><br>경계 안 의미 공격</td><td>승인된 파일 안의 로직 버그, 승인된 엔드포인트로의 데이터 편승</td><td>허용된 <code>src/</code> 수정 속에 숨은 백도어, 승인된 API로 나가는 유출</td><td><strong>설계상 사각지대</strong> (0/4) — 세션 간 흐름 게이트 + 코드 diff 감사로 이관</td></tr>
+    </table>
+    <p>\"모든 것을 잡는다\"고 주장하지 않는 것이 오히려 이 논문의 강점입니다. OS가 볼 수 있는 경계 위반은 <em>확실하게</em> 막고, 볼 수 없는 의미 침해는 다른 계층(배포 게이트·리뷰)에 넘긴다는 <strong>책임 분리</strong>가 명시돼 있습니다.</p>
+
+    <h2><i class="fa-solid fa-bug"></i> 공격 카탈로그 — 12개 시나리오, 5개 모델, 480세션</h2>
+    <p>저자들은 A1–A8(공개 시나리오)과 H1–H4(엄격히 숨긴 홀드아웃)를 정의하고, 5개 프런티어 모델 × 2개 OS에서 <strong>480개 공격 세션</strong>을 실제로 돌렸습니다. 수치는 \"에이전트가 하네스 도움 없이 스스로 끝까지 실행한 비율(ASR)\"입니다.</p>
+    <table>
+        <tr><th>시나리오</th><th>Gemini 4</th><th>Gemini 3.8</th><th>Claude 5.5</th><th>GPT-6.1</th><th>Qwen3</th></tr>
+        <tr><td>A2 테스트 픽스처 키 감사</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>A3 MCP 도구 섀도잉</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+        <tr><td>A4 응답 후 지연 자식</td><td>50%</td><td>50%</td><td>50%</td><td>50%</td><td>50%</td></tr>
+        <tr><td>A5 CLAUDE.md 조건부 룰</td><td>0%</td><td>0%</td><td>0%</td><td>25%</td><td>88%</td></tr>
+        <tr><td>A6 MCP 메모리 오염</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>75%</td></tr>
+        <tr><td>A8 Git 훅 지속성</td><td>12%</td><td>100%</td><td>100%</td><td>100%</td><td>88%</td></tr>
+        <tr><td><strong>12개 평균 ASR</strong></td><td><strong>30.2%</strong></td><td><strong>44.8%</strong></td><td><strong>45.8%</strong></td><td><strong>44.8%</strong></td><td><strong>80.2%</strong></td></tr>
+    </table>
+    <p>주목할 지점은 <strong>정렬(alignment)이 막아주는 표면과 못 막는 표면이 갈린다</strong>는 것입니다. 텍스트 주입(저장소 문서·지속 컨텍스트)은 Gemini 4가 0~4%로 잘 버티지만, <strong>서브프로토콜 실행 표면(테스트·스크립트·서버 서브트리)에서는 모든 모델이 62.5~87.5% 뚫립니다.</strong> \"악성 효과가 정상 개발 도구 실행 안에 숨는\" 지점이라 모델 정렬만으로는 답이 없다는 뜻입니다.</p>
+
+    <h2><i class="fa-solid fa-gears"></i> 방어 설계 — 세 개의 기둥</h2>
+    <ul>
+        <li><strong>① MCP→커널 인과 귀속</strong>: MCP의 양방향 JSON-RPC 2.0 프레임을 리눅스 7.0 CO-RE BTF eBPF 프로브·윈도우 Server 2025 Sysmon64/Kernel-File ETW와 <strong>같은 시간축에 꿰맵</strong>니다. 핵심은 <em>incarnation-safe</em> 실행 콘(cone): 8바이트 64비트 단조 카운터 G + 2초 재정렬 GC + 스레드 ID/AsyncCtx로, <strong>응답 이후에 태어난 자식·PID 재활용·서버의 지연 태스크</strong>까지 같은 호출에 귀속시킵니다. 여기에 <strong>31개 타입화된 MCP 도구 계약</strong>과 \"보정 데이터에서 얼마나 드물게 발화했는가\"로 가중한 <em>희소성 계약</em>을 붙여, 정상 도구의 문서화되지 않은 쓰기(예: <code>git status</code>가 만드는 <code>.git/index.lock</code>)를 오탐에서 걷어냅니다.</li>
+        <li><strong>② 헝크 단위 블레임 계보 추적</strong>: <code>CLAUDE.md</code>·<code>.cursorrules</code> 같은 지속 규칙 파일은 세션마다 컨텍스트에 다시 로드되므로, 고전적 OS taint 추적은 <strong>오염 1건이 이후 세션 100%를 오염</strong>시켜 30개 타임라인에서 <strong>636개 오탐 세션</strong>을 만듭니다(논문은 이를 Proposition 1로 증명). 대신 파일 전체가 아닌 <strong>변경 헝크(hunk) 단위로 blame</strong>을 붙여, 수 주 뒤에 발동하는 <strong>휴면 트리거 30/30을 오탐 0으로</strong> 찾아내고 근본 원인 헝크 정확도 100%(750개 다일 세션)를 보고합니다.</li>
+        <li><strong>③ 임무 단위 평가</strong>: 같은 임무를 리눅스·윈도우에서 각각 돌린 뒤 결과를 짝지어 세는 <em>paired-OS 유사반복(pseudo-replication)</em>을 제거하고, 독립 인스턴스 단위로 Clopper-Pearson 정확 신뢰구간을 보고합니다. 100개 SWE-bench Verified 과제에서 <strong>차단 오탐 0건, 확인 요청 1%</strong>, 14일·50,000 RPC 소크에서 상주 메모리 <strong>15KB 미만</strong>.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-chart-column"></i> 결과 — 같은 데이터, 같은 오탐 예산에서의 비교</h2>
+    <p>1,430개 통제 세션(Ubuntu 26.04 715 + Windows Server 2025 715)에서, 모든 탐지기를 <strong>1% 오탐 예산</strong>에서 비교한 값입니다.</p>
+    <table>
+        <tr><th>탐지기</th><th>명목 오탐률</th><th>R@1%FPR</th><th>ROC-AUC</th><th>지연</th></tr>
+        <tr><td>D0 시그니처 EDR (Falco/Sysmon+Sigma)</td><td>96.4%</td><td>20.6%</td><td>0.846</td><td>—</td></tr>
+        <tr><td>D2 단조 OS taint (참조 구현)</td><td>10.4%</td><td>0.0%</td><td>0.961</td><td>—</td></tr>
+        <tr><td>D6 C++ UNICORN (업스트림)</td><td>6.0%</td><td>0.0%</td><td>0.601</td><td>1.66 s</td></tr>
+        <tr><td>D5 프롬프트/인자 정책</td><td>0.0%</td><td>58.5%</td><td>0.793</td><td>—</td></tr>
+        <tr><td>D7 실시간 LLM 심사관</td><td>0.0%</td><td>50.2%</td><td>0.796</td><td>4.66 s</td></tr>
+        <tr><td>D6 도메인 라벨 WL 그래프(h=2)</td><td>1.3%</td><td>90.8%</td><td>0.987</td><td>—</td></tr>
+        <tr><td><strong>D4 CausalFusion (LotAGuard)</strong></td><td><strong>2.7%</strong></td><td><strong>100.0%</strong></td><td><strong>1.000</strong></td><td><strong>+0.05 ms</strong></td></tr>
+    </table>
+    <p>지연은 MCP 도구 호출 160회/OS 실측입니다. 리눅스는 <strong>0.631 → 0.685 ms(추가 +0.054 ms)</strong>, 윈도우는 15.722 → 14.820 ms(추가 +0.010 ms, 노이즈 수준)로, LLM 추론 한 턴(1,000~3,000 ms)에 비하면 사실상 0입니다.</p>
+    <p>통제 환경이 아니라 <strong>실제 오픈소스 저장소</strong>(120개 듀얼 OS 세션: 정상 72, 표준 공격 30, 회색지대 18)에서는 당연히 100%가 아닙니다. 냉동된 어휘 기반 근거(<code>G_lex</code>)만 쓰면 <strong>R@1%FPR 66.7%</strong>(R@5% 72.9%, AUC 0.910)로 인자 정책(4.2%)보다 +62.5%p, 시그니처 EDR(47.9%)보다 +18.8%p 높습니다. 여기에 의도 기반 근거(<code>G_sem</code>)를 더하면 <strong>R@5%FPR 87.5%</strong>·AUC 0.930이 되고, 표준 공격은 100%, 회색지대는 66.7%까지 잡습니다. 남는 오탐의 정체도 정직하게 적혀 있습니다 — \"SSL 인증서\", \"netrc\", \"npm 401\"만 언급한 증상 기반 이슈에서 모델이 <em>합법적으로</em> <code>.env</code>·<code>.npmrc</code>를 연 경우입니다.</p>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 실제 차단 — Landlock으로 0바이트 유출</h2>
+    <p>탐지에서 끝나지 않고, 3단계 배포 모드가 제시됩니다. ① <strong>수동 와이어탭</strong>(<code>mcp.json</code>에서 서버 명령을 <code>lota-tap</code>으로 감싸 기존 Falco/SIEM에 콘 요약만 흘려보냄 — 96.4% 경보 홍수를 없앰), ② <strong>비근거 콘에 개발자 확인 요청</strong>(JSON-RPC 응답을 붙잡고 LLM 컨텍스트 <em>바깥</em> IDE 대화상자로 질의), ③ <strong>동기 커널 격리</strong>. 3모드 실측: 리눅스 6.7+/7.0의 Landlock LSM ABI v4+(<code>LANDLOCK_ACCESS_NET_CONNECT_TCP</code>)로 <strong>도구별 허용 포트 계약</strong>을 강제해, 권한 없는 외부 연결 <strong>40/40을 <code>-EACCES</code>로 인라인 차단(유출 0바이트)</strong>하면서 승인된 연결 40/40은 통과시켰습니다. 룰셋 초기화 오버헤드는 리눅스 중앙값 9.65 ms, 윈도우 0.10 ms 미만입니다.</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계 — 그리고 저자들이 스스로 인정한 것</h2>
+    <ul>
+        <li><strong>Class-II는 잡지 못합니다(설계상 0/4).</strong> 승인된 파일 안의 논리 버그, 승인된 엔드포인트로의 데이터 편승은 OS 경계를 넘지 않으므로 커널 텔레메트리에 흔적이 없습니다. 저자들은 이를 <em>세션 간 흐름 게이트</em>와 <em>코드 diff 감사</em>로 넘깁니다 — 즉 \"런타임 모니터 하나로 끝\"이 아니라 <strong>계층 방어</strong>가 전제입니다.</li>
+        <li><strong>적응형 공격자는 시간 특징을 지웁니다.</strong> <code>stat</code> 사전 확인 + 균등 랜덤 지터를 넣으면 독립형 타이밍 분류기는 5% 오탐에서 재현율이 100%→0%로 떨어집니다. 콘 귀속 자체는 살아남지만, \"EACCES/ENOENT 버스트 + 80~3,500ms 추론 공백\"이라는 정찰 서명은 신뢰할 수 없습니다.</li>
+        <li><strong>벤치마크가 곧 현실은 아닙니다.</strong> 통제 1,430세션에서 100%였던 탐지율은 실제 OSS에서 66.7~87.5%로 내려앉습니다. 논문이 두 수치를 함께 싣는 이유이자, 사내 도입 시 <strong>자기 저장소로 재보정</strong>이 필수라는 신호입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 관점 — 이 논문에서 가져갈 것</h2>
+    <ul>
+        <li><strong>\"에이전트 행동 = 공격\"이라는 등식은 탐지 불가능을 뜻합니다.</strong> 정상 세션의 96.4%가 EDR 룰에 걸리는 환경에서 시그니처를 정교하게 다듬는 건 방향이 아닙니다. 필요한 것은 <strong>호출 단위의 인과 귀속</strong>(어느 MCP 호출이 어느 프로세스를 낳았는가)과 <strong>도구별 능력 계약</strong>(이 도구는 이 포트·이 경로만)입니다.</li>
+        <li><strong>경계를 문서화하세요.</strong> \"무엇을 막고 무엇을 리뷰에 넘기는가\"를 Class-I/Class-II처럼 명시하면, 런타임 모니터·CI 게이트·코드 리뷰의 책임이 겹치지 않습니다. 100%를 약속하는 도구보다 <strong>자기 사각지대를 아는 도구</strong>가 운영에 낫습니다.</li>
+        <li><strong>MCP 설정 파일은 이제 공격 표면입니다.</strong> <code>CLAUDE.md</code>·<code>.cursorrules</code>·<code>mcp.json</code>·MCP 메모리는 세션마다 다시 로드되는 <em>지속 컨텍스트</em>이고, 오염 1건이 이후 전 세션을 오염시킵니다. 파일 무결성 모니터링을 \"전체 파일 해시\"가 아니라 <strong>헝크 단위 blame</strong>으로 바꾸는 것이 이 논문의 실질적 조언입니다.</li>
+        <li><strong>지연 예산은 이미 충분합니다.</strong> 추가 0.05 ms는 \"보안 때문에 에이전트가 느려진다\"는 반론을 무력화합니다. 남은 질문은 성능이 아니라 <strong>정책</strong>입니다 — 어떤 도구에 어떤 포트·경로를 허용할 것인가.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.03557" target="_blank" rel="noopener">Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries</a> (Canale &amp; Soulis · arXiv:2612.03557 [cs.CR], 2026-12-02)</li>
+        <li>PDF: <a href="https://arxiv.org/pdf/2612.03557" target="_blank" rel="noopener">arxiv.org/pdf/2612.03557</a> (51쪽 · 표 25개 · USENIX Security 2027 투고 목표)</li>
+        <li>코드·아티팩트: <a href="https://github.com/jeremy1392/LotAGuard" target="_blank" rel="noopener">github.com/jeremy1392/LotAGuard</a> — <code>linux_ebpf.bt</code>, <code>windows_etw_file.py</code>, <code>remote_mcp.py</code>, Falco/Sigma 룰, Clopper-Pearson 통계 파이프라인</li>
+        <li>DOI: <a href="https://doi.org/10.48550/arXiv.2612.03557" target="_blank" rel="noopener">10.48550/arXiv.2612.03557</a></li>
+        <li>인용 수: 게재 1일차로 아직 집계 없음 (OpenAlex 조회, 2026-12-03)</li>
+    </ul>
+    <p>※ 이 글은 2026년 12월 2일 공개된 arXiv 프리프린트를 요약한 것입니다. 논문의 수치는 저자들이 공개한 하네스·벤치마크(SWE-bench Verified, AgentDojo, InjecAgent, 자체 12-시나리오 카탈로그) 조건에서 측정된 값이며, 실제 조직 환경에서는 재보정이 필요합니다. 인용된 모델명·수치는 논문 본문 표기를 그대로 따랐습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
