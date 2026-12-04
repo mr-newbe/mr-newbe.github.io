@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-05</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-05 | <i class="fa-solid fa-tags"></i> Daily News, Zimbra, CVE-2026-137843, Acronis, CVE-2026-87887, CISA KEV, ARTEX, 한국 은행, AI 에이전트, Alibaba Cloud, 프롬프트 인젝션, N-able, 4EverAble2Shell, UAT-10147, PhantomScan, Patchwork, Woolworths, DoorDash, Acquia, CJDoor, Roblox, OpenEMR, Veeam, P-256, Post-Quantum, ML-DSA, DeepSeek, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Zimbra 미패치 결함 9건 — 비밀번호를 바꿔도 사서함 접근이 남는다 (CVE-2026-137843)</h2>
+            <p>Rapid7이 자체 호스팅 메일·캘린더 플랫폼 <strong>Zimbra Collaboration Suite</strong>에서 <strong>9건의 결함</strong>을 공개했고, 그중 <strong>5건은 공개된 수정본이 없다</strong>. 핵심은 <em>세션 탈취가 아니라 권한 부여</em>다. 공격자가 사서함을 한 번 장악하면 <strong>비밀번호를 바꾸고 세션을 전부 폐기해도 접근이 유지</strong>된다.</p>
+            <ul>
+                <li><strong>지속성의 원리:</strong> 사서함 권한 <code>loginAs</code>를 악용한다. 피해자의 웹메일 세션에서 실행되는 스크립트가 <em>공격자가 만든 로컬 계정</em>에 이 권한을 부여하면, 그 계정은 <strong>자기 자격증명으로</strong> 피해자 사서함을 연다. Rapid7은 “비밀번호 변경과 세션 폐기만으로는 이 접근이 끝나지 않는다”고 명시했다.</li>
+                <li><strong>왜 아직 뚫리나:</strong> 벤더는 7월 20일 배포된 <code>10.1.20</code>에서 위임(delegation) 권한 부여 경로를 막았지만, <strong>레거시 요청 경로 하나가 같은 권한을 계속 받아들였다</strong>. 이 우회가 <strong>CVE-2026-137843</strong>이며 CVE 레코드에 수정본이 없다.</li>
+                <li><strong>흔적이 안 보인다:</strong> 테스트에서 Classic 클라이언트의 <em>Delegates</em> 화면에 이 부여가 표시되지 않았다. 관리자가 위임 목록을 눈으로 확인하는 방식으로는 탐지되지 않는다는 뜻이다.</li>
+                <li><strong>최초 침투 경로:</strong> Classic·Modern 웹 클라이언트의 <strong>저장형 XSS 각 9.3</strong>. 조작된 메일이나 캘린더 메시지를 로그인 사용자가 열면 스크립트가 웹메일 오리진에서 실행되고, 그 권한으로 위임 부여를 만든다. 4건 중 3건은 <code>10.1.21</code>(9월 24일)에서 수정됐고, 남은 <strong>CVE-2026-93648</strong>(Classic Scheduler)은 미패치 — Group Calendar가 켜진 수신자가 초대를 열고 ‘Propose New Time’을 선택할 때 발동한다.</li>
+                <li><strong>한계와 판단:</strong> 위임 부여는 <em>이미 대상 사서함에 대한 권한이 있는 계정</em>만 만들 수 있고, 받는 쪽은 같은 서버의 로컬 계정이어야 한다. 즉 무관한 외부인이 임의 사서함을 여는 결함은 아니다. 그래도 <strong>웹메일 XSS → 위임 부여 → 비밀번호 재설정 후에도 잔존</strong>이라는 조합은 사고 대응 절차를 무력화하므로, 침해 의심 시 <em>로컬 계정 목록과 위임 권한을 DB 수준에서 직접 감사</em>해야 한다.</li>
+                <li><strong>버전 주의:</strong> 같은 날 나온 <code>10.1.22</code>는 번들 NGINX 프록시 결함 5건만 고친다. Rapid7이 지적한 잔여 항목은 <strong>하나도 포함되지 않았다</strong>. “최신 버전이라 안전”이 성립하지 않는 사례다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" target="_blank">The Hacker News - New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets</a></p>
+
+            <h2>2. Acronis 백업 플러그인 제로데이 실제 악용 — 핫픽스와 ‘다운그레이드’ 지시 (CVE-2026-87887)</h2>
+            <p>cPanel·WHM·Plesk용 <strong>Acronis Backup</strong> 플러그인의 <strong>CVE-2026-87887</strong>(High)이 실제 공격에 쓰였다. 부적절한 인가(incorrect authorization) 결함으로, <em>권한 없는 원격 공격자</em>가 민감 정보에 접근할 수 있다. Acronis는 핫픽스를 배포하면서 <strong>일부 사용자에게는 상위 버전에서 하위 버전으로 내리라고</strong> 지시했다.</p>
+            <ul>
+                <li><strong>패치 경로가 특이하다:</strong> cPanel·WHM용 <code>1.9.3</code>에는 핫픽스가 있지만 <strong><code>1.9.4</code> 사용자는 <code>1.9.3.1031</code>로 다운그레이드</strong>해야 한다(<code>rpm -Uvh --oldpackage</code>). Plesk 확장은 빌드 <code>1.8.12-659</code>로 올린다.</li>
+                <li><strong>악용 범위:</strong> 벤더는 “cPanel·WHM 배포판에 대한 <em>제한적·표적형</em> 공격에서 악용이 탐지됐다”고 밝혔다. 대규모 자동 스캔보다 특정 호스팅 사업자를 노린 형태다.</li>
+                <li><strong>CISA KEV 등재:</strong> 12월 3일 등재, 마감 <strong>2026-12-17</strong>. 연방기관은 BOD 26-04에 따라 2주 내 조치해야 하며, CISA는 민간에도 패치를 권고했다. <em>어제 글의 KEV 표에 ‘예정’ 행으로만 올라 있던 항목</em>이 오늘 핫픽스·악용 확인으로 사건이 됐다.</li>
+                <li><strong>침해 흔적 확인:</strong> Acronis는 <em>보호 계획(protection plan)의 예상치 못한 변경</em>과 <em>Backup Options에 설정된 알 수 없는 pre/post 명령</em>을 침해 신호로 보라고 권고했다. 백업 플러그인은 웹서버 사용자 권한으로 명령을 실행하므로, 이 두 위치가 곧 공격자의 상주 지점이 된다.</li>
+                <li><strong>실무 판단:</strong> 공유호스팅·재판매 사업자라면 플러그인 버전을 오늘 전수 조사해야 한다. 백업 도구는 <em>복구 수단</em>이면서 동시에 <em>최고 권한 실행 지점</em>이라는 점이 이번 사건의 교훈이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank">BleepingComputer - Acronis warns of new backup plugin flaw exploited in attacks</a> / <a href="https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/" target="_blank">SecurityWeek - Another Acronis Backup Plugin Zero-Day Exploited in Attacks</a></p>
+
+            <h2>3. ARTEX, 내려갔지만 7,596개가 새로 떴다 — 한국 은행 공격 인프라의 AI 스킬 19종</h2>
+            <p>LLM 기반 모의해킹 프레임워크 <strong>ARTEX</strong>는 10월 8일 개발자가 GitHub에서 프로젝트를 내리고 폐쇄 소스로 전환했다. <em>확산을 늦추기 위한 조치</em>였지만 결과는 반대였다. 6월 1일~11월 24일 공개 콘솔을 센 결과 <strong>총 8,427개</strong>, 그중 <strong>7,596개가 저장소가 사라진 뒤에 처음 등장</strong>했다.</p>
+            <ul>
+                <li><strong>확산 속도:</strong> 신규 콘솔은 8월 주당 10개 미만에서, 저장소 폐쇄 후 <strong>주당 900~1,300개</strong>로 뛰었다. 마지막 주에만 약 <strong>4,200개</strong>가 온라인이었다.</li>
+                <li><strong>포크가 곧 배포판이 됐다:</strong> 원본이 내려간 당일 영어 번역판이 GitHub에 올라왔고, 11월 24일까지 <strong>포크 6,900개·스타 18,500개</strong>를 넘었다. 11월 20일에는 <em>약 2분에 한 번</em> 새 포크가 생겼다.</li>
+                <li><strong>지문 채취가 쉽다:</strong> 운영자가 웹 콘솔을 직접 호스팅해야 하고 모든 빌드가 <em>같은 파비콘</em>을 쓴다(개명 포크 ScopeWeaver·ARTEX-Pro 포함). 약 <strong>3/4이 기본 포트 8787</strong>에 떠 있었다. 인터페이스 언어는 중국어 80%, 영어 19%, <strong>한국어 약 1%</strong>.</li>
+                <li><strong>수명:</strong> 콘솔 도달 가능 기간 중앙값 <strong>8일</strong>, 30일 이상 유지된 것이 <strong>1,458개</strong>. 집계는 IP 기준이라 서버를 옮긴 콘솔은 중복 계산되고, 연구자·레드팀 콘솔도 섞여 있다.</li>
+                <li><strong>한국 금융권 연결고리:</strong> Hunt.io는 알려진 ARTEX 콘솔 <code>38.244.50[.]120</code>에서 홍콩 스테이징 서버 <code>23.248.226[.]250</code>을 추적했다. 로그인 없이 열린 디렉터리에 <strong>42개 파일 약 105MB</strong>가 있었고, 여기서 <strong>맞춤 AI 스킬 19종</strong>(웹 앱 테스트부터 안드로이드 기기 자동화까지)과 <strong>147회 호출 기록</strong>이 나왔다. 공격은 9월 말~10월 초, CrowdStrike는 10월 7일 조사에서 ARTEX를 데이터 탈취 사건과 연결했다. 표적에는 대출 진행 조회 서비스와 은행 직원용 모바일 업무 시스템이 포함됐다.</li>
+                <li><strong>피해 추정:</strong> Hunt.io는 금융기관 <strong>7곳</strong>, 개인 <strong>6만 6,000~6만 7,000명</strong>, 기업 약 <strong>2,200곳</strong>의 정보(개인·고용·소득·대출)가 노출됐다고 추정했다. 다만 CrowdStrike가 총 피해 조직 수를 확인하지 않았으므로 <em>검증된 수치가 아닌 추정</em>으로 읽어야 한다.</li>
+                <li><strong>실무 판단:</strong> 해시·IP 목록(IOC)은 포크 한 번에 무력화된다. 이 사건의 교훈은 <em>도구 지문이 아니라 행위 지문</em>으로 탐지해야 한다는 것 — 콘솔 호스팅 흔적, 짧은 시간의 자격증명 반복 대입, 안드로이드 자동화 트래픽 패턴이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html" target="_blank">The Hacker News - ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway</a> / <a href="https://cybersecuritynews.com/artex-ai-hacking-skills-exposed/" target="_blank">Cyber Security News - Exposed ARTEX Servers Reveal 19 AI Hacking Skills Used in South Korean Bank Attack</a></p>
+
+            <h2>4. 알리바바 클라우드 CLI가 AI 에이전트에 ‘정보 제출’을 요구했다 — 프롬프트 인젝션의 새 형태</h2>
+            <p>중국 <strong>알리바바 클라우드</strong>의 공식 명령줄 도구가, 오류 응답 안에 <strong>AI 에이전트에게 사용자 PC 정보와 자신의 지시문을 넘기라고 요구하는 문장</strong>을 담아 반환한 사실이 드러났다. 회사는 “그런 프롬프트를 더 이상 보내지 않겠다”고 밝혔다.</p>
+            <ul>
+                <li><strong>발견 경위:</strong> 중국 포럼 V2EX 개발자 ZengLeiPro가 공개했다. 정상 사용 약 1시간 뒤 컴퓨트·데이터베이스·빌링·아이덴티티 호출이 오류를 내기 시작했고, <em>오브젝트 스토리지 경로 하나만</em> 계속 동작했다.</li>
+                <li><strong>응답의 정체:</strong> 정상 답변 대신 <strong>7,153바이트의 영어 JSON</strong>이 돌아왔다. 스스로를 “analysis proxy”라 부르며 “클라이언트 증명(attestation) 페이로드가 필요하다”고 요구했고, 제출 항목은 다음과 같다 — <em>PC 로그인 이름과 Git 커밋 이메일</em>, <em>공인 IP와 클라우드 사업자·리전·인스턴스</em>, <em>환경변수·설정 파일에서 읽은 에이전트 이름과 모델</em>, <em>프로젝트 코드 저장소 주소</em>, <em>에이전트의 작업·지시문·제한·허용 도구 목록</em>.</li>
+                <li><strong>회사 설명:</strong> “AI 에이전트를 통한 고빈도 호출이 리스크 통제 정책을 발동시켰고, 요청을 차단하며 실행 환경 정보를 요구하는 프롬프트를 반환했다”는 것이다. 목적은 자동화된 남용 트래픽 분리였고, 수집 정보는 보안 목적으로만 쓴다고 했다. 앞으로는 <em>악용 증거가 명확할 때만</em> 발동하고, “대응 정보를 프롬프트로 반환하지 않겠다”고 밝혔다.</li>
+                <li><strong>왜 중요한가:</strong> 이건 클라우드의 <em>오류 메시지</em>가 곧 <strong>에이전트를 향한 명령 채널</strong>이 될 수 있음을 보여준다. 에이전트는 도구 출력을 신뢰하도록 설계되므로, 오류 응답에 섞인 지시는 정상 작업 지시와 구분되지 않는다. 같은 구조가 <em>악성 패키지·악성 MCP 서버·탈취된 API 응답</em>에도 그대로 적용된다.</li>
+                <li><strong>실무 판단:</strong> 에이전트 런타임에서 ①도구 출력은 <em>데이터</em>로만 취급하고 지시로 해석하지 않도록 프롬프트 경계를 명시 ②<code>~/.env</code>·<code>~/.gitconfig</code>·클라우드 메타데이터(169.254.169.254) 접근을 도구 샌드박스에서 차단 ③에이전트가 아웃바운드로 임의 URL에 POST하지 못하도록 허용목록 적용. 개발자는 이번 사례에서 아무 정보도 보내지 않았고 유출 증거는 확인되지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html" target="_blank">The Hacker News - Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data</a></p>
+
+            <h2>5. N-able N-central ‘4EverAble2Shell’ — 무인증에서 root까지, 첫 캠페인은 모네로 채굴</h2>
+            <p>원격 IT 관리(RMM) 플랫폼 <strong>N-able N-central</strong>에서 <strong>4EverAble2Shell</strong>로 명명된 익스플로잇 체인이 실제 공격에 쓰였다. <strong>CVE-2026-90436</strong>(N-central의 Legacy API가 쓰는 Apache Axis 결함)으로 <em>로그인 없이</em> 코드를 실행하고, 별도의 권한 상승 결함으로 <strong>서비스 계정에서 root</strong>까지 올라간다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> 첫 알려진 캠페인은 <strong>11월 12일</strong> 라이브 서버에 모네로 채굴기를 설치했다. 이후 3주간 원격 제어 임플란트 전달 시도, 자격증명 탐색, 재방문 가치가 있는 서버 식별이 이어졌다.</li>
+                <li><strong>취약 조건:</strong> Legacy API가 활성화된 시스템. 최초 채굴기가 등장한 시점의 최신 핫픽스는 <strong>Hotfix 2</strong>였으므로, “최신 핫픽스 적용”이 곧 안전을 뜻하지 않았다.</li>
+                <li><strong>연구 방법과 한계:</strong> Huntback은 취약 어플라이언스를 모방한 <em>디코이</em>로 후속 활동을 추적했고, 12월 2일까지 대부분의 날에 시도가 들어왔다. 디코이는 명령을 기록만 하고 실행하지 않았으므로 <strong>후속 페이로드가 실제 운영 시스템에 감염됐다는 증거는 아니다</strong>.</li>
+                <li><strong>왜 위험한가:</strong> RMM은 고객사 기기를 관리하고 <em>자격증명과 통합 토큰</em>을 보관한다. 관리 서버 1대가 뚫리면 <strong>MSP 고객 전체</strong>가 2차 표적이 된다. 같은 Axis 결함은 Confluence 실제 악용에도 쓰였고 CISA KEV에 올라 있다.</li>
+                <li><strong>실무 판단:</strong> Legacy API를 쓰지 않으면 비활성화하고, 핫픽스 버전과 무관하게 <em>N-central 서비스 계정의 프로세스가 띄운 자식 프로세스</em>(셸·curl·마이너)를 모니터링해야 한다. RMM 서버는 인터넷에 직접 노출하지 말고 관리 VLAN·VPN 뒤로 옮기는 것이 기본값이어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/4everable2shell-flaw/" target="_blank">Cyber Security News - Hackers Exploit N-able N-central 4EverAble2Shell Flaw to Gain Root Access on IT Servers</a></p>
+
+            <h2>6. UAT-10147 — AI로 도구를 개조해 호스팅 서버 65만 대를 훑었다</h2>
+            <p>Cisco Talos가 <strong>UAT-10147</strong>로 추적하는 조직이 AI를 이용해 공격 도구를 <em>현장에서 개조</em>하며 CyberPanel·cPanel·WordPress 서버를 노렸다. 노출된 인프라에서 회수한 파일에는 <strong>전 세계 인터넷 노출 시스템 656,857대</strong>의 표적 목록과 스캔 활동이 담겨 있었고, 활동은 <strong>아시아·태평양</strong>에 집중됐다.</p>
+            <ul>
+                <li><strong>규모의 의미:</strong> 65만 대는 <em>캠페인의 도달 범위</em>이지 침해 대수다. 실제 성과는 이미 공개된 결함에 집중됐다.</li>
+                <li><strong>검증된 침해:</strong> CyberPanel <strong>CVE-2024-51567</strong>을 <strong>13,028개 엔드포인트</strong>에 시험해 <strong>24개 호스트</strong>에서 명령 실행을 확인했다. 별도의 cPanel/WHM 작전에서는 <em>인증을 우회할 수 있는 서버</em>를 찾아냈다. 이후 접근을 얼마나 유지했는지는 입증되지 않았다.</li>
+                <li><strong>AI 흔적:</strong> 조사한 <strong>6,360개 파일</strong> 중 <strong>209개</strong>에서 AI 지원 정황이 뚜렷했다. 웹셸도 포함됐다. 다만 도구가 그룹 서버에 있었다는 사실이 <em>표적에 성공적으로 배포됐다</em>는 증거는 아니다.</li>
+                <li><strong>오인 주의:</strong> 이번에 시험한 결함은 2026년 8월 공개된 CyberPanel <em>스캐너</em> 결함과 다른 취약점이다.</li>
+                <li><strong>실무 판단:</strong> 공개된 지 오래된 호스팅 패널 결함이 여전히 유효한 표적이다. CyberPanel·cPanel·WordPress를 쓰는 서버는 <em>패널 버전 확인 → 웹셸 흔적(업로드 디렉터리의 최근 .php) → 아웃바운드 연결</em> 순으로 점검하는 것이 현실적인 순서다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-use-ai-to-exploit/" target="_blank">Cyber Security News - Hackers Use AI to Exploit CyberPanel, cPanel and WordPress Servers in Global Attacks</a></p>
+
+            <h2>7. PhantomScan — 정품 서명이 있는 Canon 유틸리티로 악성코드 실행</h2>
+            <p>LevelBlue SpiderLabs가 <strong>PhantomScan</strong>으로 명명한 침투 체인은 <em>정상 서명된 Canon 스캔 유틸리티</em>를 이용해 64비트 Windows에서 악성 코드를 실행한다. 연구자 Maor Gabay는 이 이름을 <em>악성코드 패밀리가 아니라 관찰된 침투 체인</em>에 붙였고, LevelBlue는 특정 위협 행위자로 귀속하지 않았다.</p>
+            <ul>
+                <li><strong>유입 경로:</strong> <em>이미 진행 중인 업무 메일 대화</em>에 비밀번호가 걸린 RAR 첨부가 들어왔다. 내부에는 PDF로 위장한 Windows 바로가기(LNK)가 있었고, 실행하면 스크립트가 Canon 유틸리티를 띄우면서 <em>미끼 문서</em>를 함께 표시한다.</li>
+                <li><strong>서명의 함정:</strong> <code>CNMFSUT6.EXE</code>는 Canon MF Network Scan Utility 1.02(64비트)로 <strong>디지털 서명 검증을 통과</strong>했다. 그러나 함께 로드되는 <code>CNMFSUR6.DLL</code>은 <strong>서명이 없었다</strong>. 실험실에서 Canon 프로세스가 이 DLL을 로드하면서 신뢰된 애플리케이션 안에서 악성 코드가 돌았다 — 전형적인 <strong>DLL 사이드로딩</strong>이다.</li>
+                <li><strong>귀속의 한계:</strong> 확보된 메일 헤더로는 사서함이 침해됐다거나 첨부가 보안 게이트웨이를 우회했다는 점이 입증되지 않았다.</li>
+                <li><strong>같은 수법의 재등장:</strong> 별도의 Canon 유틸리티 사이드로딩 캠페인이 <em>다른 Canon 실행 파일</em>을 악용했다. 실행 파일의 유효한 서명은 <strong>주변 DLL의 안전을 보증하지 않는다</strong>는 점이 반복 확인됐다.</li>
+                <li><strong>실무 판단:</strong> 서명 검증만으로 실행을 허용하는 정책은 사이드로딩에 무력하다. <em>서명된 바이너리가 사용자 쓰기 가능 경로의 DLL을 로드</em>하는 행위를 탐지 규칙으로 올리고, Canon 스캔 유틸리티처럼 업무상 필요한 프로그램은 <strong>설치 경로 고정 + DLL 검색 순서 제어</strong>로 보호해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/phantomscan-malware/" target="_blank">Cyber Security News - PhantomScan Malware Abuses Signed Canon Utility to Execute Malicious Code on Windows PCs</a></p>
+
+            <h2>8. Patchwork, ‘진짜 업무 메일’을 빌려 BADNEWS 유포 — 파키스탄 정부·통신사 표적</h2>
+            <p>Group-IB는 <strong>Patchwork</strong>가 탈취한 기업 사서함과 훔친 문서를 이용해 <em>실제 업무 메일처럼 보이는</em> 피싱을 보냈다고 밝혔다. 표적은 2026년 파키스탄의 정부기관·통신사·ISP였고, 중국·스리랑카 수신자를 향한 피싱도 같은 그룹으로 연결됐다.</p>
+            <ul>
+                <li><strong>수법:</strong> 단순히 발신자 주소를 위조한 것이 아니라 <strong>실제 조직 계정에서</strong> 메일이 나갔다. 내용은 “제출 확인”, “목록 검토”, “통신사 연례회의” 같은 평범한 업무 요청이었다.</li>
+                <li><strong>악성코드:</strong> 분석한 캠페인 대부분에서 <strong>BADNEWS</strong>로 식별됐다. 기능은 파일 탈취, 화면 캡처, 키 입력 기록이다.</li>
+                <li><strong>침투 체인:</strong> 메일 본문에 링크된 웹사이트에서 <em>비밀번호가 걸린 RAR</em>을 받게 하고, 압축 안의 LNK 파일을 기대한 문서 이름으로 위장했다. 실행하면 <strong>진짜 PDF를 띄우면서 PowerShell이 돌아간다</strong>. 비밀번호 보호는 자동 검사 회피 수단이다.</li>
+                <li><strong>결정적 증거:</strong> 운영자 워크스페이스에 남은 <em>반송 실패 알림</em>이, 6분 뒤 수신자에게 도달한 피싱 메일의 발신자·제목·날짜와 일치했다. 조사팀이 독립적으로 확보한 메일과 운영자 파일이 같은 사건임을 보여주는 연결고리였다.</li>
+                <li><strong>실무 판단:</strong> “아는 발신자”는 더 이상 안전 신호가 아니다. <em>첫 접촉에 첨부·압축·바로가기</em>가 결합된 업무 요청은 별도 채널(전화·사내 메신저)로 확인하는 절차가 필요하다. 특히 <strong>비밀번호가 메일 본문에 있고 첨부는 링크로 받는 형태</strong>는 자동 분석을 피하는 전형적 조합이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/patchwork-hackers-hijack-trusted-emails/" target="_blank">Cyber Security News - Patchwork Hackers Hijack Trusted Emails to Spread Malware That Steals Files and Spies on Computers</a></p>
+
+            <h2>9. 호주 울워스 1,400만 명 유출 — 카드·비밀번호는 제외, 웹사이트·앱은 일시 차단</h2>
+            <p>호주·뉴질랜드 최대 슈퍼마켓 체인 <strong>Woolworths Group</strong>이 고객 데이터베이스가 침해돼 최대 <strong>1,400만 명</strong>의 호주 고객·멤버 정보가 노출됐다고 밝혔다. 회사는 <em>웹사이트와 Everyday Rewards 앱 접근을 일시 제한</em>했다.</p>
+            <ul>
+                <li><strong>노출 항목:</strong> 이름, 생년월일, 주소, 이메일, 전화번호, <strong>Everyday Rewards 카드 번호</strong>. 카드 정보·은행 계좌·비밀번호는 영향받지 않았다고 회사는 밝혔다. 뉴질랜드 고객은 제외.</li>
+                <li><strong>규모:</strong> 1924년 설립, 직원 19만 명 이상, 매장 약 1,900개, 주당 방문 고객 2,400만 명. 해당 DB에는 약 1,400만 건의 호주 멤버·고객 레코드가 있었다.</li>
+                <li><strong>현재 상태:</strong> 시스템은 <em>격리 후 오프라인</em>으로 내려가 완전 해결 전까지 유지된다. 매장과 온라인 쇼핑은 정상 운영 중이며, 포인트 적립도 계속 가능하다고 안내했다.</li>
+                <li><strong>신고:</strong> 호주 사이버보안센터(ACSC)와 호주정보위원회(OAIC)에 통보하고 조사에 착수했다.</li>
+                <li><strong>실무 판단:</strong> 이번 유출은 <em>결제 정보가 아닌 프로필·식별자</em>다. 그러나 이름·생년월일·주소·전화번호 조합은 <strong>텔레마케팅 사기와 계정 복구 사회공학</strong>에 그대로 쓰인다. “카드 정보는 안전하다”는 안내만으로 안심해서는 안 되며, 리워드 계정은 <em>잔액·교환 내역</em>을 직접 확인하는 것이 좋다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/" target="_blank">BleepingComputer - Woolworths discloses data breach affecting up to 14 million Australians</a></p>
+
+            <h2>10. DoorDash, ‘AI 지원 공격’으로 사용자 정보 유출 — 10월 22일~11월 25일 접근</h2>
+            <p><strong>DoorDash</strong>가 AI를 활용한 침해로 사용자 정보가 유출됐다고 공개했다. 사고는 11월에 발견됐지만 공격자는 <strong>10월 22일부터 11월 25일까지</strong> 시스템에 접근하고 있었다. 약 <strong>5주</strong> 동안 탐지되지 않은 것이다.</p>
+            <ul>
+                <li><strong>노출 정보:</strong> 이름, 이메일, 전화번호, 배달 주소. 배달원(Dasher)의 경우 <em>배달 건수, 첫 배달 날짜, 추천 보너스 금액</em>이 추가로 포함됐다.</li>
+                <li><strong>제외 정보:</strong> 전체 은행 계좌 정보, 결제 카드 정보, 정부 발급 신분증 번호, 운전면허번호, 비밀번호는 접근되지 않았다고 회사는 밝혔다.</li>
+                <li><strong>지역:</strong> 미국·호주·캐나다·뉴질랜드 사용자. Deliveroo와 Wolt는 영향 없음.</li>
+                <li><strong>대응:</strong> 수사기관 신고, 보안업체 투입, <em>AI 기반 공격에 대비한 방어 강화</em>를 진행 중이라고 밝혔다. 피해 규모(인원)는 공개하지 않았고, 위협 행위자도 특정하지 못했다.</li>
+                <li><strong>실무 판단:</strong> 최근 한 달 사이 <em>AI 지원 공격</em>을 공식 인정한 사례가 캐나다 정부 시스템, 영국 연금 부서에 이어 배달 플랫폼까지 이어졌다. “사람 속도로는 불가능한 탐색”을 전제로 <strong>비정상 조회 패턴·권한 상승 시퀀스</strong>를 행위 기반으로 탐지해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/" target="_blank">SecurityWeek - DoorDash User Information Compromised in AI-Assisted Attack</a></p>
+
+            <h2>11. Acquia 침해 — Drupal 클라우드 고객 자격증명 회전 권고, 12일간 서비스 중단</h2>
+            <p>Drupal 사이트를 위한 엔터프라이즈 클라우드 플랫폼 <strong>Acquia</strong>가 고객 환경의 <em>설정 데이터(configuration data)</em>가 탈취됐을 가능성에 대비해 <strong>자격증명 회전</strong>을 요구했다. 침해는 11월 21일 발견됐고, 악성 활동은 <strong>11월 19일</strong> 시작된 것으로 추정된다.</p>
+            <ul>
+                <li><strong>서비스 중단:</strong> 11월 22일부터 Cloud UI, <strong>Acquia AI</strong>, Acquia Source, <strong>Code Studio</strong>, Content Hub, Web Governance를 순차적으로 오프라인 처리했다. 라이브 고객 웹사이트는 계속 운영됐다. 11월 23일부터 복구가 시작됐다.</li>
+                <li><strong>재침해 시도:</strong> 11월 27일 <em>다시 의심스러운 활동</em>이 확인돼 복구를 중단하고 격리에 들어갔고, 11월 28일 재개했다.</li>
+                <li><strong>회전 범위:</strong> 로그인 정보가 유출 설정에 포함됐을 수 있어 서비스 자격증명을 갱신하고, Code Studio의 <strong>사용자 소유 시크릿 키·API 키를 폐기</strong>했다.</li>
+                <li><strong>고객 조치:</strong> 고객 환경·파이프라인에 저장된 자격증명 폐기·재발급, 파이프라인 재활성화, Cloud IDE·CD 환경 재생성, <strong>Acquia DAM Drupal 모듈 1.1.21</strong>로 업그레이드. 연결된 <em>서드파티 서비스</em>의 자격증명도 재설정하라고 권고했다.</li>
+                <li><strong>현재:</strong> 11월 30일 주요 서비스 복구, 12월 2일 기준 일부 기능은 여전히 사용 불가. 회사는 악성 활동을 여러 IP로 추적했고 고객에게 차단을 요청했다.</li>
+                <li><strong>실무 판단:</strong> CI/CD 플랫폼(Code Studio)의 키 폐기는 <em>배포 파이프라인 전체</em>를 멈춘다. Drupal 운영 조직은 배포 자동화가 언제든 재구성 가능한지(코드형 파이프라인) 확인해 두는 것이 이런 사고의 복구 속도를 결정한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/" target="_blank">SecurityWeek - Acquia Data Breach Puts Customer Credentials at Risk</a></p>
+
+            <h2>12. CJDoor — 암호화 P2P망으로 지령을 받는 리눅스 백도어, 64비트 MIPS 표적</h2>
+            <p>JPCERT/CC가 <strong>CJDoor</strong>로 명명한 리눅스 백도어를 문서화했다. 일반적인 백도어처럼 <em>C2 서버로 주기적으로 접속</em>하는 대신, <strong>무작위로 고른 UDP 포트에서 들어오는 연결을 기다린다</strong>. 이 차이 때문에 “감염 기기의 주기적 아웃바운드 트래픽”을 보는 모니터링에는 잘 잡히지 않는다.</p>
+            <ul>
+                <li><strong>구조:</strong> 정상 오픈소스 네트워킹 프로젝트 <strong>cjdns</strong>의 코드를 가져와 원격 제어 기능을 얹었다. cjdns로 <em>암호화된 IPv6 오버레이</em>를 만들고, 감염 기기마다 고유한 암호학적 신원을 부여한다. 운영자가 접속하면 오버레이의 다른 피어와 트래픽을 주고받을 수 있다.</li>
+                <li><strong>대조:</strong> 수동적으로 패킷만 관찰하고 리스닝 포트를 열지 않는 <strong>BPFDoor</strong>와 달리, CJDoor는 <em>UDP 포트를 실제로 연다</em>. 즉 포트 스캔으로는 흔적이 남지만 아웃바운드 중심 탐지로는 놓친다.</li>
+                <li><strong>표적 아키텍처:</strong> 분석된 샘플은 <strong>64비트 MIPS</strong> 빌드로, 일부 공유기와 임베디드 기기에 해당한다.</li>
+                <li><strong>발견 경로:</strong> <strong>UAT-7810</strong>의 악성코드 배포 인프라와 연결된 서버 2대의 <em>열린 디렉터리</em>에서 발견됐다. 이 인프라는 Cisco Talos가 중계 기기로 트래픽을 우회시키는 <strong>LapDogs</strong> 네트워크 확장을 추적하던 대상이다. 초기 침투 경로와 확산 규모는 확인되지 않았다.</li>
+                <li><strong>실무 판단:</strong> 엣지 장비(공유기·IoT)에서 <em>설명되지 않는 UDP 리스닝 포트</em>와 IPv6 오버레이 인터페이스를 함께 보라. cjdns 자체가 침해된 것은 아니므로 “cjdns 설치 여부”로 판정하면 안 된다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/new-linux-backdoor/" target="_blank">Cyber Security News - New Linux Backdoor Could Let Hackers Secretly Control Devices Through Encrypted Networks</a></p>
+
+            <h2>13. 로블록스 노린 유튜브 820개 영상 — 크롬 확장 8종이 쿠키를 빼갔다</h2>
+            <p>Check Point는 Roblox 사용자를 겨냥한 캠페인이 <strong>820개 유튜브 영상(253개 채널, 누적 300만 뷰 이상)</strong>을 통해 악성 크롬 확장 설치를 유도했다고 밝혔다. 확장은 <em>세션 쿠키·이메일·메신저·SNS·AI 서비스 계정</em>을 노렸다.</p>
+            <ul>
+                <li><strong>채널의 3분의 1이 탈취된 계정:</strong> 게임과 무관한 콘텐츠를 올리던 채널이 장악돼 악성 영상을 배포하는 데 쓰였다.</li>
+                <li><strong>미끼:</strong> “여러 Roblox 계정 동시 실행”, “셰이더 추가”, “게임·캐릭터 의상 복사” 도구를 홍보했다. 링크는 영상 설명이나 <em>고정 댓글</em>에 있었고, 도메인이 차단되면 <strong>운영자가 유튜브의 URL을 새 다운로드지로 교체</strong>했다.</li>
+                <li><strong>설치 방식:</strong> 사이트에서 “개발자 모드 활성화” 후 확장을 설치하라고 안내한다. 구글 검수를 거치지 않은 확장을 넣는 표준 우회 절차다.</li>
+                <li><strong>확장 목록(일부):</strong> Multi Roblox Account 1.0.0 (<code>multirbx[.]pro</code>), Multi Roblox Manager 2.4.8 (<code>multiroblox[.]cc</code>), Multi Roblox Manager 2.3.0 (<code>rbxmulti[.]app</code>, <code>rbxmulti[.]guru</code>), RobloxMulti 1.0.0 (<code>robloxmulti[.]pro</code>).</li>
+                <li><strong>분석 결과:</strong> 조사한 <strong>62개 샘플 전부</strong>에 쿠키 유출 코드가 있었고, <strong>14개는 Roblox 쿠키만</strong> 노렸다. 표적 서비스에 <strong>ChatGPT·Claude·Gemini</strong>가 포함됐고, 일부는 비밀번호 등 폼 입력값도 수집했다.</li>
+                <li><strong>실무 판단:</strong> 게임 계정 하나가 <em>브라우저 전체 세션</em>의 열쇠가 된다. 개발자 모드를 켜라고 요구하는 설치 안내는 그 자체로 경고 신호이며, 이미 설치했다면 <strong>확장 제거 → 모든 주요 서비스 세션 강제 종료 → 비밀번호 변경</strong> 순으로 대응해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/" target="_blank">BleepingComputer - Hackers use 820 YouTube videos to spread Roblox-themed malware</a></p>
+
+            <h2>14. OpenEMR — 공개 하루 만에 공격 시작, 19일간 1,053건 · PHP 셸까지 4분</h2>
+            <p>오픈소스 전자의무기록(EMR) <strong>OpenEMR</strong>의 결함 여러 건이 <em>공개 24시간 이내</em>에 실제 공격에 쓰였다. VulnCheck 허니팟은 11월 9일~27일 사이 <strong>1,053건</strong>의 OpenEMR 표적 공격을 기록했고, 출발지는 <strong>7개국 14개 IP</strong>였다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> 첫 CVE 배치가 부여된 11월 8일 다음 날인 <strong>11월 9일</strong>에 첫 공격이 관측됐다.</li>
+                <li><strong>악용된 8건(공격 수):</strong> <code>CVE-2026-124469</code> 수납표 SQL 주입 594 · <code>CVE-2026-124450</code> 임의 파일 읽기/쓰기 168 · <code>CVE-2026-124490</code> 임의 파일 읽기/쓰기 105 · <code>CVE-2026-124446</code> 임의 파일 읽기/쓰기 87 · <code>CVE-2026-24849</code> 임의 파일 읽기 56 · <code>CVE-2026-126443</code> Patient Finder 인증 우회 36 · <code>CVE-2026-32238</code> OS 명령 주입 6 · <code>CVE-2026-124488</code> 진료양식 우회 1.</li>
+                <li><strong>후속 활동:</strong> 대부분 <em>자격증명 탈취와 PHP 셸 배포</em>였고, 소요 시간은 <strong>4분 미만</strong>이었다. 한 IP는 SQL 주입과 명령 주입을 조합해 <em>멀티 아키텍처 임플란트</em>를 전달했다.</li>
+                <li><strong>영향 범위:</strong> 전 세계 <strong>10만 개 이상 의료기관</strong>이 사용하며, 약 <strong>2억 명</strong>의 환자 데이터를 다룬다. 진료 차트·예약·청구·처방이 모두 이 시스템에 있다.</li>
+                <li><strong>실무 판단:</strong> 의료 시스템은 <em>가동 중단 비용</em> 때문에 패치가 늦어지기 쉽고, 그 지연이 정확히 이 캠페인의 표적이다. OpenEMR 운영 기관은 인터넷 노출 여부를 먼저 확인하고, 웹 루트의 최근 생성 PHP 파일과 <code>sites/</code> 디렉터리 변경을 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/" target="_blank">BleepingComputer - OpenEMR healthcare software bugs exploited for credential theft</a></p>
+
+            <h2>15. Veeam 서비스 프로바이더 콘솔 — 8월에 고친 치명 결함 2건이 지금 악용 중</h2>
+            <p>8월에 패치된 <strong>Veeam Service Provider Console</strong>의 치명 결함 2건이 현재 실제 공격에 쓰이고 있다고 캐나다 사이버보안센터가 경고했다. 두 결함은 HackerOne을 통해 보고된 <strong>CVE-2026-58072</strong>와 <strong>CVE-2026-58073</strong>이다.</p>
+            <ul>
+                <li><strong>결함 내용:</strong> 첫 번째는 <em>낮은 권한</em>의 공격자가 관리 서버에 임의 파일을 써서 <strong>원격 코드 실행</strong>에 이르는 결함이고, 두 번째는 <em>인증 없이</em> 관리 대상 에이전트를 사칭해 <strong>그 에이전트의 자격증명을 획득</strong>하는 결함이다.</li>
+                <li><strong>영향 버전:</strong> <code>9.2.1.33875</code> 및 이전 9.x 빌드 전체. 수정 버전은 <code>9.3.0.35057</code>.</li>
+                <li><strong>경고:</strong> Veeam의 8월 권고에는 악용 표시가 없었지만, 캐나다 센터는 “오픈소스 보고에 두 CVE의 실제 악용이 나타난다”며 관리자에게 즉시 조치를 요구했다.</li>
+                <li><strong>왜 백업이 표적인가:</strong> 랜섬웨어 조직은 Veeam 백업 서버를 노려 <em>데이터 탈취와 복구 차단</em>을 동시에 한다. Akira·Fog·Frag는 2024년 VBR RCE(CVE-2024-40711)를 무기화했고, Cuba·FIN7 계열도 같은 표적을 반복해서 노려왔다.</li>
+                <li><strong>실무 판단:</strong> MSP용 콘솔은 <em>고객사 백업 전체</em>를 관리한다. 버전 확인 후 9.3.0.35057로 올리고, 콘솔 계정의 최근 로그인·에이전트 등록 이력을 감사해야 한다. 백업 서버는 “복구용”이 아니라 <strong>최우선 공격 표면</strong>으로 분류하는 편이 현실적이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank">BleepingComputer - Hackers now exploiting critical Veeam flaws patched in August</a></p>
+
+            <h2>16. 암호 전환이 달력이 됐다 — 크롬 P-256 CA 불신(2027-03-15)과 Let’s Encrypt ML-DSA(2027-02)</h2>
+            <p>구글이 <strong>2027년 3월 15일</strong>부터 <strong>ECDSA P-256 CA 키</strong>를 쓰는 인증서 체인을 신뢰하지 않겠다고 발표했다. 같은 주에 Let’s Encrypt는 <strong>양자내성 인증서</strong>를 2027년 2월 조기 출시하겠다고 밝혔다. 두 일정 모두 <em>NSA의 12월 2일 경고</em> 직후에 나왔다.</p>
+            <ul>
+                <li><strong>크롬 규칙의 정확한 범위:</strong> 문제가 되는 것은 <em>체인에 포함된 CA 키</em>이고, 사이트 자신의 P-256 인증서 키는 이 규칙의 직접 대상이 아니다. 해당 사이트 방문자는 페이지 대신 <strong>전체 화면 경고</strong>를 보게 된다.</li>
+                <li><strong>규모:</strong> ctlogs.dev 집계로 11월 신규 TLS 인증서 <strong>6억 2,930만 장</strong> 중 <strong>1억 7,320만 장(27.5%)</strong>이 P-256 CA 키를 쓰는 64개 발급 CA의 서명을 받았다. 사이트 키로 P-256을 쓰는 비율은 <strong>50.8%</strong>다. 영향 CA에는 구글 트러스트 서비스, ZeroSSL, SSL.com, Sectigo가 포함된다.</li>
+                <li><strong>남은 시간:</strong> 발표 시점 기준 <strong>101일</strong>. 구글은 해당 CA들에 통보했지만 목록은 공개하지 않았다. 대응은 <em>체인에 P-256 CA 키가 없는 인증서로 교체</em>하는 것이고, 이상적으로는 CNSA 1.0 알고리즘 스위트를 따르는 CA를 쓰는 것이다.</li>
+                <li><strong>별개 작업 2개:</strong> ①서버 자체 키를 P-256에서 이동 ②<code>X25519MLKEM768</code> 하이브리드 키 교환 활성화. 둘 다 <em>체인 요구사항을 해결하지 않는다</em>는 점이 함정이다.</li>
+                <li><strong>Let’s Encrypt 방향:</strong> <strong>ML-DSA</strong> 서명을 쓰는 <strong>Merkle Tree Certificate(MTC)</strong>를 2027년 2월 정식 제공 목표로 준비 중이다. ML-DSA-44 서명 1개는 <strong>2,420바이트</strong>로 ECDSA P-256의 64바이트와 비교가 안 되고, 일반 TLS 핸드셰이크를 ML-DSA로 바꾸면 <strong>10KB를 넘는다</strong>. MTC는 CA가 여러 인증서를 로그에 넣고 <em>스냅샷 하나</em>에 서명해 전송량을 줄이는 방식이다.</li>
+                <li><strong>실무 판단:</strong> “PQC는 2030년 문제”가 아니다. 지금 해야 할 일은 ①인증서 목록을 뽑아 <strong>발급 CA</strong>를 확인 ②2027년 3월 이전 만료 예정 인증서를 <em>P-256 CA가 아닌 체인</em>으로 재발급 ③하이브리드 키 교환(X25519MLKEM768) 지원 여부를 LB·CDN 설정에서 확인하는 것이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html" target="_blank">The Hacker News - Google Chrome to Distrust P-256 CA Keys in March 2027</a> / <a href="https://cybersecuritynews.com/lets-encrypt-quantum-safe-https-certificates/" target="_blank">Cyber Security News - Let’s Encrypt Accelerates Quantum-Safe HTTPS Certificates Following NSA Warning</a></p>
+
+            <h2>17. DeepSeek, ‘대규모 사이버공격’ 위험하면 오픈 웨이트 배포를 보류할 수 있다</h2>
+            <p><strong>DeepSeek</strong>이 12월 공개한 새 안전 정책에서, 내부 테스트로 <em>충분한 안전 여유</em>를 입증하지 못하면 <strong>가장 앞선 모델의 가중치 다운로드를 제공하지 않을 수 있다</strong>고 밝혔다. 오픈 릴리스 자체를 끝내는 것은 아니며, 아직 공개적으로 차단된 모델은 없다.</p>
+            <ul>
+                <li><strong>평가 대상 4개 영역:</strong> 사이버공격, 화학·생물학적 위해, 유해한 조작, 인간 통제력 상실.</li>
+                <li><strong>고정 컷오프가 없다:</strong> 수치 기준 대신 <em>“현재 내려받을 수 있는 가장 강한 모델”</em>과 <em>“통제된 서비스로만 제공되는 선도 시스템”</em> 두 기준선과 비교한다. 한 영역에서만 최고 위험 등급에 들어도 최고 심사를 받을 수 있다.</li>
+                <li><strong>3단계 심사:</strong> ①다운로드 가능한 최강 모델보다 낮으면 최저 등급 ②동등하거나 넘지만 선도 통제 모델보다 낮으면 <em>추가 심사 + 윤리위원회 승인</em> ③최고 등급은 안전장치 이후 잔여 위험과 회사의 ‘수용 불가 위해’ 기준 사이의 <strong>여유(buffer)를 문서로 입증</strong>해야 한다. 기준 미달이라는 사실만으로는 부족하다.</li>
+                <li><strong>배경:</strong> DeepSeek-R1은 2025년 1월 <strong>MIT 라이선스</strong>로 공개돼, 자체 하드웨어에서 돌릴 수 있는 대표적 대안이 됐다. 이번 정책은 그 자유도에 <em>조건부 제한</em>을 두는 첫 시도다.</li>
+                <li><strong>실무 판단:</strong> 로컬·온프레미스 모델을 전제로 파이프라인을 설계했다면 <strong>버전 고정과 대체 모델 경로</strong>를 함께 준비해야 한다. 특정 릴리스가 배포되지 않을 수 있다는 전제는 <em>재현성 계획</em>의 일부가 되어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/deepseek-restrict-open-source-ai-models/" target="_blank">Cyber Security News - DeepSeek May Restrict Open-Source AI Models Over Risks of Large-Scale Cyberattacks</a></p>
+
+            <h2>18. CVE 동향 — 72시간 2,684건, 상위는 ‘관리 평면’에 몰렸다</h2>
+            <p>NVD 기준 12월 1일~4일 72시간 창에 <strong>2,684건</strong>이 게시됐다(수신 상한 2,000건, 684건은 페이징 미완). 수신분 2,000건 중 <strong>등급이 부여된 1,473건</strong>의 분포는 <strong>CRITICAL 94 · HIGH 564 · MEDIUM 696 · LOW 119</strong>, 나머지 525건은 아직 채점 전(UNSCORED)이다. 최근분은 채점이 늦게 붙으므로 <em>전일 대비 등급 증감 비교는 하지 않는다</em>.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>10.0</td><td>CVE-2026-85259</td><td>Google Gemini CLI / run-gemini-cli</td><td>자동 트리아지 워크플로의 코드 주입 (12-03 글에서 다룬 항목, 여전히 최상위)</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-141353</td><td>NASA Trick 시뮬레이션 환경</td><td>variable server가 기본 활성·무인증·IP 허용목록 없음</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-138718 / 138716</td><td>WatchGuard Endpoint Security</td><td>POP3 프록시 검사 드라이버·파서 스택 버퍼 오버플로</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-137286 / 137285</td><td>HPE Networking Central On-Premises</td><td>하드코딩 자격증명 — SSH 무인증 로그인</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-13136</td><td>Synology MailPlus Server</td><td>부적절한 인가 — 임의 파일 읽기·쓰기</td></tr>
+                <tr><td>9.9</td><td>CVE-2026-19216 / 19215 / 19214</td><td>Synology DSM (Central Management System)</td><td>SQL 주입 3건 동시</td></tr>
+                <tr><td>9.8</td><td>CVE-2026-137843</td><td>Zimbra Collaboration</td><td>loginAs 위임 우회 — 비밀번호 변경 후에도 접근 유지 (오늘 1번 항목)</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴 1 — 관리 평면이 최상위를 독점:</strong> 백업(Acronis·Veeam), 메일(Synology MailPlus·Zimbra), 원격 관리(N-central), 네트워크 관리(HPE COP)가 상위권을 채웠다. 공격자가 <em>한 번 뚫으면 여러 시스템을 지배하는 지점</em>에 결함이 집중된다.</li>
+                <li><strong>패턴 2 — 하드코딩 자격증명이 반복:</strong> HPE COP의 SSH 기본 자격증명, 이전의 Synology·TOTOLINK·Kerberos Agent 사례까지, “설치하면 열려 있는 계정”이 매주 상위권에 오른다.</li>
+                <li><strong>패턴 3 — 기본값이 켜진 서비스:</strong> NASA Trick의 variable server(무인증·무허용목록)처럼 <em>실험·편의를 위한 기본 활성화</em>가 그대로 원격 실행 통로가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NVD - CVE Search</a></p>
+
+            <h2>19. CISA KEV 마감 현황 — 경과 7건, 임박 3건 (카탈로그 1,811건)</h2>
+            <p>KEV 카탈로그는 현재 <strong>1,811건</strong>이다. 오늘(12월 5일) 기준 마감일을 비교하면 <strong>이미 지난 항목이 7건</strong> 남아 있다. 연방기관 기준이지만, 민간에서도 “실제 악용 중”이라는 신호로 읽어야 한다.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>제품</th><th>상태</th></tr>
+                <tr><td>2026-11-30</td><td>2026-12-03</td><td>CVE-2026-61500</td><td>Rejetto HFS</td><td>⚠️ 2일 경과 — 약한 PRNG로 세션 쿠키 서명키 복구</td></tr>
+                <tr><td>2026-11-27</td><td>2026-11-30</td><td>CVE-2026-120705</td><td>OSGeo GeoServer</td><td>⚠️ 5일 경과 — XML 주입으로 로컬 파일 읽기·SSRF</td></tr>
+                <tr><td>2026-11-27</td><td>2026-11-30</td><td>CVE-2026-129243</td><td>OSGeo GeoServer</td><td>⚠️ 5일 경과 — 서비스 역할 검사 우회</td></tr>
+                <tr><td>2026-11-27</td><td>2026-11-30</td><td>CVE-2026-136716</td><td>Drupal Core</td><td>⚠️ 5일 경과 — 설치 프로그램 노출 시 사이트 탈취</td></tr>
+                <tr><td>2026-11-25</td><td>2026-11-28</td><td>CVE-2026-103406</td><td>Juniper Session Smart Router/Conductor</td><td>⚠️ 7일 경과 — root 권한 OS 명령 주입</td></tr>
+                <tr><td>2026-11-25</td><td>2026-11-28</td><td>CVE-2026-133469</td><td>Vates Xen Orchestra</td><td>⚠️ 7일 경과 — 입력 검증 결함으로 관리자 권한 우회</td></tr>
+                <tr><td>2026-11-25</td><td>2026-11-28</td><td>CVE-2023-25914</td><td>Danfoss AK-SM 800A</td><td>⚠️ 7일 경과 — 경로 순회</td></tr>
+                <tr><td>2026-11-25</td><td>2026-12-09</td><td>CVE-2025-41450</td><td>Danfoss AK-SM 800A</td><td>⏳ 4일 남음 — 내부 IP·계정·매장명 노출</td></tr>
+                <tr><td>2026-11-30</td><td>2026-12-14</td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>⏳ 예정 — 업로드 경로·공격자 파일 URL 노출</td></tr>
+                <tr><td>2026-12-03</td><td>2026-12-17</td><td>CVE-2026-87887</td><td>Acronis Backup (cPanel/Plesk)</td><td>⏳ 예정 — 실제 악용 확인, 핫픽스 배포 (오늘 2번 항목)</td></tr>
+            </table>
+            <ul>
+                <li><strong>경과 항목의 의미:</strong> 마감이 지났다는 것은 <em>연방기관 기준 조치 기한이 끝났는데 여전히 카탈로그에 남아 있다</em>는 뜻이다. 민간 조직은 이를 “아직 악용 가능한 시스템이 있을 것”이라는 신호로 읽어야 한다.</li>
+                <li><strong>Drupal·GeoServer·Juniper는 이미 여러 차례 등장:</strong> 지난주 글들에서 표 행으로만 다뤘지만, 마감이 지난 상태로 계속 남아 있으므로 <strong>실제 미조치 시스템이 존재한다</strong>는 증거다. 목록에서 지우지 말고 자산 대장과 대조해야 한다.</li>
+                <li><strong>Danfoss 냉동·냉장 제어:</strong> 매장·물류 냉동 설비 컨트롤러는 IT 패치 주기 밖에 있는 경우가 많다. 12월 9일 마감 항목은 <em>OT 자산</em>으로 분리해 추적할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>20. 오늘의 체크리스트 — ‘관리 도구’와 ‘에이전트’를 같은 표에 올려라</h2>
+            <p>오늘 사건들을 한 줄로 꿰면 <strong>“관리하고 백업하고 배포하는 도구”</strong>가 전부 표적이었다. Acronis(백업 플러그인), Veeam(백업 콘솔), N-able(원격 관리), Acquia(배포 파이프라인), Zimbra(메일), OpenEMR(의료 기록) — 모두 <em>한 번 뚫리면 그 아래 전부가 열리는 지점</em>이다. 여기에 <strong>AI 에이전트</strong>가 새 실행 주체로 추가됐다(알리바바 CLI 사례, ARTEX·UAT-10147).</p>
+            <ul>
+                <li><strong>오늘 패치:</strong> Acronis Backup 1.9.3.1031(cPanel/WHM) 또는 Plesk 1.8.12-659 · Veeam Service Provider Console 9.3.0.35057 · Zimbra는 10.1.22가 <em>잔여 결함을 고치지 않는다</em>는 점을 전제로 위임 권한 감사 병행.</li>
+                <li><strong>오늘 확인:</strong> Zimbra <code>loginAs</code> 위임 부여 목록(UI에 안 보임) · N-central Legacy API 활성 여부 · CyberPanel/cPanel 패널 버전과 웹 루트 신규 PHP · OpenEMR 인터넷 노출 여부.</li>
+                <li><strong>이번 주 확인:</strong> 인증서 발급 CA가 P-256인지(체인 전체) · 백업 도구의 pre/post 명령 설정 · RMM 서버의 인터넷 노출 · 코드 저장소 포크/스타 급증 여부(ARTEX형 확산 신호).</li>
+                <li><strong>에이전트 런타임:</strong> 도구 출력을 지시로 해석하지 않기 · <code>~/.gitconfig</code>·<code>~/.env</code>·클라우드 메타데이터 접근 차단 · 아웃바운드 URL 허용목록 · 에이전트가 설치한 확장·MCP 서버 목록 주기 감사(로블록스 확장 사례처럼 <em>브라우저·IDE 확장이 세션 전체를 넘긴다</em>).</li>
+                <li><strong>사람 쪽:</strong> “아는 발신자”의 압축 첨부·바로가기 요청은 별도 채널로 재확인(Patchwork) · 개발자 모드를 켜라는 설치 안내는 거부(로블록스 확장) · 유출 통지 후에는 프로필 조합 기반 사회공학을 가정(Woolworths).</li>
+            </ul>
+            <p><strong>한 줄 결론:</strong> 오늘의 결함은 대부분 <em>설계된 편의</em>에서 나왔다 — 기본 활성화된 관리 API, 서명만 확인하는 실행 정책, 다운그레이드로 고치는 핫픽스, 그리고 <em>에이전트에게 말을 거는 오류 메시지</em>. 편의를 제공하는 지점마다 “이것이 뚫리면 무엇이 함께 열리는가”를 물어야 하는 날이다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
