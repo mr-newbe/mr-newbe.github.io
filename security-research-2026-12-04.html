@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☁️🔑 [클래식] Hey, You, Get Off of My Cloud (Ristenpart·Tromer·Shacham·Savage, CCS 2009) — '클라우드의 이웃이 곧 공격자다': 20개 인스턴스로 40% 확률 공동 거주, 캐시 사이드채널로 키 입력까지 (인용 2,482회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☁️🔑 [클래식] '클라우드에서는 이웃이 곧 공격자다' — 20개 인스턴스로 40% 확률의 공동 거주를 만든 CCS 2009</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-04 · 카테고리: Research (클래식 논문 · 클라우드 보안 · 가상화 격리 · 캐시 사이드채널)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Hey, You, Get Off of My Cloud: Exploring Information Leakage in Third-Party Compute Clouds<br>
+        <strong>저자:</strong> Thomas Ristenpart (UC San Diego), Eran Tromer (MIT CSAIL), Hovav Shacham (UC San Diego), Stefan Savage (UC San Diego)<br>
+        <strong>출처:</strong> ACM CCS 2009 (16th ACM Conference on Computer and Communications Security), Chicago, 2009년 11월 9–13일 · DOI 10.1145/1653662.1653687<br>
+        <strong>분야:</strong> 클라우드 보안 · 가상화 격리 · 멀티테넌시 · 캐시 사이드채널 · 측정 기반 보안 연구<br>
+        <strong>키워드:</strong> cloud computing · virtual machine security · side channels · co-residence · cloud cartography · Prime+Probe · keystroke timing<br>
+        <strong>인용:</strong> OpenAlex 기준 <strong>2,482회</strong> (CCS 2009 레코드, 2026-12-04 조회) — "클라우드 멀티테넌시 위협"을 실증한 분야의 기준점<br>
+        <strong>원문:</strong> <a href="https://cseweb.ucsd.edu/~savage/papers/CCS09.pdf" target="_blank" rel="noopener">UCSD 저자 배포 PDF</a> · <a href="https://dl.acm.org/doi/10.1145/1653662.1653687" target="_blank" rel="noopener">ACM DL</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — '남의 컴퓨터'를 빌린다는 것의 의미</h2>
+    <p>2009년, 클라우드 컴퓨팅은 "서버를 사지 말고 시간 단위로 빌리라"는 경제학으로 팔리고 있었습니다. Amazon EC2의 m1.small은 시간당 <strong>0.10달러</strong>, m1.large는 0.40달러였습니다. 보안 논의는 대부분 <em>"클라우드 사업자를 믿을 수 있는가"</em>에 집중했습니다. 데이터를 맡긴 사업자가 엿보지 않을까, 관리자 권한이 남용되지 않을까 하는 문제입니다.</p>
+    <p>이 논문은 질문을 비틉니다. <strong>"믿을 수 있는 사업자"라도, 같은 물리 서버에 앉은 다른 고객은 믿을 수 없다.</strong> 멀티테넌시(multi-tenancy)는 효율을 위해 서로 다른 고객의 가상머신(VM)을 한 대의 물리 장비에 겹쳐 놓습니다. 하이퍼바이저가 완벽하게 격리한다고 가정해도, 두 VM은 <strong>같은 CPU 캐시·같은 메모리 버스·같은 디스크</strong>를 나눠 씁니다. 저자들은 2009년의 Amazon EC2를 사례로 삼아 이 가정을 실제로 깨뜨렸습니다.</p>
+    <p>논문이 증명한 것은 세 단계입니다. ① 클라우드 내부 지도를 그릴 수 있다(<em>cloud cartography</em>), ② 두 VM이 같은 장비에 있는지 싸게 확인할 수 있다(<em>co-residence check</em>), ③ 특정 피해자 옆에 내 VM을 앉힐 수 있다(<em>placement attack</em>). 그다음 캐시 사이드채널로 <strong>웹 트래픽 양을 추정하고, SSH 키 입력 타이밍까지 관찰</strong>했습니다. 오늘날 "사이드채널은 하드웨어의 문제"라는 인식은 이 논문이 연 연구 프로그램 위에 서 있습니다.</p>
+
+    <h2><i class="fa-solid fa-user-secret"></i> 위협 모델 — 사업자는 신뢰, 이웃은 불신</h2>
+    <p>저자들은 클라우드 사업자와 그 인프라를 <strong>신뢰</strong>한다고 명시합니다. 인사이더 남용이나 하이퍼바이저 자체의 취약점은 논외로 둡니다. 공격자는 <em>사업자와 무관한 악성 고객</em>이며, 피해자는 기밀성이 필요한 서비스를 클라우드에서 운영하는 사용자입니다. 공격자는 정당한 계약으로 VM을 여러 개 띄울 수 있고, 그중 하나가 피해자와 같은 물리 장비에 배치되면 공유 자원을 통해 정보를 얻습니다.</p>
+    <ul>
+        <li><strong>넓게 던지는 공격자</strong> — "널리 쓰이는 어떤 서비스든 하나만 뚫리면 된다". 대상 집합이 크므로 값싼 무차별 배치 전략으로도 성과가 납니다.</li>
+        <li><strong>겨냥하는 공격자</strong> — 특정 피해자를 노립니다. 비용과 시간이 더 들지만, 아래에서 보듯 <strong>20개 인스턴스와 5분</strong>이면 40% 확률까지 올라갑니다.</li>
+        <li><strong>왜 현실적인가</strong> — EC2는 당시 계정당 동시 20개 인스턴스 제한이 있었고, 계정을 여러 개 만드는 것은 trivial합니다. 또한 오토스케일링이 켜진 서비스는 공격자가 부하를 유발해 <em>새 인스턴스가 뜨는 시점을 통제</em>할 수도 있습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-map"></i> 1막 — 클라우드 카토그래피: 내부 IP가 지도를 그려 준다</h2>
+    <p>첫 단계는 "내가 어디에 있는지"를 아는 것입니다. EC2 인스턴스는 외부 IP와 RFC 1918 내부 IP를 함께 받고, 첫 홉은 항상 <strong>Dom0</strong>(Xen의 특권 VM)입니다. 저자들이 발견한 것은 EC2 주소 배치의 규칙성이었습니다.</p>
+    <ul>
+        <li><strong>존(availability zone)과 인스턴스 타입이 내부 IP 대역에 그대로 반영</strong>됩니다. 같은 /16은 같은 존, /24는 특정 인스턴스 타입과 대응했고, Dom0 IP는 인스턴스 IP 대역 <em>바로 앞</em> /24에 일관되게 배정됐습니다.</li>
+        <li>외부에서 EC2로 보이는 <strong>57,344개 IP</strong>를 조사해 80번 포트 응답 11,315개, HTTP 응답 9,558개, 443번 포트 응답 8,375개를 얻고, EC2 내부 DNS 조회로 <strong>14,054개 내부 IP</strong>로 변환했습니다. 이렇게 만든 지도는 <strong>869개 /24</strong> 중 723개에 존과 타입을 유일하게 부여했고, 23개는 두 타입으로 모호, 123개는 데이터 부족으로 미분류였습니다.</li>
+        <li>지도가 맞는지는 나중에 검증됐습니다. 표적 후보 서버 6,057대를 지도에 올려 존·타입을 추정한 뒤 실제 배치 실험에 사용했고, <strong>"지도와 모순되는 인스턴스는 아직 만나지 못했다"</strong>고 적었습니다.</li>
+    </ul>
+    <p>핵심은 이 지도가 <strong>고객이 정당하게 쓸 수 있는 기능만으로</strong> 만들어졌다는 점입니다. 사업자의 내부 정보 공개도, 관리 API 악용도 필요 없습니다.</p>
+
+    <h2><i class="fa-solid fa-satellite-dish"></i> 2막 — 공동 거주 판별: "우리 같은 서버예요?"를 묻는 세 가지 방법</h2>
+    <p>다음 문제는 두 VM이 같은 물리 장비에 있는지 아는 것입니다. 저자들은 세 가지 싼 신호를 제안합니다.</p>
+    <ul>
+        <li><strong>(1) Dom0 IP 일치</strong> — 트레이스라우트의 마지막 홉이 같으면 같은 장비일 가능성이 높습니다. 피해자에게는 <strong>TCP SYN 두 개</strong>만 보내면 되는 조용한 확인입니다.</li>
+        <li><strong>(2) 왕복 지연(RTT)</strong> — 같은 장비면 현저히 짧습니다. 첫 측정값은 캐시 워밍업 때문에 한 자릿수 배 느리므로 10번 재고 첫 값을 버립니다.</li>
+        <li><strong>(3) 내부 IP 근접성</strong> — m1.small은 내부 IP가 7 이내로 붙어 있으면 같은 Dom0을 공유했습니다.</li>
+    </ul>
+    <p>이 추정이 맞는지 확인할 <strong>ground truth</strong>로 저자들은 하드디스크 경합 기반의 <strong>은닉 채널</strong>을 만들었습니다. 송신 VM이 공유 디스크의 임의 위치를 읽으면 수신 VM의 고정 위치 읽기 지연이 길어지는 원리로, 5비트 메시지를 전송합니다.</p>
+    <table>
+        <tr><th>검증 항목</th><th>결과</th></tr>
+        <tr><td>Dom0 IP가 같은 인스턴스 쌍</td><td>3회 실험에서 31쌍 (그중 12쌍은 중복)</td></tr>
+        <tr><td>5비트 은닉 채널 성공</td><td>순서쌍 62개 중 <strong>60개</strong> 성공 (실패 2건은 각각 1비트 오류, 서로 다른 쌍)</td></tr>
+        <tr><td>오탐률</td><td><strong>0</strong> — Dom0 IP 검사를 최종 판별기로 채택</td></tr>
+        <tr><td>중앙값 RTT</td><td>공동 거주 <strong>0.242ms</strong> vs 같은 존 통제군 0.436–0.550ms vs 다른 존 1.027–1.187ms</td></tr>
+    </table>
+    <p>즉 "같은 서버인가"라는 질문은 <strong>패킷 두 개와 밀리초 단위 측정</strong>으로 답할 수 있었습니다.</p>
+
+    <h2><i class="fa-solid fa-crosshairs"></i> 3막 — 배치 공격: 무차별 8.4%, 표적형 40%</h2>
+    <p>이제 지도와 판별기를 합쳐 실제로 이웃이 됩니다. 저자들은 두 전략을 실험했습니다.</p>
+    <ul>
+        <li><strong>무차별(brute-force) 전략</strong> —존 3의 m1.small 표적 1,686대를 상대로 18일간 <strong>1,785개</strong>의 탐침 인스턴스를 띄웠습니다. 탐침들은 78개의 서로 다른 물리 장비에 배치됐고, 그중 <strong>141대(8.4%)</strong>와 공동 거주에 성공했습니다. 흥미롭게도 처음 510개 탐침이 최종 141대의 90%를 이미 덮었습니다 — 배치 지역성이 강해 수익이 빠르게 체감한다는 뜻입니다.</li>
+        <li><strong>표적형(instance flooding) 전략</strong> — 피해자가 인스턴스를 새로 띄운 직후(약 5분 뒤) 공격자 계정으로 <strong>20개를 동시에</strong> 띄웁니다. 단일 피해자에 대한 공동 거주 확률은 <strong>40%</strong>였고, 존·계정·시간대는 유의미한 차이를 만들지 않았습니다. m1.small이 시간당 0.10달러였으니, <strong>몇 달러로 40%의 확률</strong>을 사는 셈입니다.</li>
+        <li><strong>시간 창은 이틀 이상</strong> — 피해자 40개(36개 장비에 분산)를 띄워 두고 매시간 20개씩 탐침을 투입한 결과, <strong>36개 장비 중 24개</strong>에서 공동 거주가 성립했고, 피해자 두 개가 있던 4개 장비에서는 <strong>3자 충돌</strong>까지 났습니다. 피해자 실행 <strong>이틀 뒤에 띄운 탐침도 같은 성공률</strong>을 유지했습니다.</li>
+        <li><strong>실제 서비스 대상 실험</strong> — RightScale 데모 인스턴스는 20개짜리 두 라운드로, rPath 데모 박스는 40개로 공동 거주에 성공했습니다. 두 번째 RightScale 실험에서는 계정 두 개로 38개씩 두 라운드를 돌려 <strong>세 VM이 한 장비</strong>에 앉는 결과도 얻었습니다.</li>
+    </ul>
+    <p>논문은 "공격이 실패한 경우는 표적이 이미 가득 찬 장비에 있었을 때"라고 분석합니다. 즉 <strong>여유 있는 장비를 찾아내는 것</strong>이 공격의 핵심이며, 이는 사업자의 로드 밸런싱 정책이 오히려 공격자에게 힌트를 준다는 역설입니다.</p>
+
+    <h2><i class="fa-solid fa-microchip"></i> 4막 — 사이드채널: 캐시로 트래픽을 읽고, 키 입력을 센다</h2>
+    <p>이웃이 되었다면 이제 공유 자원을 읽습니다. 저자들은 Colin Percival의 <strong>Prime+Probe</strong>를 VM 환경에 맞게 <strong>Prime+Trigger+Probe</strong>로 확장했습니다. 프로브 버퍼를 캐시에 올리고(Prime), Xen 스케줄러가 자기 VM을 선점해 상대에게 CPU를 넘길 때까지 기다린 뒤(Trigger), 버퍼 읽기 시간을 재는(Probe) 방식입니다.</p>
+    <ul>
+        <li><strong>캐시 은닉 채널</strong> — 짝수/홀수 캐시 세트를 나눠 차분 부호화하면 EC2의 잡음과 코어 마이그레이션을 견디고 <strong>약 0.2bps</strong>를 얻었습니다. 참고로 메모리 버스 경합 채널은 0.006bps, 디스크 경합 채널은 0.0005bps였습니다.</li>
+        <li><strong>부하 기반 공동 거주 판별</strong> — 네트워크 신호를 전혀 쓰지 않고도 가능합니다. 공동 거주 중인 피해자 웹서버에 외부에서 HTTP 요청을 몰아주면(jmeter, 100 스레드), 탐침 VM의 캐시 부하 샘플이 확연히 달라졌습니다. 비공동 거주 쌍에서는 차이가 사라졌습니다.</li>
+        <li><strong>트래픽 양 추정</strong> — 1,000회 부하 샘플(약 90초)을 뜨는 동안 피해 서버에 분당 0·50·100·200건의 요청을 보내자, 평균 부하 샘플이 요청률과 <strong>뚜렷하게 비례</strong>했습니다. 경쟁사 웹사이트의 방문자 수를 몰래 재는 시나리오가 성립합니다.</li>
+        <li><strong>키 입력 타이밍</strong> — EC2와 유사한 고정(pinned) Xen 테스트베드에서, 유휴 장비의 순간 부하 스파이크를 키 입력으로 판정했습니다. <strong>놓친 키 입력 5%, 초당 오탐 0.3회, 시간 분해능 약 13ms</strong>. 이 정도면 Song 등이 제시한 SSH 세션 패스워드 복구 공격을 적용할 수 있습니다. EC2에서는 두 VM이 같은 코어를 시분할할 때만 관측되므로, 균등 스케줄링 가정에서 <strong>약 25%의 시간</strong>이 기회입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 결론 — 완벽한 격리는 없고, '같이 앉지 않기'가 답이다</h2>
+    <p>저자들은 방어를 세 층으로 나눕니다. <strong>지도 흐리기</strong>(내부 IP 무작위화, Dom0 트레이스라우트 응답 차단, 계정별 VLAN)는 공격을 늦출 뿐입니다. <strong>사이드채널 블라인딩</strong>(캐시 비우기, 무작위 지연, 퍼지 타임)은 모든 채널을 빠짐없이 막았다는 확신이 필요합니다. 그래서 논문의 결론은 냉정합니다.</p>
+    <blockquote>"무조건적인 안전을 위해서는 공동 거주를 피하는 수밖에 없다. 사용자가 자기 VM만 올라가는 물리 장비를 요청할 수 있게 하라. 그 대가는 일부 장비를 덜 쓰는 기회비용이며, 최적 배치에서는 물리 장비 한 대 값을 넘지 않는다."</blockquote>
+    <p>이는 오늘날 <strong>전용 호스트(dedicated host)</strong>, 단일 테넌트 인스턴스, 기밀 컴퓨팅(confidential VM) 같은 제품군의 논리적 출발점입니다. "격리경계를 소프트웨어로 증명하겠다"는 흐름과 "물리적으로 섞지 않겠다"는 흐름이 17년째 함께 존재하는 이유이기도 합니다.</p>
+
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> 17년 후 — 이 논문이 남긴 것</h2>
+    <ul>
+        <li><strong>후속 연구의 폭발</strong> — Zhang·Juels·Reiter·Ristenpart의 <em>Cross-VM Side Channels and Their Use to Extract Private Keys</em>(CCS 2012, 인용 922회)는 이 논문이 예고한 "키 추출" 단계를 실제로 완성했습니다. 이후 캐시·메모리·GPU를 넘나드는 크로스 VM 연구가 이어졌고, 2018년 Spectre/Meltdown은 같은 문제의식을 하드웨어 전반으로 확장했습니다.</li>
+        <li><strong>위협 모델의 전환</strong> — "클라우드 사업자를 믿을 수 있나"에서 <strong>"같은 장비의 이웃을 믿을 수 있나"</strong>로 논의의 중심을 옮겼습니다. 오늘날 멀티테넌시 위협 모델링은 이 논문의 3단계(배치→판별→추출)를 표준 틀로 씁니다.</li>
+        <li><strong>측정 연구의 모범</strong> — 실제 상용 클라우드에서, 정당한 고객 권한만으로, 윤리·법적 검토(부록 A)까지 붙여 실험했습니다. "가능하다"가 아니라 "얼마나 싸게, 얼마나 자주 가능한가"를 숫자로 답한 점이 이 논문의 힘입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 관점 — 이 논문에서 가져갈 것</h2>
+    <ul>
+        <li><strong>공유 자원은 곧 정보 채널입니다.</strong> 캐시, 메모리 버스, 디스크, 네트워크 큐 — 격리 경계를 "논리적으로" 그었다고 해서 물리적 공유가 사라지지 않습니다. 위협 모델을 쓸 때 "무엇을 함께 쓰는가"를 먼저 적으세요.</li>
+        <li><strong>배치는 공격 표면입니다.</strong> 스케줄러와 로드 밸런서의 결정이 공격자에게 힌트를 줍니다. 멀티테넌시 환경에서 "누가 내 옆에 앉는가"는 성능 문제가 아니라 보안 문제입니다.</li>
+        <li><strong>값싼 판별자가 공격을 완성합니다.</strong> SYN 두 개로 이웃 여부를 확인할 수 있다면, 배치 공격은 반복 가능한 최적화 문제가 됩니다. 방어자는 판별 신호 자체를 줄여야 합니다.</li>
+        <li><strong>해법은 계층마다 다릅니다.</strong> 지도 흐리기(느리게), 블라인딩(불완전), 전용 배치(비싸지만 확실). 위험을 사용자에게 명시하고 선택권을 주는 것이 논문이 택한 마지막 답입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://cseweb.ucsd.edu/~savage/papers/CCS09.pdf" target="_blank" rel="noopener">Hey, You, Get Off of My Cloud: Exploring Information Leakage in Third-Party Compute Clouds</a> (Ristenpart, Tromer, Shacham, Savage · ACM CCS 2009) — 14쪽 PDF</li>
+        <li>ACM DL: <a href="https://dl.acm.org/doi/10.1145/1653662.1653687" target="_blank" rel="noopener">doi.org/10.1145/1653662.1653687</a></li>
+        <li>후속 연구: <a href="https://dl.acm.org/doi/10.1145/2382196.2382230" target="_blank" rel="noopener">Cross-VM Side Channels and Their Use to Extract Private Keys</a> (Zhang, Juels, Reiter, Ristenpart · ACM CCS 2012)</li>
+        <li>인용 수: <a href="https://api.openalex.org/works/doi:10.1145/1653662.1653687" target="_blank" rel="noopener">OpenAlex</a> 기준 2,482회 (2026-12-04 조회)</li>
+    </ul>
+    <p>※ 이 글은 2009년 Amazon EC2를 대상으로 수행된 측정 연구를 요약한 것입니다. 수치(40%, 8.4%, 0.242ms, 0.2bps, 13ms 등)는 모두 논문 본문과 표에서 인용했습니다. 당시 EC2의 인스턴스 타입·가격·배치 정책은 현재와 다르며, 오늘날의 클라우드는 내부 IP 무작위화·전용 호스트·기밀 컴퓨팅 등 추가 완화책을 제공합니다. 그럼에도 "공유 물리 자원 = 정보 채널"이라는 문제 설정은 그대로 유효합니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
