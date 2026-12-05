@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-06</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-06 | <i class="fa-solid fa-tags"></i> Daily News, FBI AOF, ARTEX, PQC, ML-KEM, CISA KEV, PingIDM, Azure APIM, GL.iNet, UltraMob, Mixpanel, G.SKILL, TeamCity, CTM360, MI6, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. FBI, "자율 AI 프레임워크가 정부·핵심기반을 공격한다" — ARTEX 계열 5종 지목</h2>
+            <p>미 FBI가 <strong>자율 AI 프레임워크를 이용한 침해 캠페인</strong>이 최소 <strong>10월부터</strong> 진행 중이라고 12월 5일 경고했다. 정찰부터 데이터 탈취까지 침해 단계를 도구가 자동화하지만, <em>목표 선택과 실행 감독은 여전히 사람</em>이 한다는 점을 FBI도 명시했다. 경고의 상당 부분은 7월 공개된 오픈소스 AI 침투 테스트 도구 <strong>ARTEX</strong>에 관한 것이다.</p>
+            <ul>
+                <li><strong>구조:</strong> '에이전트형 프레임워크'는 <em>계획기(planner)를 가진 공격 소프트웨어</em>다. 운영자가 목표만 주면 시스템이 단계를 쪼개고, 도구를 돌리고, 결과를 읽고, 다음 수를 고른다 — 여러 표적에 병렬로.</li>
+                <li><strong>규모:</strong> 공개 크롤 데이터(6월 1일~11월 24일)에서 노출된 ARTEX 콘솔이 <strong>8,427개</strong>, 그중 <strong>7,596개</strong>가 10월 8일 GitHub 저장소 삭제 <em>이후</em> 처음 나타났다. 저장소를 내려도 사본이 계속 퍼진다는 뜻이다(연구자·레드팀도 포함되므로 전부 공격자는 아니다).</li>
+                <li><strong>CISA의 이름표:</strong> CISA는 이 부류를 <strong>AOF(agentic offensive framework)</strong>라 부르며 <code>ARTEX</code> · <code>Cairn</code> · <code>PentAGI</code> · <code>HexStrike</code> · <code>Cyber Strike AI</code> 5종을 거론했다. 연방 민간기관·주/지방/부족 정부·핵심기반에서 <em>다수의 실제 사건</em>에 대응했다고 밝혔다.</li>
+                <li><strong>확대된 범위:</strong> FBI는 11월 13일 FLASH 경보에서 악용 정황을 최소 8월까지 소급했고, 이번 PSA는 <em>단일 도구 → 도구군 전체</em>, 표적에 <strong>법집행기관</strong> 추가, 지표·강화 권고 갱신을 담았다. 피해 기관·건수는 공개하지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" target="_blank">The Hacker News - FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure</a></p>
+
+            <h2>2. OpenAI·Anthropic, "인터넷 암호의 약점은 우리 모델이 찾았다" — PQC 전환을 2027년 상반기로 앞당겨</h2>
+            <p>이번 주 미국 정부 경고의 <strong>발견 주체</strong>가 공개됐다. OpenAI와 Anthropic이 각각 <em>미공개 모델 테스트 과정</em>에서 인터넷이 의존하는 암호 체계의 약점을 <strong>독립적으로</strong> 찾았다고 12월 5일 공동 확인했다. 두 회사는 "약점은 <strong>수학 자체</strong>에 있고 항상 존재해 왔다"며, NIST의 양자내성 표준은 <em>흔들리지 않았고</em> 즉각적 위협도 아니라고 선을 그었다.</p>
+            <ul>
+                <li><strong>대응 조치:</strong> 양사 모두 시스템을 <strong>2027년 상반기</strong>까지 PQC로 이전한다 — 당초 계획보다 수년 앞당긴 일정이며, 핵심 시스템부터 완료한다.</li>
+                <li><strong>비공개 유지:</strong> 발견 <em>방법</em>과 정확한 발견 시점은 공개하지 않고, 접근을 제한하며, 자사 모델이 널리 쓰이는 암호에 대한 <em>새 공격을 만들지 못하도록</em> 안전장치를 추가했다고 밝혔다.</li>
+                <li><strong>정부 발표와의 연결:</strong> NSA가 12월 2일 국가안보시스템 운영·공급자에게 PQC 전환을 즉시 앞당기라고 권고했고, NSA·ONCD·CISA는 같은 날 이 진전이 "즉각적·광범위한 위협은 아니다"라고 했다. 양사는 Amazon·Apple·Google·Microsoft 등과 <strong>업계 서약</strong>에 서명했다.</li>
+                <li><strong>구분할 것:</strong> 이번 발견은 Anthropic이 월요일 공개한 <strong>격자 암호 연구</strong>(ML-KEM·ML-DSA 수학에 대한 이론적 양자 공격)와 <em>무관</em>하다고 회사가 명시했다. 실무 설정을 깨는 공격이 아니라 수학적 진전이다.</li>
+                <li><strong>거버넌스:</strong> 독립 암호학자 패널인 <strong>Cryptography Incident Review Group</strong>이 이 사안을 다루고 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html" target="_blank">The Hacker News - OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing</a> / <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" target="_blank">BleepingComputer - Anthropic, OpenAI confirm flaws in cryptography securing the internet</a></p>
+
+            <h2>3. NIST, 양자 취약 암호 폐기 일정 앞당긴다 — "최고위험 시스템부터 PQC로"</h2>
+            <p>NIST가 12월 3일 성명에서 <strong>양자컴퓨터가 깰 수 있는 암호의 퇴출 일정을 앞당기겠다</strong>고 밝혔다. 곧 <em>더 조여진 단계적 폐기 일정</em>을 발표하고, 공공·민간 조직에는 <strong>가장 위험도 높은 시스템부터</strong> PQC로 옮기라고 촉구했다. 새 마감일을 발표한 것은 아니며, Anthropic 연구를 검토한 뒤에도 PQC 표준에 대한 신뢰는 유지된다고 했다.</p>
+            <ul>
+                <li><strong>배경:</strong> 12월 2일 NSA 권고에 이어 나온 조치다. Amazon·Anthropic·Apple·Cloudflare·Google·Microsoft·OpenAI·Oracle이 <strong>가속 전환을 공개 지지</strong>했다.</li>
+                <li><strong>Anthropic의 발견:</strong> 미공개 Claude 모델로 ML-KEM(키 합의)과 ML-DSA(전자서명)의 수학적 토대에 대한 <em>이론적</em> 양자 공격을 찾았다. 다만 <strong>실무에서 쓰는 크기보다 훨씬 큰 문제</strong>에서만 기존 접근을 개선하며, 현재 설정을 깨는 방법은 아니다.</li>
+                <li><strong>현행 로드맵:</strong> 10월 확정안은 RSA·타원곡선을 <strong>2030년 이후</strong> 단계적 퇴출, <strong>2035년 이후</strong> NIST 표준·지침에서 금지하는 구조다. 연방 요구사항은 더 빨라서 암호키 설정은 <strong>2030년 말</strong>, 전자서명은 <strong>2031년 말</strong>이다.</li>
+                <li><strong>서두를 이유:</strong> "수확 후 복호화(harvest now, decrypt later)" — 지금 가로챈 트래픽을 나중에 푸는 시나리오다. TLS 1.3으로 올리는 것만으로는 양자내성이 되지 않고, <em>키 교환과 서명은 별개 마이그레이션</em>이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/nist-quantum-vulnerable-encryption/" target="_blank">Cyber Security News - NIST Urges Urgent Shift to Quantum-Safe Encryption Following Anthropic AI Research</a></p>
+
+            <h2>4. CISA KEV 3건 추가 — PingIDM 2건(CVSS 9.3)·Azure APIM 1건(9.8), 마감 12월 7일</h2>
+            <p>CISA가 12월 4일 <strong>Ping Identity PingIDM</strong>(구 ForgeRock Identity Management)과 <strong>Microsoft Azure API Management</strong> 결함 3건을 KEV 카탈로그에 올리고 연방기관에 <strong>12월 7일</strong>까지 패치하도록 했다. 카탈로그 총계는 <strong>1,814건</strong>이다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>제품</th><th>요지</th></tr>
+                <tr><td>CVE-2026-80325</td><td>9.3</td><td>PingIDM</td><td>중요 자원 권한 오부여 — 인증된 사용자가 정책 객체 검증을 악용해 IDM 서버에서 임의 스크립트 실행</td></tr>
+                <tr><td>CVE-2026-80326</td><td>9.3</td><td>PingIDM</td><td>권한 보존 미흡 — 저권한 사용자가 관리 객체 복사로 필드 단위 접근제어 우회 → 권한 상승</td></tr>
+                <tr><td>CVE-2026-139934</td><td>9.8</td><td>Azure APIM</td><td>부적절한 인가 — <em>미인증</em> 원격 공격자가 조작 요청으로 관리 연산(비밀 관리 포함) 수행</td></tr>
+            </table>
+            <ul>
+                <li><strong>APIM 범위:</strong> <strong>Classic 티어만</strong> 영향. v2·Consumption 티어는 해당 없다. Microsoft는 플랫폼 차원에서 <strong>11월 19일</strong> 문제를 해결했고 <em>내려받을 보안 업데이트는 없다</em>고 안내했다.</li>
+                <li><strong>핵심 함정:</strong> "이 조치는 <strong>이미 노출된 자격증명을 무효화하지 않는다</strong>" — APIM에 저장된 비밀·자격증명을 <em>직접 로테이션</em>해야 한다.</li>
+                <li><strong>선행 정황:</strong> 노르웨이 국가안보국(NSM)이 이 APIM 결함이 자국 <strong>에너지 기업</strong>을 겨냥하는 데 쓰였다고 밝힌 지 1주일여 만의 KEV 등재다.</li>
+                <li><strong>미공개:</strong> CISA·Ping Identity 모두 IoC, 피해자 정보, 위협 행위자 귀속을 공개하지 않았다. 발견·신고는 Ethiack의 Bruno Mendes.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank">The Hacker News - CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation</a></p>
+
+            <h2>5. GL.iNet, "고객 라우터에 리버스 셸을 붙였다" — 우리가 한 일이라고 인정</h2>
+            <p>지난 11월 침해 대응 과정에서 고객 라우터로 <strong>리버스 셸 연결을 직접 개시</strong>했다고 GL.iNet이 12월 4일 인정했다. 사용된 IP는 연구자들이 앞서 <em>의심스럽다고 표시했던</em> <code>170.39.226[.]219</code>다. 회사는 "일부 사용자가 기기 로그에서 <strong>역방향 조사 연결(리버스 셸 포함)</strong>을 볼 수 있다"며 "해당 활동은 우리 조사·복구의 일부였다"고 밝혔다.</p>
+            <ul>
+                <li><strong>원 사건:</strong> 공격자들이 11월 <strong>GoodCloud</strong> 원격 관리 플랫폼의 결함을 악용해 고객 라우터와 KVM 기기에 맞춤 악성코드를 심었다. GoodCloud는 라우터는 물론 연결된 PC·서버까지 원격 관리한다.</li>
+                <li><strong>연구자 관측:</strong> RemoteToHome Consulting이 조사한 <strong>183대 중 152대</strong>에서 의심 활동 — 루트 권한 리버스 셸 <strong>24대</strong>, 구형 상주 백도어 <strong>47대</strong>, 원격 명령 실행 흔적 <strong>81대</strong>.</li>
+                <li><strong>시간·포트:</strong> 회사가 특정한 연결 구간은 <strong>11월 20일 19:13 UTC ~ 11월 21일 12:57 UTC</strong>이며, <strong>포트 5088</strong>은 기기 수리에 사용됐다.</li>
+                <li><strong>남는 문제:</strong> 고객 소유 기기에 <em>사전 동의 없이</em> 루트급 셸을 열었다는 사실 자체가 신뢰 문제다. 또한 그 IP를 악성으로 오인해 <strong>차단·격리한 고객</strong>은 복구가 지연됐을 수 있다. 회사는 "더 일찍 알렸어야 했다"고 사과했다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/" target="_blank">BleepingComputer - GL.iNet admits using reverse shells on routers during breach response</a></p>
+
+            <h2>6. UltraMob — 앱스토어에서 6개월 잠복한 아이폰 스파이웨어, 활성화 고리는 '단축어'</h2>
+            <p>이탈리아 디지털권 단체 <strong>Osservatorio Nessuno</strong>가, 처음 드러난 이탈리아 스파이웨어 벤더 <strong>Robco SpA</strong>가 앱스토어에 스파이웨어를 밀어 넣어 <strong>6개월간 탐지되지 않았다</strong>고 밝혔다. 앱 이름은 <code>MySupport</code>, 게시자는 MKV Srls, 등록일 2026년 3월 31일, 다운로드 5,000회 미만이며 현재는 내려갔다.</p>
+            <ul>
+                <li><strong>특이점 1 — 활성화:</strong> 감염 개시 수단으로 <strong>애플 단축어(Shortcuts)</strong>를 쓴다. 사용자가 직접 만든 자동화 워크플로를 <em>공유</em>받아 한 번의 탭으로 여러 앱 동작을 연쇄 실행시키는 구조다. 앱 심사만으로는 잡히지 않는 경로다.</li>
+                <li><strong>특이점 2 — 크로스플랫폼:</strong> iOS·안드로이드 동시 겨냥. 이탈리아 통신사(<strong>Very Mobile·TIM·Vodafone·WindTre·Lyca Mobile·Kena Mobile</strong>) 지원 페이지를 위조한 피싱 포털에 <code>Smart Scan</code> 설치 버튼 2개를 얹고, <em>어느 쪽을 눌러도</em> 안드로이드 스파이웨어 APK가 받아진다 → 사이드로딩 유도.</li>
+                <li><strong>특이점 3 — Play Protect 무력화:</strong> 최소 1개 사이트는 피해자에게 <strong>Google Play Protect를 끄도록</strong> 안내했다.</li>
+                <li><strong>귀속:</strong> Robco SpA를 주체로, MKV Srls를 <em>일회용 게시자 신원</em>으로 평가. 두 회사는 공통 관리자를 통해 <strong>Makrovision Srl</strong>과 연결된다.</li>
+                <li><strong>앱 평판:</strong> "네트워크·통화 문제를 이해하도록 돕는다", 주변 기지국 표시, 신호 품질 진단 — 정상 진단 앱으로 위장했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html" target="_blank">The Hacker News - Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months</a></p>
+
+            <h2>7. Mixpanel, 1년 만에 재침해 — "서드파티 소프트웨어 취약점"으로 내부 접근</h2>
+            <p>애널리틱스 플랫폼 <strong>Mixpanel</strong>이 새 보안 사고를 공개했다. 위협 행위자가 <strong>서드파티 소프트웨어의 취약점</strong>을 악용해 시스템에 비인가 접근했다는 설명이다. 회사는 영향받은 계정의 고객에게 직접 통보하고, <em>자격증명·결제를 요구하는 피싱</em>에 주의하라고 경고했다.</p>
+            <ul>
+                <li><strong>전력:</strong> 2025년 11월 <strong>SMS 피싱</strong>으로 침해된 지 1년여 만이다. 당시 사고는 <strong>OpenAI·CoinTracker</strong> 등 여러 기업에 영향을 줬다.</li>
+                <li><strong>연쇄:</strong> 2025년 12월에는 <strong>ShinyHunters</strong> 갈취 조직이 Mixpanel에서 유출됐다고 주장된 과거 애널리틱스 데이터로 PornHub를 협박했다. Mixpanel은 그 데이터가 자사 시스템에서 나온 것이 아니라고 반박했었다.</li>
+                <li><strong>미확인:</strong> 어떤 취약점이었는지, 영향 고객 수, 데이터 유출 여부에 대해 회사는 구체적 답변을 거부했다. <em>피해 범위가 좁다는 뜻이 아니라 아직 모른다</em>는 뜻으로 읽어야 한다.</li>
+                <li><strong>실무:</strong> Mixpanel을 쓰는 조직은 ① 연동된 API 키·웹훅 시크릿 로테이션 ② 최근 30일 관리자 로그인·권한 변경 감사 ③ "계정 확인" 요청 피싱 차단을 지금 해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" target="_blank">BleepingComputer - Mixpanel discloses new security breach impacting customers</a></p>
+
+            <h2>8. G.SKILL 공식 사이트 해킹 — 정품 다운로드 버튼이 유사 도메인을 가리켰다</h2>
+            <p>G.SKILL 공식 웹사이트의 <strong>Trident Z Lighting Control</strong> 다운로드 링크가 <code>gskill.com</code>이 아닌 유사 도메인 <code>gskill[.]cfd</code>로 연결되고 있었다. 12월 4일 사용자 신고로 드러났고, 해당 도메인은 신고 <strong>3일 전인 12월 1일</strong> 등록됐다. 즉 <em>올바른 사이트에 접속해 정상 버튼을 누른</em> 사용자가 감염 경로에 들어섰다.</p>
+            <ul>
+                <li><strong>범위:</strong> Trident Z·Trident Z5·Ripjaws M5 RGB 제품 페이지의 Windows 소프트웨어 링크 <strong>4개 전부</strong>(버전 1.00.38 / 1.00.37 / 1.00.35 / 1.00.31)가 유사 도메인을 가리켰다.</li>
+                <li><strong>크기 단서:</strong> 1.00.38의 표기 용량은 <strong>7.5MB</strong>인데 실제 다운로드는 약 <strong>105MB</strong>. 파일 크기만 봐도 이상하다. Ripjaws KM570 RGB 키보드 소프트웨어로 위장한 설치본에서도 악성코드가 확인됐다.</li>
+                <li><strong>서명 우회 기법:</strong> ZIP 안의 <em>서명 없는</em> 설치본이 <strong>정상 서명된 Twake Desktop</strong> 실행파일을 품고, 그 실행파일이 번들 리소스의 <strong>악성 JavaScript</strong>를 로드하는 구조. 서명은 Twake 실행파일에만 붙어 있고 <em>설치본 전체나 로드되는 파일에는 붙지 않는다</em> — 서명 검사만으로는 통과한다.</li>
+                <li><strong>행위:</strong> JS 백도어는 Windows 로그인 시 다시 시작되고, 컴퓨터 이름·사용자명·기기 식별자를 원격 서버로 보낸 뒤 <strong>약 3분마다</strong> 지령을 확인한다. 표본에서는 <strong>HijackLoader</strong>도 확인됐다.</li>
+                <li><strong>패턴:</strong> 변조된 <strong>Q-Dir·DesktopOK</strong> 설치본이 공식 배포 채널로 유통된 사례에 이은 <em>벤더 사이트 자체 변조</em>다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/g-skills-official-website-hacked/" target="_blank">Cyber Security News - G.SKILL's Official Website Hacked to Deliver Windows Malware Via Software Downloads</a></p>
+
+            <h2>9. JetBrains TeamCity CVE-2026-136858 — 공개 하루 만에 실제 공격 시도</h2>
+            <p>JetBrains TeamCity On-Premises의 치명적 결함 <strong>CVE-2026-136858</strong>이 공개(12월 2일)된 <strong>다음 날</strong>부터 실제 공격 시도가 관측됐다. watchTowr가 12월 3일 자사 미끼 시스템망(<em>Attacker Eye</em>)에서 탐지했다. 이 결함은 <strong>TeamCity 계정 없이</strong> 인가된 빌드 에이전트를 사칭할 수 있게 한다.</p>
+            <ul>
+                <li><strong>공격 조건:</strong> 패치되지 않은 서버에 HTTP/HTTPS로 닿기만 하면, 서버가 이미 신뢰하는 에이전트로 위장할 수 있다. 성공하면 <strong>정품 에이전트를 밀어내고</strong> 배정된 작업을 가로채, 그 작업에 전달되는 <em>액세스 토큰 등 자격증명</em>이 노출된다.</li>
+                <li><strong>더 무서운 결과:</strong> 자격증명 탈취로 끝나지 않는다. <strong>테스트 결과를 위조</strong>하거나 <strong>변조된 빌드 산출물을 배포</strong>할 수 있고, 이후 빌드가 그 파일을 쓰면 <em>공격자 코드가 실행</em>된다. 즉 CI/CD 신뢰 사슬 전체가 대상이다.</li>
+                <li><strong>수정:</strong> <code>2026.1.7</code> · <code>2026.2.3</code> · <code>2026.3</code>으로 업그레이드. 즉시 불가하면 <strong>2021.2 이상</strong>에 보안 패치 플러그인을 설치(재시작 불필요). 2026.2.2 이상은 플러그인이 <em>실제로 설치됐는지</em> 확인해야 한다(자동 설치 가정 금지).</li>
+                <li><strong>범위:</strong> 수정 버전 이전의 On-Premises 전부. TeamCity Cloud는 이미 조치됐고 악용 정황이 없다. 신고는 연구자 Jiawei Guo(11월 24일 비공개).</li>
+                <li><strong>맥락:</strong> TeamCity는 공개→공격 시도 간격이 짧기로 유명하다. 과거 다른 인증 우회는 PoC 공개 후 <strong>22분</strong> 만에 시도가 시작됐다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/teamcity-vulnerability-exploited/" target="_blank">Cyber Security News - Hackers Actively Exploit Critical JetBrains TeamCity Flaw to Hijack Build Agents</a></p>
+
+            <h2>10. CTM360 'FameBait' — 3만 6천 개 가짜 앱스토어 페이지로 카지노 사기</h2>
+            <p>CTM360이 <strong>36,000개 이상의 가짜 웹페이지</strong>를 이용한 글로벌 카지노 사기 캠페인을 공개했다. 이름은 <strong>FameBait</strong>. 세 가지를 겹친다 — <em>유명인 얼굴을 빌린 광고</em>, <em>구글 플레이·앱스토어를 그대로 복제한 페이지</em>, <em>PWA(프로그레시브 웹앱)</em>.</p>
+            <ul>
+                <li><strong>미끼:</strong> <strong>MrBeast·Jake Paul·Post Malone</strong> 등의 <em>AI 생성 이미지</em>를 쓴 소셜 광고. "방금 온라인 카지노를 열었다", "<strong>450달러 환영 보너스</strong>"를 내건다. 세 사람 모두 해당 카지노와 무관하다.</li>
+                <li><strong>회피 설계:</strong> PWA는 앱스토어 심사를 거치지 않고 홈 화면에 설치되며, 스토어 목록이 없어 <em>신고·삭제 경로도 없다</em>. 가짜 스토어 페이지는 설치 전 신뢰를 만드는 용도다.</li>
+                <li><strong>수법의 이동:</strong> 작년까지는 "가짜 앱"이 문제였다면, 지금은 <strong>진짜 스토어를 흉내 내는 웹</strong>이 문제다. 브랜드 보호팀이 인지하기 전에 광고가 피해자를 보낸다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/" target="_blank">BleepingComputer - CTM360: Fake Google Play and App Store pages push casino scams</a></p>
+
+            <h2>11. MI6 국장 "AI의 재앙적 위험" 경고 — 영국 DWP 공격은 'AI 활용'으로 인정</h2>
+            <p>영국 해외정보국(MI6) 국장 <strong>Blaise Metreweli</strong>가 12월 5일 도하 포럼에서 AI의 <strong>"재앙적일 수 있는 위험"</strong>과 <strong>"광범위하고 복잡한 사이버 혼란의 시기"</strong>를 경고했다. MI6는 ▲국가·비국가 행위자의 <em>화학·생물·자율무기 개발</em> ▲핵심 국가기반시설 공격 ▲<strong>세계 경제를 떠받치는 암호</strong>에 대한 공격을 "새롭게 부상하는 재앙적 위험"으로 추적 중이라고 밝혔다.</p>
+            <ul>
+                <li><strong>같은 주의 정부 발언:</strong> 영국 총리 <strong>Andy Burnham</strong>은 AI 개발이 인간 통제를 벗어날 위험이 있다고 경고했고, <strong>DWP(일자리연금부)</strong> 사이버 공격이 <em>"AI를 활용한(AI-enabled)"</em> 공격이며 <strong>1주일이 지난 지금도 일부 서비스가 오프라인</strong>이라고 밝혔다.</li>
+                <li><strong>제도 움직임:</strong> 찰스 3세 국왕이 업계 경영진을 소집해 AI "책임 있는 개발" 원칙을 발표했다. MI6 국장은 "규제는 지수적 발전을 뒤따를 수밖에 없다"며 <em>강제되기 전에 적응적 윤리 프레임워크</em>를 만들라고 요구했다.</li>
+                <li><strong>맥락:</strong> 이번 주 NSA와 AI 업계가 "현재의 디지털 방어를 무너뜨릴 수 있다"고 경고한 것과 같은 흐름이다(2·3번 항목). 즉 <strong>암호 약화 · 자율 공격 · 규제 지연</strong>이 한 주에 겹쳤다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/" target="_blank">SecurityWeek - British Spy Chief Warns of AI's 'Catastrophic Risks' and Cyber Disruption Ahead</a></p>
+
+            <h2>12. 72시간 CVE 통계 — 2,502건 접수, 등급 부여 1,319건, 상위는 여전히 '관리평면'</h2>
+            <p>NVD 72시간 창(12월 2일~12월 5일)의 <strong>totalResults는 2,502건</strong>이며, 이 중 <strong>2,000건</strong>만 수신했다(<em>502건 페이징 미완</em> — 총량은 하한으로 읽어야 한다). 등급이 붙은 <strong>1,319건</strong>의 분포는 CRITICAL 84 · HIGH 514 · MEDIUM 639 · LOW 82이고, <strong>UNSCORED가 680건</strong>이다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>10.0</td><td>CVE-2026-144884</td><td>D-Link DIR-505</td><td>웹 UI <code>webfile_cgi.cgi</code>의 <code>get_input_entries</code> — 명령 주입</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-133300</td><td>Azure Center for SAP Solutions</td><td>부적절한 인가 — 원격 코드 실행</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-13136</td><td>Synology MailPlus Server</td><td>원격 서비스 인가 오류 — 임의 파일 읽기/쓰기</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-130609</td><td>DİA ERP</td><td>신뢰되지 않은 데이터 역직렬화</td></tr>
+                <tr><td>9.9</td><td>CVE-2026-77526 · 45262</td><td>FacturaScripts</td><td>업로드 경로 결합 · SQL 식별자 이스케이프 우회</td></tr>
+                <tr><td>9.9</td><td>CVE-2026-19214~19216 · 18919</td><td>Synology CMS(DSM)</td><td>SQL 주입 4건 — 중앙관리 패키지</td></tr>
+            </table>
+            <ul>
+                <li><strong>해석:</strong> 상위권이 <em>가정용 라우터 → 백업·메일·중앙관리</em>로 이동한 흐름이 이번에도 유지됐다. Synology는 메일 서버와 중앙관리(CMS)가 동시에 10.0/9.9다.</li>
+                <li><strong>주의:</strong> 전일 증감 비교는 하지 않는다 — 수신 상한(2,000건) 때문에 총량 변동이 실제 변동을 반영하지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NIST NVD - CVE Database</a></p>
+
+            <h2>13. CISA KEV 마감 달력 — 임박 3건(12/7) · 진행 중 3건 · 경과 6건</h2>
+            <p>카탈로그는 <strong>1,814건</strong>. 2026-12-06 기준 마감일을 정리하면 아래와 같다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>상태</th></tr>
+                <tr><td>2026-12-07</td><td>CVE-2026-139934</td><td>Microsoft Azure API Management</td><td>임박 D-1</td></tr>
+                <tr><td>2026-12-07</td><td>CVE-2026-80325 · 80326</td><td>Ping Identity PingIDM</td><td>임박 D-1</td></tr>
+                <tr><td>2026-12-09</td><td>CVE-2025-41450</td><td>Danfoss AK-SM 800A</td><td>진행 D-3</td></tr>
+                <tr><td>2026-12-14</td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>진행 D-8</td></tr>
+                <tr><td>2026-12-17</td><td>CVE-2026-87887</td><td>Acronis Backup(cPanel/Plesk)</td><td>진행 D-11</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2026-103406 · 133469</td><td>HPE Juniper Session Smart · Xen Orchestra</td><td>경과</td></tr>
+                <tr><td>2026-11-30</td><td>CVE-2026-129243 · 120705</td><td>OSGeo GeoServer</td><td>경과</td></tr>
+                <tr><td>2026-11-30</td><td>CVE-2026-136716</td><td>Drupal Core</td><td>경과</td></tr>
+                <tr><td>2026-12-03</td><td>CVE-2026-61500</td><td>Rejetto HTTP File Server</td><td>경과</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>14. [트렌드] AI가 '도구'에서 '실행 주체'로 — 한 주에 겹친 다섯 개의 신호</h2>
+            <p>오늘 소재의 관통점은 사건이 아니라 <strong>역할의 변화</strong>다. AI는 더 이상 공격에 쓰이는 도구 목록의 한 줄이 아니라, <em>계획하고 실행하고 연구하는 주체</em>로 등장했다.</p>
+            <ul>
+                <li><strong>공격:</strong> FBI가 자율 프레임워크(AOF) 캠페인을 공개 경고하고 법집행기관까지 표적에 넣었다. ARTEX 콘솔은 저장소 삭제 후에도 <strong>7,596개</strong>가 새로 생겼다 — <em>코드 통제가 확산 통제가 되지 못한다</em>.</li>
+                <li><strong>발견:</strong> OpenAI·Anthropic의 미공개 모델이 인터넷 암호의 약점을 찾아냈다. 사람이 몇 년 걸릴 탐색을 모델이 단축한다는 뜻이고, 그래서 두 회사가 <strong>방법을 비공개</strong>로 두고 <em>자사 모델의 공격 활용을 스스로 차단</em>하는 조치를 병행했다.</li>
+                <li><strong>정책:</strong> NIST가 폐기 일정을 앞당기고 8개 빅테크가 지지 서명을 했다. 규제가 아니라 <strong>마이그레이션 일정</strong>으로 대응하는 방식이다.</li>
+                <li><strong>국가안보:</strong> MI6 국장이 '재앙적 위험'을 말하고, 영국 DWP 공격이 <em>AI 활용</em>으로 공식 규정됐다. 피해 복구가 1주일 넘게 진행 중이다.</li>
+                <li><strong>역설:</strong> GL.iNet 사례는 반대 방향의 교훈이다. <em>방어자</em>가 쓴 리버스 셸이 공격자 활동과 구분되지 않아 조사·복구를 지연시켰다. 자동화된 대응일수록 <strong>로그·고지·동의</strong>가 함께 설계돼야 한다.</li>
+            </ul>
+
+            <h2>15. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>아이덴티티(최우선):</strong> PingIDM은 <code>CVE-2026-80325/80326</code> 패치. Azure APIM <em>Classic</em> 인스턴스는 플랫폼 조치(11/19) 여부와 무관하게 <strong>저장된 비밀·자격증명 로테이션</strong> — 조치가 기존 노출 자격증명을 무효화하지 않는다.</li>
+                <li><strong>CI/CD:</strong> TeamCity를 <code>2026.1.7</code>/<code>2026.2.3</code>/<code>2026.3</code>으로. 불가하면 패치 플러그인 <em>설치 확인</em>까지. 빌드 에이전트 통신 구간에 <strong>비인가 에이전트 사칭</strong> 감지 규칙 추가, 최근 빌드 산출물 해시 대조.</li>
+                <li><strong>암호:</strong> 자산 인벤토리에서 RSA·ECDSA(P-256 포함) 의존 구간을 표시하고, <strong>키 교환과 서명을 별개 작업</strong>으로 나눠 PQC 로드맵에 올린다. TLS 1.3은 양자내성이 아니다.</li>
+                <li><strong>공급망:</strong> 벤더 공식 사이트 다운로드도 검증 대상이다. <em>표기 용량 ≠ 실제 용량</em>(7.5MB → 105MB), 리다이렉트 도메인, 설치본 전체 서명 여부를 확인. G.SKILL 유틸·Q-Dir·DesktopOK 설치 이력 점검.</li>
+                <li><strong>모바일:</strong> 앱스토어 게시자 이력(일회용 신원) 확인, <strong>단축어 공유</strong>를 통한 설치 유도 차단, iOS·Android 모두 <em>Play Protect/설정 변경 유도</em>를 사회공학 신호로 교육.</li>
+                <li><strong>노출면:</strong> KEV 경과 8건(GeoServer·Drupal·Rejetto HFS·Juniper Session Smart·Xen Orchestra 등)과 임박 3건(APIM·PingIDM·Danfoss)을 자산 인벤토리와 대조. 특히 <strong>Danfoss AK-SM 800A</strong>는 냉동·유통 OT 자산이라 네트워크 분리 여부를 먼저 본다.</li>
+                <li><strong>대응 절차:</strong> 원격 조사용 역방향 연결을 쓸 경우 <strong>사전 고지·허용 IP 문서화·세션 로그 보존</strong>을 갖춘다. GL.iNet처럼 사후에 밝히면 방어 활동이 침해 지표로 오인된다.</li>
+            </ul>
+            <p>오늘의 공통 실패 지점은 <strong>"정상 경로가 공격 경로가 된 것"</strong>이다. G.SKILL의 정품 다운로드 버튼, 앱스토어의 심사를 통과한 스파이웨어, TeamCity 서버가 신뢰하는 빌드 에이전트, APIM의 관리 API — 모두 <em>설계상 신뢰하도록 만들어진 연결</em>이 무기가 됐다. 반대로 오늘 닫을 수 있는 문은 분명하다. APIM 비밀 로테이션, TeamCity 업그레이드, KEV 마감 3건이다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
