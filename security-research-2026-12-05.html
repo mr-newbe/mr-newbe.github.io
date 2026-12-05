@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖼️🦠 [최신] The Binary Speaks (arXiv 2612.05620, 2026) — '악성코드의 바이트를 회색조 그림으로': OpenFlamingo-3B를 LoRA로 미세조정해 10개 패밀리 91.3% 식별 + 행위 리포트 생성, 그러나 1% 랜덤 바이트에 정확도 10.8p 추락</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️🦠 [최신] '악성코드의 바이트를 그림으로 읽는 모델' — 4,000개 포렌식 리포트로 OpenFlamingo-3B를 미세조정해 91.3% 패밀리 식별</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-05 · 카테고리: Research (최신 논문 · 악성코드 분석 · 멀티모달 LLM · 바이트 이미지 · 견고성)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> The Binary Speaks: Fine-Tuning a Vision-Language Model to Identify and Describe Malware from its Bytes<br>
+        <strong>저자:</strong> Saraga Sakthidharan, Naveen P J, Vinod P (Cochin University of Science and Technology, Kerala) · Nandakrishna Giri, Antonino Nocera (University of Pavia)<br>
+        <strong>출처:</strong> arXiv:2612.05620 [cs.CR], 2026년 12월 3일 제출 (프리프린트)<br>
+        <strong>분야:</strong> 악성코드 분석 · 바이너리 이미지화 · 비전-언어 모델(VLM) · 파라미터 효율 미세조정(LoRA) · 설명가능성 · 견고성 평가<br>
+        <strong>키워드:</strong> agentic AI · malware analysis · multimodal learning · vision-language models · explainability · robustness<br>
+        <strong>인용:</strong> 게시 2일차 신작 — Semantic Scholar·OpenAlex 집계 전 (2026-12-05 조회). 대신 본문의 정량 결과(91.3%, ECE 0.019, 77.5%, −10.8p)로 기여를 정리했습니다.<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.05620" target="_blank" rel="noopener">arXiv:2612.05620</a> · <a href="https://arxiv.org/pdf/2612.05620" target="_blank" rel="noopener">PDF</a> · <a href="https://arxiv.org/html/2612.05620v1" target="_blank" rel="noopener">HTML 전문</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 트리아지의 두 질문, 그리고 15년 된 아이디어의 귀환</h2>
+    <p>악성코드 트리아지에는 두 개의 질문이 있습니다. <strong>"이건 무엇인가"</strong>(어느 패밀리인가)와 <strong>"이건 무엇을 하는가"</strong>(어떤 ATT&amp;CK 기법을 기대해야 하나). 시그니처 매칭은 빠르지만 변종에 약하고, 샌드박스 동적 분석은 정확하지만 느리고 비쌉니다. 그 사이에서 <em>정적</em> ML 분류기가 자리를 잡아 왔습니다.</p>
+    <p>2011년 Nataraj 등이 던진 아이디어는 지금도 유효합니다. <strong>실행 파일의 바이트 스트림을 1바이트=1픽셀로 회색조 이미지로 접으면, 패밀리별로 질감이 다르다</strong>는 것(Malimg 벤치마크). 이후 CNN이 손수 만든 특징을 대체했지만, 한 가지는 그대로였습니다. <strong>분류기는 "이름"만 말하고 "행위"는 말하지 않습니다.</strong></p>
+    <p>이 논문의 질문은 그래서 자연스럽습니다. <em>이미지를 읽는 모델에게 분류와 설명을 동시에 시킬 수 있는가?</em> 답은 "예, 하지만 조건이 붙습니다"입니다. 저자들은 ① 멀티에이전트 LLM으로 4,000건의 포렌식 리포트를 <strong>대량 생산</strong>하고, ② 그 리포트와 바이트 이미지를 짝지어 OpenFlamingo-3B를 LoRA로 미세조정한 뒤, ③ 정확도만이 아니라 <strong>보정(calibration)·근거(grounding)·누수(near-duplicate)·견고성</strong>까지 네 축으로 평가합니다. 결과는 인상적이면서 동시에 불편합니다.</p>
+
+    <h2><i class="fa-solid fa-robot"></i> 1단계 — 4,000개 리포트를 찍어낸 주석 파이프라인</h2>
+    <p>병목은 모델이 아니라 <strong>라벨</strong>입니다. "행위를 설명하는 리포트"는 공개 데이터셋에 거의 없습니다. 저자들은 이를 에이전트 파이프라인으로 해결합니다.</p>
+    <ul>
+        <li><strong>입력</strong> — 각 샘플의 VirusTotal 탐지 결과, AVClass 패밀리 라벨, FLARE CAPA(정적 역량 추출) 출력. 서로 다른 성격의 증거를 한 프롬프트에 모읍니다.</li>
+        <li><strong>두 분석 에이전트</strong> — 같은 프롬프트·같은 증거를 받되 <em>기반 모델만 다르게</em> 두 개를 돌립니다. 임포트와 행위 발견을 연관 짓고, 탐지율과 벤더 소견에 근거해 판정하며, ATT&amp;CK 전술·기법 이름을 <strong>데이터에 나온 그대로</strong> 쓰도록 지시합니다.</li>
+        <li><strong>심판 에이전트</strong> — Gemini 3.1 Flash Lite가 두 리포트를 원본 증거와 대조해 <em>사실 정확성·포괄성·명료성</em>을 평가하고, 양쪽의 옳은 부분을 합쳐 하나의 리포트로 병합합니다.</li>
+        <li><strong>규모와 검증</strong> — 이렇게 만든 <strong>4,000건</strong>의 리포트를 10개 패밀리에 걸쳐 확보하고, 별도로 인간 전문가 2인이 라벨 품질을 검증했습니다.</li>
+    </ul>
+    <p>주목할 점은 이 파이프라인이 <strong>"정답을 아는 척"하지 않도록 설계</strong>됐다는 것입니다. 두 에이전트의 불일치가 곧 심판이 검토할 지점이 되고, 심판은 자기 지식이 아니라 <em>제시된 증거</em>에 대해 채점합니다. 학습 데이터를 만드는 과정 자체가 하나의 리뷰 시스템인 셈입니다.</p>
+
+    <h2><i class="fa-solid fa-image"></i> 2단계 — 바이너리를 128×128 회색조 그림으로</h2>
+    <p>이미지화는 Nataraj 방식을 따르되, 재현 가능성을 세심하게 챙겼습니다.</p>
+    <ul>
+        <li><strong>구조 파싱 없이 원시 스트림</strong> — 파일을 바이트 배열(0–255)로 읽어 그대로 픽셀 강도로 씁니다. PE 헤더 해석 같은 전처리가 없으니 <em>패커·난독화에 대한 가정</em>도 없습니다.</li>
+        <li><strong>크기에 따라 접는 폭을 바꿔 종횡비를 유지</strong> — 10KB 미만은 폭 32, 10–30KB는 64, … 200–1000KB는 512처럼 파일 크기 구간별로 폭을 정해 접습니다. 작은 파일은 좁고 큰 파일은 넓은 중간 이미지가 되어, 강제 정사각형 변환으로 인한 왜곡을 줄입니다.</li>
+        <li><strong>최종 128×128, Lanczos 리샘플링, PNG 저장</strong> — 파일명은 샘플의 MD5. 즉 이미지 파일명만으로 리포트와 조인됩니다.</li>
+        <li><strong>재현성 함정까지 명시</strong> — Pillow 9.5–12.3은 동일 이미지를 만들지만 <strong>Pillow 13.0은 Lanczos 구현이 바뀌어 이미지의 9%가 픽셀당 최대 34 계조만큼 달라진다</strong>고 적었습니다. 재현 연구에서 버전 고정이 왜 중요한지를 보여주는 대목입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-sliders"></i> 3단계 — 무엇을 학습시켰나 (LoRA, 3시드, RTX 4090 7시간)</h2>
+    <ul>
+        <li><strong>베이스:</strong> OpenFlamingo-3B. 학습 대상은 <strong>LoRA 어댑터 + Perceiver Resampler + cross-attention 게이트</strong>뿐입니다. 즉 <em>시각 표현을 바이트 이미지에 적응시키는 최소한의 부분</em>을 건드립니다.</li>
+        <li><strong>학습:</strong> 최대 10 에폭, 검증 손실 기준 조기 종료(patience 4). 매 에폭 검증 샘플마다 그리디 디코딩(최대 200 토큰)으로 리포트를 생성하고, <em>생성된 리포트의 패밀리 문장</em>으로 macro-F1을 계산해 체크포인트를 고릅니다.</li>
+        <li><strong>비용:</strong> 시드 42·43·44로 3개 모델, 각각 <strong>NVIDIA RTX 4090에서 약 7시간</strong>. 3B 모델을 단일 소비자 GPU로 도메인 적응시키는 규모입니다.</li>
+        <li><strong>평가:</strong> 패밀리당 80개씩 총 <strong>800개 홀드아웃</strong>. 확률값이 필요한 보정·그라운딩 분석에는 10개 패밀리 첫 줄의 로그우도에 softmax를 적용했고, 이렇게 고른 1위 패밀리가 생성 리포트의 패밀리와 <strong>99.9%</strong> 일치했습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-chart-simple"></i> 결과 ① — 91.3%, 그러나 "미세조정 없이는 확률 수준"</h2>
+    <p>가장 극적인 대비는 <strong>도메인 미세조정의 유무</strong>입니다. 미세조정 전에는 어떤 범용 VLM도 바이트 이미지를 읽지 못합니다.</p>
+    <ul>
+        <li><strong>미세조정 없는 OpenFlamingo</strong> — 자유 생성에서 10개 패밀리 이름을 <strong>800건 중 0건</strong> 언급. 강제 선택에서는 모든 입력에 같은 패밀리를 답해 정확도가 우연 수준.</li>
+        <li><strong>Qwen2.5-VL-7B</strong> — 10개 이름을 주고 물어도 <strong>800장 전부 "renos"</strong>라고 답합니다(자유 생성·강제 선택 모두).</li>
+        <li><strong>SmolVLM-2.2B</strong> — 자유 생성에서 722장을 "zeroaccess", 강제 선택에서 790장을 "renos"로. 정확도 10.0~10.1% = <strong>우연 수준</strong>.</li>
+    </ul>
+    <p>즉 <em>"더 큰 모델"이 아니라 "이 도메인으로 학습된 모델"</em>이 문제를 풉니다. 보정도 좋아서, 확률 0.93을 넘는 <strong>582개(72.8%)</strong> 예측 중 <strong>98.8%</strong>가 정답이고, 상위 3개 안에 정답이 있는 비율은 97.5%입니다. 저자들은 이 성질을 그대로 트리아지 규칙으로 제안합니다 — <em>고신뢰 예측은 자동 수용, 나머지 4분의 1만 분석가에게 라우팅.</em> 미세조정 후 성능은 다음과 같습니다.</p>
+    <table>
+        <tr><th>시스템</th><th>패밀리 식별 정확도</th><th>리포트 생성</th></tr>
+        <tr><td><strong>미세조정 VLM (제안)</strong></td><td><strong>91.3 ± 0.6%</strong></td><td><strong>가능</strong> (ECE 0.019)</td></tr>
+        <tr><td>ResNet-18 (ImageNet 초기화)</td><td>93.0 ± 1.1%</td><td>불가</td></tr>
+        <tr><td>소형 CNN (처음부터 학습)</td><td>92.8 ± 0.4%</td><td>불가</td></tr>
+        <tr><td>CLIP 1-최근접 이웃 (ViT-L/14)</td><td>90.0%</td><td>불가</td></tr>
+        <tr><td>CLIP 선형 프로브 (동결 인코더)</td><td>88.3%</td><td>불가</td></tr>
+        <tr><td>Qwen2.5-VL-7B / SmolVLM-2.2B (미세조정 없음)</td><td>10.0–10.1% (우연)</td><td>사실상 불가</td></tr>
+    </table>
+    <p>CNN이 약 1.5–1.8점 더 정확하지만 <strong>설명은 못 씁니다</strong>. 그리고 1-최근접 이웃이 90.0%라는 사실은 이 과제의 상당 부분이 <em>"비슷한 이미지 찾기"</em>로 풀린다는 뜻이기도 합니다 — 뒤에서 이 점이 복병이 됩니다.</p>
+
+    <h2><i class="fa-solid fa-droplet"></i> 결과 ② — 37.1%가 학습셋의 쌍둥이: 누수를 걷어내면 86.9%</h2>
+    <p>악성코드 데이터셋의 고질병은 <strong>변종이 거의 동일하다</strong>는 것입니다. 무작위 분할은 사실상 같은 파일을 학습셋과 테스트셋에 나눠 넣습니다. 저자들은 테스트 샘플마다 가장 유사한 학습/검증 샘플을 찾아 판정합니다.</p>
+    <ul>
+        <li><strong>판정 기준</strong> — 원시 바이트의 <strong>TLSH 거리 ≤ 30</strong>, 또는 이미지의 <strong>dHash 차이 ≤ 4비트이면서 RMSE ≤ 4 계조</strong>.</li>
+        <li><strong>결과</strong> — 800개 중 <strong>297개(37.1%)</strong>가 near-duplicate. 나머지 <strong>503개</strong>가 "깨끗한" 부분집합입니다.</li>
+        <li><strong>재평가</strong> — 297개 쌍둥이에서는 모든 시스템이 95.3–99.3%로 거의 완벽하고, 깨끗한 503개에서는 <strong>3~5점씩 떨어집니다</strong>. VLM은 <strong>86.9 ± 0.6%</strong>, 소형 CNN 90.0%, CLIP 프로브 84.1%, 1-NN 84.7%.</li>
+    </ul>
+    <p>중요한 건 <strong>순위가 뒤집히지 않는다</strong>는 점입니다. 저자들은 "헤드라인 정확도는 near-duplicate 때문에 부분적으로 부풀려져 있다"고 스스로 밝히면서도, VLM이 CLIP 계열보다 2.2–2.8점 높고 CNN보다 2.4–3.1점 낮다는 결론은 유지됩니다. <em>자기 벤치마크의 누수를 먼저 측정하고 보고하는 태도</em>가 이 논문의 신뢰도를 만듭니다.</p>
+
+    <h2><i class="fa-solid fa-file-signature"></i> 결과 ③ — 리포트의 품질: 텍스트 지표는 속고, 77.5%는 없는 MD5를 지어낸다</h2>
+    <p>여기가 이 논문에서 가장 실무적으로 중요한 부분입니다.</p>
+    <ul>
+        <li><strong>가장 극적인 증거 — 검은 이미지로도 지표는 그대로</strong> — 균형 잡힌 200개 샘플에서 <em>검은 이미지</em>로 리포트를 생성했습니다. 모든 샘플에 같은 리포트가 나오고 패밀리는 결코 맞지 않는데도, 참조문과의 청크 코사인 유사도는 <strong>0.749 vs 실제 이미지 0.750</strong>(paired bootstrap p = 0.90), BLEU-4의 <strong>92%</strong>·BERTScore의 <strong>94%</strong>가 유지됩니다. 두 경우를 갈라내는 지표는 <strong>패밀리 정확도와 기법-ID F1뿐</strong>(실제 0.470 vs 0.198·0.248). 리포트의 어휘 유사도 대부분은 <em>공유된 리포트 형식</em>에서 나오고, 내용만 이미지에 의존한다는 뜻입니다.</li>
+        <li><strong>템플릿·검색 베이스라인이 BLEU/ROUGE에서 이깁니다</strong> — 왜? 다른 파일의 <em>저장된 전문가 리포트</em>를 그대로 복사하기 때문입니다. 같은 패밀리 변종은 행위가 비슷하니 문장도 비슷합니다(검색 베이스라인 BLEU-4 0.346, 기법-ID F1 0.799). 즉 <strong>표준 텍스트 유사도 지표는 "이미지를 봤는가"에 둔감</strong>합니다.</li>
+        <li><strong>환각의 정량화</strong> — 깨끗한 503개 샘플의 생성 리포트 중 <strong>77.5%가 MD5 해시를 포함</strong>합니다. 해시는 이미지에서 복원될 수 없으므로, 그 해시는 <em>지어낸 것</em>입니다. 텍스트 지표가 놓치는 종류의 오류를 별도로 측정한 셈입니다.</li>
+        <li><strong>인간 평가</strong> — 800개 중 260개를 무작위 표집(Cochran 공식), 3명의 평가자가 독립 채점. 결과: <strong>88.5%</strong>(95% CI 84.2–92.3%)가 올바른 패밀리를 지목. 평가자 간 일치도는 패밀리 <strong>Fleiss κ = 1.000</strong>, 상위 클래스 κ = 0.958, TTP 1–5점 가중 κ = 0.804.</li>
+        <li><strong>흥미로운 관찰</strong> — "행위는 맞게 설명했지만 기법 식별자를 틀리거나 더 일반적으로 쓴" 리포트가 많아, 기법-ID F1이 <em>행위 정확성을 과소평가</em>한다고 저자들은 지적합니다.</li>
+        <li><strong>샘플 특이성의 한계</strong> — 생성 리포트는 구조와 패밀리 수준 내용은 잘 재현하지만, <em>이 샘플만의 구체적 디테일</em>은 부족합니다. 저장된 리포트나 최근접 학습 이미지의 리포트가 참조문과 더 가깝습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-eye"></i> 결과 ④ — 무엇을 보고 판단하는가: PE 헤더·읽기전용 데이터·리소스</h2>
+    <p>"그림을 봤다"는 주장은 검증 가능해야 합니다. 저자들은 네 가지로 확인합니다.</p>
+    <ul>
+        <li><strong>이미지 제거(ablation)</strong> — 실제 이미지 91.6% → <strong>검은 이미지 10.0%</strong>(모두 "zeroaccess"로 답함), 균일 노이즈 10.4%, <strong>다른 샘플의 이미지 9.1%</strong>. 특히 마지막 경우 모델은 <em>주어진 이미지의 패밀리를 91.6% 따라가고</em>, 원래 샘플의 진짜 패밀리를 맞힌 비율은 <strong>0.7%</strong>뿐입니다. 판단이 이미지에서 나온다는 가장 직접적인 증거입니다.</li>
+        <li><strong>PE 섹션 기반 폐색(occlusion)</strong> — 이미지의 특정 영역을 가리고 정확도 하락을 측정하면, 하락이 집중되는 곳은 <strong>PE 헤더, 읽기전용 데이터(.rdata), 리소스</strong> 영역입니다. 즉 모델은 텍스처를 무작위로 쓰는 게 아니라 <em>구조적 영역</em>을 봅니다.</li>
+        <li><strong>표현 자체가 패밀리별로 갈라짐</strong> — 동결 CLIP 패치 특징의 선형 프로브는 62.6%(실루엣 0.069), 학습 전 Perceiver 출력은 68.9%(0.051)에 그치지만, 미세조정 후에는 <strong>86.3%</strong>(실루엣 0.160)로 올라갑니다. 바이트 이미지에 맞춰 <em>시각 표현이 실제로 재편</em>됐다는 정량 증거입니다.</li>
+        <li><strong>혼동 행렬의 해석</strong> — 가장 잦은 오류는 <strong>winwebsec ↔ smartfortress</strong>. 두 가짜 백신(rogue antivirus) 패밀리 사이에서 <strong>19건(전체 오류의 29%)</strong>이 발생했고, winwebsec의 정밀도가 0.83으로 가장 낮습니다. 리소스 섹션에 비중을 두는 모델이 <em>비슷한 UI 리소스</em>를 가진 두 패밀리를 헷갈린다는 그럴듯한 설명이 붙습니다. 반대로 zeroaccess는 재현율 0.99, vundo·cycbot은 F1 0.99·0.96으로 견고합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-burst"></i> 결과 ⑤ — 견고성: 구조를 건드리면 버티고, 뒤에 붙이면 무너진다</h2>
+    <p>적대자는 방어 모델을 피하려고 바이너리를 조금씩 바꿉니다. 저자들은 어떤 변형이 얼마나 치명적인지 표로 정리합니다.</p>
+    <table>
+        <tr><th>변형</th><th>VLM 정확도 변화</th><th>비교</th></tr>
+        <tr><td>DOS 스텁 무작위화</td><td>−0.1p (거의 무영향)</td><td>이미지 기하 불변</td></tr>
+        <tr><td>전체 바이트의 0.1% / 1% 덮어쓰기</td><td>+0.2p / −1.0p</td><td>베이스라인과 유사</td></tr>
+        <tr><td><strong>파일 크기의 1% 랜덤 바이트 추가</strong></td><td><strong>−10.8p</strong></td><td>ResNet −0.9p, CLIP −3.6p</td></tr>
+        <tr><td>10% 랜덤 바이트 추가</td><td>−20.6p</td><td>ResNet −8.1p, CLIP −13.5p</td></tr>
+        <tr><td>0 바이트 5% / 25% 추가</td><td>−8.1p / −13.5p</td><td>베이스라인과 비슷 → <em>내용</em>이 문제</td></tr>
+        <tr><td>50% 랜덤 바이트 추가</td><td>−42.1p</td><td>ResNet −48.4p, CLIP −26.2p</td></tr>
+        <tr><td>접는 폭 구간이 바뀌어 이미지 전체 재배치</td><td><strong>−41~51p</strong></td><td>추가 바이트 ≤10%인 94개만 봐도 −11.7p (CI 5.3–19.1)</td></tr>
+    </table>
+    <p>해석이 명확합니다. <strong>이미지의 기하 구조를 유지하는 변형은 거의 통하지 않고, 이미지 아래쪽에 고엔트로피 행을 덧붙이는 것 — 즉 "그림의 모양"을 바꾸는 것 — 이 치명적</strong>입니다. 0 바이트를 붙이는 것은 덜 아프다는 점이 이를 뒷받침합니다(내용이 아니라 <em>추가된 고엔트로피</em>가 원인). 접는 폭이 바뀌면 이미지가 통째로 재배치되어 41–51점이 날아갑니다 — 파일 크기 하나만 바꿔도 모델의 눈이 완전히 달라진다는 뜻입니다.</p>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 결론 — 이 논문이 실제로 증명한 것</h2>
+    <blockquote>"미세조정된 VLM은 우리 평가에서 패밀리를 식별하고 <em>이 샘플에 대한</em> 리포트를 쓰는 유일한 시스템이다. 다만 그 리포트의 식별자를 검증하고 내용을 증거에 접지시키는 일이 배포 전에 남은 핵심 단계다."</blockquote>
+    <ul>
+        <li><strong>성과:</strong> 도메인 미세조정만으로 바이트 이미지 이해가 가능해집니다(우연 → 91.3%). 분류와 설명을 한 모델에 담고, 보정도 좋습니다(ECE 0.019). 추론 시 리포트 DB가 필요 없습니다.</li>
+        <li><strong>한계 1 — 환각:</strong> 77.5%가 이미지에서 복원 불가능한 MD5를 포함합니다. 리포트는 "초안"으로 다루고 식별자 검증을 자동화해야 합니다.</li>
+        <li><strong>한계 2 — 지표:</strong> BLEU/ROUGE는 복사-붙여넣기 베이스라인을 이기지 못합니다. 텍스트 유사도로 이 시스템을 평가하면 안 됩니다.</li>
+        <li><strong>한계 3 — 견고성:</strong> 파일 끝에 1%만 덧붙여도 10.8점이 사라집니다. 실배포 전에 <em>어떤 변형이 이미지 기하를 바꾸는가</em>를 기준으로 방어를 설계해야 합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 관점 — 이 논문에서 가져갈 것</h2>
+    <ul>
+        <li><strong>"이미지를 본다"는 주장에는 그라운딩 증거가 필요합니다.</strong> 폐색 분석으로 PE 헤더·.rdata·리소스에 근거가 집중된다는 걸 보여준 것이, 정확도 숫자보다 강한 주장입니다. ML 보안 논문을 읽을 때 <em>ablation/occlusion 표가 있는지</em>를 먼저 보세요.</li>
+        <li><strong>벤치마크의 누수를 먼저 재세요.</strong> 테스트셋의 37.1%가 near-duplicate였고, 제거하니 4.4점이 사라졌습니다. 악성코드·취약점 데이터에서 "무작위 분할"은 거의 항상 낙관적입니다. TLSH/dHash 같은 <em>거리 기반</em> 중복 판정을 습관으로.</li>
+        <li><strong>생성형 리포트의 환각은 지표가 아니라 <em>복원 가능성</em>으로 측정합니다.</strong> "이미지에서 나올 수 없는 값(해시, 경로, IP)이 포함됐는가"는 자동 검증 가능한 강력한 신호입니다. LLM 기반 트리아지 파이프라인에 그대로 이식할 수 있는 체크입니다.</li>
+        <li><strong>적대적 변형은 "모델이 무엇을 보는지"를 역이용합니다.</strong> 이미지 접기 폭이 파일 크기에 의존한다면, 공격자는 <em>패딩 한 줄</em>로 모델의 입력을 통째로 바꿀 수 있습니다. 전처리 파이프라인의 <strong>불연속성(discontinuity)</strong>은 그 자체로 공격 표면입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.05620" target="_blank" rel="noopener">The Binary Speaks: Fine-Tuning a Vision-Language Model to Identify and Describe Malware from its Bytes</a> (Sakthidharan, Naveen P J, Giri, Vinod P, Nocera · arXiv:2612.05620 [cs.CR], 2026-12-03)</li>
+        <li>전문(HTML): <a href="https://arxiv.org/html/2612.05620v1" target="_blank" rel="noopener">arxiv.org/html/2612.05620v1</a> — 표 4·12·13·14·15와 부록 A(이미지 변환 알고리즘) 포함</li>
+        <li>선행 연구: <a href="https://dl.acm.org/doi/10.1145/1944242.1944246" target="_blank" rel="noopener">Nataraj et al., Malware Images: Visualization and Automatic Classification</a> (VizSec 2011) — 바이트 이미지·Malimg 벤치마크의 원형</li>
+        <li>도구: <a href="https://github.com/mandiant/capa" target="_blank" rel="noopener">FLARE CAPA</a> (정적 역량 추출) · <a href="https://github.com/mlfoundations/open_flamingo" target="_blank" rel="noopener">OpenFlamingo</a></li>
+    </ul>
+    <p>※ 이 글은 2026년 12월 3일 arXiv에 제출된 프리프린트를 요약한 것입니다. 수치(91.3%, 86.9%, 77.5%, −10.8p, κ=1.000 등)는 모두 논문 본문과 표에서 인용했습니다. 10개 패밀리·800개 테스트셋 규모의 결과이며, 상용 악성코드 전체 분포로 일반화하려면 추가 검증이 필요합니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
