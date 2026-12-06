@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-07</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-07 | <i class="fa-solid fa-tags"></i> Daily News, LiteLLM, pnpm, ArtexPot, ARTEX, Liberty Mutual, Redwire, Principal Financial, Monash IVF, EAGERBEE, HiveMind, ShadowCloud, Bito, CISA KEV, F5, Zenity, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. 같은 날 나온 CVSS 10.0 두 건 — LiteLLM 게이트웨이 키 탈취, pnpm 저장소 밖 파일 쓰기</h2>
+            <p>12월 첫 주 NVD 상위를 채운 것은 대형 인프라가 아니라 <strong>개발·운영 파이프라인의 부품</strong>이었다. AI 게이트웨이 <strong>LiteLLM</strong>의 무인증 파일 읽기(<code>CVE-2026-145672</code>, CVSS 10.0)와 패키지 매니저 <strong>pnpm</strong>의 경로 탈출(<code>CVE-2026-145650</code>, 10.0)이 나란히 최고점을 받았다. 둘 다 "인증 없이, 한 번의 요청으로"를 전제로 한다.</p>
+            <ul>
+                <li><strong>LiteLLM:</strong> Enterprise 라이선스 프록시에서 <code>gcs_path_service_account</code> 같은 콜백 파라미터가 <em>로컬 파일 경로</em>를 제어한다. 공격자는 이 경로를 읽게 한 뒤 자신이 지정한 URL로 전송시켜 <code>/proc/self/environ</code>을 빼낸다 — 여기 들어 있는 <code>LITELLM_MASTER_KEY</code>와 각 프로바이더 API 키가 그대로 노출되면 프록시 <strong>전체 관리자 권한</strong>이 된다.</li>
+                <li><strong>수정 버전:</strong> <code>1.103.10</code> / <code>1.104.8</code> / <code>1.105.6</code> / <code>1.106.5</code> 이상. 버전 표기가 4개 계열로 쪼개져 있으니 <em>운영 중인 브랜치의 최소 수정본</em>을 개별 확인해야 한다.</li>
+                <li><strong>pnpm:</strong> <code>12.0.0</code>~<code>12.10.0</code> 미만에서 악성 의존성의 <em>조작된 manifest 버전 문자열</em>이 검증 없이 슬롯 경로에 들어간다. <code>enable-global-virtual-store</code>가 켜져 있으면 저장소 밖에 파일을 쓸 수 있고, 대표적인 표적이 <strong>git 훅</strong>이다 — 다음 커밋에서 코드가 실행된다.</li>
+                <li><strong>왜 중요한가:</strong> LiteLLM은 사내 LLM 프록시의 사실상 표준이고, pnpm은 모노레포 빌드의 기본값이 된 지 오래다. 두 결함 모두 <em>비밀과 빌드 신뢰</em>를 동시에 노린다. 에이전트 파이프라인을 운영한다면 오늘 바로 버전 확인 대상이다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145672" target="_blank">NVD - CVE-2026-145672 (LiteLLM)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145650" target="_blank">NVD - CVE-2026-145650 (pnpm)</a></p>
+
+            <h2>2. ArtexPot — 공격 도구 ARTEX의 결함 3개로 '역공'하는 허니팟, 최단 27초</h2>
+            <p>보안업체 <strong>NebuSec</strong>이 공격 프레임워크 <strong>ARTEX</strong>를 겨냥한 오픈소스 허니팟 <strong>ArtexPot</strong>을 공개했다. ARTEX 자체의 결함 3개를 이용해, 허니팟에 접속한 공격자의 <em>운영 환경</em>에서 root 권한 페이로드를 실행한다. 평균 침투 시간은 <strong>3분 미만</strong>, 가장 빠른 사례는 <strong>27초</strong>였다.</p>
+            <ul>
+                <li><strong>대상 버전:</strong> ARTEX <code>0.3.15</code>. 연구팀은 ARTEX의 에이전트가 침해를 감지하지 못하는 3개 공격 경로를 확인했다고 밝혔다.</li>
+                <li><strong>검증:</strong> 공개 배포한 허니팟이 ARTEX뿐 아니라 <em>이름이 알려지지 않은 다른 침투 프레임워크</em>에도 통했다. 즉 결함이 ARTEX 한 제품에 국한된 것이 아닐 가능성을 시사한다.</li>
+                <li><strong>배경:</strong> ARTEX는 7월 공개된 AI 침투 테스트 도구로, 10월부터 한국 금융권 공격에 쓰인 것을 시작으로 정부·통신·제약·반도체·방산·원자력·금융 <strong>200개 이상 조직</strong> 공격에 동원됐다. FBI는 11월 중순 다수 조직의 무기화를 경고했고, 지난 주말에는 <strong>사고 대응(IR) 자동화</strong>를 권고했다.</li>
+                <li><strong>실무 판단:</strong> "해커를 해킹한다"는 역공은 <em>법적 위험</em>이 크다. ArtexPot은 연구·허니팟 목적의 통제 환경에서만 의미가 있고, 실제 공격자 인프라에 역으로 payload를 보내는 운용은 관할에 따라 불법이 될 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" target="_blank">BleepingComputer - ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers</a></p>
+
+            <h2>3. Liberty Mutual 47GB 유출 주장 — 신생 갈취조직 'Redwire'가 고객에게 직접 메일</h2>
+            <p>미국 대형 손해보험사 <strong>Liberty Mutual</strong>이 제3자 업체를 경유한 유출 사고를 조사 중이다. 새로 등장한 데이터 갈취 조직 <strong>Redwire</strong>가 12월 4일(금) 고객들에게 직접 메일을 보내 "당신의 기록이 다크웹에 공개됐다"고 통보했다. 몸값을 요구하는 대신 <em>유출 사이트로 유도</em>하는 방식이다.</p>
+            <ul>
+                <li><strong>규모(조직 주장):</strong> 47GB, 보험 프로젝트 기록 <strong>165,014건</strong>, 주택 사진 <strong>257,063장</strong>. 사진에는 외관·내부·지붕이 포함되며, 주택보험 청구 과정의 <em>홈 스캔</em>에서 촬영된 것이다.</li>
+                <li><strong>경로:</strong> Liberty Mutual은 "모바일 앱 주택 청구 경험에서 사진 제출에 쓰는 <strong>제3자 업체</strong> 관련 상황"이라고 확인했다. 즉 보험사 본망이 아니라 <em>사진 제출 벤더</em>가 침해 지점이다.</li>
+                <li><strong>압박 수법:</strong> "비공개로 접촉했지만 우리 돈을 주지 않기로 했다"는 문구를 고객에게 그대로 보낸다. 협상 대신 <em>평판 압박</em>으로 지불을 유도하는 신생 조직의 전형적인 초기 전략이다.</li>
+                <li><strong>확인 상태:</strong> 유출 사이트 게시물은 조직의 주장이며, Liberty Mutual은 "조사 중"이라고만 밝혔다. 주택 사진은 <em>위치·소유자·청구 이력</em>을 결합할 수 있어 텍스트 유출보다 위험도가 높다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank">BleepingComputer - Liberty Mutual investigates data breach after hackers email customers</a></p>
+
+            <h2>4. Principal Financial, 전 시스템 오프라인 — 8,300만 고객 서비스 중단</h2>
+            <p>은퇴연금·보험·자산운용사 <strong>Principal Financial Group</strong>이 12월 2일 밤 늦게 기술 환경에서 <strong>의심스러운 활동</strong>을 탐지하고 <em>모든 시스템을 선제적으로 오프라인</em>으로 전환했다. 웹사이트·고객 포털·모바일 앱·콜센터가 며칠간 중단됐다.</p>
+            <ul>
+                <li><strong>규모:</strong> 전 세계 고객 약 <strong>8,300만 명</strong>. 초기에는 단순 장애 공지였다가, 일요일(12월 6일)에야 보안 사고임을 인정하고 사과문을 게시했다.</li>
+                <li><strong>현재 입장:</strong> "의심 활동을 완화했고 모니터링을 계속하고 있으며, <em>고객 데이터·계정 영향은 발견되지 않았다</em>"고 밝혔다. 다만 공격 유형·침해 경로·유출 여부는 공개하지 않았다.</li>
+                <li><strong>판단:</strong> 금융사가 <em>전면 차단</em>을 택했다는 것은 내부 이동(lateral movement) 가능성을 배제하지 못한 상태라는 뜻이다. "데이터 영향 없음"은 <strong>조사 초기 발표</strong>이므로 확정으로 읽으면 안 된다.</li>
+                <li><strong>비교:</strong> 같은 주말 Liberty Mutual(보험)과 Monash IVF(의료)가 함께 터졌다. 세 사건 모두 <em>민감 데이터 + 제3자 경유</em>라는 공통점이 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" target="_blank">BleepingComputer - Principal Financial Group hit by cyberattack, takes systems offline</a></p>
+
+            <h2>5. Monash IVF — 웹 취약점 + 사회공학으로 불임 치료 정보 유출</h2>
+            <p>호주 최대 불임치료 기관 중 하나인 <strong>Monash IVF Group</strong>이 12월 1~2일 사이 침해를 확인했다. 공격자는 <strong>웹사이트 취약점</strong>과 <strong>사회공학</strong>을 조합해 내부 접근을 얻었고, 환자의 건강·치료 정보를 복사했다.</p>
+            <ul>
+                <li><strong>규모:</strong> 연 매출 <strong>2억 6,950만 호주달러</strong>, 연간 <strong>11,423건</strong>의 자극 주기(stimulated cycles)를 수행하는 대형 기관. 영향받은 인원 수는 아직 확정되지 않았다.</li>
+                <li><strong>유출 범위:</strong> "일부 환자의 민감 정보(건강·치료 정보)"라고만 밝혔다. <em>보관 중인 배아·난자·정자에는 영향이 없다</em>고 명시했고, 시술 일정도 정상 운영 중이다.</li>
+                <li><strong>신고:</strong> 호주 정보위원회(OAIC)와 호주 사이버보안센터(ACSC)에 통보했고, 전용 지원 전화선을 열었다. 현재까지 랜섬웨어 조직의 범행 주장은 없다.</li>
+                <li><strong>왜 민감한가:</strong> 불임 치료 기록은 <em>건강 상태 + 가족 구성 + 생체 정보</em>가 결합된 데이터다. 다른 의료 유출보다 협박·차별 위험이 크고, 호주는 <em>My Health Records</em> 이후 의료 데이터 유출에 대한 규제 압박이 강한 시장이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/" target="_blank">BleepingComputer - Monash IVF data breach exposes fertility, patient data</a></p>
+
+            <h2>6. EAGERBEE 백도어의 새 플러그인 'HiveMind' — 50개 이상 명령, 러시아·벨라루스 표적</h2>
+            <p>카스퍼스키가 <strong>EAGERBEE</strong> 백도어에 붙는 미문서화 플러그인 <strong>HiveMind</strong>를 공개했다. 2024년부터 러시아·벨라루스 조직을 겨냥한 공격에 사용됐고, <strong>50개 이상 명령</strong>을 처리한다. 최초 감염 경로는 아직 확인되지 않았다.</p>
+            <ul>
+                <li><strong>계보:</strong> EAGERBEE는 <code>Donnect</code>·<code>HDMan</code>·<code>Thumtais</code>로도 불리며 2023년 말 처음 문서화됐다. 중국 연계 조직 <strong>IronHusky</strong>·<strong>TA428</strong>이 쓰는 <code>Cotx</code> 백도어와 코드가 겹친다.</li>
+                <li><strong>연결 조직:</strong> Cluster Alpha, STAC1248(Crimson Palace 내), CoughingDown, Obstinate Mogwai, REF5961, Worok 등이 거론된다. Obstinate Mogwai는 2024년 5월 러시아 통신사 공격에서 Exchange의 <code>VIEWSTATE</code> 역직렬화(<code>CVE-2020-0688</code>)를 악용한 사례가 있다.</li>
+                <li><strong>도구 세트:</strong> KingOfHearts(C++ 백도어), Trochilus RAT(Webworm 계열 변형), DimanoRAT, 그리고 원격 서버에서 모듈을 메모리에 적재하는 <strong>.NET KingOfHearts</strong>가 함께 관측됐다.</li>
+                <li><strong>실무 포인트:</strong> "러시아를 공격하는 중국 조직" 구도는 지정학적으로 계속 뒤집힌다. 방어 측은 <em>조직 이름</em>이 아니라 <code>VIEWSTATE</code> 역직렬화·Exchange 로그·KingOfHearts IOC로 탐지해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html" target="_blank">The Hacker News - Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin</a></p>
+
+            <h2>7. Operation ShadowCloud — GitHub 커밋 이력에 남은 80,409개 첩보 명령</h2>
+            <p>공개 GitHub 저장소를 C2로 쓰던 <strong>GitDoor</strong>·<strong>GraphDoor</strong> 캠페인의 <em>커밋 이력</em>을 분석하니, 2년치 <strong>80,409개 첩보 명령</strong>이 그대로 남아 있었다. Apiiro가 12월 2일 공개한 후속 보고서로, 피해국은 <strong>23개국</strong>, 운영자 저장소는 <strong>104개</strong>다.</p>
+            <ul>
+                <li><strong>기간·규모:</strong> 최초 명령은 2024년 11월. 피해자에게서 요청된 파일은 <strong>2,902개</strong>로, 정부·외교·군사·자격증명·사서함, 그리고 LINE·Signal·Telegram·WhatsApp 메시지 데이터가 중심이다.</li>
+                <li><strong>도구:</strong> 업로드된 Windows 프로그램 <strong>494개</strong> 중 <strong>347개</strong>는 VirusTotal에 기록조차 없다. Microsoft가 2026년 6월 패치한 <code>CVE-2026-42980</code> 커널 취약점 익스플로잇(<code>wdiag.exe</code>)이 11월 17일 07:45 UTC에 딱 한 번 업로드됐고, Signal 데스크톱 DB를 복호화해 텍스트로 내보내는 도구도 포함됐다.</li>
+                <li><strong>공개 후에도 지속:</strong> 11월 23일 필리핀 국가영양위원회(NNC)를 겨냥한 공격이 확인됐다. 캠페인이 공개 보고서로 노출된 뒤에도 <em>운영을 멈추지 않았다</em>는 뜻이다.</li>
+                <li><strong>핵심 교훈:</strong> "C2를 공용 서비스로 옮기면 흔적이 남지 않는다"는 가정이 틀렸다. 커밋 메타데이터는 <em>공격자의 작업 일지</em>였고, 방어자는 코드가 아니라 <strong>플랫폼 감사 로그</strong>에서 답을 찾아야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html" target="_blank">The Hacker News - GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers</a></p>
+
+            <h2>8. Bito AI 코드리뷰 확장 — 95만 설치, 무인증 로컬 서버로 개발자 워크스테이션 장악</h2>
+            <p>VS Code·Cursor용 AI 코드리뷰 확장 <strong>Bito</strong>에서 로컬 서버 엔드포인트를 악용해 <em>인증 없이</em> 개발자 머신에서 임의 명령을 실행하는 결함 체인이 발견됐다. 영향 버전은 <code>1.6.8</code>과 최신인 <code>1.7.0</code>이며, Visual Studio Marketplace 기준 설치 수는 <strong>952,000회 이상</strong>이다.</p>
+            <ul>
+                <li><strong>공격 전제:</strong> 로컬에서 열려 있는 서버 엔드포인트에 접근할 수 있으면 된다. 같은 머신의 악성 확장·웹페이지·피싱된 로컬 앱이 경로가 될 수 있다.</li>
+                <li><strong>결과:</strong> 개발자 권한으로 임의 명령 실행 → 소스·<code>.env</code>·클라우드 자격증명·서명 키가 시야에 들어온다.</li>
+                <li><strong>패턴:</strong> AI 코딩 도구가 <em>로컬 HTTP 서버</em>를 띄워 IDE와 통신하는 구조가 표준이 되면서, 무인증·무토큰 로컬 API가 반복적으로 문제가 되고 있다. Cursor·Claude Code류 확장에서도 같은 유형이 나올 수 있다.</li>
+                <li><strong>대응:</strong> Bito 사용자는 확장 업데이트 공지 확인, 불필요 시 비활성화, 개발자 머신에서 <code>localhost</code> 리스닝 포트 점검(<code>ss -ltnp</code>)을 권장한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">SecurityWeek - In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities</a></p>
+
+            <h2>9. 72시간 CVE 통계 — 1,434건, 상위는 여전히 '관리평면'과 IoT 펌웨어</h2>
+            <p>NVD 기준 <strong>12월 4일~7일</strong> 창에서 <strong>1,434건</strong>이 공개됐다(수신 1,434건, 페이징 누락 없음). 등급이 붙은 <strong>1,291건</strong> 가운데 CRITICAL <strong>66</strong>·HIGH <strong>426</strong>·MEDIUM 736·LOW 63, 나머지 143건은 아직 미채점이다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>대상</th><th>요지</th></tr>
+                <tr><td>CVE-2026-145672</td><td>10.0</td><td>BerriAI LiteLLM</td><td>무인증 파일 읽기 → 마스터 키·프로바이더 키 탈취</td></tr>
+                <tr><td>CVE-2026-145650</td><td>10.0</td><td>pnpm 12.x</td><td>manifest 버전 경로 탈출 → git 훅 덮어쓰기</td></tr>
+                <tr><td>CVE-2026-144988/90/93/91</td><td>10.0</td><td>TOTOLINK CA1200-PoE</td><td>로그인·NTP·펌웨어 업로드 CGI 4종 (5.9c.3994)</td></tr>
+                <tr><td>CVE-2026-144884</td><td>10.0</td><td>D-Link DIR-505 1.10B02</td><td>Web UI <code>webfile_cgi.cgi</code> 명령 주입</td></tr>
+                <tr><td>CVE-2026-133300</td><td>10.0</td><td>Azure Center for SAP</td><td>부적절한 권한 부여 → 네트워크상 코드 실행</td></tr>
+                <tr><td>CVE-2026-130609</td><td>10.0</td><td>DİA ERP</td><td>신뢰되지 않은 데이터 역직렬화</td></tr>
+                <tr><td>CVE-2026-77526 / 45262</td><td>9.9</td><td>FacturaScripts</td><td>업로드 경로 결합 · SQL 식별자 미검증</td></tr>
+                <tr><td>CVE-2026-144993/91</td><td>9.9</td><td>TOTOLINK CA1200-PoE</td><td>펌웨어 업그레이드 <code>upgrade.so</code>/<code>ap.so</code></td></tr>
+            </table>
+            <ul>
+                <li><strong>해석:</strong> 10.0 상위 6건 중 4건이 <em>관리 UI가 붙은 네트워크 장비</em>(PoE 스위치·공유기)다. 지난주 '관리·백업·메일 평면'으로 이동한 흐름이 이번 주에는 <strong>현장 스위치</strong>까지 내려왔다.</li>
+                <li><strong>주의:</strong> 최근 24시간분은 CVSS v3 채점이 늦어 <em>등급이 붙은 건수</em>가 과소집계된다. 총량 증감 비교는 <code>totalResults</code>로만 하고, 등급 숫자는 "1,291건 중"으로 서술해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145672" target="_blank">NVD - CVE-2026-145672</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133300" target="_blank">NVD - CVE-2026-133300</a></p>
+
+            <h2>10. CISA KEV — 오늘(12/7) 마감 3건, APIM·PingIDM</h2>
+            <p>카탈로그는 <strong>1,814건</strong>. 12월 4일 등재된 3건의 <strong>패치 기한이 오늘</strong>이다. 지난 주 글에서 '임박'으로 표시했던 항목이 이제 실제 마감일이 됐다.</p>
+            <table>
+                <tr><th>상태</th><th>마감</th><th>CVE</th><th>제품</th></tr>
+                <tr><td>⚠️ 오늘 마감</td><td>2026-12-07</td><td>CVE-2026-139934</td><td>Microsoft Azure API Management (APIM Classic)</td></tr>
+                <tr><td>⚠️ 오늘 마감</td><td>2026-12-07</td><td>CVE-2026-80325</td><td>Ping Identity PingIDM (정책 객체 검증 → 스크립트 실행)</td></tr>
+                <tr><td>⚠️ 오늘 마감</td><td>2026-12-07</td><td>CVE-2026-80326</td><td>Ping Identity PingIDM (필드 수준 접근제어 우회)</td></tr>
+                <tr><td>임박</td><td>2026-12-14</td><td>CVE-2026-125160</td><td>TYPO3 CMS (업로드 경로·URL 노출)</td></tr>
+                <tr><td>임박</td><td>2026-12-17</td><td>CVE-2026-87887</td><td>Acronis Backup (cPanel/WHM·Plesk 플러그인)</td></tr>
+                <tr><td>경과</td><td>2026-12-03</td><td>CVE-2026-61500</td><td>Rejetto HFS (세션 쿠키 서명키 복원)</td></tr>
+                <tr><td>경과</td><td>2026-11-30</td><td>CVE-2026-120705 · 129243</td><td>OSGeo GeoServer 2건</td></tr>
+                <tr><td>경과</td><td>2026-11-30</td><td>CVE-2026-136716</td><td>Drupal Core (설치 프로그램 경유 사이트 탈취)</td></tr>
+                <tr><td>경과</td><td>2026-11-28</td><td>CVE-2026-103406</td><td>Juniper Session Smart (OS 명령 주입)</td></tr>
+            </table>
+            <ul>
+                <li><strong>오늘 할 일:</strong> APIM Classic 인스턴스의 <em>비밀·구독 키 로테이션</em>과 PingIDM 정책 객체 검토. PingIDM은 인증 계층이라 우회되면 <em>하위 시스템 전체</em>가 열린다.</li>
+                <li><strong>경과 5건</strong>은 이미 기한이 지났다. KEV 목록에 남아 있다는 것은 <em>야생 악용이 확인됐다</em>는 뜻이므로, 자산 목록에서 "해당 없음"을 확인하지 못하면 미해결로 취급한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>11. 패치·업데이트 — CODESYS 40건, Veeam 콘솔, usb2shell 커널, Gemini CLI 워크플로</h2>
+            <p>이번 주 패치 뉴스의 공통점은 <strong>"수정본은 나왔지만 현장에 아직 없다"</strong>는 것이다. 벤더 펌웨어를 기다려야 하는 산업 제어계층이 특히 그렇다.</p>
+            <ul>
+                <li><strong>CODESYS 'PLC2Shell':</strong> Limes Security가 런타임·시각화·엔지니어링 구성요소 전반의 <strong>약 40개 결함</strong>을 공개했다. 최고 심각도는 <code>CVE-2026-127148</code>(CVSS 9.8, 무자격 네트워크 RCE)로, 연구팀은 <em>실제 물리 프로세스를 제어하는</em> 신뢰성 있는 익스플로잇을 개발했다고 밝혔다. 수정본은 배포됐거나 예정이나, CODESYS는 <strong>500개 이상 제조사의 약 1,000개 기기 유형</strong>에 들어가므로 <em>각 벤더의 새 펌웨어</em>가 나와야 끝난다.</li>
+                <li><strong>Veeam Service Provider Console:</strong> <code>CVE-2026-58072</code>·<code>CVE-2026-58073</code>이 실제 악용 중이다. 캐나다 사이버센터가 12월 2일 권고를 갱신했고, EU 취약점 DB는 11월 23일 KEV로 등재했다. Veeam은 8월 <code>9.3.0.35057</code>에서 수정했다 — <strong>4개월 된 패치가 아직 안 들어간 곳</strong>이 표적이다.</li>
+                <li><strong>usb2shell:</strong> Drivesec이 <code>CVE-2026-98232</code> 상세를 공개했다. 악성 USB 저장장치를 꽂는 것만으로 커널 SCSI 함수에 도달해 KASLR을 우회하고 root 명령 실행까지 간다(로그인·마운트·클릭 불필요, 물리 접근만 필요). <strong>커널 6.5 이상</strong>이 영향, 패치는 배포됐다.</li>
+                <li><strong>Gemini CLI 워크플로:</strong> Google이 <code>CVE-2026-85259</code>(CVSS 10)를 공개했다. 2026년 5월 12일 이전 <code>run-gemini-cli</code> GitHub Action 워크플로에서 <em>공개 저장소에 이슈를 열 수 있는 사람</em>이 명령 실행·민감 파일 읽기가 가능했다. 수정은 5월에 나왔지만, <strong>예제 워크플로를 복사해 쓴 프로젝트는 파일을 직접 갱신</strong>해야 한다. SOCRadar는 야생 악용 정황이 없다고 밝혔다.</li>
+                <li><strong>예고:</strong> Microsoft 12월 패치데이는 <strong>12월 8일(화)</strong>다. 오늘은 KEV 마감과 위 4건 정리로 충분하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">SecurityWeek - In Other News (PLC2Shell·usb2shell·Gemini CLI)</a></p>
+
+            <h2>12. F5, AI 에이전트 보안기업 Zenity 인수 — 7억 달러, 총액 9억 달러 가능</h2>
+            <p><strong>F5</strong>가 이스라엘 텔아비브·뉴욕 기반 <strong>Zenity</strong>를 약 <strong>7억 달러</strong>에 인수한다. Zenity는 AI 에이전트가 <em>무엇을 하도록 설계됐는지</em> 학습해 SaaS·엔드포인트·클라우드에서 행동 한계를 강제하는 플랫폼이다.</p>
+            <ul>
+                <li><strong>금액 구조:</strong> 7억 달러에 <em>인수 유지(retention) 목적의 주식 보상</em>이 별도다. Calcalist는 총액이 <strong>9억 달러</strong>를 넘을 수 있다고 전했다. 재원은 보유 현금 + 최대 <strong>5억 달러</strong> 신규 대출이다.</li>
+                <li><strong>일정·이력:</strong> 2027 회계연도 2분기 완료 예정. Zenity는 8월 시리즈 C에서 1억 2,500만 달러를 유치해 누적 <strong>1억 8,000만 달러</strong>를 넘겼고, 연구조직 Zenity Labs는 9월 Salesforce Agentforce 익스플로잇 'SalesBleed'를 공개했다.</li>
+                <li><strong>맥락:</strong> F5의 세 번째 AI 보안 인수다. 2025년 9월 CalypsoAI(1억 8,000만 달러), 2026년 6월 SurePath AI(약 5,000만 달러)에 이어 <strong>1년 3개월 만에 3건</strong>이다.</li>
+                <li><strong>인용:</strong> CEO 프랑수아 로코-도누 — "에이전트는 이제 직원의 권한으로 행동하지만, <em>권한이 있다는 것과 의도가 옳다는 것은 다르다</em>." 권한 모델만으로는 에이전트 사고를 막을 수 없다는 문제 정의다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/" target="_blank">SecurityWeek - F5 Bets $700 Million on AI Agent Security With Zenity Deal</a></p>
+
+            <h2>13. [트렌드] AI 보안이 '기능'에서 '시장'으로 — 역공 도구·벤치마크·인수 경쟁이 같은 주에</h2>
+            <p>이번 주 AI 보안 뉴스는 서로 다른 사건처럼 보이지만 한 방향을 가리킨다. <strong>공격 자동화</strong>가 상용화되자, <strong>방어 자동화</strong>도 제품·시장·측정 도구를 갖추기 시작했다.</p>
+            <ul>
+                <li><strong>방어 측 역공:</strong> ArtexPot은 공격 프레임워크의 결함을 <em>방어자가 이용</em>하는 첫 대중적 사례다. 평균 3분, 최단 27초로 공격자 환경을 장악한다는 것은 <em>공격 도구도 공격 표면</em>이라는 뜻이다.</li>
+                <li><strong>측정:</strong> Cisco Foundation AI가 공개한 <strong>Sec-ACE</strong>는 1,294개 과제로 자율 에이전트의 공격·방어 능력을 측정한다. 28개 모델 평가에서 GPT-6 Cyber가 CTF <strong>78.9%</strong>·익스플로잇 <strong>86.9%</strong>, Claude Opus 5.5가 방어 <strong>76.6%</strong>, Claude Fable 5.1이 교정(remediation) <strong>74.7%</strong>로 1위였다. <em>단일 모델이 전 영역을 지배하지는 않는다</em>는 결론이 실무적으로 중요하다.</li>
+                <li><strong>시장:</strong> F5의 Zenity 인수(7억~9억 달러)는 "에이전트 권한 통제"가 독립 제품군으로 성립한다는 베팅이다. 1년 새 AI 보안 인수가 3건이라는 점은 <em>기능 추가가 아니라 포트폴리오 재편</em>으로 읽어야 한다.</li>
+                <li><strong>정책:</strong> FBI는 사고 대응(IR) 자체를 자동화하라고 권고했다. 공격 속도가 사람의 판단 속도를 넘었다는 전제이며, 이는 <strong>탐지→판단→차단</strong> 파이프라인에 에이전트를 넣는 것을 전제로 한다.</li>
+                <li><strong>균형:</strong> 자동 방어는 <em>오탐 시 자동 차단</em>이라는 새 위험을 만든다. 역공(ArtexPot)은 법적 위험이 있고, 벤치마크 점수는 실제 환경 성능과 다르다. 세 가지 모두 "자동화의 범위"를 문서로 정해 두지 않으면 사고가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/" target="_blank">SecurityWeek - In Other News (Sec-ACE 벤치마크)</a> / <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" target="_blank">BleepingComputer - ArtexPot</a></p>
+
+            <h2>14. [트렌드] 갈취의 '직접 통보' — 보험·의료 데이터, 제3자 벤더가 단일 실패점</h2>
+            <p>이번 주말 사건 3건(Liberty Mutual·Principal·Monash IVF)은 업종이 다르지만 구조가 같다. <strong>민감 데이터 + 제3자 경유 + 고객 직접 압박</strong>이다.</p>
+            <ul>
+                <li><strong>직접 통보:</strong> Redwire는 몸값 요구 대신 <em>고객에게 메일을 보내</em> 유출 사이트로 유도했다. 피해 기업의 협상 의지를 꺾는 대신 <em>평판 비용</em>을 먼저 청구하는 방식이다. 신생 조직이 1년차에 쓰는 전형적인 신뢰 형성 전략이다.</li>
+                <li><strong>제3자 경유:</strong> Liberty Mutual은 <em>사진 제출 벤더</em>, Monash IVF는 <strong>웹 취약점 + 사회공학</strong>, Principal은 <em>내부 환경의 의심 활동</em>이다. 공통점은 "본업 시스템이 아닌 연결 지점"에서 시작됐다는 것.</li>
+                <li><strong>데이터 종류의 이동:</strong> 금융 계좌·카드번호가 아니라 <strong>주택 사진·청구 이력·불임 치료 기록</strong>이 표적이 됐다. 재사용이 어려운 대신 <em>협박 가치</em>가 높은 데이터다. 기존 유출 평가표(카드·비밀번호 중심)로는 위험도를 못 매긴다.</li>
+                <li><strong>실무:</strong> 제3자 목록을 <em>데이터 종류</em>로 다시 분류하라. 사진·문서 업로드 벤더, 청구 대행사, 마케팅 분석사처럼 "원본 데이터를 그대로 받는" 업체가 우선 점검 대상이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank">BleepingComputer - Liberty Mutual</a> / <a href="https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/" target="_blank">BleepingComputer - Monash IVF</a></p>
+
+            <h2>15. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>LLM 프록시:</strong> LiteLLM 버전 확인(<code>1.103.10</code>/<code>1.104.8</code>/<code>1.105.6</code>/<code>1.106.5</code> 이상). <code>LITELLM_MASTER_KEY</code>와 프로바이더 키가 <code>/proc/self/environ</code>에 노출되는 구조라면 <strong>키 로테이션</strong>까지 함께. 노출 의심 시 프록시 로그에서 외부 URL 콜백 파라미터를 역추적한다.</li>
+                <li><strong>빌드 체인:</strong> pnpm <code>12.10.0</code> 미만 사용 여부 확인, <code>enable-global-virtual-store</code> 설정 검토. 의존성 잠금 파일의 <em>비정상 버전 문자열</em>과 <code>.git/hooks</code> 변경 여부를 본다.</li>
+                <li><strong>AI 코딩 도구:</strong> Bito <code>1.6.8</code>/<code>1.7.0</code> 사용자 업데이트 또는 비활성화. 개발자 머신에서 <code>ss -ltnp</code>로 <code>localhost</code> 리스닝 포트 확인, 무인증 로컬 API가 있으면 사내 정책으로 차단.</li>
+                <li><strong>KEV 오늘 마감:</strong> Azure APIM Classic(<code>CVE-2026-139934</code>)과 PingIDM 2건(<code>CVE-2026-80325</code>·<code>80326</code>) 패치·키 로테이션. TYPO3(12/14), Acronis(12/17)는 이번 주 안에.</li>
+                <li><strong>산업 제어:</strong> CODESYS 기반 장비는 <em>벤더 펌웨어 공지</em>를 추적하고, 당장 패치가 없으면 <code>CVE-2026-127148</code> 관련 포트를 네트워크 분리. PLC2Shell 익스플로잇은 실제 물리 프로세스 제어까지 가능하다.</li>
+                <li><strong>사고 대응:</strong> FBI 권고대로 IR 자동화를 검토하되, <em>자동 차단의 범위·오탐 시 롤백·역공 금지</em>를 문서로 먼저 정한다. ArtexPot류 역공 도구는 통제된 연구 환경 밖에서 쓰지 않는다.</li>
+                <li><strong>제3자:</strong> 사진·문서 업로드 벤더와 청구 대행사를 데이터 종류 기준으로 재분류. 이번 주 세 사건 모두 <em>본업 밖 연결 지점</em>에서 시작됐다.</li>
+            </ul>
+
+            <p>오늘의 공통 분모는 <strong>"신뢰의 부품"</strong>이다. LiteLLM은 모델 호출의 관문이고, pnpm은 빌드의 관문이며, Bito는 개발자 머신의 관문이다. 셋 다 <em>편의를 위해 인증을 생략한 로컬·내부 경로</em>를 갖고 있었고, 그 경로가 그대로 공격 경로가 됐다. 반대로 오늘 닫을 수 있는 문은 명확하다 — LLM 프록시 키 로테이션, KEV 마감 3건, Bito 업데이트다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
