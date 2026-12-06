@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - TEASER++ (MIT SPARK Lab, IEEE T-RO 2020): '대응점 99%가 틀려도 전역 최적을 증명한다' — 초기값 없이 3DMatch 91.7%·59ms로 RANSAC-10K(90.3%·74ms)를 이기고, 인증은 238초 (⭐2,374 · 피인용 1,175)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - TEASER++ (MIT SPARK Lab, IEEE T-RO 2020): '대응점 99%가 틀려도 전역 최적을 증명한다'</h1>
+            <p class="date">2026-12-06</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>TEASER: Fast and Certifiable Point Cloud Registration</em></li>
+                    <li><strong>저자:</strong> Heng Yang, Jingnan Shi, Luca Carlone (MIT SPARK Lab)</li>
+                    <li><strong>발표:</strong> IEEE Transactions on Robotics (T-RO) 2020 · arXiv 2001.07715 (2020-01-21 제출)</li>
+                    <li><strong>분야:</strong> cs.RO / cs.CV — 점군 등록(registration) · SLAM 백엔드 · 강건 최적화</li>
+                    <li><strong>피인용:</strong> <span class="hl">1,175회</span> (OpenAlex, 2026-12-06 조회)</li>
+                    <li><strong>구현:</strong> <a href="https://github.com/MIT-SPARK/TEASER-plusplus" target="_blank">MIT-SPARK/TEASER-plusplus</a> — <span class="hl">⭐2,374</span> · 포크 415 · MIT 라이선스 · C++(헤더 온리) + Python/MATLAB 바인딩 · 기여자 14명</li>
+                    <li><strong>최근 커밋:</strong> 2025-12-09 (README 정리·OpenMP 의존성 privatization) · 최신 릴리스 v2.0 (2020-08-12) · 열린 이슈 43</li>
+                    <li><strong>한 줄 요약:</strong> <em>대응점(correspondence)의 99%가 틀려도</em>, 초기값 없이 전역 최적해를 계산하고 그 최적성을 수학적으로 인증하는 점군 등록 알고리즘</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>점군 등록은 자율주행에서 조용하지만 치명적인 자리에 있다. 루프 클로저, 재측위(relocalization), 다중 세션 지도 정합, 객체 자세 추정 — 모두 "두 점군이 같은 장면인가"를 푸는 문제다. 그런데 쓰이는 도구는 대부분 1990년대의 가정 위에 서 있다. <strong>ICP</strong>는 초기값이 최적해의 수렴 반경 안에 있어야 하고, <strong>RANSAC</strong>은 외란 비율(outlier ratio)에 대해 반복 횟수가 지수적으로 늘어나며, <strong>FGR</strong>은 빠르지만 최적성 보장이 없어 외란 70%에서 무너진다. 실제 LiDAR 루프 클로저에서는 descriptor 매칭의 inlier 비율이 10%를 넘기기 어렵다. 즉 이 분야의 기본값은 "99%가 틀린 대응점"이다.</p>
+            <p>TEASER는 이 문제를 <strong>볼록 완화의 문제가 아니라 비용함수의 문제</strong>로 다시 정의한다. 기여는 세 부분으로 쪼갤 수 있고, 각각이 기존 도구의 가정 하나씩을 제거한다.</p>
+
+            <h3>반전 1 — 최소제곱을 버리고 절단한다 (TLS)</h3>
+            <ul>
+                <li><strong>기존:</strong> <code>min Σ ‖bᵢ − sRaᵢ − t‖²</code>. 외란이 하나만 섞여도 오차가 제곱으로 커져 해가 통째로 끌려간다(least squares의 breakdown point는 0%).</li>
+                <li><strong>TEASER:</strong> <code>min Σ min(‖bᵢ − sRaᵢ − t‖², β̄²)</code>. 잔차가 임계값 β̄를 넘으면 <em>상수로 잘라버리는</em> Truncated Least Squares. 외란은 비용에 더 이상 기여하지 못하므로, 목적함수 자체가 외란 비율에 둔감해진다. 대신 미지수가 조합적(combinatorial)이 되어 풀기가 극도로 어려워진다 — 이 트레이드오프가 논문의 출발점이다.</li>
+                <li><strong>β̄의 의미:</strong> "센서 노이즈가 이 정도면 정상 대응점으로 인정한다"는 물리적 선언이다. 3DMatch 실험에서는 <code>β = 5 cm</code> 하나로 고정했다.</li>
+            </ul>
+
+            <h3>반전 2 — 4자유도(스케일·회전·이동)를 한꺼번에 풀지 않는다</h3>
+            <ul>
+                <li><strong>이동 분리:</strong> 대응점 쌍의 차분 <code>bⱼ − bᵢ</code>로 <em>translation invariant measurement</em>(TIM)를 만들면 이동 t가 소거된다. TIM 그래프를 만들어 (i,j) 쌍마다 TIM을 붙이고, TLS 이동 추정은 <strong>adaptive voting</strong>으로 다항 시간에 정확히 풀린다.</li>
+                <li><strong>스케일 분리:</strong> TIM의 노름 비율로 <em>rotation invariant measurement</em>를 만들면 스케일만 남는다. 역시 adaptive voting(1차원 투표)으로 전역 최적을 얻는다.</li>
+                <li><strong>회전만 남기면:</strong> 남은 문제가 Wahba 문제(외란 있는 회전 추정)로 정리되고, 이를 <strong>준정부호계획(SDP)</strong>으로 완화한다. 저자들의 주장은 이 완화가 이론적으로 <em>tight</em> — 즉 완화를 풀어도 원래 비볼록 문제의 전역 최적이 나온다는 것이다.</li>
+                <li><strong>외란 가지치기:</strong> TIM 그래프의 <strong>최대 클리크(max clique)</strong>를 찾으면 서로 일관된 대응점 집합이 남는다. 99% 외란에서도 계산이 가능한 이유가 이 조합적 가지치기다.</li>
+            </ul>
+            <p>이 분해는 "각 부분문제를 쉬운 문제로 바꾼다"가 아니라, <strong>각 부분문제가 실제로 다항 시간에 전역 최적으로 풀린다는 것을 증명한다</strong>는 점이 다르다. 논문은 추정 오차에 대한 이론적 상한까지 제시하는데, 저자 표현대로 "강건 등록 문제에 대한 최초의 이런 종류의 보장"이다.</p>
+
+            <h3>반전 3 — SDP는 느리다. 그래서 GNC + DRS로 갈아탄다 (TEASER++)</h3>
+            <ul>
+                <li><strong>TEASER</strong>(원형)는 SDP를 정확히 푼다. 정확하지만 대규모 문제에서 실시간과 거리가 멀다.</li>
+                <li><strong>TEASER++</strong>는 회전 부분문제를 <strong>graduated non-convexity(GNC)</strong>로 근사적으로 풀고, <strong>Douglas–Rachford splitting(DRS)</strong>으로 "이 해가 정말 전역 최적인가"를 인증(certify)한다. 즉 <em>빠른 primal solver + 빠른 dual-from-primal 인증기</em> 구조다.</li>
+                <li>인증은 필수가 아니다. 실시간 파이프라인에서는 GNC 해만 쓰고, 인증은 오프라인 검증·실패 감지용으로 돌린다. 이 분리가 TEASER++를 "이론 논문"에서 "라이브러리"로 바꿨다.</li>
+            </ul>
+
+            <blockquote>"For both algorithms, we provide theoretical bounds on the estimation errors, which are the first of their kind for robust registration problems. ... TEASER++ is so robust it can also solve problems without correspondences, where it largely outperforms ICP and it is more accurate than Go-ICP while being orders of magnitude faster." — 논문 초록</blockquote>
+
+            <h3>숫자 1 — 3DMatch 스캔 매칭 (성공률 = 회전 10°·이동 30cm 이내)</h3>
+            <table>
+                <tr><th>방법</th><th>평균 성공률</th><th>최악 장면 (Home 2)</th><th>평균 시간</th></tr>
+                <tr><td>RANSAC-1K</td><td>86.6%</td><td>74.5%</td><td>0.008 s</td></tr>
+                <tr><td>RANSAC-10K</td><td>90.3%</td><td>79.3%</td><td>0.074 s</td></tr>
+                <tr><td><strong>TEASER++</strong></td><td class="hl">91.7%</td><td class="hl">86.5%</td><td class="hl">0.059 s</td></tr>
+                <tr><td>TEASER++ (인증)</td><td class="hl">93.7%</td><td>88.7%</td><td>238.1 s</td></tr>
+            </table>
+            <p>읽는 법이 중요하다. TEASER++는 RANSAC-10K보다 <strong>성공률이 높으면서 더 빠르다</strong>(91.7%/59ms vs 90.3%/74ms). 격차는 평균이 아니라 <em>최악 장면</em>에서 벌어진다 — Home 2에서 86.5% vs 79.3%, 7%p 차이다. 실패가 몰리는 곳이 하필 키포인트 품질이 나쁜 장면이라, "잘 되는 곳은 다 잘 되고 안 되는 곳에서만 갈린다"는 강건성 도구의 전형적 프로파일이다. 반대로 <strong>인증까지 켜면 93.7%로 올라가지만 238초</strong> — 약 4,000배 느려진다. 정확도 2%p를 위해 4분을 쓰는 셈이니, 인증은 오프라인 선택지라고 보는 게 맞다.</p>
+
+            <h3>숫자 2 — 대응점 없이, 그리고 객체 자세</h3>
+            <table>
+                <tr><th>상황</th><th>결과</th></tr>
+                <tr><td>표준 벤치마크 (Bunny·Armadillo·Dragon·Cheff)</td><td>외란 99%까지 강건, <span class="hl">30 ms 이내</span>, 외란 많은 문제는 표준 노트북에서 10 ms 미만</td></tr>
+                <tr><td>대응점 없는 등록 (correspondence-free, |A|·|B|≈10⁴ 쌍)</td><td>overlap 10%까지 정상 동작, <span class="hl">10% 미만에서 실패</span>. Go-ICP는 평균 16초에 trimming 비율에 민감, ICP는 초기값이 없으면 사실상 전부 실패</td></tr>
+                <tr><td>RGB-D 객체 자세 추정 (FPFH 대응점)</td><td>FPFH inlier 비율 평균 <span class="hl">6.53%</span>(=93.5%가 외란)에서 회전 오차 0.066 rad(≈3.8°), 이동 오차 0.069 m</td></tr>
+                <tr><td>비교군 붕괴 지점</td><td>FGR은 외란 70%에서 실패, RANSAC-1K는 90%부터 무너짐, RANSAC-1min은 90%에서 수렴에 10⁵회 이상 반복 필요</td></tr>
+            </table>
+            <p>가장 실무적인 숫자는 두 번째 표의 마지막 줄이 아니라 <strong>6.53%</strong>다. 실제 RGB-D 장면에서 descriptor가 만들어준 대응점의 93.5%가 틀렸는데도 등록이 성공한다는 뜻이고, 이는 "전역 정합은 descriptor를 이기지 않는다"는 반증이기도 하다 — 남은 6.53%만 정확하면 나머지는 최대 클리크가 걸러낸다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>처음으로 "증명"을 붙였다:</strong> 강건 등록은 오랫동안 휴리스틱의 영역이었다(RANSAC 임계값, FGR 가중치, ICP 초기값). TEASER는 추정 오차의 이론적 상한과 전역 최적성 인증을 함께 제공한 첫 결과로, 이후 강건 등록·인증 계열(certifiable perception) 연구의 기준점이 됐다. 인용 1,175회는 이 분야 규모를 감안하면 매우 높다.</li>
+                <li><strong>SLAM 백엔드에 바로 꽂힌다:</strong> 논문이 직접 언급하는 응용이 3D 재구성과 <em>루프 클로저 검출</em>이다. 루프 클로저는 "대응점 대부분이 틀린" 문제의 대표 사례이고, 기존에는 RANSAC+PNP 계열로 대충 걸러내고 실패를 감수했다. TEASER++는 여기서 실패 모드를 '조용한 오답'에서 '인증 실패'로 바꾼다 — 인증이 거부한 해를 버리면 지도가 조용히 망가지는 일은 줄어든다.</li>
+                <li><strong>의존성이 가볍다:</strong> 헤더 온리 C++에 Eigen + Boost(+OpenMP)뿐이고, Python/MATLAB 바인딩과 Docker·예제(3DSmoothNet descriptor 연동, PLY 정합)를 함께 제공한다. ROS 없이도 돌아가므로 연구 프로토타입에서 양산 코드로 옮기기 쉽다. 2,374⭐·포크 415는 "논문 부속 코드"로는 이례적으로 큰 규모다.</li>
+                <li><strong>한계 1 — 인증은 실시간이 아니다:</strong> 3DMatch에서 인증 포함 238초. GNC 해만 쓰면 59ms지만, 그 순간 "전역 최적 보장"은 사라진다. 이 논문의 마케팅 문구와 실사용 사이의 간극이 정확히 여기에 있다.</li>
+                <li><strong>한계 2 — 대응점 품질에 종속된다:</strong> 입력이 대응점이므로 descriptor(FPFH, 3DSmoothNet 등)가 나쁘면 성공률이 그대로 떨어진다. 대응점 없는 모드(SPC)는 overlap 10% 미만에서 실패하고, 최대 클리크·스케일 추정이 런타임을 지배한다. 즉 "초기값이 필요 없다"는 보장이 "descriptor가 필요 없다"는 뜻은 아니다.</li>
+                <li><strong>한계 3 — 장면 대칭에 취약:</strong> 논문 스스로 보고하기를, 인증된 해 중 일부가 90°·180° 오차를 보인다. 복도·격자 구조처럼 회전 대칭이 있는 장면에서는 등록 자체가 비유일(non-unique)해져서, 어떤 알고리즘도 정답을 특정할 수 없다. 저자들의 결론도 "더 나은 키포인트 검출기가 필요하다"이다.</li>
+                <li><strong>한계 4 — 단일 강체 변환 가정:</strong> 두 점군 사이에 정확히 하나의 rigid transform이 있다고 가정한다. 동적 객체가 많은 도심 장면, 비강체 변형, 시간에 따라 변한 다중 세션 지도에는 그대로 적용되지 않는다. 실무에서는 세그멘테이션·동적점 제거로 전처리한 뒤 쓰는 것이 전제다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>TEASER++의 교훈은 "더 좋은 특징점을 찾자"가 아니라 <strong>"나쁜 대응점을 견디는 비용함수를 쓰자"</strong>는 것이다. 정합 파이프라인을 만들 때 우리는 보통 descriptor 개선에 예산을 쓰지만, 이 논문은 목적함수를 절단형으로 바꾸고 문제를 4개 조각으로 쪼개는 것만으로 외란 99%를 견딘다고 보여준다. 그리고 그 견고함에는 값이 매겨져 있다 — 인증 238초, 즉 "믿을 수 있음"은 공짜가 아니다.</p>
+            <p>실무 체크리스트로 정리하면 이렇다. (1) 루프 클로저·재측위처럼 <em>대응점의 다수가 틀릴 수 있는</em> 문제에는 TEASER++를 1차 후보로 두고, 연속 프레임 오도메트리에는 여전히 ICP/GICP 계열을 쓰라 — 두 문제는 요구가 다르다. (2) 인증은 오프라인이나 저빈도 경로에 배치하라. 지도 정합처럼 틀리면 되돌리기 비싼 작업에서 인증 실패는 유용한 신호다. (3) β̄(절단 임계값)를 센서 노이즈에 맞춰 명시적으로 정하라. 이 값이 "무엇을 inlier로 볼 것인가"라는 정책 선언이기 때문이다. (4) 대칭 장면은 알고리즘으로 풀리지 않는다 — 실패를 감지하고 사람에게 넘기는 경로를 설계해야 한다.</p>
+            <p>2026년의 시점에서 TEASER++는 SOTA 등록기가 아니라 <strong>강건 등록의 기준선</strong>이다. 그 기준선이 존재하기 때문에 이후 연구들은 "우리는 얼마나 더 많은 외란을, 얼마나 더 빠르게, 인증은 되는가"를 같은 잣대로 말할 수 있게 됐다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2001.07715" target="_blank">https://arxiv.org/abs/2001.07715</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/2001.07715v2" target="_blank">https://arxiv.org/pdf/2001.07715v2</a></p>
+            <p>코드: <a href="https://github.com/MIT-SPARK/TEASER-plusplus" target="_blank">https://github.com/MIT-SPARK/TEASER-plusplus</a></p>
+            <p>문서: <a href="https://teaser.readthedocs.io/" target="_blank">https://teaser.readthedocs.io/</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
