@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Street Gaussians (ZJU3DV · ECCV 2024): '움직이는 차가 있는 장면은 NeRF로는 실시간이 안 된다' — 30분 학습으로 Waymo PSNR 34.61(EmerNeRF +12.1%)·이동물체 30.23, 135 FPS로 NeRF 계열보다 643배 빠르다 (⭐1,429 · 피인용 579)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Street Gaussians (ZJU3DV · ECCV 2024): '움직이는 차가 있는 장면은 NeRF로는 실시간이 안 된다'</h1>
+            <p class="date">2026-12-07</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>Street Gaussians: Modeling Dynamic Urban Scenes with Gaussian Splatting</em></li>
+                    <li><strong>저자:</strong> Yunzhi Yan, Haotong Lin, Chenxu Zhou, Weijie Wang, Haiyang Sun, Kun Zhan, Xianpeng Lang, Xiaowei Zhou, Sida Peng (Zhejiang University ZJU3DV · Li Auto)</li>
+                    <li><strong>발표:</strong> ECCV 2024 · arXiv 2401.01339 (2024-01-02 제출, v2 2024-08-18) · TPAMI 2025 확장판</li>
+                    <li><strong>분야:</strong> cs.CV / cs.GR — 뉴럴 렌더링 · 동적 도심 재구성 · 자율주행 시뮬레이션</li>
+                    <li><strong>피인용:</strong> <span class="hl">579회</span> (OpenAlex, 2026-12-07 조회)</li>
+                    <li><strong>구현:</strong> <a href="https://github.com/zju3dv/street_gaussians" target="_blank">zju3dv/street_gaussians</a> — <span class="hl">⭐1,429</span> · 포크 109 · 열린 이슈 66 · Python(3.8) · PyTorch 1.13 + CUDA 11.6</li>
+                    <li><strong>최근 커밋:</strong> 2026-09-15 (Project Registration License v1.0 채택) · 그 이전 2025-07-04 (README·설정 정리) · 생성 2023-12-27</li>
+                    <li><strong>한 줄 요약:</strong> 도심 장면을 <em>정적 배경 + 차량별 점군</em>으로 분해한 뒤 3D 가우시안으로 들고 있어서, <span class="hl">30분 학습 · 135 FPS 렌더링</span>으로 NeRF 계열보다 두 자릿수~세 자릿수 빠르게 같은 장면을 다시 만들어내는 표현</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 시뮬레이션에서 가장 비싼 것은 지도가 아니라 <strong>장면 그 자체</strong>다. CARLA 같은 게임 엔진은 사람이 가상 도시를 손으로 만들어야 하고, 그 데이터는 실제 카메라 통계와 어긋난다. 그래서 2021년 이후 연구는 "실제 주행 로그를 그대로 재구성해서 그 안에서 다시 찍는" 방향으로 갔다. 문제는 도심 거리가 <em>정적 배경 + 움직이는 차</em>의 합이라는 점이다. NeRF 계열(Block-NeRF, NSG, MARS, EmerNeRF)은 차의 추적 자세(tracked pose)로 관측 공간을 차의 정준 공간(canonical space)에 매핑하고 MLP로 밀도를 학습하는데, 품질은 좋지만 장면 하나에 수 시간이 들고 렌더링이 <strong>0.21~0.68 FPS</strong>다. 반대로 3D Gaussian Splatting(3D GS)은 205 FPS로 빠르지만 <em>장면이 정적</em>이라고 가정하므로, 움직이는 차가 유령처럼 번지는 ghosting이 생긴다. 즉 이 분야의 기본값은 "느리면 예쁘고, 빠르면 틀린" 이분법이었다.</p>
+            <p>Street Gaussians의 답은 알고리즘이 아니라 <strong>표현(representation)</strong>을 바꾸는 것이다. MLP 대신 점군+가우시안을 들고, 장면을 인스턴스 단위로 쪼갠다. 그러면 학습과 렌더링이 모두 명시적(explicit) 연산이 되고, 분해·합성·편집이 "최적화 문제"가 아니라 "포인터 교체"가 된다.</p>
+
+            <h3>반전 1 — 장면을 배경 한 덩어리 + 차량 N개로 쪼갠다</h3>
+            <ul>
+                <li><strong>배경:</strong> LiDAR 점군으로 초기화한 3D 가우시안 집합. 배경 모델의 공간 스케일은 실험적으로 <code>20 m</code>로 고정한다(가우시안이 표현할 수 있는 국소 영역 크기).</li>
+                <li><strong>전경:</strong> 차량 하나당 하나의 점군 + 그 점군에 붙은 3D 가우시안. 점군 스케일은 해당 차의 3D 바운딩박스 크기로 정해진다 — 즉 <em>기하가 bbox에 묶여 있다</em>.</li>
+                <li><strong>가둠(pruning):</strong> 최적화 중 가우시안이 bbox 바깥(가려진 영역)으로 자라면 잘라낸다. 차가 지나간 자리에 유령 형상이 남는 현상을 막는 장치다.</li>
+                <li><strong>의미론까지 같이:</strong> 각 점이 <em>semantic logits</em>을 함께 들고 있어서, 렌더링하면 RGB와 세그멘테이션 맵이 동시에 나온다. 분할 네트워크를 따로 돌리는 게 아니라 3D에서 융합된 라벨이 투영된다.</li>
+                <li><strong>부수 효과:</strong> 표현이 명시적이므로 배경은 그대로 두고 차만 회전·이동·교체하는 편집이 가능하다(논문 Figure 7). 신경장(neural field)에서는 이런 조작이 재학습을 요구한다.</li>
+            </ul>
+
+            <h3>반전 2 — 추적 자세를 '정답'이 아니라 '학습 변수'로 둔다</h3>
+            <ul>
+                <li><strong>기존:</strong> NSG·MARS는 off-the-shelf 트래커가 준 차량 pose를 상수로 고정하고, 그 좌표계 안에서 NeRF만 학습한다. 트래커가 조금만 틀어져도 그 오차는 영원히 남는다.</li>
+                <li><strong>여기:</strong> 차량별 이동·회전 보정량 <code>ΔT_t</code>, <code>ΔR_t</code>를 학습 파라미터로 둔다(학습률 5e-3·1e-3에서 5e-5·1e-5로 지수 감쇠). 트래커가 준 pose는 <em>초기값</em>일 뿐이다.</li>
+                <li><strong>결과가 이상하다:</strong> 학습한 pose가 <strong>GT pose보다 좋다</strong>. 이동물체 PSNR*(PSNR*) 기준 <span class="hl">30.23 vs 29.84</span>다. 논문의 해석은 "GT 어노테이션에도 노이즈가 남아 있기 때문"이라는 것 — 즉 사람이 라벨링한 3D 박스도 완벽하지 않으므로, 픽셀 재투영 손실로 다시 푸는 편이 낫다.</li>
+                <li><strong>기여도:</strong> pose 최적화를 끄면 PSNR*가 30.23 → <span class="hl">28.24</span>로 떨어진다(-1.99). 이 논문에서 가장 큰 단일 부품이다.</li>
+            </ul>
+
+            <h3>반전 3 — 차의 외관을 '시간의 함수'로 만든다 (4D 구면조화)</h3>
+            <ul>
+                <li>차는 회전하며 달리고, 햇빛·주변 건물 반사가 차체에 계속 바뀌어 붙는다. 정적인 구면조화(SH) 계수로는 이 변화를 담을 수 없다.</li>
+                <li>그래서 각 점의 SH 계수를 고정하지 않고, <strong>시간 t를 입력으로 SH 계수를 예측하는 시계열 함수</strong>를 둔다(4D SH). 낮은 차수의 SH만 시간에 따라 움직이게 하는 절충이다.</li>
+                <li>4D SH를 빼면 PSNR* 29.27(-0.96), PSNR 34.36(-0.25). 숫자 차이는 작아 보이지만, 논문이 지적하는 실패는 <em>차체 그림자</em>다 — 4D SH가 없으면 차 아래 그림자가 노이즈처럼 지글거린다.</li>
+            </ul>
+
+            <h3>반전 4 — LiDAR가 없어도 이긴다 (초기화와 하늘)</h3>
+            <ul>
+                <li>LiDAR 점군을 빼고 SfM 초기화 + 랜덤 초기화로 바꾸면 Waymo PSNR 34.02 / PSNR* 29.53. 완전 모델(34.61 / 30.23)보다는 낮지만, <strong>그 상태로도 NeRF 계열 최고(EmerNeRF 30.87 / 21.67)를 앞선다</strong>. "LiDAR 없이는 못 쓴다"는 반론을 논문이 직접 막아둔 셈이다.</li>
+                <li>하늘은 별도 큐브맵(해상도 1024)으로 모델링한다. 배경 가우시안이 하늘까지 덮어버리면 원거리 실루엣이 뭉개지기 때문이다.</li>
+            </ul>
+
+            <blockquote>"The explicit representation allows easy composition of object vehicles and background, which in turn allows for scene editing operations and rendering at 135 FPS (1066×1600 resolution) within half an hour of training." — 논문 초록</blockquote>
+
+            <h3>숫자 1 — Waymo Open Dataset (해상도 1066×1600)</h3>
+            <table>
+                <tr><th>방법</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR* (이동물체)</th><th>FPS ↑</th></tr>
+                <tr><td>3D GS (정적 가정)</td><td>29.64</td><td>0.918</td><td>0.117</td><td>21.25</td><td>205</td></tr>
+                <tr><td>NSG (NeRF)</td><td>28.31</td><td>0.862</td><td>0.346</td><td>24.32</td><td>0.47</td></tr>
+                <tr><td>MARS (NeRF)</td><td>29.75</td><td>0.886</td><td>0.264</td><td>26.54</td><td>0.68</td></tr>
+                <tr><td>EmerNeRF</td><td>30.87</td><td>0.905</td><td>0.133</td><td>21.67</td><td>0.21</td></tr>
+                <tr><td><strong>Street Gaussians</strong></td><td class="hl">34.61</td><td class="hl">0.938</td><td class="hl">0.079</td><td class="hl">30.23</td><td class="hl">135</td></tr>
+            </table>
+            <p>표를 읽는 순서가 중요하다. <strong>전체 PSNR</strong>만 보면 30.87(EmerNeRF) → 34.61로 +3.74 dB, 논문이 말하는 12.1% 향상이다. 하지만 이 논문의 진짜 표적은 마지막에서 두 번째 열, <strong>움직이는 물체만 잘라 계산한 PSNR*</strong>다. 여기서 26.54(MARS) → 30.23으로 +3.69 dB 벌어지고, EmerNeRF는 21.67로 오히려 3D GS(21.25)와 비슷한 수준까지 떨어진다 — EmerNeRF는 정적 배경은 잘 만들지만 <em>새로운 시점·시각의 차</em>를 상상하지 못한다는 뜻이다.</p>
+            <p>속도는 방향이 갈린다. 3D GS는 205 FPS로 Street Gaussians(135 FPS)보다 빠르지만, 그 속도는 차를 포기한 값이다(PSNR* 21.25, 8.98 dB 차이). NeRF 계열과 비교하면 135 FPS는 EmerNeRF의 <span class="hl">643배</span>, MARS의 198배, NSG의 287배다. 요약하면 <strong>"정적 장면에서는 3D GS가 이기고, 차가 움직이는 순간 순위가 뒤집힌다"</strong> — 이 한 줄이 논문의 존재 이유다.</p>
+
+            <h3>숫자 2 — KITTI / Virtual KITTI 2 (입력 프레임을 줄여도)</h3>
+            <table>
+                <tr><th>학습 프레임 비율</th><th>3D GS</th><th>NSG*</th><th>MARS*</th><th>Street Gaussians</th></tr>
+                <tr><td>KITTI 75%</td><td>19.19 / 0.172</td><td>21.53 / 0.254</td><td>24.23 / 0.160</td><td class="hl">25.79 / 0.081</td></tr>
+                <tr><td>KITTI 50%</td><td>19.23 / 0.174</td><td>21.26 / 0.266</td><td>24.00 / 0.164</td><td class="hl">25.52 / 0.084</td></tr>
+                <tr><td>KITTI 25%</td><td>19.06 / 0.180</td><td>20.00 / 0.281</td><td>23.23 / 0.177</td><td class="hl">24.53 / 0.090</td></tr>
+                <tr><td>VKITTI2 75%</td><td>21.12 / 0.097</td><td>23.41 / 0.317</td><td>29.79 / 0.088</td><td class="hl">30.10 / 0.025</td></tr>
+                <tr><td>VKITTI2 25%</td><td>20.84 / 0.098</td><td>21.29 / 0.317</td><td>27.01 / 0.104</td><td class="hl">28.52 / 0.034</td></tr>
+            </table>
+            <p>각 칸은 <strong>PSNR / LPIPS</strong>다(해상도 375×1242, MARS의 실험 설정을 그대로 따름). 두 가지가 눈에 띈다. 첫째, 프레임을 25%만 써도 Street Gaussians의 24.53이 MARS가 75%를 쓸 때의 24.23보다 높다 — <em>데이터 4분의 1로 더 좋은 장면</em>이 나온다는 뜻이고, 이는 명시적 표현이 관측 커버리지에 덜 민감하다는 신호다. 둘째, 정직하게 짚을 부분이 하나 있다: KITTI 75%에서 SSIM은 <span class="hl">0.844</span>로 MARS(0.845)보다 0.001 낮다. 논문은 "모든 지표에서 최고"라고 쓰지만, 이 한 칸은 사실상 동률이다. 대신 LPIPS는 0.160 → 0.081로 절반이 됐고, 지각적 품질에서 격차가 난다.</p>
+
+            <h3>숫자 3 — 예산과 부산물 (학습 30분, 세그멘테이션 mIoU)</h3>
+            <table>
+                <tr><th>항목</th><th>값</th></tr>
+                <tr><td>학습 예산</td><td>30,000 iteration · <span class="hl">RTX 4090 1장 · 약 30분</span> (장면 1개당)</td></tr>
+                <tr><td>렌더링</td><td>Waymo 1066×1600에서 <span class="hl">135 FPS</span> · KITTI 375×1242</td></tr>
+                <tr><td>세그멘테이션 mIoU (KITTI)</td><td>Video-K-Net(실제 이미지) 57.94 · Video-K-Net(렌더 이미지) 53.81 · <strong>Street Gaussians 58.81</strong></td></tr>
+                <tr><td>지원 편집</td><td>차량 heading 회전 · 위치 이동 · 다른 차량으로 교체 (재학습 없이)</td></tr>
+                <tr><td>입력</td><td>다중 시점 이미지 + LiDAR(선택) + off-the-shelf 3D 트래커의 tracklet</td></tr>
+            </table>
+            <p>세그멘테이션 숫자가 조용한 반전이다. 3D에서 의미론을 들고 있으므로, <em>재구성한 장면을 다시 렌더한 이미지</em>로 세그멘테이션을 학습하면 실제 이미지로 학습한 것(57.94)보다 mIoU가 높다(58.81). 반대로 그냥 렌더 이미지를 오프더셀프 모델에 넣으면 53.81로 4.1 떨어진다 — <strong>"합성 데이터가 나쁜 게 아니라, 라벨이 3D에 없으면 나쁘다"</strong>는 실험이기도 하다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>3D GS를 '동적 도심'으로 확장한 대표작:</strong> 2023년 8월 3D GS가 나온 뒤 6개월 만에 나온 논문으로, 정적 장면 가정을 인스턴스 분해로 깨는 표준 패턴을 세웠다. 2년 남짓에 인용 579회, TPAMI 2025 확장판까지 나왔고, DrivingGaussian·PVG 같은 동시기 연구들과 함께 "스트리트 3DGS" 계열의 기준선으로 쓰인다.</li>
+                <li><strong>폐루프 시뮬레이션의 병목을 예산 문제로 바꿨다:</strong> NeRF 계열은 장면 하나에 수 시간 + 0.2 FPS라서, 시나리오를 수백 개 돌리는 검증 루프에 넣을 수 없다. 30분 학습·135 FPS는 "장면을 새로 만들 수 있는" 영역이고, 이 차이가 곧 실험 설계의 자유도가 된다.</li>
+                <li><strong>인스턴스 단위 편집 = 코너 케이스 합성:</strong> 배경을 유지한 채 차 한 대만 옮기거나 다른 차로 바꿀 수 있으므로, "같은 도로에 차를 하나 더 놓으면 검출기는 어떻게 무너지는가" 같은 <em>통제된 반사실(counterfactual)</em> 실험을 로그 재수집 없이 만들 수 있다. 이건 렌더링 품질보다 실무적으로 더 큰 무기다.</li>
+                <li><strong>코드가 실제로 돌아간다:</strong> ⭐1,429·포크 109. Waymo 예제 장면과 전처리 스크립트, 사전 처리된 tracklet까지 배포해서 논문 재현 난이도가 낮은 편이고, 서드파티 비공식 구현(LightwheelAI/street-gaussians-ns)까지 생겼다.</li>
+                <li><strong>한계 1 — 강체만 된다:</strong> 논문 부록이 직접 밝힌다. 움직이는 <em>차량</em>은 rigid transform으로 설명되지만 보행자·자전거 같은 비강체는 모델링하지 못한다. 도심 장면에서 가장 위험한 객체가 보행자라는 점을 생각하면, 이 표현은 아직 "차량 중심 시뮬레이터"다.</li>
+                <li><strong>한계 2 — 트래커 recall이 성능 상한:</strong> 트래커가 차를 놓치면 그 차는 전경 모델 자체가 만들어지지 않고, pose 최적화로도 복구되지 않는다. 부록의 표현대로 "pose 최적화는 누락을 보상하지 못한다". 실무에서는 2D tracklet으로 3D tracklet을 잇는 보완이 전제다.</li>
+                <li><strong>한계 3 — 장면마다 30분, 일반화 없음:</strong> feed-forward가 아니라 장면별 최적화(per-scene optimization)다. 새 도로는 다시 30분 + LiDAR/트래커 전처리를 거쳐야 하고, NeRF 계열의 수 시간보다는 낫지만 "즉시"는 아니다. 논문도 일반화 가능한 3D 가우시안 예측을 future work로 남겼다.</li>
+                <li><strong>한계 4 — 라이선스가 2026년에 바뀌었다:</strong> 2026-09-15 커밋으로 <em>Project Registration License v1.0</em>을 채택했다. 학술·교육·개인·평가 용도는 무료이고 등록도 필요 없지만, <strong>기업이 제품·서비스·내부 프로젝트에 쓰려면 사용 전에 등록해야 한다</strong>(상업/비상업, 내부/외부를 가리지 않음). 2024~2025년 코드를 그대로 상용 파이프라인에 넣을 계획이라면 이 변경을 먼저 확인해야 한다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>Street Gaussians의 교훈은 "가우시안이 NeRF보다 좋다"가 아니다. <strong>표현을 명시적으로 바꾸면, 정확도·속도·편집가능성이라는 세 가지가 서로 트레이드오프가 아니게 된다</strong>는 것이다. 신경장에서는 차 한 대를 옮기는 일이 재학습이고, 속도를 올리는 일이 품질 손실이며, 분해는 또 하나의 손실 함수다. 점군+가우시안에서는 셋 다 <em>같은 자료구조 위의 연산</em>이 된다. 3D GS가 2023년 이후 재구성 분야를 빠르게 먹어치운 이유가 여기에 있고, 이 논문은 그 확장이 "동적 장면에서도 된다"는 것을 가장 설득력 있는 숫자로 보여준 사례다.</p>
+            <p>두 번째 교훈은 라벨에 대한 것이다. GT pose보다 학습한 pose가 더 좋은 렌더를 만든다(30.23 vs 29.84). 자율주행 스택에서 트래커·라벨은 흔히 "주어진 것"으로 취급되지만, 이 결과는 그 주어진 값에도 노이즈가 있고 <em>하위 작업의 손실로 다시 풀면 개선된다</em>는 것을 보여준다. 최적화 가능한 경계를 어디에 두느냐가 성능을 가르는 것이다.</p>
+            <p>실무 체크리스트로 정리하면 이렇다. (1) 센서 시뮬레이션 용도라면 포토리얼리즘보다 <em>일관성</em>을 먼저 보라 — 같은 장면에서 차만 바꿔 끼울 수 있는지가 실제 활용 가치를 결정한다. (2) LiDAR 유무로 파이프라인을 분기하라. LiDAR가 없으면 SfM 초기화로 PSNR 약 -0.6 dB, PSNR* 약 -0.7 정도를 감수하면 되고, 그 상태로도 NeRF 계열은 이긴다. (3) 트래커 품질이 상한이므로 2D tracklet 보완과 누락 차량 로그를 먼저 점검하라. (4) 도입 전에 라이선스를 확인하라 — 2026년 9월 이후 기업 사용은 사전 등록 대상이다.</p>
+            <p>2026년 말의 시점에서 이 논문은 SOTA 렌더러라기보다 <strong>"스트리트 3DGS"라는 분야의 기준선</strong>이다. 이후 연구는 여기서 두 방향으로 갈라졌다 — 장면별 30분을 없애는 feed-forward 일반화, 그리고 보행자·비강체로 표현을 넓히는 것. 이 글의 표에 있는 135 FPS와 30.23은 앞으로 나올 논문들이 넘어야 할 최소선으로 남아 있다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2401.01339" target="_blank">https://arxiv.org/abs/2401.01339</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/2401.01339v2" target="_blank">https://arxiv.org/pdf/2401.01339v2</a></p>
+            <p>코드: <a href="https://github.com/zju3dv/street_gaussians" target="_blank">https://github.com/zju3dv/street_gaussians</a></p>
+            <p>프로젝트 페이지: <a href="https://zju3dv.github.io/street_gaussians" target="_blank">https://zju3dv.github.io/street_gaussians</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
