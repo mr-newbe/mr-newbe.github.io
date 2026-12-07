@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-08</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-08 | <i class="fa-solid fa-tags"></i> Daily News, Exchange 0-Day, CVE-2026-145693, TeamViewer, HashiCorp, Apereo CAS, CrowdStrike, LG Energy Solution, NHN Cloud, NVIDIA, ClickFix, DoorDash, Interac, Telegram, SnowSoul, Apache Submarine, Pegasus, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. Exchange 제로데이 CVE-2026-145693 — OWA에서 메일 열면 스크립트가 돈다, 패치 없음</h2>
+            <p>마이크로소프트가 온프레미스 <strong>Exchange Server</strong>의 아웃룩 웹 액세스(OWA)에서 <strong>실제 공격 중인 제로데이</strong>(<code>CVE-2026-145693</code>, CVSS 9.3)를 확인했다. 조작된 메일을 <em>열기만 하면</em> 수신자의 웹메일 세션에서 악성 자바스크립트가 실행되는 XSS 계열 결함이다. 서버가 아니라 <strong>브라우저 안에서</strong> 터지므로, 그 스크립트는 피해자 권한으로 메일을 읽고 보낼 수 있다.</p>
+            <ul>
+                <li><strong>영향 범위:</strong> Exchange Server Subscription Edition의 <em>모든 업데이트 수준</em>. Exchange Online은 영향 없음. 공격자는 <strong>자기 계정이 필요 없다</strong>.</li>
+                <li><strong>패치 상태:</strong> 아직 없음. MS는 5월에 배포했던 <em>임시 완화책을 다시 켜는 방식</em>으로 대응했고, 영구 업데이트 일정은 밝히지 않았다.</li>
+                <li><strong>함정:</strong> 이 완화책은 5월의 유사 결함(<code>CVE-2026-42897</code>)에 쓰인 것과 <strong>동일</strong>하다. 그런데 7월 보안 업데이트 지침이 <em>이 보호를 제거하고 재적용을 차단하라</em>고 안내했다. 차단된 완화책은 스스로 돌아오지 않는다.</li>
+                <li><strong>확인 명령:</strong> <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code> 로 서버별 적용·차단 상태를 먼저 본다. 2026년 6월 업데이트 이후 빌드는 EM(Exchange Emergency Mitigation) 서비스가 매시간 확인해 자동 적용하지만, 7월 이전 빌드는 새 완화 파일을 받지 못한다. 격리망은 <code>aka.ms/UnifiedEOMT</code>의 EOMT 스크립트로 수동 적용한다.</li>
+                <li><strong>KEV:</strong> CISA가 12월 7일 KEV에 등재, 패치 마감은 <strong>12월 10일</strong>이다. 오늘 기준 남은 기간은 이틀.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank">The Hacker News - New Microsoft Exchange Zero-Day Under Active Attack</a> / <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank">BleepingComputer - Microsoft warns of Exchange Server zero-day</a></p>
+
+            <h2>2. TeamViewer, CVSS 10.0 원격 코드 실행 체인 — 서버측 차단은 '대체재가 아니다'</h2>
+            <p>원격 지원 소프트웨어 <strong>TeamViewer</strong>가 전 지원 플랫폼에 보안 업데이트를 배포했다. 네트워크를 통해 <em>로그인 없이</em> 코드를 실행할 수 있는 취약점 체인으로 <code>CVE-2026-125690</code>, CVSS는 <strong>10.0</strong>이다. 12월 4일 버그바운티로 신고됐고 주말 동안 패치가 만들어졌다.</p>
+            <ul>
+                <li><strong>영향 제품:</strong> TeamViewer Remote, TeamViewer Tensor, TeamViewer ONE. DEX·Frontline·Engage는 영향 없음.</li>
+                <li><strong>악용 여부:</strong> 회사는 "현재까지 실제 악용 징후 없음"이라고 밝혔다. 기술 세부는 고객 패치가 끝난 뒤 공개 예정.</li>
+                <li><strong>임시 조치의 한계:</strong> 서버측 보호를 켜서 <em>기존에 연결한 적 있는 상대와만</em> 세션을 맺도록 제한했다. 즉 <strong>새 연결은 업데이트 전까지 불가능</strong>해진다. 회사 스스로 "업데이트를 대체하지 않는다"고 명시했다.</li>
+                <li><strong>실무 판단:</strong> 즉시 업데이트가 어려우면 <em>서비스 중지</em>가 권고안이다. 원격 지원 도구는 헬프데스크·OT 점검에 상시 떠 있어, 패치 지연이 곧 상시 노출을 뜻한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank">The Hacker News - TeamViewer Warns of Critical CVSS 10.0 Flaw</a> / <a href="https://cybersecuritynews.com/teamviewer-remote-code-execution/" target="_blank">Cyber Security News - TeamViewer RCE</a></p>
+
+            <h2>3. HashiCorp GitHub 침해 — Vault·Terraform 릴리스 서명 키가 넘어갔다</h2>
+            <p>공격자가 <strong>HashiCorp의 봇 계정 2개</strong>를 장악해 12개 저장소에 자격증명 탈취 워크플로를 심었다. 애플리케이션 보안업체 <strong>Aikido</strong>가 12월 5일 활동을 포착했다. 탈취된 것은 <em>프로덕션·스테이징 릴리스 키, 서명 서비스 자격증명, Artifactory 토큰, Terraform Registry 동기화 토큰, 다수의 GitHub 토큰</em>이다.</p>
+            <ul>
+                <li><strong>수법:</strong> <code>hc-github-team-secure-vault-core</code>와 <code>hashibot-web</code> 두 봇이 임시 브랜치를 만들고 악성 GitHub Actions 워크플로와 Go 테스트를 푸시했다. PR을 열어 <em>테스트 잡 안에서</em> 탈취 코드를 실행시키고, 곧 브랜치를 지우고 PR을 닫았다.</li>
+                <li><strong>유출 경로:</strong> 외부 서버·웹훅 전송에 더해 <strong>공개 잡 로그</strong>를 썼다. 훔친 비밀을 Base64·16진수로 인코딩해 GitHub의 시크릿 마스킹을 우회했다.</li>
+                <li><strong>확인된 피해 저장소 6개:</strong> HashiCorp Vault, Packer, Terraform AWS·Google·Azure 프로바이더, 개발자 포털. Vercel API 토큰도 유출돼 <em>다운로드 링크·설치 안내문</em>을 바꿀 수 있는 상태였다.</li>
+                <li><strong>왜 심각한가:</strong> 이 키들은 HashiCorp의 <strong>공식 배포 채널로 서명된 악성 릴리스</strong>를 만들 수 있다. 서명 검증을 통과하는 업데이트가 나올 수 있다는 뜻이라, '공식 서명 = 안전'이라는 전제가 깨진다. 고객사는 4,800곳 이상, 포춘500의 85%가 포함된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" target="_blank">BleepingComputer - HashiCorp GitHub breach exposes keys used to publish software</a> / <a href="https://cybersecuritynews.com/steal-hashicorp-release-keys/" target="_blank">Cyber Security News - Hackers Steal HashiCorp Release Keys</a></p>
+
+            <h2>4. LLM 에이전트가 6분 만에 암호 클래스를 리버싱 — Apereo CAS 침해, MFA 비밀 9,000건</h2>
+            <p><strong>CrowdStrike</strong>는 사람이 지시하고 LLM 에이전트가 실행하는 <em>human-guided agentic attack</em>으로 3개 조직이 침해됐다고 밝혔다. 기간은 2026년 10월 4~9일, 표적은 미국 물류사·다국적 보험사·미국 보험사다. 진입점은 오픈소스 SSO 솔루션 <strong>Apereo CAS</strong>였다.</p>
+            <ul>
+                <li><strong>속도:</strong> 3번째 침해(로드밸런서 3노드 클러스터)에서 공격자는 <em>호스트에 이미 있던 도구만으로</em> 독점 암호화 클래스를 <strong>6분 이내</strong>에 리버스 엔지니어링했다. CrowdStrike는 "각 침해마다 더 빠르고 더 복잡해졌다"고 표현했다.</li>
+                <li><strong>결과:</strong> 약 <strong>9,000건의 MFA 시크릿</strong> 탈취를 포함해 인증 자산이 넘어갔다.</li>
+                <li><strong>결함:</strong> Apereo CAS의 Spring Expression Language(SpEL) 인젝션. 2026년 9월에 수정됐지만 <strong>CVE 번호가 부여되지 않았다</strong> — 패치 관리 대상 목록에 아예 오르지 못했을 가능성이 크다. 공개 로그인 엔드포인트에 조작된 <em>theme 헤더</em> 하나로 무인증 명령 실행이 가능했다.</li>
+                <li><strong>실무 판단:</strong> "CVE 없음"은 "위험 없음"이 아니다. 벤더 권고문·커뮤니티 블로그로만 배포된 수정은 자산관리DB에 남지 않는다. CAS·SSO 계층은 <em>버전이 아니라 빌드 날짜</em>로 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" target="_blank">The Hacker News - AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</a></p>
+
+            <h2>5. LG에너지솔루션, 전 세계 생산 중단 — 15개 공장 중 7곳만 복구 완료</h2>
+            <p>세계 3위 전기차 배터리 제조사 <strong>LG에너지솔루션</strong>이 12월 6일 새벽 외부 사이버공격을 탐지하고 <em>전 세계 모든 생산시설의 가동을 선제 중단</em>했다. 확산 차단을 위한 네트워크 차단이 원인이며, 12월 7일 15시(KST) 기준 15개 공장 중 <strong>7곳</strong>이 시스템 점검을 마쳤다.</p>
+            <ul>
+                <li><strong>규모:</strong> 임직원 3만 2,000명 이상, 6개국 생산거점(한국·미국·중국·폴란드·캐나다 등), 2025년 매출 161억 달러. 고객사는 토요타·테슬라·GM·현대차·폭스바겐.</li>
+                <li><strong>공시:</strong> 금융감독원 DART 공시에서 <em>현재 매출의 32.4%</em>가 영향권이라고 밝혔다. 다만 이 수치는 <strong>국내(오창 1·2공장) 한정</strong>이며, 해외 거점 중단이 별도로 겹쳐 전 세계 영향은 더 크다.</li>
+                <li><strong>미확인 사항:</strong> 램섬웨어 여부, 데이터 암호화·유출 여부, 침투 경로 모두 공개되지 않았다. 12월 8일 현재 갈취 사이트에 LG에너지솔루션을 주장하는 조직은 없다.</li>
+                <li><strong>해석:</strong> 제조업에서 '선제 셧다운'은 <em>사고 대응의 성숙도 지표</em>이자 <em>가용성 리스크</em>다. 이번 주 NRG에너지(LockBit 주장)와 함께, 에너지·제조 분야에서 IT/OT 경계가 여전히 침투 경로임을 보여준다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank">BleepingComputer - LG Energy Solution cyberattack disrupts global production</a></p>
+
+            <h2>6. NHN클라우드 하이퍼바이저 침해 — NVIDIA GPU 드라이버 결함이 경로였다</h2>
+            <p>국내 클라우드 사업자 <strong>NHN클라우드</strong>가 <em>NVIDIA GPU 드라이버 취약점</em>을 이용당해 인프라가 침해됐다고 확인했다. 공격자는 이를 통해 <strong>광주 리전의 컨테이너</strong>를 뚫고 하이퍼바이저까지 접근했다. 최초 침입 시도는 11월 29일로 기록됐다.</p>
+            <ul>
+                <li><strong>규모:</strong> 국내외 고객 <strong>7,200곳 이상</strong>. 한국은행, 쿠팡, HYBE, 정부기관 등이 포함된다.</li>
+                <li><strong>대응:</strong> 공격자 IP 차단, 침해된 관리 도구 API 비활성화, 공격에 사용된 노드 격리, 유출 의심 권한 회수. 한국인터넷진흥원(KISA) 신고 완료, 영향 고객에 별도 유출 통지.</li>
+                <li><strong>지표(IOC):</strong> 고객사는 <code>84.32.70[.]155</code>, <code>66.165.226[.]43</code> 두 IP와의 통신 여부를 점검해야 한다. 회사는 12월 8일 09시(UTC+9) 전 리전 API 접근을 복구했다고 공지했다.</li>
+                <li><strong>맥락:</strong> 같은 회사는 12월 4일 평촌(KR2) 리전이 DDoS 공격을 받아 콘솔·API가 간헐 중단됐다고 밝혔다. 9월 30일 공개된 GPU 드라이버 결함 5건(<code>CVE-2026-47503</code> 외)이 이번 경로와 연결되는지가 조사의 핵심이다.</li>
+                <li><strong>실무 판단:</strong> GPU는 이제 <em>연산 자원이 아니라 커널 권한 경계</em>다. 컨테이너 격리를 믿고 GPU 디바이스 플러그인을 최신으로 두지 않는 구성은 호스트까지 열린다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" target="_blank">BleepingComputer - Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach</a></p>
+
+            <h2>7. GitHub에 가짜 윈도우 앱 수백 개 — 39분에 계정 214개, ClickFix로 정보탈취</h2>
+            <p>공격자들이 인기 윈도우 프로그램을 사칭한 <strong>가짜 GitHub 저장소 수백 개</strong>를 올려 정보탈취 악성코드를 배포하고 있다. 저장소에는 <em>실제 코드가 없고</em> README만 있으며, GitHub Pages에 올린 가짜 다운로드 사이트로 유도한 뒤 <strong>PowerShell 명령을 붙여넣게</strong> 만드는 ClickFix 수법을 쓴다. 별(star) 수는 인위적으로 부풀렸다.</p>
+            <ul>
+                <li><strong>규모:</strong> 11월 22일 <strong>39분 만에 GitHub 계정 214개</strong> 생성 → 이틀 뒤 사칭 저장소 <strong>215개</strong> 게시. GitHub이 4일 안에 213개를 내렸지만, 11월 27~28일 추가로 <strong>계정 270개</strong>가 만들어져 <strong>267개 저장소</strong>가 조사 시점까지 살아 있었다.</li>
+                <li><strong>사칭 대상:</strong> ChatGPT, Zoom, WhatsApp Business, Adobe Premiere Pro, AutoCAD, GitHub Desktop, Docker Desktop, VMware Workstation, Epic Games Launcher. 그리고 <strong>보안 제품</strong>까지 포함된다 — Bitdefender, Avast, Kaspersky, Proton VPN, Bitwarden, LastPass.</li>
+                <li><strong>탐지 단서:</strong> ASUS Armoury Crate·OpenVPN Connect를 사칭한 저장소 2개는 <em>포크·워처 0인데 별 300개 이상</em>이었다. 별 대비 포크 비율이 비정상이면 사칭을 의심할 수 있다.</li>
+                <li><strong>실무 판단:</strong> "GitHub에서 받았다"는 더 이상 출처 보증이 아니다. 사내 허용 소프트웨어 목록은 <em>도메인·서명·해시</em> 기준으로 고정하고, README가 외부 Pages로 다운로드를 안내하는 패턴을 차단 규칙으로 넣어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" target="_blank">BleepingComputer - Hackers flood GitHub with fake Windows apps to spread infostealers</a></p>
+
+            <h2>8. DoorDash 유출, HIBP 확인 결과 이메일 2억 7,390만 건</h2>
+            <p>유출 통지 서비스 <strong>Have I Been Pwned</strong>이 DoorDash 침해로 주장된 데이터에서 <strong>고유 이메일 2억 7,390만 건</strong>을 확인했다. 데이터의 진위와 '재활용 유출이 아님'을 검증했다고 밝혔다. DoorDash는 자사 기준 피해자 수를 아직 공개하지 않았다.</p>
+            <ul>
+                <li><strong>모순되는 규모:</strong> HIBP 최신 통계 기준 DoorDash 고객은 <strong>5,600만 명</strong>이다. 2억 7,390만 건은 고객 수의 약 5배로, 갈취 조직이 주장한 "3억 건 이상 로우 코퍼스"와 맞물린다.</li>
+                <li><strong>실질 신규:</strong> 해당 주소 중 <strong>56%</strong>는 과거 다른 유출로 이미 HIBP에 있었다. 순수 신규 노출은 약 <strong>1억 2,050만 건</strong>.</li>
+                <li><strong>갈취 조직:</strong> 신생 <strong>The Cabal</strong>이 12월 4일 공격을 주장하고 690만 행 표본을 게시했다. 유출 항목은 이름·주소·이메일·emailmd5·전화번호.</li>
+                <li><strong>통지 논란:</strong> DoorDash는 "영향 사용자 전원에게 알렸다"고 하지만, 확인된 것은 <em>파트너(배달원) 통지</em>뿐이고 일반 사용자 수신 보고는 없다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" target="_blank">BleepingComputer - DoorDash hack allegedly exposed 274 million email addresses</a></p>
+
+            <h2>9. Interac, AI 활용 침해 — 백오피스 보고 도구에서 고객·직원 정보 3,600건</h2>
+            <p>캐나다 결제 네트워크 <strong>Interac</strong>이 11월 23일 <em>AI를 활용한</em> 백오피스 보고 도구 침해를 탐지하고 <strong>24시간 내</strong> 진압했다고 12월 5일 공개했다. 노출 범위는 고객 <strong>3,600명 미만</strong>, 금융기관 직원 <strong>4,300명 미만</strong>이다.</p>
+            <ul>
+                <li><strong>노출 정보:</strong> 이름·이메일 등 기본 연락처, 그리고 <em>제한된 수의 카드번호</em>. 카드번호는 이름 등 개인정보와 결합돼 있지 않고 결제에 필요한 추가 정보도 없었다고 밝혔다.</li>
+                <li><strong>영향 없음:</strong> Interac Debit, Interac e-Transfer, Interac Verified, 그리고 금융기관 자체 시스템·Konek·Direct·Real-Time Rail은 영향 없음.</li>
+                <li><strong>구조적 요점:</strong> 공격자는 <em>결제 처리망이 아닌 보고 도구</em>에 도달했다. 결제 경로와 데이터 경로가 분리돼 있었기 때문에 대규모 결제 사고로 번지지 않았다.</li>
+                <li><strong>추세:</strong> 12월 첫 주에만 Interac, DoorDash, Apereo CAS(고객사)가 모두 "AI 활용 공격"으로 보고됐다. 사고 보고서의 문구가 아니라 <em>공격 속도·적응력</em>의 실제 변화다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/interac-data-breach/" target="_blank">Cyber Security News - Hackers Use AI to Breach Interac</a></p>
+
+            <h2>10. 텔레그램 음성메시지, '재생' 한 번으로 RCE — 전 플랫폼 수정 완료</h2>
+            <p>보안업체 <strong>FearsOff</strong>의 공동창업자 Kirill Firsov가 텔레그램 음성메시지를 <em>재생 버튼 한 번</em> 누르는 것만으로 기기를 장악할 수 있는 원격 코드 실행 결함을 12월 7일 공개했다. iOS·Android·데스크톱 <strong>수정 전 모든 빌드</strong>가 해당된다.</p>
+            <ul>
+                <li><strong>조건:</strong> 추가 다운로드도, 수상한 링크 클릭도 필요 없다. 미디어 자동 다운로드가 켜져 있으면 파일은 <em>재생 전에 이미 기기에 있다</em>. 위험한 단계는 재생이다.</li>
+                <li><strong>검증:</strong> macOS에서 계산기 앱을 실행하는 데모를 공개했다. 계산기는 증명용이며, 공격자는 <em>무엇을 실행할지 직접 고른다</em> — 채팅·파일·토큰 등 텔레그램 프로세스가 닿는 전부.</li>
+                <li><strong>상태:</strong> 텔레그램이 보고를 확인했고 수정본은 이미 배포됐다. CVE 번호·영향 버전 목록·PoC는 공개되지 않았다. 상세는 텔레그램 보안팀에 사전 전달됐다.</li>
+                <li><strong>맥락:</strong> 2024년 EvilVideo 캠페인이 영상 메시지 안에 악성 APK를 숨겨 "탭 한 번"을 유도했던 것과 같은 패턴이다. 메신저의 <em>미디어 파이프라인</em>이 반복적으로 표적이 된다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/telegram-voice-message-flaw/" target="_blank">Cyber Security News - Telegram Voice Message Flaw</a></p>
+
+            <h2>11. SnowSoul 램섬웨어 — 원본을 지우고 '복구 불가'로 만든다</h2>
+            <p>체크포인트(Check Point Exposure Management) 연구팀이 <strong>SnowSoul</strong> 램섬웨어의 파괴적 파일 처리 루틴을 분석했다. 핵심은 암호화 실패를 확인하지 않고 <em>원본을 먼저 파괴</em>한다는 점이다. 샘플 6개는 단일 계열의 진화가 아니라 <strong>4가지 서로 다른 구현</strong>이었다.</p>
+            <ul>
+                <li><strong>실패 유형 1:</strong> QingLong v3는 임시 파일에 암호화본을 만들고, 원본 삭제 전 <em>파일 마커와 최소 크기</em>만 확인한다. 문서·DB가 완전히 암호화됐는지는 검사하지 않아, 부분 암호화본이 검사를 통과하고 원본만 사라진다.</li>
+                <li><strong>실패 유형 2:</strong> 복호화에 필요한 정보를 저장하기 <em>전에</em> 파일 내용을 덮어쓰는 변형. 이 경우 <strong>키를 얻어도 복구가 안 된다</strong>.</li>
+                <li><strong>규모:</strong> 공개된 16개 사건의 몸값 중앙값은 <strong>2,000달러</strong>. 금액은 작지만 게시물에 데이터베이스 백업과 재무 기록이 반복 등장한다 — 깨끗한 사본이 없으면 중단 기간이 몸값보다 훨씬 큰 비용이 된다.</li>
+                <li><strong>연결:</strong> 12월 3일 보고서는 SnowSoul·QingLong·United Legion을 공유 연락처·피해자 식별자·인프라로 묶었다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/snowsoul-ransomwareyou/" target="_blank">Cyber Security News - SnowSoul Ransomware Can Destroy Original Files</a></p>
+
+            <h2>12. 구글 Formbox, 서버측 템플릿 인젝션 — 무인증 RCE에 포상금 7만 5천 달러</h2>
+            <p>연구자 <strong>Simon Koeck</strong>가 구글의 웹 폼 호스팅 서비스 <strong>Formbox</strong>에서 <em>로그인 없이</em> 구글 서버에서 파이썬 코드를 실행할 수 있는 결함을 찾았다. 구글은 <strong>7만 5,000달러</strong>를 지급하고 11월 26일 수정 완료 처리했다. Koeck은 12월 7일 이를 공개했다.</p>
+            <ul>
+                <li><strong>발견 경로:</strong> 유튜브 블로그의 CSP(Content Security Policy) 헤더를 검토하다 폼 전송 대상이 App Engine에서 도는 Formbox임을 확인했다.</li>
+                <li><strong>원인:</strong> 폼 검증 실패 시 입력값을 다시 렌더링하는 과정에서, 답변을 <em>일반 텍스트가 아니라 Django 템플릿 명령</em>으로 해석했다. HTML 이스케이프로는 막을 수 없는 서버측 템플릿 인젝션(SSTI)이다.</li>
+                <li><strong>영향:</strong> 애플리케이션 파일 읽기, <strong>소스코드에 하드코딩된 프로덕션 자격증명</strong> 발견, 접근 통제 밖 다른 폼의 설정 열람. Datastore에 쓰기 가능한 <em>서비스 계정 토큰</em>까지 획득했다.</li>
+                <li><strong>구조적 위험:</strong> Formbox는 저장된 폼 정의 일부를 <em>파이썬 코드로 실행</em>했다. 설정 데이터와 실행 코드의 경계가 없으면, DB 쓰기 권한이 곧 코드 실행 권한이 된다. 공격 사례는 확인되지 않았고 통제된 테스트다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/google-formbox-rce-vulnerability/" target="_blank">Cyber Security News - Google Formbox Vulnerability</a></p>
+
+            <h2>13. Apache Submarine 9.8, 패치 계획 없음 — "은퇴한 프로젝트"가 남긴 구멍</h2>
+            <p>아파치는 머신러닝 플랫폼 <strong>Submarine</strong>의 인증 우회 결함(<code>CVE-2026-129817</code>, CVSS <strong>9.8</strong>)을 공개했다. API 접근 제한을 우회해 권한 밖 작업을 실행할 수 있고, <strong>모든 버전</strong>이 영향을 받는다. 문제는 이 프로젝트가 <em>2024년 7월 아파치 애틱(Attic)으로 은퇴</em>해 <strong>패치가 나오지 않는다</strong>는 점이다.</p>
+            <ul>
+                <li><strong>대응:</strong> 공개 인스턴스를 신뢰 사용자로 제한, API 로그에서 비정상 작업 감사, 대안(Kubeflow·MLflow·Ray·KServe)으로 이전. 연구자 Gjoko Krstic이 발견·신고했다.</li>
+                <li><strong>동시 공지:</strong> Apache HTTP Server의 <code>mod_http2</code>에도 9.8 결함(<code>CVE-2026-119618</code>)이 있어, HTTP/2를 켠 서버는 <em>무인증 RCE로 전면 장악</em>이 가능하다. 이쪽은 수정본이 나왔다.</li>
+                <li><strong>한 달 흐름:</strong> Apache Axis(<code>CVE-2026-90436</code>, 9.8)와 Apache Roller(<code>CVE-2026-129448</code>, 9.8)는 이미 실제 악용 중이다.</li>
+                <li><strong>실무 판단:</strong> 자산 목록에 <em>EOL(지원 종료) 소프트웨어</em>가 몇 개인지 세어야 한다. 은퇴 프로젝트는 CVE가 쌓여도 수정이 없으니, 위험은 '패치 지연'이 아니라 <strong>영구 미패치</strong>다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html" target="_blank">The Hacker News - Apache Warns of Critical 9.8-Rated Submarine Vulnerability</a></p>
+
+            <h2>14. 훔친 결제 인증서로 1시간 안에 26만 5천 달러 — 자동화된 지급 사기</h2>
+            <p>칠레의 물류·이커머스 기업에서 탈취한 <strong>결제 인증서와 개인키</strong>로 공격자가 <strong>1시간 이내에 49건, 2억 4,900만 칠레페소(약 26만 5,000달러)</strong>의 부당 지급을 승인받았다. 실제 결제 사업자가 이를 <em>정상 거래로 처리</em>하고 건별 트랜잭션 ID까지 발급했다.</p>
+            <ul>
+                <li><strong>패턴:</strong> 첫 2건은 각 700만 페소, 이후 47건은 각 500만 페소. 여러 요청이 <strong>같은 초</strong>에 도착했다. 자동화 봇이 사람의 승인 리듬을 흉내 내지 않았다는 뜻이다.</li>
+                <li><strong>수법 2종:</strong> Ruby on Rails 서명 키로 <em>직원 사용자를 사칭</em>, 결제 인증서·개인키로 <em>지급 명령에 서명</em>. 두 자격증명의 역할이 분리돼 있었다.</li>
+                <li><strong>수사:</strong> Hunt.io가 노출된 디렉터리 3곳에서 지급 봇과 도구를 발견했다. 'Operation Silent Payout' 보고서는 <strong>2,200개 이상 파일</strong>로 이 사기를 침해된 SMS 게이트웨이·우편 피싱 키트와 연결했고, 최소 <strong>9개국</strong>의 금융·신원 시스템 표적 활동이 함께 확인됐다.</li>
+                <li><strong>실무 판단:</strong> 서명 검증이 통과해도 <em>지급 한도·수혜자 신규 등록·초당 요청 수</em>를 보지 않으면 막을 수 없다. 인증서 폐기(CRL/OCSP)와 지급 속도 제한을 같은 통제로 묶어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/payment-certificate/" target="_blank">Cyber Security News - Hackers Use Stolen Payment Certificate to Process $265,000</a></p>
+
+            <h2>15. 폴란드 총리 "NSO가 페가수스 수집 데이터에 완전 접근" — 감시 책임 공방</h2>
+            <p>폴란드 <strong>도날트 투스크</strong> 총리가 NSO그룹이 <em>페가수스로 수집된 정보에 완전한 접근 권한</em>을 갖고 있었다고 공개했다. 전 집권당이 정치적 반대자를 감시해 모은 데이터에 자신과 가족, 변호사 관련 정보가 포함됐다고 밝혔다.</p>
+            <ul>
+                <li><strong>맥락:</strong> 검찰은 페가수스 사용과 관련해 전 중앙부패국(CBA)·국내안보국(ABW)·군사방첩국(SKW)·경찰 수장 등 <strong>9명을 기소</strong>했다.</li>
+                <li><strong>규모 주장:</strong> 전 정부가 NSO의 페가수스를 이용해 <strong>약 600명</strong>을 감시했다는 의혹이 제기돼 있다.</li>
+                <li><strong>왜 중요한가:</strong> NSO는 오랫동안 "고객이 수집한 정보에 접근하지 않는다"고 부인해 왔다. 벤더의 <em>기술적 통제 주장</em>이 정치적 조사에서 정면으로 반박된 사례다.</li>
+                <li><strong>실무 판단:</strong> 상용 스파이웨어 도입 검토 시 '데이터 주권 조항'과 <em>벤더 원격 접근 로그</em>를 계약 조건으로 요구해야 한다. 감시 도구의 위협 모델에는 표적 국가뿐 아니라 <strong>벤더 자체</strong>도 포함된다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" target="_blank">The Hacker News - Poland's PM Says NSO Group Had Full Access to Pegasus Data</a></p>
+
+            <h2>16. 72시간 CVE 통계 — 1,622건, 상위는 'D-Link·Edimax 홈 라우터'가 독식</h2>
+            <p>NVD 기준 12월 4~7일 72시간 창에 <strong>1,622건</strong>이 공개됐다(수신 1,622건, 페이징 없음). 이 중 등급이 부여된 것은 <strong>1,238건</strong>이고, 나머지 384건은 아직 채점 전(UNSCORED)이다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>10.0</td><td>CVE-2026-145892 / 145893 / 145894</td><td>D-Link DCS-6501LH 3.03.02</td><td>mydlink StreamProxy·RTSP 서버 3개 함수에서 입력 조작 → 명령 실행</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-145769 / 145770 / 145771 / 145858</td><td>Edimax BR-6288ACL 1.12</td><td><code>/goform/*</code> 핸들러 인자 조작으로 OS 명령 주입 (4건)</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-97388</td><td>Syliud PayPal Plugin (Sylius)</td><td>무인증 환불 웹훅 POST로 결제 조작, 1.7.9 / 2.0.11에서 수정</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-96783 / 96784</td><td>MaxKey (SSO·IAM)</td><td>인증 우회로 관리자 권한 획득, 4.1.x 계열 영향</td></tr>
+            </table>
+            <ul>
+                <li><strong>분포:</strong> CRITICAL 77 · HIGH 442 · MEDIUM 666 · LOW 53 · UNSCORED 384.</li>
+                <li><strong>해석 주의:</strong> 최근 24시간분은 CVSS v3 채점이 늦게 붙는다. 등급 수치는 <em>"1,238건 중"</em>으로만 읽고, 전일 대비 증감 비교는 하지 않는다(창이 하루씩 밀리기 때문).</li>
+                <li><strong>패턴:</strong> 상위 7건이 <strong>전부 홈·소형사무실 네트워크 장비의 관리 인터페이스</strong>다. D-Link 카메라, Edimax 공유기는 원격 관리 UI가 인터넷에 노출되는 경우가 흔하고, 펌웨어 업데이트가 사실상 중단된 모델이 많다.</li>
+                <li><strong>예외 축:</strong> Syliud·MaxKey는 <em>결제·인증 소프트웨어</em>다. IoT와 업무 소프트웨어가 같은 10.0 대역을 공유한다는 것 자체가 우선순위 판단을 어렵게 만든다 — 점수보다 <strong>노출면</strong>으로 정렬해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145894" target="_blank">NVD - CVE-2026-145894 (D-Link)</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97388" target="_blank">NVD - CVE-2026-97388 (Syliud PayPal Plugin)</a></p>
+
+            <h2>17. CISA KEV 마감 달력 — 오늘 기준 경과 8건, 임박은 Exchange(12/10)</h2>
+            <p>카탈로그는 <strong>1,815건</strong>. 12월 7일 Exchange 제로데이가 추가되면서 마감 일정이 다시 빡빡해졌다. 아래는 최근 등재분의 마감 상태다.</p>
+            <table>
+                <tr><th>마감일</th><th>CVE</th><th>제품</th><th>상태</th></tr>
+                <tr><td>2026-12-10</td><td>CVE-2026-145693</td><td>Microsoft Exchange Server (OWA XSS)</td><td>임박 · D-2</td></tr>
+                <tr><td>2026-12-09</td><td>CVE-2025-41450</td><td>Danfoss AK-SM 800A</td><td>임박 · D-1</td></tr>
+                <tr><td>2026-12-14</td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>예정</td></tr>
+                <tr><td>2026-12-17</td><td>CVE-2026-87887</td><td>Acronis Backup (cPanel/Plesk)</td><td>예정</td></tr>
+                <tr><td>2026-12-07</td><td>CVE-2026-139934</td><td>Microsoft Azure API Management</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-12-07</td><td>CVE-2026-80325 / 80326</td><td>Ping Identity PingIDM</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-12-03</td><td>CVE-2026-61500</td><td>Rejetto HFS</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-30</td><td>CVE-2026-120705 / 129243 / 136716</td><td>GeoServer 2건 · Drupal Core</td><td>⚠️ 경과</td></tr>
+                <tr><td>2026-11-28</td><td>CVE-2026-103406 / 133469 / CVE-2023-25914 / 25915</td><td>Juniper Session Smart · Xen Orchestra · Danfoss 2건</td><td>⚠️ 경과</td></tr>
+            </table>
+            <ul>
+                <li><strong>경과 8건을 먼저 처리하라.</strong> 마감이 지난 항목은 "패치를 안 했다"는 뜻이고, 그중 GeoServer·Drupal·Juniper는 실제 악용이 확인된 결함이다.</li>
+                <li><strong>Exchange는 예외다.</strong> 벤더 패치가 없으므로 할 수 있는 일은 <em>완화책 적용 확인</em>뿐이다(1번 항목의 확인 명령). CISA 마감일을 맞추려면 완화 적용 자체를 증적으로 남겨야 한다.</li>
+                <li><strong>Danfoss AK-SM 800A</strong>는 냉동·냉장 제어기다. 마감이 하루 남았는데, OT 자산이라 패치 창구를 미리 잡아두지 않으면 그냥 넘어간다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>18. [트렌드] 'AI 지원 공격'이 사고 보고서의 표준 문구가 됐다 — 이번 주 4건</h2>
+            <p>이번 주 공개된 사고 중 <strong>Interac</strong>, <strong>DoorDash</strong>, <strong>Apereo CAS 고객사 3곳</strong>이 모두 "AI 활용"을 명시했다. 11월의 DoorDash 공개 당시엔 예외처럼 보였지만, 이제는 <em>조사 결과의 기본 항목</em>이 됐다.</p>
+            <ul>
+                <li><strong>속도의 실체:</strong> Apereo 사례에서 LLM 에이전트는 3번째 침해에서 <strong>6분 만에</strong> 독점 암호화 클래스를 리버싱했다. 사람이 문서를 읽고 가설을 세우던 구간이 사라진 것이다.</li>
+                <li><strong>적응력:</strong> CrowdStrike는 "환경에 실시간으로 적응해 기계 속도로 실행했다"고 표현했다. 같은 도구를 3개 조직에 쓰면서 매번 <em>더 빠르고 더 복잡해졌다</em>는 것이 핵심 관찰이다.</li>
+                <li><strong>방어의 비대칭:</strong> 공격자는 단계 하나만 바꾸면 단일 단계 탐지를 우회한다. 반면 방어자는 탐지·차단·격리를 <em>동시에</em> 맞춰야 한다. AI SOC도 <em>투입되는 탐지의 품질</em>을 넘지 못한다.</li>
+                <li><strong>실무:</strong> "AI 공격"을 막는 통제는 결국 <em>속도 제한과 이상 행위 기준선</em>이다. 6분 리버싱을 막을 수는 없지만, 49건 지급이 1시간에 몰리는 것은 탐지할 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" target="_blank">The Hacker News - AI-Assisted Hacker Breaches Apereo CAS</a> / <a href="https://cybersecuritynews.com/interac-data-breach/" target="_blank">Cyber Security News - Interac AI-assisted breach</a></p>
+
+            <h2>19. [트렌드] 표적이 '서명·인증서'로 옮겨갔다 — 신뢰 체인의 네 곳이 같은 주에 뚫렸다</h2>
+            <p>이번 주 사건들을 관통하는 공통점은 <strong>소프트웨어·결제의 신뢰를 보증하는 자산</strong>이 표적이 됐다는 것이다. 코드 취약점이 아니라 <em>서명 키와 인증서</em>가 목표였다.</p>
+            <ul>
+                <li><strong>HashiCorp:</strong> 릴리스 서명 키·Artifactory 토큰·Registry 동기화 토큰 탈취 → 공식 채널로 <em>서명된 악성 릴리스</em> 가능.</li>
+                <li><strong>GitHub 가짜 앱:</strong> 저장소·별·Pages를 신뢰 신호로 악용. "GitHub에서 받았다"는 평판 자체가 무기화됐다.</li>
+                <li><strong>칠레 결제 사기:</strong> 결제 인증서·개인키와 Rails 서명 키. 서명이 유효하므로 검증 관문은 통과한다.</li>
+                <li><strong>TeamViewer:</strong> 원격 지원이라는 <em>신뢰된 통로</em>의 클라이언트가 공격면이 됐다.</li>
+                <li><strong>실무:</strong> 코드 서명 키를 CI 워크플로에 두는 구조는 이제 최우선 점검 대상이다. 봇 계정 토큰 범위, 릴리스 키의 HSM 보관, 워크플로 변경 감지를 한 세트로 묶어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" target="_blank">BleepingComputer - HashiCorp breach</a> / <a href="https://cybersecuritynews.com/payment-certificate/" target="_blank">Cyber Security News - Payment certificate fraud</a></p>
+
+            <h2>20. 오늘의 실무 체크리스트</h2>
+            <ul>
+                <li><strong>Exchange (D-2):</strong> <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code> 실행. <code>CVE-2026-42897</code> 완화책이 <em>차단(Blocked)</em>으로 남아 있으면 즉시 해제·재적용. 6월 이전 빌드는 EM 서비스로 자동 적용이 안 되므로 EOMT 수동 적용.</li>
+                <li><strong>TeamViewer:</strong> Remote·Tensor·ONE 전 클라이언트 최신 버전 확인. 지연 시 서비스 중지가 권고. 서버측 제한으로 <em>신규 연결 불가</em> 상태인지 헬프데스크에 공지.</li>
+                <li><strong>CI/CD 서명 자산:</strong> HashiCorp 제품(Vault·Terraform 프로바이더·Packer·Consul) 사용자는 <em>릴리스 서명 검증 절차</em>와 키 로테이션 공지를 추적. 봇 계정 PAT 범위 축소, 워크플로 파일 변경 알림 활성화.</li>
+                <li><strong>SSO 계층:</strong> Apereo CAS는 <strong>빌드 날짜</strong>로 점검(9월 이후 빌드 여부). CVE 없는 수정이 배포된 사례이므로 벤더 커뮤니티 공지를 자산 목록에 반영.</li>
+                <li><strong>클라우드·GPU:</strong> NHN클라우드 고객은 <code>84.32.70[.]155</code>·<code>66.165.226[.]43</code> 통신 로그 확인. 자사 GPU 노드 드라이버 버전을 <em>커널 권한 경계</em>로 취급해 패치 주기 설정.</li>
+                <li><strong>다운로드 경로:</strong> GitHub Pages로 유도하는 README 패턴 차단, 별 대비 포크 비율 이상 저장소 경고. 허용 소프트웨어는 도메인·서명·해시로 고정.</li>
+                <li><strong>메신저:</strong> 텔레그램 최신 버전 적용 확인. 고위험 사용자(임원·연구)는 미디어 자동 다운로드 해제 권고.</li>
+                <li><strong>결제·지급:</strong> 서명 검증 외에 <em>초당 요청 수·신규 수혜자·1일 한도</em> 통제 추가. 폐기된 인증서의 CRL/OCSP 반영 여부 확인.</li>
+                <li><strong>EOL 자산:</strong> Apache Submarine처럼 애틱으로 은퇴한 프로젝트를 목록화. 영구 미패치 대상은 <em>격리 또는 대체</em>가 유일한 해법.</li>
+                <li><strong>KEV 경과 8건:</strong> GeoServer 2건·Drupal·Juniper Session Smart·Xen Orchestra·Danfoss 2건·Rejetto HFS의 패치 완료 여부를 오늘 안에 확인.</li>
+            </ul>
+
+            <p>오늘의 공통 분모는 <strong>"신뢰를 증명하는 물건"</strong>이 공격 목표가 됐다는 것이다. 서명 키(HashiCorp), 별 개수와 저장소(GitHub 가짜 앱), 결제 인증서(칠레), 원격 지원 클라이언트(TeamViewer)는 모두 <em>검증을 통과시키는 쪽</em>에 있다. 결함을 고치는 일보다 <strong>검증 자체를 신뢰할 근거</strong>를 다시 세우는 일이 이번 주의 과제다.</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
