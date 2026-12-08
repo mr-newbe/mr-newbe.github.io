@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐⚡ [최신] Fault Limits of Key-Bound Masked Publication for ML-DSA-44 (arXiv 2612.08803, 2026) — ‘공개 검증을 통과했는데 서명이 틀렸다’: 2,420바이트 출력 버퍼, 마스크 결함 하나로 s₁ 800/800 복구</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐⚡ [최신] ‘공개 검증을 통과했는데 서명이 틀렸다’ — ML-DSA-44의 출력 버퍼가 키를 흘리는 순간과, 이중 비교로 막는 0.05%p</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-08 · 카테고리: Research (최신 논문 · 양자내성서명 · 결함주입 · 임베디드 보안 · 컴파일러 수준 완화)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision<br>
+        <strong>저자:</strong> Georgios Feretzakis, Alexandros Papaspyridis (securagen.ai, Athens, Greece)<br>
+        <strong>출처:</strong> arXiv:2612.08803v1 [cs.CR], 2026년 12월 5일 제출 (34쪽, 그림 4개, 부록 포함 · 문서 날짜 2026-12-04)<br>
+        <strong>분야:</strong> ML-DSA(Dilithium) 구현 보안 · 결함 주입(fault injection) · 출력 마스킹 · 키 복구 · RISC-V / Cortex-M3 · 형식 검증(Lean 4)<br>
+        <strong>키워드:</strong> ML-DSA-44 · fault injection · output masking · verify-after-sign · key recovery · RV32IMC · Cortex-M3<br>
+        <strong>인용:</strong> Semantic Scholar 색인 조회 불가(HTTP 429, 2026-12-08) — 제출 3일차 논문이라 인용 수는 의미 없음<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.08803" target="_blank" rel="noopener">arXiv:2612.08803</a> · <a href="https://arxiv.org/pdf/2612.08803v1" target="_blank" rel="noopener">PDF</a> · <a href="https://github.com/securagenai/mldsa44-fault-limits-lean/tree/v3.6.0" target="_blank" rel="noopener">Lean 4 형식화 (GitHub, v3.6.0)</a> · <a href="https://doi.org/10.5281/zenodo.24782398" target="_blank" rel="noopener">Zenodo 아카이브</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — PQC 서명의 ‘수학’은 안전한데, ‘출력 버퍼’는 안전하지 않다</h2>
+    <p>ML-DSA(Dilithium)는 NIST가 표준화한 양자내성 전자서명입니다. 최근 몇 주 사이 ML-DSA는 논문 속 이름이 아니라 <em>배포 일정</em>이 됐습니다 — 인증서 발급기관들이 2027년을 목표로 ML-DSA 전환을 예고하고 있고, 임베디드·위성·산업 제어기 쪽에서는 “스택 12KB에서 도는 서명기”가 실제 요구사항이 되었습니다.</p>
+    <p>이 논문이 겨냥하는 지점은 격자 문제의 난이도가 아니라 <strong>C 함수의 API 계약</strong>입니다. 임베디드 서명 루틴은 보통 호출자가 준 출력 버퍼 <code>B</code>와 길이 <code>L</code>을 받습니다. 그런데 마이크로컨트롤러에서 <code>B</code>는 라디오·DMA 엔진·다른 코어와 <em>공유</em>될 수 있습니다. 서명 바이트가 <code>B</code>에 쓰이는 순간, 주변장치는 반환 상태코드를 기다리지 않고 그 바이트를 읽을 수 있습니다.</p>
+    <blockquote>“Verify-after-sign(VAS)에는 암호학적인 두 번째 경계가 있다. 공개 검증은 공개식만 확인한다 — 검증자는 서명자의 마스크 <code>y</code>를 재계산할 시드도, 서명 코인도, 수용 카운터도 갖고 있지 않다. 따라서 <strong>결함이 낀 서명이 공개 검증을 통과하면서도 서명자 쪽 마스크 검사에는 실패</strong>할 수 있다.”</blockquote>
+    <p>요컨대 “검증에 통과했으니 괜찮다”는 말은, <em>내가 가진 비밀과 일치한다</em>는 뜻이 아닙니다. 이 차이가 이 논문의 전부입니다.</p>
+
+    <h2><i class="fa-solid fa-gears"></i> 배경 — <code>z = y + c·s₁</code>, 그리고 2,420바이트</h2>
+    <p>ML-DSA 서명 생성은 메시지 대표값을 만들고, 수용될 때까지 루프를 돕니다. 매 반복에서 임시 마스크 <code>y</code>를 전개하고 커밋먼트를 계산해 챌린지 <code>c</code>를 유도한 뒤, 응답</p>
+    <blockquote>z = y + c·s₁ (다항식 환 위에서) — 여기서 s₁이 바로 보호해야 할 비밀 벡터다.</blockquote>
+    <p>범위·힌트 검사를 통과하면 그 시도를 패킹해 서명을 냅니다. ML-DSA-44의 서명은 <strong>2,420바이트</strong>이고, 그 안에 챌린지 시드·응답·힌트가 들어갑니다. 신선한 코인을 쓰면 hedged 서명, 고정 코인을 쓰면 표준의 결정적(deterministic) 모드입니다. 논문이 보는 것은 이 패킹·기록 과정에서 <code>B</code>에 <em>언제, 어떤 형태로</em> 바이트가 나타나는가입니다.</p>
+
+    <h2><i class="fa-solid fa-user-secret"></i> 위협 모델 — 비밀은 못 읽지만, 쓰기는 전부 본다</h2>
+    <p>관찰자는 <code>B</code>의 2,420바이트와 <code>L</code>의 4바이트에 대한 <strong>모든 쓰기(write)를 실시간으로 관찰</strong>하는 주변장치 또는 분리된 도메인입니다. 비밀키·내부 다항식·마스킹 키·Keccak 내부 상태에는 접근하지 못합니다. 즉 “비밀을 훔쳐 읽는 공격자”가 아니라, <em>버스에 흘러나오는 것을 엿보는</em> 공격자입니다. 물리적 결함은 주입하지 않고, 결함의 <em>아키텍처적 효과</em>를 에뮬레이션에서 서명자 상태 변경으로 모델링합니다.</p>
+
+    <h2><i class="fa-solid fa-layer-group"></i> 네 가지 공개 계약 — W1 / W5 / W6 / W6d</h2>
+    <p>논문은 “서명을 어떻게 내보내는가”를 네 가지 설계로 나누고, 컴파일된 바이너리에서 비용을 잽니다.</p>
+    <table>
+        <tr><th>설계</th><th>배포 전 호출자가 보는 것</th><th>추가 검사·바인딩</th></tr>
+        <tr><td><strong>W1</strong> (직접 VAS)</td><td>후보 서명 바이트 그대로</td><td>제자리 검증 (기준선)</td></tr>
+        <tr><td><strong>W5</strong> (사설 스테이징)</td><td>목적지 버퍼 변화 없음</td><td>사설 후보 검증 → 마지막에 복사</td></tr>
+        <tr><td><strong>W6 / W6d</strong> (마스크 스트림)</td><td>스트림으로 마스킹된 바이트</td><td>행 검사 + 검증자 바인딩 해제 + (W6d) 키 확인·길이 가드</td></tr>
+    </table>
+    <p>W6d의 핵심은 “탐지 후 스크램블(detect-and-scramble)”입니다. 32바이트 신선한 비밀 <code>b</code>와 기대 증거 문자열 <code>E*</code>(검증·노름·마스크 3개 스테이지 워드 + 32바이트 제로 다이제스트)로</p>
+    <blockquote>k<sub>in</sub> = H(D ‖ b ‖ E* ‖ c<sub>sig</sub>), k<sub>out</sub> = H(D ‖ b ‖ E<sub>obs</sub> ‖ c<sub>ver</sub>)</blockquote>
+    <p>를 계산해, 관찰된 증거나 재계산된 챌린지가 어긋나면 두 KDF 입력이 달라져 <strong>마지막 비교 한 줄만 건너뛰어도 후보가 복원되지 않게</strong> 만듭니다. 서명 코인과 “목적지를 감추는 엔트로피”를 분리하는 것도 이 설계의 일부입니다.</p>
+    <p>비용은 정직하게 적혀 있습니다. W6d는 W1 대비 게스트 명령어가 <strong>RV32IMC에서 -O2 21.71% / -Os 20.52%</strong>, <strong>Cortex-M3에서 -O2 22.18% / -Os 20.44%</strong> 늘어납니다. 서명 한 번에 2,420바이트를 다루는 코드에서 20%는 결코 공짜가 아닙니다.</p>
+
+    <h2><i class="fa-solid fa-bolt"></i> 실험 1 — 예측 가능한 시드 결함: 800/800 전부 키가 나왔다</h2>
+    <p>hedged 서명의 난수원이 예측 가능해지는 결함(시드 고정)을 주면 이야기가 끝납니다. 서명 하나에서 비밀 벡터 <code>s₁</code> 전체가 복구되는 비율은</p>
+    <table>
+        <tr><th>설계</th><th>s₁ 완전 복구</th><th>비고</th></tr>
+        <tr><td>W1 / W5</td><td><strong>800 / 800</strong></td><td>에뮬레이션 전 시행 성공</td></tr>
+        <tr><td>W6d</td><td><strong>0 / 400</strong></td><td>마스킹이 시드 결함의 출력까지 가림</td></tr>
+    </table>
+    <p>주목할 점은 <strong>W5도 막지 못한다</strong>는 것입니다. 사설 스테이징은 “버퍼를 안 건드린다”는 Confidentiality를 지키지만, 서명 자체가 이미 새어나간 상태(부분 nonce 재사용으로 공개 검증을 통과하는 누출 서명)라면 복사 시점에 그대로 내보냅니다. 논문은 1,400회의 RV 서명 코어 upset에서 W1/W5/W6d가 각각 <strong>22 / 19 / 0</strong>개의 마스크 불일치 서명을 내보냈고, W6d는 조용한 손상(silent corruption)이 0이었다고 보고합니다.</p>
+    <p>같은 계열의 확장 실험도 숫자로 남습니다. 2,800회 중 W6d의 마스크 불일치 인접비트 출력 1건, 지속 데이터(persistent-data) 조용한 손상 185/8,400, 호출 전 시드 대체 18/1,400 — 어느 것도 키 복구로 이어지지 않았습니다. 서명 후 결함이 정확히 발생한 <strong>659,762회</strong>에서도 완전한 후보는 나오지 않았습니다.</p>
+
+    <h2><i class="fa-solid fa-bomb"></i> 실험 2 — 해제 결정의 ‘비교 한 줄’이 단일 실패점이 된다</h2>
+    <p>여기서 논문의 진짜 반전이 나옵니다. W5(사설 스테이징)에 이중 채널 마스크 검사를 붙여도, <strong>그 검사 결과를 소비하는 비교문 하나</strong>가 단일 실패점입니다. 이미 결함 낀 후보(앞선 서명 코어 결함이 만든, 공개 검증은 통과하는 누출 서명)가 있다고 가정하고, 서명 후 코드에 결함 <em>하나 더</em>를 넣어 전수 열거했습니다.</p>
+    <ul>
+        <li><strong>524,485회</strong> 열거 시행(+ 라이브러리 표본 2,399회)에서, 공개적으로 유효하지만 마스크 불일치인 후보가 <strong>154회</strong> 완전 노출, 무효 후보가 <strong>10회</strong> 노출.</li>
+        <li>즉 “검사 로직은 멀쩡한데, 검사를 <em>믿는 지점</em>이 부서지면” 후보가 그대로 나갑니다. 결함 두 개(서명 코어 + 해제 결정)의 조합이면 충분합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 방어 — 독립 비교 두 개 + 이중 마스킹: 528,861회 전부 0, 비용 0.05%p</h2>
+    <p>저자들이 제안하는 hardened release decision은 ① 독립적인 비교 두 개, ② 서로 다른 두 개의 마스크로 다시 마스킹한 공개입니다. 두 ISA, 네 바이너리에서 “추가 결함 하나”를 <strong>528,861회 전수 열거</strong>한 결과:</p>
+    <table>
+        <tr><th>지표</th><th>결과</th></tr>
+        <tr><td>완전 후보 공개</td><td><strong>0</strong></td></tr>
+        <tr><td>16바이트 이상 비영(非零) 후보 바이트가 쓰인 실행</td><td><strong>0</strong></td></tr>
+        <tr><td>성공 상태코드 반환</td><td><strong>0</strong></td></tr>
+        <tr><td>추가 비용</td><td><strong>0.04–0.07 퍼센트포인트</strong></td></tr>
+        <tr><td>그래도 남는 것</td><td>버퍼 쓰기 20건, 길이 손상 4건, halt 7,082건</td></tr>
+    </table>
+    <p>비용 대비 효과가 극단적입니다. W6d가 20%대 오버헤드를 내는 스트리밍 마스킹인 반면, “사설 스테이징 + 이중 비교”는 그 절반 이하 비용에 0.05%p만 더 씁니다. 다만 대가는 정적으로 약 <strong>2.4KB</strong> 더 큰 래퍼 스택입니다 — 스택이 12KB 이하인 타깃에서는 이것 자체가 문제입니다.</p>
+    <p>논문은 Lean 4로 핵심 산술(키 바인딩, 토큰·마스크 산술, hardened 결정의 손 전사 모델)을 기계 검증했습니다. 손 전사 모델에서 “후보를 공개하는 유일한 단일 결함”은 공유 증거 레코드를 기대값으로 덮어쓰는 경우뿐이었습니다.</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 반전 — 자기 설계도 뚫렸다: pack 스킵 하나로 2,420바이트 전부 디코드</h2>
+    <p>이 논문이 인상적인 이유는 자기 방어를 먼저 부수기 때문입니다. 저자들은 “표적화된 단일 packing skip”을 넣자 <strong>네 개 이미지 모두에서 후보 2,420바이트 전부가 디코드</strong>되었다고 적습니다. SHAKE XOR가 자기 자신과 상쇄되는 경로를 이용하면, 마스크 스트림이 사실상 사라집니다.</p>
+    <ul>
+        <li>전제: 앞선 서명 코어 마스크 결함으로 만들어진 <em>공개 검증 통과 + 누출</em> 후보이고, 같은 코인으로 만든 깨끗한 서명이 참조로 있을 때 — 디코드된 바이트에서 <strong>s₁ 1,024개 계수 중 768개</strong>가 복구됩니다.</li>
+        <li>세 번째 빌드의 봉인된 W6e 바이너리에서도 단일 스킵 완전 후보 공개 <strong>5건</strong>을 저자들이 쓰기 로그로 직접 검증했습니다. RV -O2에서는 버퍼 크기를 넘는 길이 보고 2건도 나왔습니다.</li>
+        <li>지속 데이터 결함에서는 계약 차이가 선명합니다: 조용한 손상이 <strong>W1 189/600 · W6d 184/600 · W5 2/600</strong>. W1은 제자리 검증, W6d는 제자리 해제라서 “이미 검증된 바이트”가 호출이 끝날 때까지 버퍼에 남기 때문입니다.</li>
+    </ul>
+    <p>결론적으로 봉인된 W6d/W6e 바이너리는 <strong>기밀성 목표를 실패</strong>합니다. 네 W6d 이미지 모두 주변장치가 에러 반환 전에 후보를 디코드할 수 있었고, <code>L</code>은 그대로였습니다.</p>
+
+    <h2><i class="fa-solid fa-ruler"></i> 한계 — 이 논문이 스스로 밝힌 경계</h2>
+    <ul>
+        <li><strong>물리 실험 없음.</strong> 방사선·전압·클록 글리치를 실제로 주입하지 않았고, 전력·전자기 누출도 측정하지 않았습니다. 모든 결함은 에뮬레이션에서 서명자 상태를 바꾸는 방식입니다. 저자들도 “하드웨어 취약성 계수로 쓸 수 없다”고 명시합니다.</li>
+        <li><strong>선언된 모집단 한정.</strong> 528,861회의 0은 “지정한 사이트에 추가 결함 하나”라는 모집단에서의 0입니다. pack·Keccak 스윕은 반례를 찾은 시점에 멈췄으므로 분포는 미지입니다.</li>
+        <li><strong>전제가 붙은 768개 복구.</strong> 앞선 마스크 결함 + 같은 코인의 깨끗한 서명 참조가 필요합니다. 신선한 hedged 서명에는 같은 코인 차분 솔버가 적용되지 않습니다.</li>
+        <li><strong>컴파일러 의존.</strong> 인라인 어셈블리 레지스터 배리어는 GCC 13.2의 레지스터 할당에 의존합니다. 컴파일러·ABI·타깃이 바뀌면 디스어셈블과 결함 재감사가 필요합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 결론 — “서명 함수”가 아니라 “서명 API”를 평가해야 한다</h2>
+    <ul>
+        <li><strong>Verify-after-sign은 만능이 아니다.</strong> 공개 검증은 공개식만 본다. 결함 낀 서명이 공개 검증을 통과하면서 서명자의 마스크와 어긋날 수 있고, 그 어긋남이 곧 <code>s₁</code> 누출이다.</li>
+        <li><strong>기밀성의 경계는 반환값이 아니라 버퍼다.</strong> 임베디드 서명기의 평가 항목에 “반환 상태·보고 길이”뿐 아니라 “해제 결정이 끝나기 전에 출력 버퍼가 무엇을 노출하는가”를 넣어야 합니다. 이 논문의 요약은 이렇게 읽힙니다 — <em>“바이트가 버퍼에 쓰이는 순간이 이미 API 계약의 일부다.”</em> <code>L</code>을 마지막에 쓰는 것만으로는 그 읽기를 막지 못합니다.</li>
+        <li><strong>완화의 형태는 “중복 + 바인딩”이다.</strong> 해제 결정의 비교를 두 개로 늘리고, 공개를 두 개의 독립 마스크로 감싸면 관측된 공개가 0이 되고 비용은 0.05%p 수준입니다. 반면 스트리밍 마스킹은 20%대 비용을 내고도 pack 스킵 하나에 무너졌습니다.</li>
+        <li><strong>PQC 전환은 수학 문제가 아니라 공학 문제로 넘어왔다.</strong> ML-DSA가 인증서·펌웨어·위성 링크에 들어가는 순간, 격자 문제의 난이도보다 <code>fault + buffer + release decision</code>의 조합이 실무 위험이 됩니다. 오늘의 공격은 “양자컴퓨터”가 아니라 “DMA 채널”에서 나왔습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.08803" target="_blank" rel="noopener">Fault Limits of Key-Bound Masked Publication for ML-DSA-44</a> (G. Feretzakis, A. Papaspyridis · arXiv:2612.08803v1, 2026-12-05)</li>
+        <li>전문 PDF: <a href="https://arxiv.org/pdf/2612.08803v1" target="_blank" rel="noopener">arxiv.org/pdf/2612.08803v1</a> — 본문 Table 1(계약·비용), §5 깨끗한 비용(+21.71/20.52%, +22.18/20.44%), §6 1,400회 upset의 22/19/0, §9 해제 결정 스윕(524,485·154·10), §10 hardened 528,861회·0, §11 한계·권고</li>
+        <li>형식 검증 아티팩트: <a href="https://github.com/securagenai/mldsa44-fault-limits-lean/tree/v3.6.0" target="_blank" rel="noopener">securagenai/mldsa44-fault-limits-lean (v3.6.0)</a> · <a href="https://doi.org/10.5281/zenodo.24782398" target="_blank" rel="noopener">Zenodo DOI 10.5281/zenodo.24782398</a></li>
+        <li>관련 연구: <a href="https://eprint.iacr.org/2018/196" target="_blank" rel="noopener">Groot Bruinderink &amp; Pessl — “Flip It like This!”</a> (부분 nonce 재사용이 공개 검증을 통과하는 이유, 논문의 F2a 솔버 기반)</li>
+        <li>맥락: <a href="https://mr-newbe.github.io/security-research-2026-12-06.html" target="_blank" rel="noopener">최근 글 — Fewer Guesses, Expensive Guesses (Grover와 비밀번호 크래킹)</a> · <a href="https://mr-newbe.github.io/security-research-2026-12-01.html" target="_blank" rel="noopener">Free State Words, Claws and Lists (SHA-256 생일 한계)</a> — 암호의 ‘이론’과 ‘구현’을 나눠 보는 흐름</li>
+    </ul>
+    <p>※ 수치는 논문 본문·표에서 직접 인용했습니다. 모든 결함은 에뮬레이션 기반이며 물리적 결함 주입·부채널 측정은 수행되지 않았습니다(저자 명시). 인용 횟수는 Semantic Scholar API가 429를 반환해 조회하지 못했습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
