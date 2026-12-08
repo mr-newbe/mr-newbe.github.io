@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - AB3DMOT (CMU RI, IROS 2020): '탐지가 3D면 추적은 칼만 필터와 헝가리안으로 끝난다' — 학습 파라미터 0개로 KITTI 3D sAMOTA 93.34·IDS 0, 2D+3D 융합 SOTA보다 8배 빠른 207 FPS, 그리고 AMOTA 지표를 남겼다 (⭐1,857 · 피인용 843)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - AB3DMOT (CMU RI · IROS 2020): '탐지가 3D면 추적은 칼만 필터와 헝가리안으로 끝난다'</h1>
+            <p class="date">2026-12-08</p>
+        </header>
+
+        <div class="content">
+            <h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>3D Multi-Object Tracking: A Baseline and New Evaluation Metrics</em> (IROS 2020) · 단편판 <em>AB3DMOT: A Baseline for 3D Multi-Object Tracking and New Evaluation Metrics</em> (ECCVW 2020, arXiv 2008.08063)</li>
+                    <li><strong>저자:</strong> Xinshuo Weng, Jianren Wang, David Held, Kris Kitani (Carnegie Mellon University, Robotics Institute)</li>
+                    <li><strong>분야:</strong> cs.CV / cs.RO — 3D 다중객체 추적(3D MOT) · 평가 지표 · 자율주행 인지</li>
+                    <li><strong>피인용:</strong> <span class="hl">843회</span>(IROS 정식판) + <span class="hl">144회</span>(ECCVW판) — OpenAlex, 2026-12-08 조회</li>
+                    <li><strong>구현:</strong> <a href="https://github.com/xinshuoweng/AB3DMOT" target="_blank">xinshuoweng/AB3DMOT</a> — <span class="hl">⭐1,857</span> · 포크 416 · 열린 이슈 24 · Python · 필터는 <code>filterpy</code>, 매칭은 자체 구현</li>
+                    <li><strong>최근 커밋:</strong> master 2023-05-24 (ROS 실시간 포팅 링크 추가) · 저장소 생성 2019-06-19 · <strong>릴리스·태그 없음</strong> · 기여자 4명(사실상 단일 저자 217커밋)</li>
+                    <li><strong>라이선스:</strong> CMU <em>Academic or Non-Profit Organization Noncommercial Research Use Only</em> — <span class="hl">상업적 사용 불가</span> (GitHub API는 <code>NOASSERTION</code>으로 표기)</li>
+                    <li><strong>한 줄 요약:</strong> 학습 파라미터 <span class="hl">0개</span>짜리 3D 칼만 필터 + 헝가리안 매칭으로 KITTI 3D sAMOTA <span class="hl">93.34</span>·ID 스위치 <span class="hl">0</span>을 찍고, <strong>추적기보다 오래 살아남은 AMOTA 지표</strong>를 남긴 베이스라인</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>자율주행 인지 스택은 검출 → 추적 → 예측으로 이어진다. 추적은 화려한 문제가 아니다. 검출기가 매 프레임 던져주는 상자에 <em>같은 물체라는 이름표(ID)</em>를 붙이는 일이다. 그런데 2016년 SORT 이후 2D 추적 연구는 이 단순한 문제를 계속 무겁게 만들었다. 외형 임베딩(DeepSORT), 재식별 네트워크, 어텐션 기반 특징 융합이 붙으면서 정확도는 올라갔지만, 프레임당 수십 밀리초가 아니라 수백 밀리초를 쓰는 시스템이 늘었다.</p>
+            <p>3D 추적은 조건이 다르다. 라이다 점군에는 텍스처가 없어서 "이 차의 외형 특징"을 뽑을 재료가 빈약하고, 한 프레임에 등장하는 객체 수가 2D 영상보다 훨씬 적다. 대신 기하가 강하다. 3D 경계상자의 IoU와 중심 거리는 프레임 간에 매우 안정적이다. 즉 <strong>2D 추적에서 학습이 필요했던 이유(외형 재식별)가 3D에서는 절반쯤 사라진다</strong>. 그렇다면 질문은 이렇게 바뀐다 — "학습 없이, 필터와 매칭만으로 어디까지 가는가."</p>
+            <p>2019년의 두 번째 문제는 평가였다. KITTI는 3D 추적 결과를 <em>이미지 평면에 투영해서</em> 2D MOT 지표로만 평가했다. 서로 다른 3D 추적기를 공정하게 비교할 표준 도구가 없었고, 신뢰도 임계값은 평가하는 사람이 손으로 골라야 했다. 이 논문은 그래서 두 개를 같이 냈다. 추적기 하나, 그리고 <strong>평가 도구 하나</strong>. 후자가 더 오래 살아남았다.</p>
+
+            <h3>반전 1 — 상태는 10차원, 모델은 등속. EKF도 필요 없다</h3>
+            <ul>
+                <li>칼만 필터의 상태 벡터는 <code>dim_x=10</code>이다: 중심 <code>x, y, z</code> + 요각 <code>θ</code> + 크기 <code>l, w, h</code> + 속도 <code>dx, dy, dz</code>. 측정 벡터는 <code>dim_z=7</code>(중심 3 + 요각 + 크기 3).</li>
+                <li>상태 전이 행렬 <code>F</code>는 항등행렬에 <em>위치 ↔ 속도</em> 항만 붙인 형태다. 즉 위치만 속도로 갱신되고, 요각·크기·속도는 그대로 유지되는 <strong>등속 모델</strong>이다.</li>
+                <li>코드 주석이 설계 의도를 그대로 말한다: <code># There is no need to use EKF here as the measurement and state are in the same space with linear relationship</code>. 상태와 측정이 같은 공간에 있고 선형이므로 확장 칼만 필터가 필요 없다 — <em>비선형성을 푸는 데 쓰는 복잡도가 0</em>이다.</li>
+                <li>크기(<code>l, w, h</code>)와 요각을 "상수 상태"로 두는 선택은 곧 <strong>탐지기의 크기 추정을 신뢰한다</strong>는 선언이다. KITTI의 라이다 검출기(PointRCNN)는 프레임 간 크기 추정이 안정적이어서 이 가정이 통했다. 카메라 기반 검출기로 바꾸면 이 가정이 먼저 깨진다.</li>
+                <li>학습 파라미터 0개, GPU 불필요, 프로세스·측정 잡음은 상수 행렬. <em>학습 데이터도, 체크포인트도 없다.</em></li>
+            </ul>
+
+            <h3>반전 2 — "표준 조합"이라더니 클래스마다 매처가 다르다</h3>
+            <ul>
+                <li>논문은 스스로 "표준 기법의 직관적 조합"이라고 낮춰 말한다. 그런데 <code>AB3DMOT_libs/model.py</code>의 <code>get_param()</code>을 열면 클래스마다 완전히 다른 조합이 들어 있다.</li>
+                <li><strong>KITTI Car:</strong> 헝가리안 + <code>giou_3d</code>, 임계 <code>-0.2</code>, <code>min_hits=3</code>, <code>max_age=2</code> — 3프레임 이상 확인돼야 트랙을 확정하고, 2프레임 놓치면 즉시 버린다.</li>
+                <li><strong>KITTI Pedestrian:</strong> <em>greedy</em> + <code>giou_3d</code>, 임계 <code>-0.4</code>, <code>min_hits=1</code>, <code>max_age=4</code> — 전역 최적 매칭을 포기하고 탐욕 매칭을 쓰며, 첫 프레임에 바로 확정하고 4프레임까지 붙잡는다.</li>
+                <li><strong>KITTI Cyclist:</strong> 헝가리안 + <code>dist_3d</code>(중심 거리, 임계 2 m), <code>min_hits=3</code>, <code>max_age=4</code> — IoU가 아니라 <em>미터 단위 거리</em>로 묶는다.</li>
+                <li>해석은 코드에 적혀 있지 않지만 데이터가 설명한다. 보행자는 한 화면에 수십 명이 겹쳐 서 있어 3D IoU가 작고 매칭 행렬이 거의 대각이 아니다 → 전역 최적보다 탐욕 매칭이 안전하고, 잘못 묶은 트랙은 <code>min_hits=1</code>·<code>max_age=4</code>로 빨리 정리한다. 자전거는 종횡비가 프레임마다 요동쳐서 IoU 기반 매칭이 흔들린다 → <em>중심 거리 2 m</em>가 더 안정적이다.</li>
+                <li>즉 <strong>"학습 없음"은 "튜닝 없음"이 아니다.</strong> 클래스 3개 × 하이퍼파라미터 5개(매처·거리함수·임계·min_hits·max_age)가 성능의 실체이고, 이건 재현할 때 반드시 따라와야 하는 조건이다.</li>
+            </ul>
+
+            <h3>반전 3 — 세계 좌표계에서 추적한다 (ego motion compensation)</h3>
+            <ul>
+                <li>차가 달리면 정지한 표지판도 ego 차량 좌표계에서는 뒤로 빠른 속도로 흐른다. 등속 모델을 ego 좌표계에 그대로 적용하면 <em>정지 객체가 계속 틀린 예측</em>을 받는다.</li>
+                <li>그래서 설정 파일의 기본값이 <code>ego_com: true</code>다. 검출 상자를 GPS/IMU(<code>oxts</code>)와 캘리브레이션으로 <strong>세계 좌표계(첫 프레임 ego 기준)로 변환한 뒤</strong> 칼만 필터를 돌린다. nuScenes에서는 ego pose를 쓴다.</li>
+                <li>효과는 설정 주석에 숫자 없이 적혀 있다: "속도는 조금 느려지지만 성능은 크게 오른다". 정지 객체의 속도가 0이 되고, 등속 가정이 비로소 참에 가까워지기 때문이다.</li>
+                <li>대가는 의존성이다. <code>oxts</code>/ego pose가 없거나 틀리면 그 오차가 <em>추적 오차로 그대로</em> 들어온다. "GPS 잡히는 주차장 지하"처럼 ego pose가 흔들리는 구간에서 이 구조가 먼저 무너진다.</li>
+            </ul>
+
+            <h3>반전 4 — 진짜 기여는 추적기가 아니라 지표다</h3>
+            <ul>
+                <li>기존 MOTA·MOTP의 문제는 <em>신뢰도 임계값을 사람이 고른다</em>는 점이다. 임계를 0.3으로 잡으면 A 추적기가 1등, 0.7로 잡으면 B가 1등이 된다. 리더보드 순위가 평가자의 손가락에 달려 있었던 셈이다.</li>
+                <li>해법은 적분이다. 재현율을 <strong>40개 구간</strong>으로 나눠 각 구간에서 MOTA·MOTP를 계산하고 합산한다. 이것이 <code>AMOTA</code>(average MOTA)·<code>AMOTP</code>이고, 값을 0~100% 범위로 다시 스케일한 것이 <code>sAMOTA</code>다. 임계 선택이 평가식에서 사라진다.</li>
+                <li>여기에 3D 공간 평가 도구까지 같이 배포했다. 이전에는 3D 결과를 2D로 투영해 채점했는데, 투영은 <em>깊이를 지운다</em>. 깊이에서 구분되던 두 객체가 화면에서 겹치면 다른 객체로 오인된다.</li>
+                <li>그 결과가 표에 그대로 나온다. <strong>같은 추적 결과</strong>를 3D로 채점하면 전체 ID 스위치가 <span class="hl">5</span>, 2D로 투영해 채점하면 <span class="hl">121</span>이다(보행자는 4 → 119). 추적기가 나빠진 게 아니라 <em>채점 공간이 바뀐 것</em>이다. "3D 추적기의 ID 스위치가 많다"는 지적의 상당 부분은 평가 방식의 인공물이었다.</li>
+                <li>이 지표는 채택됐다. nuScenes 추적 벤치마크는 지금도 <strong>AMOTA로 순위를 매긴다</strong>. 방법은 몇 년 만에 추월당했지만, 지표는 표준으로 남았다.</li>
+            </ul>
+
+            <blockquote>"the contribution of this work is not to innovate 3D MOT algorithms but to provide a more clear picture of modern 3D MOT systems in comparison to a most basic yet strong baseline, we believe the results of which are important to share across the community." — 논문 2절. 스스로 "알고리즘 기여는 없다"고 밝힌 논문이 843회 인용된 이유가 여기 있다.</blockquote>
+
+            <h3>숫자 1 — KITTI val, 3D 평가 툴 (ECCVW판 Table 1)</h3>
+            <table>
+                <tr><th>방법</th><th>입력</th><th>sAMOTA ↑</th><th>AMOTA ↑</th><th>MOTA ↑</th><th>IDS ↓</th><th>FRAG ↓</th><th>FPS ↑</th></tr>
+                <tr><td>mmMOT</td><td>2D + 3D</td><td>70.61</td><td>33.08</td><td>74.07</td><td>10</td><td>125</td><td>4.8</td></tr>
+                <tr><td>FANTrack</td><td>2D + 3D</td><td>82.97</td><td>40.03</td><td>74.30</td><td>35</td><td>202</td><td>25.0</td></tr>
+                <tr><td><strong>AB3DMOT</strong></td><td><strong>3D만</strong></td><td class="hl">93.28</td><td class="hl">45.43</td><td class="hl">86.24</td><td class="hl">0</td><td class="hl">15</td><td class="hl">207.4</td></tr>
+            </table>
+            <p>읽는 순서가 중요하다. 두 경쟁자는 <em>2D와 3D를 둘 다</em> 입력으로 받는다(퓨전). AB3DMOT은 라이다 3D 상자만 받는다. 그런데 sAMOTA가 82.97 → 93.28로 벌어지고, AMOTA는 40.03 → 45.43, ID 스위치는 <span class="hl">0</span>, 트랙 끊김(FRAG)은 202 → 15다. 속도는 FANTrack의 <strong>8.3배</strong>, mmMOT의 <strong>43배</strong>다. "입력을 늘리는 것"보다 "입력 공간을 통일하는 것"이 이겼다는 뜻이다.</p>
+            <p>정직하게 짚을 부분: 이 표는 ECCVW 단편판(arXiv 2008.08063)의 수치다. IROS 정식판은 3D MOTA <span class="hl">76.47</span>(직전 72.23)·<span class="hl">214.7 FPS</span>로 보고한다. 평가 임계와 집계 방식이 달라 두 판의 숫자가 다르므로, <strong>같은 표에 섞어 인용하면 안 된다</strong>. 저장소 문서도 "코드 개선으로 IROS 논문보다 성능이 높다"고 명시한다.</p>
+
+            <h3>숫자 2 — 클래스별·임계별 (현재 코드, docs/KITTI.md)</h3>
+            <table>
+                <tr><th>항목</th><th>sAMOTA</th><th>MOTA</th><th>IDS</th><th>FRAG</th><th>FP</th><th>FN</th><th>FPS</th></tr>
+                <tr><td>Car</td><td>93.34</td><td>86.47</td><td>0</td><td>15</td><td>368</td><td>766</td><td>108.7</td></tr>
+                <tr><td>Pedestrian</td><td>82.73</td><td>73.86</td><td>4</td><td>62</td><td>589</td><td>1965</td><td>119.2</td></tr>
+                <tr><td>Cyclist</td><td>93.78</td><td>84.79</td><td>1</td><td>3</td><td>114</td><td>90</td><td>980.7</td></tr>
+                <tr><td><strong>Overall (3D IoU 0.25)</strong></td><td class="hl">89.62</td><td class="hl">81.71</td><td>5</td><td>80</td><td>1071</td><td>2821</td><td>—</td></tr>
+                <tr><td>Overall (3D IoU 0.5)</td><td>87.43</td><td>78.79</td><td>3</td><td>186</td><td>1468</td><td>3139</td><td>—</td></tr>
+                <tr><td>Car (3D IoU 0.7)</td><td>74.96</td><td>62.48</td><td>0</td><td>173</td><td>1065</td><td>2079</td><td>—</td></tr>
+                <tr><td>Overall (<strong>2D 투영</strong> 평가)</td><td>84.80</td><td>76.47</td><td class="hl">121</td><td>509</td><td>1599</td><td>3559</td><td>—</td></tr>
+            </table>
+            <p>임계를 0.25 → 0.5 → 0.7로 올리면 Car의 sAMOTA는 93.34 → 92.57 → <span class="hl">74.96</span>로 떨어진다(0.7에서 MOTA 62.48, FRAG 173). 여기서 주목할 것은 <strong>같이 떨어지지 않는 값</strong>이다. ID 스위치는 세 임계 모두에서 <span class="hl">0</span>이다. 즉 임계를 조이면 무너지는 것은 <em>동일성 판단</em>이 아니라 <em>상자 정밀도</em>다. 3D MOT의 병목이 "누구인가"가 아니라 "어디에 얼마나 정확히"라는 것을 이 표가 보여준다.</p>
+            <p>가장 극적인 행은 마지막이다. 동일한 결과를 2D로 투영해 채점하면 MOTA는 81.71 → 76.47로 5.2 떨어지고, <strong>ID 스위치는 5 → 121로 24배</strong>가 된다. 보행자는 4 → 119(30배)다. 평가 공간 하나 바꿨을 뿐인데 "추적기의 신뢰성"에 대한 결론이 뒤집힌다.</p>
+
+            <h3>숫자 3 — nuScenes (7클래스, Megvii/CenterPoint 검출)</h3>
+            <table>
+                <tr><th>클래스</th><th>val sAMOTA</th><th>val MOTA</th><th>test sAMOTA</th><th>test MOTA</th></tr>
+                <tr><td>Car</td><td>0.786</td><td>0.667</td><td>0.771</td><td>0.636</td></tr>
+                <tr><td>Pedestrian</td><td>0.775</td><td>0.648</td><td>0.764</td><td>0.624</td></tr>
+                <tr><td>Bicycle</td><td class="hl">0.284</td><td>0.259</td><td class="hl">0.266</td><td>0.233</td></tr>
+                <tr><td>Motorcycle</td><td>0.545</td><td>0.473</td><td>0.494</td><td>0.426</td></tr>
+                <tr><td>Bus</td><td>0.768</td><td>0.661</td><td>0.645</td><td>0.525</td></tr>
+                <tr><td>Trailer</td><td>0.362</td><td>0.324</td><td>0.513</td><td>0.437</td></tr>
+                <tr><td>Truck</td><td>0.583</td><td>0.454</td><td>0.531</td><td>0.392</td></tr>
+                <tr><td><strong>Overall</strong></td><td class="hl">0.586</td><td>0.498</td><td class="hl">0.569</td><td>0.468</td></tr>
+            </table>
+            <p>KITTI에서 0.93을 찍던 시스템이 nuScenes에서는 0.586이다. 이유는 세 가지다. nuScenes 라이다는 32빔으로 희소해 작은 객체의 점 수가 적고, 클래스가 7개로 늘었으며, 무엇보다 <strong>자전거(0.284)·트레일러(0.362)</strong>처럼 형상이 일정하지 않은 객체가 들어왔다. IoU 기반 매칭은 상자 모양이 흔들리는 객체에서 가장 먼저 무너진다. KITTI 3클래스에서 통한 "기하만으로 충분하다"가 7클래스에서는 절반만 참이 된다는 뜻이다.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>지표가 산업 표준이 됐다:</strong> AMOTA·sAMOTA는 nuScenes 추적 벤치마크의 공식 순위 지표로 채택됐다. 논문이 제안한 <em>방법</em>은 학습 기반 추적기(SimTrack, CenterPoint 계열, end-to-end 모델)에 밀렸지만, <em>평가 방식</em>은 6년째 표준이다. "도구를 만든 논문이 알고리즘 논문보다 오래 산다"의 교과서적 사례.</li>
+                <li><strong>모든 3D MOT 논문의 기준선:</strong> IROS판 843회 + ECCVW판 144회 인용, ⭐1,857. KITTI·nuScenes 추적 표에 "AB3DMOT" 행이 빠지는 논문이 거의 없다. 학습 파라미터 0개짜리 베이스라인이 학습 기반 방법과 같은 표에 놓인다는 사실 자체가 이 분야의 벤치마크 문화를 규정했다.</li>
+                <li><strong>재현 난이도가 낮다:</strong> PointRCNN 검출 결과와 KITTI 미니 데이터, 평가 스크립트를 저장소에 함께 넣었다. "데이터셋 받고 검출기 돌린 뒤 우리 코드 실행"이 아니라 <em>검출 결과가 이미 들어 있어서</em> 추적기만 바로 돌려볼 수 있다. 이건 인용보다 실질적인 채택 이유다.</li>
+                <li><strong>실시간 ROS 포팅이 존재:</strong> 서드파티(<code>PardisTaghavi/real_time_tracking_AB3DMOT</code>)로 ROS 노드 버전이 공개돼 실차·시뮬레이터 스택에 바로 붙일 수 있다. 207 FPS는 GPU 없이 나온 수치라 임베디드에서도 여유가 있다.</li>
+                <li><strong>한계 1 — 탐지기가 성능 상한:</strong> Car에서도 FN이 766, 전체 2,821이다. 놓친 검출은 추적기가 되살릴 수 없고, 외형 특징이 없으므로 <em>가려졌다 다시 나타난 객체</em>를 같은 ID로 복구할 방법이 원리적으로 없다.</li>
+                <li><strong>한계 2 — 근접 교차에 구조적으로 약함:</strong> 비용 함수가 3D IoU/중심 거리뿐이라 두 차가 스쳐 지나가며 상자가 겹치는 순간, 구분 정보가 기하밖에 없다. KITTI의 IDS 0은 "장면이 쉽다"는 뜻이기도 하다 — 같은 결과를 2D로 채점하면 121이 된다.</li>
+                <li><strong>한계 3 — 임계 민감:</strong> 3D IoU 0.7에서 Car sAMOTA가 74.96(-18.4p)로 급락한다. 고정밀 위치가 필요한 응용(정밀 측위·맵 매칭)에서는 이 수치를 기준으로 삼아야 한다.</li>
+                <li><strong>한계 4 — 유지보수 모드 + 상용 불가 라이선스:</strong> master 마지막 커밋이 2023-05, 릴리스·태그가 없고 기여자는 사실상 1명이다. 라이선스는 CMU의 <em>학술·비영리 비상업 연구 전용</em>으로, 제품·서비스에 넣으려면 별도 협의가 필요하다. 아이디어(칼만+헝가리안+AMOTA)는 자유롭게 재구현할 수 있지만 <strong>이 코드를 그대로 상용 스택에 넣는 것은 라이선스 위반</strong>이다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>AB3DMOT의 교훈은 "칼만 필터가 딥러닝을 이긴다"가 아니다. 그건 지금 사실이 아니다. 진짜 교훈은 <strong>문제를 단순하게 만드는 조건을 먼저 확인하라</strong>는 것이다. 라이다 점군 + 안정적인 3D 검출기 + 세계 좌표계 변환, 이 세 조건이 갖춰지면 추적은 기하 문제로 축소되고, 그 지점에서는 학습이 이득을 주지 못한다. 반대로 카메라 기반이거나 ego pose가 흔들리거나 클래스가 7개로 늘면 — nuScenes 표가 보여주듯 — 같은 구조가 0.28까지 떨어진다. 구조의 우열이 아니라 <em>전제의 우열</em>이다.</p>
+            <p>두 번째 교훈은 평가 도구의 가치다. 이 논문은 "알고리즘 기여 없음"을 명시했는데도 843회 인용됐다. 이유는 커뮤니티가 <em>비교 가능한 자</em>를 갖게 됐기 때문이다. 지표를 바꾸면 순위가 바뀌고, 순위가 바뀌면 연구 방향이 바뀐다. 3D로 채점하니 ID 스위치가 5, 2D로 채점하니 121이었다는 사실은 "무엇을 측정하느냐가 무엇을 최적화하느냐를 정한다"의 가장 값싼 실증이다.</p>
+            <p>실무 체크리스트로 정리하면 이렇다. (1) 3D 추적을 붙일 때 <strong>ego pose 파이프라인을 먼저 점검하라</strong> — 세계 좌표계 변환이 없으면 등속 모델은 정지 객체에서부터 틀린다. (2) 클래스별로 매처를 다르게 잡아라. 차량은 헝가리안+GIoU, 보행자는 탐욕 매칭, 자전거는 중심 거리 — 이 조합이 코드에 박혀 있는 이유가 있다. (3) <strong>평가를 3D와 2D 두 번 하라</strong>. 두 값의 차이가 곧 "투영이 지운 정보"이고, 그게 실제 배포에서 사라질 위험이다. (4) 상용 제품이라면 코드를 쓰지 말고 논문의 세 부품(10차원 등속 KF, 클래스별 매칭, AMOTA 평가)만 재구현하라. 라이선스가 막는 것은 아이디어가 아니라 배포다.</p>
+            <p>2026년 말의 시점에서 AB3DMOT은 더 이상 SOTA가 아니다. 그러나 <strong>3D 추적 시스템을 만들 때 가장 먼저 돌려보는 기준선</strong>이고, AMOTA는 여전히 리더보드의 언어다. 새 모델을 평가할 때 이 글의 표에 있는 93.34(KITTI Car, IoU 0.25)와 0.586(nuScenes val)을 넘지 못한다면, 개선은 모델이 아니라 전처리(ego pose·검출기)에서 찾아야 한다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2008.08063" target="_blank">https://arxiv.org/abs/2008.08063</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/2008.08063v1" target="_blank">https://arxiv.org/pdf/2008.08063v1</a></p>
+            <p>코드: <a href="https://github.com/xinshuoweng/AB3DMOT" target="_blank">https://github.com/xinshuoweng/AB3DMOT</a></p>
+            <p>프로젝트 페이지: <a href="https://www.xinshuoweng.com/projects/AB3DMOT/" target="_blank">https://www.xinshuoweng.com/projects/AB3DMOT/</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
