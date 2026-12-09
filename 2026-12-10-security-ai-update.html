@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-10</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-10 | <i class="fa-solid fa-tags"></i> Daily News, NemesIIS, IIS2Bleed, ASP.NET, glibc, gVisor, Ivanti ITSM, Fortinet, ICS, Rockwell, Emperador, Chrome, Firefox, Munich Re, ClickFix, AI Agent, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+
+            <h2>1. NemesIIS(CVE-2026-142748) — 공개 24시간 만에 실제 악용, CISA KEV 등재</h2>
+            <p>클래식 <strong>ASP.NET</strong>의 치명적 결함이 패치 공개 하루도 안 돼 실제 공격에 쓰였다. <code>CVE-2026-142748</code>(CVSS 9.8)은 <strong>IIS + .NET Framework</strong> 조합에서 런타임 컴파일이 켜진 애플리케이션을 대상으로 하며, 인증 없이 HTTP 요청 한 번으로 코드를 실행할 수 있다. .NET 5 이상과 .NET Core는 영향을 받지 않는다.</p>
+            <ul>
+                <li><strong>이름과 발견 경로:</strong> Searchlight Cyber가 <strong>NemesIIS</strong>로 명명. <em>OpenAI의 'Daybreak' AI 모델을 써서 찾아냈다</em>고 밝혔다 — 취약점 발견 자체가 AI 워크플로의 산출물이 된 사례다.</li>
+                <li><strong>악용 정황:</strong> Previdian은 자사 센서에 <strong>16개 공격자 IP에서 126회 악용 시도</strong>가 들어왔다고 밝혔다(192.236.152[.]52, 23.95.230[.]28, 188.253.112[.]109 등). watchTowr도 실제 악용을 확인했고, Defused Cyber는 SharePoint·Exchange 허니팟에서 <em>변형된 경로 순회(traversal)</em> 시도를 관측했다.</li>
+                <li><strong>아직 성공 사례는 없음:</strong> 현재까지 관측된 시도는 응답 본문·헤더에 식별 마커를 남겨 RCE 성립 여부를 확인하는 <strong>탐침(test)</strong> 단계다. 다만 watchTowr의 표현대로 "<code>/default.aspx</code> 경로를 누가 더 많이 찾는지 경쟁"이 시작됐다.</li>
+                <li><strong>노출 규모:</strong> VulnCheck 집계로 IIS·ASP.NET을 서비스하는 <strong>인터넷 노출 호스트가 최소 220만 대</strong>. 프레임워크 자체의 결함이라 개별 앱 패치로는 막을 수 없다.</li>
+                <li><strong>마감:</strong> CISA는 12-09 KEV에 등재하고 <strong>12-12까지</strong> 패치를 요구했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html" target="_blank">The Hacker News - Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure</a>, <a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/" target="_blank">BleepingComputer - NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks</a></p>
+
+            <h2>2. IIS2Bleed(CVE-2026-145705) — 7.5점짜리 메모리 유출이 ASP.NET 키 탈취 → RCE로 이어진다</h2>
+            <p>같은 IIS 평면에서 <strong>HTTP.sys</strong> 드라이버의 메모리 유출 결함이 연구자들에 의해 무인증 RCE 체인으로 승격됐다. 원래 7.5점으로 분류됐던 <code>CVE-2026-145705</code>는 네트워크에서 접근 가능한 누구에게나 서버 메모리를 흘린다.</p>
+            <ul>
+                <li><strong>체인 구조:</strong> HWG Sababa와 Equixly는 랩 환경에서 유출된 메모리에서 <strong>ASP.NET machineKey</strong>를 복원하고, 이를 이용해 <strong>ViewState를 위조</strong>해 IIS에서 코드를 실행하는 경로를 시연했다.</li>
+                <li><strong>실무적 의미:</strong> IIS 서버에서 machineKey가 새면 단일 요청 취약점이 아니라 <em>신뢰 경계 전체</em>가 무너진다. Exchange·SharePoint·사내 업무 앱이 모두 같은 키 체계를 공유하는 경우가 많다.</li>
+                <li><strong>패치:</strong> 12월 패치데이에 수정됐다. IIS를 쓰지 않는 서버도 HTTP.sys는 커널 드라이버로 상주하므로 서버 코어 전체에 적용해야 한다.</li>
+                <li><strong>NemesIIS와의 관계:</strong> 별개 CVE지만 같은 날 같은 표면(IIS/ASP.NET)에서 터졌다. 두 결함을 함께 보면 "웹 서버 계층이 2026년 12월의 주 전장"이라는 그림이 나온다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html" target="_blank">The Hacker News - IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers</a>, <a href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/" target="_blank">BleepingComputer - Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE</a></p>
+
+            <h2>3. glibc CVE-2026-136270 — 26년 전 코드가 setuid 권한 상승 통로로 남아 있었다</h2>
+            <p>GNU C 라이브러리 유지관리자들이 4건의 결함을 공개했고, 그중 <code>CVE-2026-136270</code>(CVSS 7.8)이 가장 심각하다. 영향 범위는 <strong>glibc 2.2 ~ 2.44</strong>로, 가장 오래된 릴리스가 <strong>2000년 11월 10일</strong>자다 — 결함이 배포판에 존재해 온 기간이 약 <strong>26년</strong>이다.</p>
+            <ul>
+                <li><strong>원인:</strong> 보안 실행 모드(<code>AT_SECURE</code>)로 넘어가는 환경에서 <code>OUTPUT_CHARSET</code> 환경변수를 제거하지 않는다. setuid 바이너리처럼 소유자 권한으로 실행되는 프로그램에 공격자가 이 변수를 실어 보내면 번역 메시지 처리 경로를 통해 권한을 올릴 수 있다.</li>
+                <li><strong>전제 조건:</strong> 이미 로컬 접근 권한이 있고, 프로그램 환경을 제어할 수 있어야 하며, 표준 setuid 프로그램을 실행할 수 있어야 한다. 원격에서 바로 뚫리는 유형은 아니다.</li>
+                <li><strong>수정 버전:</strong> Ubuntu 26.10(<code>libc6 2.44-1ubuntu2.2</code>) · 26.04 LTS(<code>2.43-2ubuntu2.8</code>) · 24.04 LTS(<code>2.39-0ubuntu8.13</code>) · 22.04 LTS(<code>2.35-0ubuntu3.19</code>), Debian 13 trixie(<code>2.41-12+deb13u6</code>) · 12 bookworm(<code>2.36-9+deb12u15</code>).</li>
+                <li><strong>아직 빈 곳:</strong> Debian testing(forky)은 공개 시점까지 취약으로 표기됐고, Ubuntu 20.04·18.04 LTS는 '평가 필요' 상태였다. 업스트림 수정은 2.45에 들어가고 배포판은 백포트로 대응한다 — <em>설치된 버전이 2.45 미만이라는 사실만으로 취약 판정하면 안 된다</em>.</li>
+                <li><strong>운영 주의:</strong> Corgea는 업데이트 후 <strong>재부팅</strong>을 권고한다(실행 중 프로세스는 옛 라이브러리를 계속 물고 있다). 즉시 패치가 어려우면 setuid 바이너리가 없는 컨테이너·VM에서 신뢰할 수 없는 CI 작업을 돌리는 것이 차선책이다. musl 기반(Alpine)은 해당 라이브러리를 따로 설치하지 않는 한 영향 없다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" target="_blank">The Hacker News - 26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian</a>, <a href="https://cybersecuritynews.com/26-year-old-linux-glibc-security-flaws/" target="_blank">CyberSecurityNews - 26-Year-Old Linux glibc Security Flaws Let Attackers Escalate Privileges</a></p>
+
+            <h2>4. Ivanti ITSM CVE-2026-126124(CVSS 10.0) — 공개 다음 날 허니팟에 공격이 들어왔다</h2>
+            <p>Ivanti가 IT 서비스 관리(ITSM, 구 Neurons for ITSM) 플랫폼의 <strong>최고 심각도 역직렬화 결함</strong>을 패치했다. <code>CVE-2026-126124</code>는 인증 없이, 낮은 복잡도로 원격 코드 실행이 가능하다.</p>
+            <ul>
+                <li><strong>함께 고친 것:</strong> 고위험 SQL 주입 3건 — <code>CVE-2026-126125</code>·<code>126126</code>·<code>126127</code>. 낮은 권한의 원격 공격자가 임의 SQL 문을 실행할 수 있다.</li>
+                <li><strong>패치 위치:</strong> 클라우드 ITSM은 <strong>2026년 11월 8일자로 이미 갱신</strong>됨(고객 조치 불필요). 온프레미스는 <strong>ITSM 2026.3.1.3</strong> 및 2025.3·2025.4·2026.1·2026.2용 11월 보안 업데이트로 수정.</li>
+                <li><strong>실제 시도:</strong> Previdian은 공개 하루 뒤 허니팟에서 <strong>.NET 역직렬화 페이로드가 담긴 HTTP POST</strong>를 포착했다. 페이로드는 PowerShell로 Windows 명령을 실행하고 외부 서버로 아웃바운드 연결을 걸어 RCE 성립을 확인하는 구조였다.</li>
+                <li><strong>귀속은 미확정:</strong> 공격자가 이 신규 결함을 노린 것인지, 9월에 패치된 유사 결함 2건을 노린 것인지 아직 구분되지 않는다. Previdian은 페이로드를 공개하지 않고 있으며, 어떤 결함도 '알려진 악용'으로 분류하지 않았다. Ivanti도 공개 시점에 고객 피해를 인지하지 못했다고 밝혔다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/" target="_blank">BleepingComputer - Ivanti warns of max-severity ITSM remote code execution flaw</a>, <a href="https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/" target="_blank">SecurityWeek - Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light</a></p>
+
+            <h2>5. gVisor 4개 결함 체인 — 기본 설정 그대로 호스트 root 디스크까지 탈출</h2>
+            <p>구글이 신뢰할 수 없는 코드 실행용으로 만든 샌드박스 <strong>gVisor</strong>에서 컨테이너 이미지 하나로 호스트의 root 권한을 얻는 체인이 나왔다. 취약점 발견 플랫폼 <strong>Xint</strong> 연구팀의 실험 결과이며, <em>"특별한 플래그나 추가 설정이 필요 없었다"</em>고 명시했다.</p>
+            <ul>
+                <li><strong>구조:</strong> gVisor는 호스트 커널 대신 자체 애플리케이션 커널 <strong>Sentry</strong>가 시스템 콜을 가로챈다. 결함 3건은 기본 시스템 콜 차단 구성요소인 <code>systrap</code>에, 1건은 호스트 파일 직접 접근 기능인 <code>DirectFS</code>에 있었다.</li>
+                <li><strong>네 가지 결함:</strong> ① 헬퍼 스레드 설정 실패 시 쓰기 가능 메모리를 남겨둠 ② 새 헬퍼 프로세스 식별 결과를 검증 없이 신뢰 ③ 두 주체가 같은 seccomp 알림 핸들을 보유 ④ 대상 파일 종류를 확인하기 전에 호스트 파일 쓰기 핸들을 염.</li>
+                <li><strong>영향 범위:</strong> <code>release-20261019.0</code> ~ <code>release-20261109.0</code>. 첫 수정은 <code>release-20261116.0</code>(DirectFS), 권장은 <strong><code>release-20261130.0</code></strong>(systrap 3건 수정, 체인 차단).</li>
+                <li><strong>CVE 없음 · 우회 보고 있음:</strong> 공개 시점까지 CVE ID가 부여되지 않았고 실제 공격 사례도 없다. 다만 연구팀은 <em>이전 수정 중 하나를 우회하는 방법</em>도 신고해 검토 중이다.</li>
+                <li><strong>업데이트 단위:</strong> <code>runsc</code> 바이너리만이 아니라 <strong>containerd shim과 sidecar 바이너리까지</strong> 함께 갱신해야 한다. 연구팀은 임시 완화책이나 탐지 지침을 제시하지 않았다 — 업데이트가 유일한 remedy다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" target="_blank">The Hacker News - Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</a></p>
+
+            <h2>6. Caspian Raven — 러시아 연계 조직이 중앙아시아·캅카스 36개 기관을 겨냥</h2>
+            <p>체크포인트 리서치(CPR)가 에너지·국방·정부·항공 분야를 대상으로 한 첩보 캠페인을 <strong>Caspian Raven</strong>으로 명명했다. 카자흐스탄·우즈베키스탄·아르메니아·아제르바이잔·조지아·튀르키예의 <strong>36개 기관</strong>이 표적이다.</p>
+            <ul>
+                <li><strong>귀속:</strong> 러시아 국가 지원 조직으로 평가된다. 인포섹 문서에서 TAG-110·UAC-0063과 지속성·응답 확인 기법을 공유하며, 이 클러스터는 <strong>APT28</strong>과 겹치는 것으로 알려져 있다. 2026년 10월에 처음 식별됐다.</li>
+                <li><strong>접근·유지:</strong> <strong>리버스 SSH 터널</strong>로 대화형 원격 접근을 열고, Windows에는 <strong>Cloudflare Tunnel(cloudflared)</strong>을 배포해 접근을 유지한다. 내부 네트워크에서 SMB 서비스를 스캔한다.</li>
+                <li><strong>최종 목표:</strong> <em>Exchange 사서함의 메일 수집</em>. 탈취한 계정으로 추가 피싱 메일을 뿌려 캠페인을 스스로 확장하는 구조다.</li>
+                <li><strong>초기 침투:</strong> 인터넷에 노출된 <strong>FortiGate 방화벽과 SSL-VPN</strong> 게이트웨이, OWA 서버를 대상으로 여러 계정에 흔한 비밀번호를 동시에 시도하는 <em>패스워드 스프레이</em>, 스피어피싱, 정상 터널링 도구 악용이 주 수단이다. 공격자 인프라는 우크라이나의 IP 카메라를 스캔하는 데도 쓰였다.</li>
+                <li><strong>실제 체인:</strong> VBA 매크로가 든 Word 문서 → 사용자가 콘텐츠 활성화 → 문서 사본을 Word 시작 폴더의 <em>템플릿</em>으로 저장해 Word가 켜질 때마다 매크로가 다시 실행 → 96개 호스트명(regiontoday[.]com 등)에 시스템 메타데이터를 담은 HTTP 요청을 순차 전송 → 응답이 <code>@--@</code> 마커로 시작하면 나머지 본문을 다음 단계 VBA 코드로 해석.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" target="_blank">The Hacker News - Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</a></p>
+
+            <h2>7. TURNTAG — 취약점 없이 Rockwell PLC 300대의 알람과 공정값을 바꿨다</h2>
+            <p>Dragos가 <strong>10번째 ICS 특화 악성코드</strong>로 <strong>TURNTAG</strong>를 공개했다. 물·하수도·석유가스·제조 현장의 인터넷 노출 <strong>Rockwell Automation PLC</strong>를 대규모로 겨냥했으며, 조직은 <strong>Struvite</strong>로 추적된다.</p>
+            <ul>
+                <li><strong>연계:</strong> 친이란 해커티비스트 <strong>Cyber Aveng3rs(일명 Bauxite)</strong>와 겹친다. 2026년 3월부터 인터넷 노출 OT·ICS 장비에 파괴적 작전을 벌여 온 그룹으로 평가된다.</li>
+                <li><strong>핵심 성질 — 취약점을 쓰지 않는다:</strong> TURNTAG는 <strong>산업 프로토콜의 정상 기능</strong>으로 컨트롤러 설정과 공정값을 바꾼다. 취약점 익스플로잇도, 컨트롤러·관리 자격증명도 필요 없다. Dragos는 "운영자가 하는 방식 그대로" 읽고 쓰는 <em>작은 Python 도구</em>라고 설명했다.</li>
+                <li><strong>규모:</strong> 2026년 7월 말 실행에서 <strong>공개 접근 가능한 CompactLogix PLC 300대 이상</strong>에 적용됐다. 프로그램 파일을 지우거나 변조하고, 운영자를 잠그고, 태그 값을 덮어쓰고, HMI 표시를 조작한다.</li>
+                <li><strong>왜 위험한가:</strong> "TURNTAG가 값을 쓴 컨트롤러는 물리적 변화가 보고될 때까지 정상 가동으로 보일 수 있다" — 알람을 무음으로 만들고 설비를 운전 한계까지 밀어붙이는 것이 목적이다. 보건·환경 사고로 직결된다.</li>
+                <li><strong>노출 통계:</strong> Forescout 집계로 2026년 8월 3일 기준 <strong>44818 포트를 여는 장비 4,407대</strong>. 65%가 미국, 캐나다 12%, 스페인 3%. 미국 기기의 <strong>70%가 셀룰러 라우터</strong>를 통해 대형 이동통신망에 붙어 있다. 최다 기종은 MicroLogix 1400(50%).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" target="_blank">The Hacker News - New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs</a></p>
+
+            <h2>8. Emperador, 서명된 취약 드라이버로 30개 벤더 보안제품을 5초마다 죽인다</h2>
+            <p>지난 9일 넥슬레 피해를 주장한 것으로 전해진 랜섬웨어 조직 <strong>Emperador</strong>의 실제 공격 도구가 공개됐다. Symantec 위협 헌터 팀은 이 조직이 <strong>SystemKiller</strong>라는 자체 도구로 암호화 전에 보안 제품을 무력화한다고 밝혔다.</p>
+            <ul>
+                <li><strong>BYOVD:</strong> 마이크로소프트가 서명한 커널 드라이버 <code>KSLDriver.sys</code>를 악용해 커널 모드 접근을 얻는다. 오픈소스 <code>DefenderKiller</code>를 수정·확장한 변형이며, Symantec은 이 도구를 자사 텔레메트리나 공개 보고서에서 본 적이 없다고 밝혔다.</li>
+                <li><strong>타깃 목록:</strong> 해시된 프로세스 이름 <strong>1,210개</strong>를 내장하고, 연구팀이 그중 <strong>138개</strong>를 식별했다. 최소 <strong>30개 벤더</strong> 제품이 포함되며 Microsoft·CrowdStrike·SentinelOne·Sophos·ESET·Kaspersky·McAfee·Trend Micro·Bitdefender가 이름을 올렸다. 종료한 프로세스가 재시작되지 않도록 <strong>5초 주기로 반복</strong> 종료한다.</li>
+                <li><strong>암호화:</strong> ChaCha20 + 하드코딩된 32바이트 키 + 파일별 랜덤 nonce. Windows·Linux 빌드가 모두 있고, CIS 지역 <strong>12개국을 제외</strong>해 러시아 연계 가능성을 시사한다. 전체·부분 암호화 모드를 지원하고 백업·섀도 복사본·안전 모드·작업 관리자·레지스트리 편집기를 끈다.</li>
+                <li><strong>규모:</strong> 최소 2026년 8월부터 활동, 유출 사이트에 <strong>피해자 63곳</strong> 게시. 최근 침해에서는 금융 서비스 기업을 뚫은 뒤 같은 그룹 계열의 <em>첨단 제조사</em>로 횡이동해 두 곳 모두에 Rust 기반 암호화기를 배포했다.</li>
+                <li><strong>AI 흔적:</strong> 일부 스크립트가 <em>AI 지원 개발</em> 패턴과 일치한다고 Symantec은 지적했다. 9일 글에서 다룬 'Nestlé 협박'의 공격자 측 실체가 이번에 구체화된 셈이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/" target="_blank">BleepingComputer - Emperador ransomware uses new SystemKiller tool to disable security</a>, <a href="https://cybersecuritynews.com/emperador-ransomware-uses-systemkiller/" target="_blank">CyberSecurityNews - Emperador Ransomware Uses SystemKiller to Disable Security Software From 30 Vendors</a></p>
+
+            <h2>9. Fortinet FortiManager·FortiAnalyzer — 3,065대가 인터넷에 노출</h2>
+            <p>Censys가 12월 8일 기준 <strong>FortiAnalyzer·FortiManager 3,065대</strong>가 공인 인터넷에서 응답한다고 밝혔다. 이 중 절반 정도가 관련 TCP 포트 중 최소 하나를 열고 있었지만, 스캔만으로 실제 취약 여부는 확정하지 못했다.</p>
+            <ul>
+                <li><code>CVE-2026-126261</code>(9.0, FortiManager): <strong>FGFM 서비스(TCP 541)</strong>의 인가 결함. FortiManager가 등록 비밀번호를 검증하기 <em>전에</em> 코드·명령을 실행할 수 있다.</li>
+                <li><code>CVE-2026-126262</code>(9.3, FortiAnalyzer·FortiManager): <strong>OFTP 서비스(TCP 514)의 SQL 주입</strong>으로 무인증 코드·명령 실행.</li>
+                <li><code>CVE-2026-126260</code>: 세 번째 치명 결함. 영향을 받는 장비가 공격자를 대신해 요청을 보내게 만들 수 있다.</li>
+                <li><strong>상태:</strong> 세 건 모두 11월 10일 공개됐고 CVSS v3.1 기준 9.0·9.0·9.3. Fortinet은 어느 것도 '알려진 악용'으로 표기하지 않았다. 관리 평면 장비는 한 번 뚫리면 아래 모든 방화벽 정책이 넘어가므로 노출 자체를 줄이는 것이 우선이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/critical-fortinet-vulnerabilities/" target="_blank">CyberSecurityNews - Critical Fortinet Flaws Threaten Remote Server Takeover as Censys Finds 3,100 Exposed Hosts</a></p>
+
+            <h2>10. Chrome 159·Firefox 162 — 하루에 387건, 그중 100건이 use-after-free</h2>
+            <p>구글과 모질라가 같은 날 보안 업데이트를 냈다. 합계 <strong>387개 취약점</strong>이 수정됐고, 이 중 <strong>100건이 use-after-free</strong>다.</p>
+            <ul>
+                <li><strong>Chrome 159:</strong> <strong>273건</strong> 수정, 치명 6건. 175건은 구글 내부에서 발견, <em>약 20건은 Anthropic과 OpenAI 연구자들이 신고</em>했다. 유형은 UAF 64 · 부적절 인가 41 · 인가 누락 22 · 미초기화 리소스 21 · 범위 초과 읽기/쓰기 17 · 버퍼 오버플로 15. 외부 신고 29건에 약 <strong>8만 6,000달러</strong> 포상금을 지급했고 42건은 금액 미공개.</li>
+                <li><strong>Firefox 162:</strong> <strong>114건</strong> 수정(고위험 61 · 중간 33). UAF 36 · 경계 처리 오류 25 · 무효 포인터 9 · 사이트 격리 6, 권한 상승·샌드박스 탈출 다수. <em>OpenAI 보안 연구팀이 26건을 신고</em>해 크레딧에 올랐다.</li>
+                <li><strong>Thunderbird 162:</strong> 121건 수정. Firefox ESR 153.9·ESR 115.47·Thunderbird 153.9에도 같은 수정이 반영됐다.</li>
+                <li><strong>악용 여부:</strong> 양쪽 모두 야생 악용 정황은 없다고 밝혔다. 다만 100건의 UAF는 향후 익스플로잇 연구의 원료가 되므로 지연 업데이트는 곧 공격 표면이 된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/" target="_blank">SecurityWeek - Chrome, Firefox Updates Patch 387 Vulnerabilities</a></p>
+
+            <h2>11. Munich Re 그룹 — ERGO·MEAG 포함 전 세계 대외 시스템을 내렸다</h2>
+            <p>독일 재보험사 <strong>Munich Re</strong>가 그룹 계열사 여러 곳에 대한 사이버 공격을 탐지하고, 예방 조치로 <strong>전 세계 대외 인터넷 노출 시스템을 전부 오프라인</strong>으로 전환했다. 대상에는 <strong>Munich Re·ERGO(1차 보험)·MEAG(자산운용)</strong>이 포함된다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> 지난주 공격을 탐지, 12월 7일 성명 발표. 현재 중요도 순으로 단계적 복구 중이며 <strong>완전 복구에는 상당한 시간</strong>이 걸릴 수 있다고 밝혔다.</li>
+                <li><strong>데이터 유출:</strong> 확인되지 않았다. 블룸버그는 고객 정보 접근 여부를 조사 중이라고 보도했다. 수요일 오전까지 책임을 주장한 조직은 없었다.</li>
+                <li><strong>시사점:</strong> 보험·재보험은 사고 데이터의 최종 집적지다. 이번 대응은 "일부만 격리"가 아니라 <em>대외면 전면 차단</em>이었고, 그 자체가 복구 비용을 키우는 선택이다. 침해 범위가 확정되지 않았을 때 어떤 경계를 먼저 닫을지가 인시던트 대응 설계의 문제로 남는다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/" target="_blank">SecurityWeek - Cyberattacks Hit Several Munich Re Group Companies</a></p>
+
+            <h2>12. ClickFix가 'OpenCode' AI 에이전트를 원격 실행기로 썼다 — 악성코드 대신 자연어 지시</h2>
+            <p>마이크로소프트 위협 인텔리전스가 암호화폐 가격 사이트에서 시작되는 ClickFix 캠페인을 공개했다. 가짜 CAPTCHA로 사용자를 속여 <strong>Windows 실행 창에 PowerShell 명령을 붙여넣게</strong> 만드는 수법이다.</p>
+            <ul>
+                <li><strong>설치되는 것:</strong> Chrome 계열 브라우저(Chrome·Edge·Brave·Opera) 확장 프로그램과, 없으면 <strong>OpenCode</strong> 애플리케이션까지 함께 설치된다. OpenCode는 LLM에 연결해 파일 읽기·수정·명령 실행을 자동화하는 <em>정상 오픈소스 AI 코딩 에이전트</em>다(10월에 자체 보안 사고가 있었다).</li>
+                <li><strong>지속성:</strong> <code>PDFViewerMaintenance</code> 이름의 예약 작업을 등록해 <strong>매시간</strong> 새 사본을 내려받는다. 확장 프로그램을 복구하고 AI 태스크 러너를 갱신·재실행한다.</li>
+                <li><strong>핵심 전환 — 하드코딩 대신 프롬프트:</strong> 공격자는 악성 동작을 코드에 박아 넣지 않고, <strong>자연어 프롬프트</strong>로 에이전트에게 피해자 PC에서 할 일을 지시한다. 러너는 작업 완료 확인, 실패 시 재시도, 모델 불가용 시 폴백 모델 전환까지 구현했다.</li>
+                <li><strong>C2 이중화:</strong> C2 서버에 접속할 수 없으면 <strong>GitHub 저장소에서 다른 프롬프트</strong>를 가져온다. 데이터 탈취 지시는 "긴급 백업 작업"으로 위장해 시스템 정보와 문서를 모으게 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/" target="_blank">BleepingComputer - ClickFix attacks install OpenCode AI agent to steal victim's data</a></p>
+
+            <h2>13. Neural Override — 5분마다 스스로 판단하는 트로이목마</h2>
+            <p>Unit 42가 12월 2일 보고서에서 <strong>Neural Override</strong>를 공개했다. Python으로 작성된 Windows RAT로, 오퍼레이터의 명령을 기다리지 않고 <strong>자율 모드(autopilot)</strong>로 동작할 수 있다.</p>
+            <ul>
+                <li><strong>동작 주기:</strong> 약 <strong>5분마다</strong> 감염 PC 상태(호스트명·운영체제·실행 프로세스·디스크 사용량)를 수집하고, <strong>OpenRouter</strong>를 경유해 LLM에 "다음에 무엇을 할지" 물어 내장 액션 중 하나를 고른다 — 파일 암호화, Microsoft Defender 변조, 재부팅 후 재실행 등록.</li>
+                <li><strong>중요한 구분:</strong> AI가 랜섬웨어를 <em>작성</em>하는 것이 아니다. 암호화·보안 무력화 코드는 이미 들어 있고, 모델은 <strong>실행 시점의 선택</strong>만 담당한다. 앞서 보고된 LAMEHUG가 모델로 <em>명령을 생성</em>한 것과 다른 지점이다.</li>
+                <li><strong>지휘 채널:</strong> Telegram으로 지시를 받는다. 보고서는 감염 경로와 특정 표적을 확정하지 못했다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ai-powered-malware-2/" target="_blank">CyberSecurityNews - New AI-Powered Malware Can Decide When to Encrypt Files and Disable Windows Security</a></p>
+
+            <h2>14. SCMBANKER — 진짜 은행 사이트에 남겨둔 채 송금 계좌만 바꾼다</h2>
+            <p>Elastic Security Labs가 멕시코 은행·핀테크·결제대행·암호화폐 거래소 고객을 겨냥한 <strong>REF6045</strong> 캠페인을 공개했다. Windows 악성코드 <strong>SCMBANKER</strong>는 피해자를 가짜 사이트로 유인하지 않는다.</p>
+            <ul>
+                <li><strong>수법:</strong> 클립보드에 복사된 <strong>송금 계좌 정보를 감시</strong>하다가 공격자 계좌로 바꿔치기한다. 고객은 정상 은행 사이트에 로그인해 "의도한 계좌번호"를 붙여넣고 승인하지만, 실제 송금은 다른 곳으로 간다.</li>
+                <li><strong>감염:</strong> ClickFix(가짜 인증 프롬프트)로 시작해, 설치 단계에서 <strong>전체 화면 Edge 창에 가짜 Windows 업데이트</strong>를 띄우고 관리자 승인을 반복 요구한다. 업데이트 화면이 UAC 프롬프트를 정상 유지보수처럼 보이게 만든다.</li>
+                <li><strong>실행 구조:</strong> VBScript가 여러 PowerShell 모듈을 띄우고, 레지스트리 항목과 사본으로 지속성을 확보한다.</li>
+                <li><strong>AI 흔적:</strong> Pulsedive는 12월 8일 분석에서 상세한 <em>스페인어 주석</em>과 반복되는 섹션 배너가 LLM 사용 가능성을 시사한다고 밝혔다. 다만 어떤 모델인지, 실행 중 AI에 의존하는지는 확인되지 않았다 — 사기 자체는 스크립트와 경우에 따라 사람 운영자에 의존한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/scmbanker-malware/" target="_blank">CyberSecurityNews - Hackers Use AI-Assisted SCMBANKER Malware to Hijack Banking Sessions and Redirect Payments</a></p>
+
+            <h2>15. 사이버 범죄 — Breached.st 운영자 신원 추적, DocSend로 가짜 지갑 앱 유포</h2>
+            <p>범죄 생태계 쪽에서는 '이름'과 '브랜드'가 계속 신뢰의 근거로 쓰이고, 그 신뢰가 무너지는 사건이 나왔다.</p>
+            <ul>
+                <li><strong>HasanBroker 추적:</strong> DeXpose는 12월 6일 조사에서 탈취 데이터 포럼 <strong>Breached.st</strong> 운영자 HasanBroker를 <strong>보스니아 헤르체고비나</strong> 거주자로 지목했다. 단서는 관리자가 스스로 공개한 Telegram 핸들 <code>@hasanBr0ker</code>였고, 여기서 TikTok·Instagram 등으로 연결을 따라갔다. 그는 2026년 초 <em>breachforums[.]cz</em>에서 <code>diencracked</code>와 함께 시작해 breached[.]st로 옮겼다. <strong>민간 기업의 OSINT 귀속이며 법 집행기관의 공식 신원 확인은 아니다</strong> — 악성코드가 아니라 프로필·게시 시각·이미지·계정 메타데이터 비교로 나온 결론이다.</li>
+                <li><strong>DocSend 피싱:</strong> SlowMist는 <strong>실제 Dropbox DocSend 페이지</strong>에서 시작하는 캠페인을 분석했다. 첫 화면에 "Viewing Restricted" 안내와 "Download App" 버튼이 있지만 <em>둘 다 이미지로 박아 넣은 것</em>이라 DocSend가 만든 경고가 아니다. 버튼은 <code>docsend[.]com</code>에서 <code>docsend[.]biz</code>로 넘기고, 여기서 <strong>ClickOnce 설치 프로그램</strong>을 받게 한다.</li>
+                <li><strong>결과물:</strong> 가짜 Ledger·Trezor 앱이 설치되고, 지갑 <strong>복구 문구(recovery phrase)를 Telegram으로 전송</strong>한다. 가짜 Ledger 앱은 비밀번호까지 수집한다. 연구팀은 파일·설정·코드를 정적으로 분석했으며 실제 감염이나 자금 탈취는 확인되지 않았다고 명시했다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hasanbrokers-hidden-identity/" target="_blank">CyberSecurityNews - HasanBroker's Hidden Identity Allegedly Exposed</a>, <a href="https://cybersecuritynews.com/hackers-abuse-docsend/" target="_blank">CyberSecurityNews - Hackers Abuse DocSend to Spread Fake Ledger and Trezor Apps</a></p>
+
+            <h2>16. CVE 동향 — 72시간 4,640건, 상위 10건이 전부 10.0점</h2>
+            <p>NVD 기준 <strong>2026-12-06 ~ 12-09 72시간 창에 4,640건</strong>이 공개됐다(수집 상한 2,000건, 2,640건은 페이징 미완). 심각도가 부여된 <strong>1,613건</strong> 중 치명 134 · 고위험 789 · 중간 648 · 낮음 42이며, 나머지 387건은 아직 <strong>CVSS 채점 전(UNSCORED)</strong>이다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-97388</code></td><td>Sylius PayPal 플러그인</td><td>1.7.9·2.0.11 이전 무인증 환불 웹훅(POST /paypal-webhook/api/) 처리 결함</td></tr>
+                <tr><td>10.0 ×2</td><td><code>CVE-2026-96783</code>·<code>96784</code></td><td>MaxKey (SSO/IAM)</td><td>OAuth2·OIDC·SAML·CAS·JWT·SCIM 지원 제품의 인증 우회</td></tr>
+                <tr><td>10.0 ×2</td><td><code>CVE-2026-85282</code>·<code>85283</code></td><td>Enclave (AI 에이전트 JS 샌드박스)</td><td>2.15.0 이전 <code>sanitizeValue</code>·<code>createSecureProxy</code>에서 샌드박스 탈출</td></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-146998</code></td><td>MISP + simdjson_plus 1.0.0</td><td>PHP 확장 인코더의 버퍼 오버플로</td></tr>
+                <tr><td>10.0 ×4</td><td><code>CVE-2026-146731</code>·<code>145892</code>·<code>145893</code>·<code>145894</code></td><td>D-Link DCS-931L·DCS-6501LH IP 카메라</td><td>웹 인터페이스·RTSP·StreamProxy의 명령 실행</td></tr>
+            </table>
+            <ul>
+                <li><strong>읽는 법:</strong> 등급이 붙은 건수는 창을 하루 옮기면 급락한다(최근분이 채점 전이기 때문). <strong>총량 증감 비교는 totalResults로만</strong> 하고, 등급은 "1,613건 중" 형태로 서술해야 한다.</li>
+                <li><strong>구성 변화:</strong> 지난주 상위권을 채웠던 가정용 라우터가 빠지고 <strong>AI 에이전트 샌드박스(Enclave 2건)·SSO/IAM(MaxKey 2건)·결제 플러그인(Sylius PayPal)·IP 카메라(D-Link 4건)</strong>가 올라왔다. '권한을 들고 있는 계층'과 '방치된 펌웨어'가 동시에 최상위라는 뜻이다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NVD - NIST National Vulnerability Database</a></p>
+
+            <h2>17. CISA KEV 마감 달력 — 12-09에 6건 신규 등재, 12-12가 1차 마감</h2>
+            <p>카탈로그는 <strong>1,821건</strong>으로 늘었다. 12월 9일 하루에 <strong>6건</strong>이 새로 등재됐고, 그중 4건의 마감이 <strong>12-12</strong>다.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>제품</th><th>요지</th></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-142748</code></td><td>Microsoft .NET Framework</td><td>ASP.NET 동적 컴파일 파이프라인 코드 주입 → 무인증 RCE (NemesIIS)</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-52910</code></td><td>Linux Kernel</td><td>BPF reuseport 경쟁 조건 → use-after-free</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-145717</code></td><td>F5 BIG-IP APM</td><td>VDI 프로파일 구성 시 eval 주입</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-131530</code></td><td>Cisco Secure Email Gateway</td><td>Anti-Spam 헤더 파싱의 eval 주입, 무인증</td></tr>
+                <tr><td>12-09</td><td>12-23</td><td><code>CVE-2026-23871</code></td><td>Meta / WhatsApp</td><td>공격자 제어 URL의 미디어로 대상 IP 노출</td></tr>
+                <tr><td>12-09</td><td>12-23</td><td><code>CVE-2026-144435</code></td><td>F5 AI Guardrails / Red Team</td><td>SSRF (비기본 설정 <code>CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL</code> 필요)</td></tr>
+                <tr><td>12-07</td><td><strong>12-10 (오늘)</strong></td><td><code>CVE-2026-145693</code></td><td>Microsoft Exchange Server</td><td>OWA XSS — <em>패치 여부를 두고 매체 보도가 엇갈린 결함</em></td></tr>
+            </table>
+            <ul>
+                <li><strong>⚠️ 경과(기한 지남):</strong> Azure APIM <code>CVE-2026-139934</code>·PingIDM <code>CVE-2026-80325</code>·<code>80326</code>(12-07), Rejetto HFS(12-03), GeoServer 2건·Drupal(11-30), Juniper·Xen Orchestra(11-28), Danfoss(12-09). 목록에 남아 있다면 예외 승인 문서부터 찾아야 한다.</li>
+                <li><strong>오늘 할 일:</strong> Exchange 완화책이 <code>MitigationsApplied</code>에 살아 있는지 확인 — <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>. 7월 지침대로 <code>MitigationsBlocked</code>에 남아 있으면 자동 복구가 되지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>18. [트렌드] 2026년 12월 — 결함을 찾는 것도, 공격 코드를 쓰는 것도, 실행하는 것도 AI가 맡았다</h2>
+            <p>오늘 하루치 기사에서 같은 축이 네 번 반복된다. 어제(12-09)가 "AI가 패치 1,541건을 만들어낸 날"이었다면, 오늘은 <strong>AI가 관여한 지점이 공격 체인의 서로 다른 층으로 흩어졌다</strong>는 점이 다르다.</p>
+            <ul>
+                <li><strong>발견:</strong> NemesIIS는 <em>OpenAI Daybreak 모델</em>로 찾아낸 결함이다. Chrome 159에서는 Anthropic·OpenAI 연구자가 약 20건, Firefox 162에서는 OpenAI가 26건을 신고했다. 브라우저 벤더의 신고 크레딧에 AI 연구팀 이름이 상시로 올라간다.</li>
+                <li><strong>작성:</strong> Emperador의 스크립트, SCMBANKER의 코드가 AI 지원 개발 패턴을 보인다. 공격 도구 개발 비용이 내려가고, 그 대신 <em>품질과 변형 속도</em>가 올라간다.</li>
+                <li><strong>실행:</strong> ClickFix는 OpenCode 에이전트를 원격 실행기로 쓰고, Neural Override는 LLM에게 다음 행동을 묻는다. 악성코드에 동작을 하드코딩하지 않고 <strong>프롬프트로 지시</strong>하는 구조가 실제 캠페인에 들어왔다.</li>
+                <li><strong>표적 평면은 '키를 들고 있는 것'으로 고정:</strong> IIS/ASP.NET(220만 노출) · Ivanti ITSM(10.0) · FortiManager(3,065대) · gVisor 샌드박스 · MaxKey/Enclave · glibc setuid. 모두 <em>하나가 뚫리면 그 아래 전체 권한이 넘어가는 지점</em>이다. 9일 글의 Acronis·Veeam·N-able·Acquia 축과 같은 결론에 도달한다.</li>
+                <li><strong>OT는 '취약점 없이' 당한다:</strong> TURNTAG는 결함도 자격증명도 쓰지 않고 정상 프로토콜로 PLC 값을 바꾼다. 패치 관리만으로는 막을 수 없는 영역이므로 <strong>네트워크 노출 자체를 줄이는 것</strong>이 유일한 통제다.</li>
+            </ul>
+            <p>결국 오늘의 질문은 "무엇을 패치했는가"가 아니라 <strong>"AI 에이전트와 샌드박스가 무엇을 할 수 있게 허용돼 있는가"</strong>다. 코드를 작성하는 주체와 실행하는 주체가 사람에서 에이전트로 옮겨가는 동안, 권한 경계는 사람 기준으로 남아 있다.</p>
+
+            <h2>19. 오늘의 실무 체크리스트</h2>
+            <table>
+                <tr><th>항목</th><th>확인 내용</th><th>기한</th></tr>
+                <tr><td>IIS / ASP.NET</td><td>12월 패치 적용 여부, <code>/default.aspx</code> 등 런타임 컴파일 경로 노출 점검, HTTP.sys 패치 동반 적용</td><td><strong>즉시 (KEV 12-12)</strong></td></tr>
+                <tr><td>Linux 서버</td><td>glibc 수정 버전 확인 후 <strong>재부팅</strong>. Ubuntu 20.04·18.04와 Debian forky는 별도 추적</td><td>이번 주</td></tr>
+                <tr><td>Ivanti ITSM</td><td>온프레미스 2025.3·2025.4·2026.1·2026.2 → 2026.3.1.3, 노출면 최소화</td><td>즉시</td></tr>
+                <tr><td>FortiManager/Analyzer</td><td>인터넷 노출 여부 확인(TCP 541·514), 관리 평면을 VPN 내부로 이동</td><td>이번 주</td></tr>
+                <tr><td>gVisor</td><td><code>release-20261130.0</code> 이상으로. <strong>runsc + containerd shim + sidecar 전부</strong> 갱신</td><td>즉시</td></tr>
+                <tr><td>OT / PLC</td><td>44818 포트 인터넷 노출 차단, CompactLogix·MicroLogix 펌웨어 값 백업, 셀룰러 라우터 경유 기기 목록화</td><td>즉시</td></tr>
+                <tr><td>엔드포인트</td><td>BYOVD(<code>KSLDriver.sys</code>) 로드 차단 정책, 보안 에이전트 5초 주기 종료 탐지</td><td>즉시</td></tr>
+                <tr><td>AI 에이전트</td><td>OpenCode 등 개발 에이전트의 실행 권한 최소화, 예약 작업(<code>PDFViewerMaintenance</code>)·LLM 아웃바운드 감사</td><td>이번 주</td></tr>
+                <tr><td>브라우저</td><td>Chrome 159·Firefox 162·Thunderbird 162 배포율 확인</td><td>3일 내</td></tr>
+                <tr><td>CISA KEV</td><td>Exchange(오늘 마감) · 경과 9건의 예외 승인 확인</td><td><strong>오늘</strong></td></tr>
+            </table>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
