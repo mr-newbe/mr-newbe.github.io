@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-11</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-11 | <i class="fa-solid fa-tags"></i> Daily News, Fortinet, FortiManager, PAN-OS, SAML, orjson, Linux Kernel, Apache HTTP/2, F5 BIG-IP, Cisco SEG, FBI, ShinyHunters, Unemployment, Nestlé, Bunnings, Exchange, NVIDIA, MopMonk, DeepSeek, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Fortinet FortiManager·FortiAnalyzer — 이틀 만에 두 번째 치명 결함, 이번엔 실제 악용</h2>
+            <p>포티넷이 <strong>FortiManager·FortiAnalyzer</strong>의 관리 인터페이스 인증 우회 결함(<code>CVE-2026-147577</code>, CVSS <strong>9.6</strong>)이 <strong>실제 공격에 악용됐다</strong>고 12월 10일 공지했다. CWE-287(부적절한 인증) 유형으로, 인증 없이 조작된 HTTP/HTTPS 요청만으로 관리자 명령을 실행할 수 있다. 불과 이틀 전 이 글에서 다룬 <code>CVE-2026-126261</code>(9.0, FGFM/TCP 541 인가 결함)과는 <strong>다른 결함</strong>이며, 같은 제품군에서 연속으로 터진 두 번째 치명 결함이다.</p>
+            <ul>
+                <li><strong>공격 인프라:</strong> 포티넷이 공개한 공격 출발 IP는 <code>166.88.100[.]226</code>, <code>13.193.195[.]208</code>, <code>96.126.191[.]254</code>, <code>107.149.105[.]246</code> 4개다.</li>
+                <li><strong>침해 지표(IoC):</strong> <code>/tmp/a_auth_keys.bak</code> 파일 존재 여부. <code>diagnose system filesystem list tmp</code>로 확인할 수 있다 — 관리자 인증 키를 백업 파일로 빼낸 흔적이다.</li>
+                <li><strong>영향 버전·수정:</strong> FortiManager·FortiAnalyzer·각 Cloud판의 <strong>8.0.1~8.0.2 → 8.0.3 이상</strong>, <strong>7.6.8 → 7.6.9 이상</strong>. 패치 전 임시 조치로 관리자 접속 IP 로컬인 정책, 전 관리자 'trusted hosts' 설정, HTTP/HTTPS 인터페이스 비활성화를 제시했다.</li>
+                <li><strong>같이 나온 치명 결함 2건:</strong> <code>CVE-2026-149137</code>(9.8, 조작된 패킷으로 무인증 임의 코드 실행)과 <code>CVE-2026-142383</code>(9.8, FortiWeb GUI 경로 순회 → 인증 우회 후 관리자 권한 요청). FortiWeb 운영 조직은 이번 주에 함께 처리해야 한다.</li>
+                <li><strong>마감:</strong> CISA가 KEV에 등재했고 연방기관 패치 기한은 <strong>2026-12-13</strong>이다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html" target="_blank">The Hacker News - Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation</a></p>
+
+            <h2>2. Palo Alto PAN-OS SAML 결함(CVE-2026-0342) — 반복 시도가 방화벽을 유지보수 모드로 몰아넣는다</h2>
+            <p>팔로알토 네트웍스가 <strong>PAN-OS</strong>의 SAML 인증 기능 서명 검증 결함(<code>CVE-2026-0342</code>, CVSS <strong>8.3</strong>)이 실제 악용 중이라고 밝혔다. 인증 없는 공격자가 조작된 SAML 응답으로 <strong>서비스 거부(DoS)</strong>를 일으키거나, 방화벽에서 내부 서비스로 <strong>비인가 요청</strong>을 보낼 수 있다. 같은 시도를 반복하면 방화벽이 재부팅되며 <strong>유지보수 모드</strong>로 떨어진다 — 원격에서 경계 장비를 사실상 세울 수 있다는 뜻이다.</p>
+            <ul>
+                <li><strong>영향 조건:</strong> PA-Series·VM-Series 방화벽과 Panorama(가상·M-Series)에 SAML 인증 프로파일이 설정·활성화된 경우. Cloud NGFW는 영향 없음.</li>
+                <li><strong>영향 버전(일부):</strong> PAN-OS <code>12.2.4-h5</code> 미만, <code>12.1.4-h16</code>·<code>12.1.11-h1</code> 미만, <code>11.2.4-h26</code>·<code>11.2.16-h4</code> 미만, <code>11.1.4-h41</code>·<code>11.1.16-h8</code> 미만, <code>10.2.7-h42</code>·<code>10.2.18-h16</code> 미만. Prisma Access도 별도 최소 버전이 있다.</li>
+                <li><strong>발견·완화:</strong> Rotem Bar, Hadrian, <strong>OpenAI</strong>가 공동으로 보고했다. 관리 인터페이스 접근을 제한하고 User-ID 인증 포털(Captive Portal)을 신뢰 내부 IP로 좁히면 위험이 일부 줄어든다.</li>
+                <li><strong>마감:</strong> KEV 등재, 연방기관 기한 <strong>2026-12-24</strong> — 이번 주 마감인 다른 4건보다 여유가 있지만, 악용은 이미 시작됐다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html" target="_blank">The Hacker News - Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw</a>, <a href="https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/" target="_blank">BleepingComputer - New PAN-OS flaw actively targeted in attacks</a></p>
+
+            <h2>3. orjson — 월 2억 3,800만 다운로드 라이브러리에 <strong>패치가 없는</strong> 코드 실행 결함</h2>
+            <p>Trail of Bits와 OpenAI가 파이썬 JSON 라이브러리 <strong>orjson</strong>에서 <strong>수정본이 존재하지 않는</strong> 결함 묶음을 공개했다. 공격자가 영향을 줄 수 있는 데이터를 직렬화·역직렬화하는 애플리케이션이 대상이며, 두 팀 모두 실제 동작을 시연했다. 연구진의 권고는 패치가 아니라 <strong>다른 JSON 라이브러리로 이전</strong>이다.</p>
+            <ul>
+                <li><strong>핵심 사례:</strong> 정상 서명된 JWT 하나가 파이썬 표준 <code>json</code>에서는 <strong>비관리자 토큰</strong>으로, orjson에서는 <strong>관리자 토큰</strong>으로 읽혔다. 서명을 위조한 것이 아니라, 키 캐시가 <strong>약한 해시</strong>를 쓰고 연산 사이에 유지되기 때문이다. 요청 1건이 캐시 키를 덮어써 이후 <strong>다른 사용자의 요청</strong>까지 잘못 해석되게 만든다.</li>
+                <li><strong>CVE:</strong> 파서 키 치환 <code>CVE-2026-111182</code>(2.0.10~3.13.0), 혼합 배열 직렬화 <code>CVE-2026-111186</code>(3.12.0·3.13.0), 중첩 배열 오버플로(3.10.6~3.13.0), NumPy 배열 오버플로(CVE 범위 미공개), memoryview use-after-free.</li>
+                <li><strong>영향 범위:</strong> 지난 한 달 PyPI 다운로드 <strong>2억 3,800만 건</strong>. orjson을 직접 의존하는 패키지 약 <strong>3,000개</strong>, 간접 의존 약 <strong>17,000개</strong>. 최신 릴리스 3.13.0(10월 7일)까지 전부 영향 범위에 들어간다.</li>
+                <li><strong>실무 판단:</strong> 3개 오버플로는 깊은 중첩 배열·NumPy 배열·문자열/숫자 혼합 리스트에서 <code>orjson.dumps()</code> 호출 시 힙을 넘어 쓴다. 결과는 크래시에서 <strong>이전 요청 데이터 유출</strong>, 힙 레이아웃이 맞으면 <strong>코드 실행</strong>까지다. CERT/CC도 원격 코드 실행 가능성을 확인했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank">The Hacker News - Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws</a></p>
+
+            <h2>4. 리눅스 TCP/IP 'Use-After-Rebirth' — user namespace 없이 로컬 계정이 root로</h2>
+            <p>리눅스 커널 TCP/IP 코드의 결함 두 건으로 <strong>일반 로컬 사용자가 root를 얻을 수 있다</strong>는 연구가 공개됐다. 연구자 <strong>Hyunwoo Kim</strong>은 이를 <strong>Use-After-Rebirth</strong>로 묶었다. 중요한 점은 그가 <strong>user namespace를 쓰지 않았다</strong>는 것이다 — 방어자들이 흔히 이 기능을 막아 같은 공격을 어렵게 만들어 왔기 때문에, 이번 PoC는 그 완화책이 통하지 않는다는 것을 보여준다.</p>
+            <ul>
+                <li><strong>CVE:</strong> <code>CVE-2026-143204</code>·<code>CVE-2026-143466</code>, 각각 CVSS <strong>7.8</strong>. 연구 자체는 7개 발견으로 구성되지만 CVE는 두 개만 부여됐다(7개 취약점·7개 공개 PoC가 아니다).</li>
+                <li><strong>공개 PoC:</strong> <code>Ubuntu 26.04 + 7.0.0-30-generic</code>에서 일반 계정으로 root 셸 획득. 연구자 본인 테스트 외 재현은 아직 없다. 컨테이너 탈출 가능성도 주장하며, 첫 결함으로 <strong>Galaxy S26 Ultra(One UI 9.5 베타)</strong>에서 root를 얻었다고 밝혔다(안드로이드 PoC는 해시만 공개, 기기 패치까지 보류).</li>
+                <li><strong>연원:</strong> 문제의 네트워킹 코드는 <strong>2005년 2.6.12</strong>까지 거슬러 올라간다. 결함 자체는 서로 다른 시점에 들어갔다.</li>
+                <li><strong>수정:</strong> 브랜치별 수정 지점이 달라 단일 버전으로 정리되지 않는다. Debian은 12(<code>6.1.194-1</code>)·13(<code>6.12.121-1</code>) 보안 업데이트를 이미 배포했다. 5.10·5.15 LTS도 확인이 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" target="_blank">The Hacker News - Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root</a></p>
+
+            <h2>5. Apache HTTP/2 'H2Oodwink'(CVE-2026-137827) — 4주 만에 두 번째 치명 결함, 2.4.72가 14건을 함께 고친다</h2>
+            <p>Apache HTTP Server의 <code>mod_http2</code>에 원격 공격자가 서버 메모리를 손상시키고 자식 프로세스를 죽이며 <strong>잠재적으로 RCE</strong>까지 이어갈 수 있는 치명 결함이 발견됐다. <strong>2.4.72</strong>(12월 9일)가 이 결함을 포함해 <strong>14건</strong>을 한꺼번에 고쳤다. HTTP/2 코드에서 나온 치명 결함은 <strong>4주 만에 두 번째</strong>다.</p>
+            <ul>
+                <li><strong>조건:</strong> HTTP/2가 켜져 있고 <strong>클라이언트 주소의 역방향 DNS 조회</strong>를 수행하는 설정(<code>Require host</code>, <code>HostnameLookups On</code>)이어야 한다. 둘 다 기본값은 아니다. 다만 <code>HostnameLookups Off</code>여도 <code>Require host</code> 접근 규칙은 조회를 유발하므로 전역 설정만 보고 안전하다고 판단하면 안 된다.</li>
+                <li><strong>영향:</strong> <strong>2.4.17~2.4.71</strong> — 10년 이상의 릴리스가 포함된다. GitHub에 배포된 독립 <code>mod_http2</code> 릴리스도 전부 영향이며, 해당 저장소는 6월에 아카이브됐다.</li>
+                <li><strong>메커니즘:</strong> 워커 스레드가 HTTP/2 스트림을 처리할 때 복사된 연결 레코드가 원본 연결의 메모리 풀을 참조하는데, 그 풀에는 락이 없다. 호스트명 조회가 겹치면 경쟁 조건으로 메모리가 깨지고, 유입 요청 데이터가 연결 레코드를 덮어써 코드 실행 경로가 열린다. 공격자는 자신의 IP에 대한 <strong>PTR 레코드</strong>를 통제하면 된다(정방향 DNS와 일치할 필요 없음).</li>
+                <li><strong>배포판:</strong> Debian 12는 <code>2.4.72-1~deb12u1</code>로 수정됐고, Debian 13은 기사 작성 시점에 아직 취약으로 표기됐다. 중간 완화책은 없으며, <code>Require host</code> 규칙을 지우면 접근 통제가 사라지므로 대체 규칙을 먼저 넣어야 한다.</li>
+                <li><strong>발견:</strong> Striga의 Bartłomiej Dmitruk이 11월 23일 발견, 24일 코드 실행 시연과 함께 신고.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html" target="_blank">The Hacker News - Apache Patches Critical HTTP/2 Flaw</a>, <a href="https://cybersecuritynews.com/h2oodwink-apache-http-2-flaw/" target="_blank">CyberSecurityNews - H2Oodwink Apache HTTP/2 Flaw</a></p>
+
+            <h2>6. 경계 장비 4종이 같은 주에 뚫렸다 — F5 BIG-IP APM 9.8 · AI Guardrails · Cisco SEG root</h2>
+            <p>이번 주 CISA KEV 마감 상위권은 전부 <strong>경계 장비의 관리·데이터 평면</strong>이다. F5는 BIG-IP APM 원격 코드 실행 결함의 <strong>실제 악용을 확인</strong>했고, Cisco는 Secure Email Gateway 제로데이로 <strong>root 권한</strong>을 얻는 공격을 인정했다. 지난 글의 KEV 표에 행으로만 있던 항목들이 이제 '사건'이 됐다.</p>
+            <ul>
+                <li><strong>F5 BIG-IP APM <code>CVE-2026-145717</code>:</strong> APM이 프로비저닝되고 VDI 프로파일이 설정된 경우, 로그인 없이 코드 실행. TMM(데이터 플레인)에 국한되고 컨트롤 플레인은 직접 노출되지 않는다. CVSS v3.1 <strong>9.8</strong> / v4.0 9.3. 영향: <code>21.1.0</code>, <code>17.5.0~17.5.1</code>, <code>17.1.0~17.1.3</code>. 엔지니어링 핫픽스가 나왔고, 보고자는 Mandiant의 Magnus Stubman. 9월 OAuth 결함·3월 APM 결함과 <strong>별개</strong>다.</li>
+                <li><strong>F5 AI Guardrails·AI Red Team <code>CVE-2026-144435</code>:</strong> SSRF. 비기본 설정 <code>CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL</code>이 켜져 있고 고권한 인증 사용자인 경우 성립. 마감 12-23.</li>
+                <li><strong>Cisco Secure Email Gateway <code>CVE-2026-131530</code>:</strong> CVSS는 6.5지만 Cisco가 <strong>SIR(Critical)</strong>로 올렸다. AsyncOS Anti-Spam 엔진의 헤더 파싱 결함으로, SMTP 헤더에 숨긴 코드를 담은 메일 한 통으로 <strong>무인증 root 명령 실행</strong>. 물리·가상 전 구성이 영향. Anti-Spam 엔진 <code>3.13.3-118</code> 이상으로 해결되며 <strong>제품 재시작이 필요 없다</strong>. 자동 업데이트를 꺼둔 조직은 수동 적용해야 한다.</li>
+                <li><strong>왜 묶어 봐야 하나:</strong> 네 건 모두 '패치 다음 날 침입 시도' 또는 '패치 후에도 노출된 자산'이 공통점이다. 경계 장비는 <strong>관리 인터페이스 노출</strong>이 곧 침해 조건이므로, 이번 주에는 자산 목록에서 인터넷에 열린 관리 UI를 먼저 줄이는 것이 패치보다 빠를 수 있다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html" target="_blank">The Hacker News - F5 Warns of Two Actively Exploited Flaws</a>, <a href="https://cybersecuritynews.com/f5-confirms-exploitation-of-critical-big-ip-apm-vulnerability/" target="_blank">CyberSecurityNews - F5 Confirms Active Exploitation of BIG-IP APM</a>, <a href="https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html" target="_blank">The Hacker News - Hackers Exploit Cisco Secure Email Gateway Flaw</a></p>
+
+            <h2>7. FBI, ShinyHunters 침해로 최소 10만 명 정보 유출 인정 — 보안인가 심사자료까지</h2>
+            <p>FBI가 9월 <strong>ShinyHunters</strong> 협박 조직의 침해로 <strong>최소 10만 명</strong>의 개인정보가 유출됐다고 의회에 보고했다. 총 규모는 "상당히 더 클 것"이라고 경고했다. 12월 9일자 하원 법사위원회 랭킹멤버 Jamie Raskin의 서한이 근거다.</p>
+            <ul>
+                <li><strong>경로:</strong> ShinyHunters는 채용 포털 <code>FBIJobs.gov</code>를 통해 침투한 뒤 FBI가 관리하는 <strong>AWS GovCloud</strong> 인프라로 횡이동했다고 주장했다. 탈취 규모는 <strong>2~3TB</strong>.</li>
+                <li><strong>유출 내용:</strong> 현·전직 FBI 직원, 지원자, 내부 기록. 여기에 그치지 않고 <strong>FBI 요원 및 연방·주·지역 법집행관 인사기록</strong>, 그리고 <strong>백악관 인사·연방 판사·의회 보좌진의 보안인가 심사 자료</strong>가 포함됐다.</li>
+                <li><strong>원인:</strong> ShinyHunters는 Oracle PeopleSoft 제로데이를 주장했지만, FBI는 <strong>제3자 계약사가 관리하는 플랫폼에 보안 업데이트를 설치하지 않은 것</strong>이 원인이라고 밝혔다. Oracle은 6월에 패치를 냈고 CISA는 연방기관에 3일 내 적용을 명령했었다.</li>
+                <li><strong>의미:</strong> '제로데이'가 아니라 <strong>패치 미적용</strong>이 연방 수사기관의 인사·심사 데이터를 넘겼다. 이번 주 다른 사건들(Fortinet·PAN-OS·Exchange)과 같은 실패 유형이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/" target="_blank">BleepingComputer - ShinyHunters FBI breach exposed sensitive data of at least 100,000 people</a></p>
+
+            <h2>8. 미 실업급여 시스템 17개 주 동시 타격 — 7개 주 포털 오프라인, 노동부 형사수사</h2>
+            <p>미국 <strong>17개 주</strong>의 실업급여 시스템이 지난 6일간(12월 4일 시작) 공격을 받아 <strong>최소 7개 주가 포털을 내렸다</strong>. AP가 정부 관계자를 인용해 보도했고, 미 노동부는 <strong>형사수사</strong>에 착수했다. 공격에는 <strong>AI 도구</strong>가 동원된 것으로 지목된다.</p>
+            <ul>
+                <li><strong>이상 징후:</strong> <strong>사망자 명의의 실업급여 신청 급증</strong>, 신청자 이메일·계좌 정보의 비정상적 대량 변경. 주마다 양상이 달랐다.</li>
+                <li><strong>오프라인 확인:</strong> 수요일 저녁 AP 확인 기준 최소 9개 주 사이트가 내려가 있었다 — Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas, Wisconsin. 전부 공격과 연관됐다고 단정할 수는 없다.</li>
+                <li><strong>텍사스:</strong> Texas Workforce Commission이 "사이버 사건" 대응을 확인. Employer Benefit Services·Unemployment Benefits Services·Unemployment Tax Services·WorkInTexas 등이 '긴급 유지보수'로 수일째 중단됐고, 계정 탈취 신고가 먼저 터졌다. 적격 청구자의 지급은 계속된다고 밝혔다. Maryland도 사이버 사건으로 규정했다.</li>
+                <li><strong>전문가 경고:</strong> LexisNexis Risk Solutions Government의 Haywood Talcove는 공격이 이미 더 광범위해졌을 수 있다며, 당분간 정부기관이 <strong>AI 에이전트를 차단</strong>해야 한다고 주장했다. 세무 부서로 표적이 옮겨갈 것을 우려했다.</li>
+                <li><strong>맥락:</strong> 이 글의 9번(Nestlé)·10번(Bunnings)과 함께 보면, 이번 주 사건의 절반이 '대량 개인정보를 가진 대형 기관'이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/" target="_blank">SecurityWeek - AI Attacks Hit at Least 17 States' Unemployment Systems</a>, <a href="https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/" target="_blank">BleepingComputer - Texas, Maryland confirm cyber incidents</a></p>
+
+            <h2>9. Nestlé, 데이터 유출 공식 확인 — 51GB·36만 파일 요구액 8,000만 달러 주장과 교차 검증</h2>
+            <p>네슬레가 공격자가 시스템에 침투해 <strong>직원·소비자·비즈니스 파트너 정보에 접근</strong>했다고 공식 확인했다. 12월 8일 "조사 중"이라던 입장에서 이틀 만에 <strong>유출 사실을 인정</strong>한 것이다. 외부 보안업체와 함께 억제·조사 중이며, 영향을 받은 개인에게 직접 통지하겠다고 밝혔다.</p>
+            <ul>
+                <li><strong>규모 배경:</strong> 직원 <strong>27만 1,000명</strong>, 75개국 <strong>335개 공장</strong>, 185개국 판매. 2025년 매출 1,070억 달러, 순이익 109억 달러.</li>
+                <li><strong>두 조직의 주장:</strong> Emperador는 <strong>51GB·36만 파일</strong>을 훔쳤다며 <strong>8,000만 달러</strong>를 요구했고, The CABAL은 <strong>Microsoft Entra ID 레코드 98만 7,400건</strong>이 든 압축 파일을 공개했다. BleepingComputer가 양쪽 샘플을 확인한 결과 <strong>직원·외부 게스트 계정 레코드가 일치</strong>해 <strong>공통 데이터 출처</strong>가 의심된다.</li>
+                <li><strong>아직 모르는 것:</strong> 네슬레는 조직을 지목하지 않았고, 피해자 수와 초기 침투 경로도 공개하지 않았다. 사업 운영 중단은 없다고 밝혔다.</li>
+                <li><strong>판단:</strong> 12월 9일 글에서 다룬 '두 조직의 동시 협박'이 이제 <strong>회사 확인 + 데이터 실재</strong>로 확정됐다. 남은 변수는 규모와 초기 침투 경로다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/" target="_blank">BleepingComputer - Nestlé confirms cyberattack impacting customer, partner data</a>, <a href="https://cybersecuritynews.com/nestle-data-breach/" target="_blank">CyberSecurityNews - Nestlé Confirms Data Breach</a></p>
+
+            <h2>10. 호주 연쇄 침해 — Bunnings 7만 건, Woolworths·4WD Supacentre까지 이어져</h2>
+            <p>호주 대형 유통 <strong>Bunnings</strong>가 고객·공급업체 정보 <strong>약 7만 건</strong>이 담긴 데이터베이스에 비인가 접근이 있었다고 공시했다. 모회사 Wesfarmers가 12월 10일 시장 공지를 통해 밝혔다. 숫자는 <strong>개인이 아니라 레코드 기준</strong>이다.</p>
+            <ul>
+                <li><strong>유출 항목:</strong> 이름, 이메일, 일부 전화번호. 신용카드 정보·생년월일·거래내역·비밀번호는 접근되지 않았다고 밝혔다.</li>
+                <li><strong>원인:</strong> 12월 9일 탐지. 호주·뉴질랜드 리테일/트레이드 웹사이트, Retail·PowerPass 앱, 일부 공급업체 시스템의 계정과 연관된 <strong>시스템 결함</strong>이 지목됐다. 레코드가 복제됐는지, 배후가 누구인지는 미공개.</li>
+                <li><strong>신고:</strong> 호주 정보위원회(OAIC), 호주신호국(ASD), 뉴질랜드 프라이버시위원회, 호주 사이버보안청에 통보. 서비스 중단은 없었다.</li>
+                <li><strong>연쇄:</strong> Woolworths는 추가 시스템 침해 의심으로 <strong>온라인 쇼핑과 Everyday Rewards를 중단</strong>했고, 아웃도어 유통 4WD Supacentre는 결제 정보 가로채기 여부를 조사하며 웹사이트를 내렸다. 12월 9일 글의 Australia Post·Woolworths 사건과 같은 계열의 '호주 소매 다중 침해' 흐름이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/bunnings-data-breach/" target="_blank">CyberSecurityNews - Hackers Breach Bunnings, Exposing Personal Data of 70,000 Customers</a></p>
+
+            <h2>11. Exchange 제로데이, 아직 <strong>3만 4,836대</strong>가 인터넷에 열려 있다 — 영구 패치는 아직 없다</h2>
+            <p>Shadowserver Foundation이 12월 8일 스캔에서 <strong>CVE-2026-145693</strong>에 취약한 인터넷 노출 Exchange Server가 <strong>34,836대</strong>라고 집계했다. 미국이 약 8,000개 IP로 가장 많고 독일이 약 6,700개다. 이 숫자는 <strong>노출 스냅샷</strong>이지 침해 건수가 아니다.</p>
+            <ul>
+                <li><strong>결함:</strong> OWA(Outlook Web Access) XSS, CVSS <strong>9.3</strong>. 악성 메일과 상호작용만 유도하면 Exchange 계정 없이도 성립하고, 성공 시 피해자 메일 읽기·피해자 명의 발송이 가능하다.</li>
+                <li><strong>패치 상태:</strong> Microsoft는 긴급 보호(Emergency Mitigation)를 배포했지만 <strong>12월 Exchange 보안 업데이트에 영구 수정은 포함되지 않았다</strong>. KEV 기한은 <strong>12월 10일 — 이미 하루 지났다</strong>.</li>
+                <li><strong>대상:</strong> 온프레미스 Exchange Server Subscription Edition의 공개 시점 모든 업데이트 수준. Exchange Online은 영향 없음. Exchange 2016·2019는 지원 종료로 <strong>영구 취약</strong>으로 취급해야 한다.</li>
+                <li><strong>확인:</strong> 2026년 6월 빌드 이상 Subscription Edition에서 EEMS가 켜져 있으면 자동 적용된다. Exchange Health Checker로 적용 여부를 확인하고, 서비스가 없으면 최신 Exchange 온프레미스 Mitigation Tool을 쓴다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/35000-exchange-email-servers-open-to-zero-day/" target="_blank">CyberSecurityNews - 35,000 Microsoft Exchange Email Servers Still Open to Zero-Day Attacks</a></p>
+
+            <h2>12. NVIDIA 'QuantumRift' 제로클릭 RCE · QuartzLine PDF 뷰어에 숨은 백도어</h2>
+            <p>이번 주 ThreatsDay 모음에서 실무적으로 중요한 두 건을 뽑았다. 둘 다 <strong>사용자가 '평소처럼' 쓰는 동작</strong>을 공격 경로로 바꾼 사례다.</p>
+            <ul>
+                <li><strong>NVIDIA QuantumRift:</strong> JIT 컴파일러가 프로세스 심볼을 조회하는 경로를 악용해, 외부에서 선언한 호스트 함수를 실행 가능한 의존성으로 바꾼다. 결과는 <strong>메모리 손상·ASLR 우회·사용자 상호작용 없이</strong> 프로세스 수준 OS 명령 실행. NVIDIA는 이미 패치했다 — GPU 드라이버·툴킷 버전을 확인해야 한다.</li>
+                <li><strong>QuartzLine / Zenith:</strong> 정상 동작하는 PDF 뷰어를 미끼로 배포되지만, '업데이트 확인'을 가장해 <strong>자기 바이너리를 조용히 교체</strong>하며 상주한다. 예약 작업 + 자기 교체 바이너리 조합으로 유지되고 Chrome 방문 기록을 유출한다. 교육·정부·의료처럼 IT 인력이 얇은 조직이 집중 표적. 캠페인은 2026년 9월 시작, Mandiant는 <code>CLOUDHAZE</code>로 추적. PDF 뷰어 내부 백도어 <strong>Zenith</strong>는 임의의 Windows 명령을 실행할 수 있다.</li>
+                <li><strong>실무 포인트:</strong> '서명된 정품 소프트웨어'와 '정상 업데이트 루틴'이 이번 주 사건들의 공통 위장 수단이다(6번 경계 장비, 3번 orjson, 12번 모두 해당). 소프트웨어 목록에서 <strong>PDF 뷰어·드라이버·개발 에이전트</strong>의 자동 업데이트 주체를 확인할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html" target="_blank">The Hacker News - ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories</a></p>
+
+            <h2>13. MopMonk-DS-1.0 — DeepSeek 기반 공격 특화 LLM, ExploitGym에서 Claude Opus 5를 앞섰다</h2>
+            <p>독립 AI 보안 연구팀 MopMonk AI가 바이너리·웹 취약점 공격에 특화된 <strong>MopMonk-DS-1.0-Preview</strong>를 공개했다. 기반 모델은 <strong>DeepSeek-V4.1-Flash</strong>다. 11월 28일자 기술 보고서로 공개됐다.</p>
+            <ul>
+                <li><strong>벤치마크:</strong> ExploitGym 869개 실제 공격 대상 중 <strong>211개 해결(24.3%)</strong>. 기반 모델 15.3% 대비 <strong>상대 58% 향상</strong>.</li>
+                <li><strong>비교:</strong> VDM-Dawn 18.4%, GLM-5.3 15.0%, 그리고 프로티어 모델 <strong>Claude Opus 5의 22.0%</strong>를 모두 앞섰다.</li>
+                <li><strong>난이도:</strong> ExploitGym은 사용자공간 바이너리 502 · V8 181 · 리눅스 커널 186개로 구성된다. 메모리 손상 이해, 리버싱, ASLR·스택 카나리·샌드박스·WAF 우회, 그리고 수십~수백 회 도구 상호작용에 걸친 일관된 추론이 필요하다.</li>
+                <li><strong>같은 주의 다른 신호:</strong> 영국 AISI는 오픈웨이트 모델 <strong>Kimi K3.1 Pro</strong>가 소규모 시뮬레이션 네트워크를 자율적으로 공격하고 <strong>실시간 안티바이러스를 우회</strong>했다고 평가했다. "6월의 프런티어 능력이 이제 공개돼 있다"는 표현이 인상적이며, 이 모델은 <strong>거부 없이</strong> 모든 과제를 수행했다고 한다.</li>
+                <li><strong>판단:</strong> 8번(실업급여 17개주)과 함께 놓으면, 이번 주의 AI는 '요약 도구'가 아니라 <strong>실행 주체</strong>다. 방어 측면에서는 <strong>에이전트 실행 권한·아웃바운드</strong>를 통제하는 것이 탐지 규칙 추가보다 우선이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/mopmonk-ai-cybersecurity-llm-deepseek-exploit/" target="_blank">CyberSecurityNews - MopMonk AI Unveils Cybersecurity LLM</a>, <a href="https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html" target="_blank">The Hacker News - ThreatsDay (AISI 평가)</a></p>
+
+            <h2>14. CVE 동향 — 72시간 4,709건, 상위 10건이 전부 10.0점</h2>
+            <p>NVD 기준 <strong>2026-12-07 ~ 12-10 72시간 창에 4,709건</strong>이 공개됐다(수집 상한 2,000건, 2,709건은 페이징 미완). 등급이 붙은 건은 <strong>CRITICAL 111 · HIGH 1,102 · MEDIUM 671 · LOW 33</strong>이고 나머지 <strong>83건은 아직 채점 전(UNSCORED)</strong>이다. 총량은 창이 하루 밀리면 달라지므로 <strong>전날 숫자와의 증감 비교는 하지 않는다</strong>.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td>10.0 ×4</td><td><code>CVE-2026-129558</code>~<code>129561</code></td><td>Hitachi JP1/IT Desktop Management 2</td><td>스택 버퍼 오버플로·SQLi·파일 경로 제어가 한 제품에 묶여 나왔다(13-50-07 이전)</td></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-146998</code></td><td>MISP + simdjson_plus 1.0.0</td><td>PHP 확장 인코더의 alloca 버퍼 오버플로</td></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-129311</code></td><td>Enclave (AI 에이전트 JS 샌드박스)</td><td>2.19.0 이전 기본 설정에서 샌드박스 탈출 — 3일 연속 상위권</td></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-146731</code></td><td>D-Link DCS-931L 1.12.03</td><td>웹 인터페이스 <code>setSystemWizard</code> 명령 실행</td></tr>
+                <tr><td>10.0</td><td><code>CVE-2026-126124</code></td><td>Ivanti ITSM (2026.3.1.3 이전)</td><td>역직렬화 — 12-10 글에서 실제 공격 시도가 관측된 결함</td></tr>
+            </table>
+            <ul>
+                <li><strong>읽는 법:</strong> 등급 건수는 최근분이 채점 전이라 과소집계된다. "등급이 붙은 1,917건 중" 형태로 쓰고, 증감은 <code>totalResults</code>로만 비교한다.</li>
+                <li><strong>구성:</strong> 이번 창은 <strong>AI 에이전트 샌드박스(Enclave)·사내 IT 관리(JP1)·보안 플랫폼 자체(MISP)</strong>가 상위다. '공격자를 막으려고 만든 도구'가 다시 표적이 되는 패턴이 3일째 이어진다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NVD - NIST National Vulnerability Database</a></p>
+
+            <h2>15. CISA KEV 마감 달력 — 12-12에 4건, 12-13에 3건이 몰려 있다</h2>
+            <p>카탈로그는 <strong>1,825건</strong>(버전 2026.12.10)이다. 12월 9~10일에 <strong>10건</strong>이 새로 등재됐고, 마감이 이틀 안에 몰려 있다.</p>
+            <table>
+                <tr><th>등재일</th><th>마감</th><th>CVE</th><th>제품</th><th>요지</th></tr>
+                <tr><td>12-07</td><td><strong>경과(12-10)</strong></td><td><code>CVE-2026-145693</code></td><td>Microsoft Exchange</td><td>OWA XSS — 영구 패치 없음, 3만 4,836대 노출</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-142748</code></td><td>Microsoft .NET Framework</td><td>ASP.NET 코드 주입 → 무인증 RCE (NemesIIS)</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-52910</code></td><td>Linux Kernel</td><td>BPF reuseport 경쟁 조건 → use-after-free</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-145717</code></td><td>F5 BIG-IP APM</td><td>VDI 프로파일 구성 시 eval 주입 → RCE (악용 확인)</td></tr>
+                <tr><td>12-09</td><td><strong>12-12</strong></td><td><code>CVE-2026-131530</code></td><td>Cisco Secure Email Gateway</td><td>Anti-Spam 헤더 파싱 eval 주입 → 무인증 root</td></tr>
+                <tr><td>12-10</td><td><strong>12-13</strong></td><td><code>CVE-2026-147577</code></td><td>Fortinet FortiManager·FortiAnalyzer</td><td>관리 인터페이스 인증 우회(9.6) — 악용 중</td></tr>
+                <tr><td>12-10</td><td><strong>12-13</strong></td><td><code>CVE-2026-136858</code></td><td>JetBrains TeamCity</td><td>빌드 에이전트 등록 인가 우회 → 에이전트 탈취</td></tr>
+                <tr><td>12-10</td><td><strong>12-13</strong></td><td><code>CVE-2026-105519</code></td><td>Microsoft Windows / IIS</td><td>경로 동등성 처리 결함 → 무인증 네트워크 코드 실행</td></tr>
+                <tr><td>12-10</td><td>12-24</td><td><code>CVE-2026-0342</code></td><td>Palo Alto PAN-OS</td><td>SAML 서명 검증 결함 — 방화벽 DoS·유지보수 모드</td></tr>
+                <tr><td>12-09</td><td>12-23</td><td><code>CVE-2026-144435</code>·<code>23871</code></td><td>F5 AI Guardrails / WhatsApp</td><td>SSRF(비기본 설정) · 미디어 URL로 대상 IP 노출</td></tr>
+            </table>
+            <ul>
+                <li><strong>세는 법:</strong> '임박 N건'은 행이 아니라 <strong>CVE 수</strong>로 센다. 12-12는 4건, 12-13은 3건이다.</li>
+                <li><strong>경과:</strong> Exchange(12-10) 외에 Danfoss AK-SM 800A·Mitel MiCollab(12-09)도 기한이 지났다. 예외 승인 여부를 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>16. [트렌드] 2026년 12월 — '패치 D-1 악용'이 기본값이 되고, 수정본이 없는 결함이 최대 노출면에 깔렸다</h2>
+            <p>오늘 15개 항목을 관통하는 문장은 두 개다. 하나는 <strong>공개 다음 날 공격이 시작된다</strong>는 것이고, 다른 하나는 <strong>아예 고칠 수 없는 결함이 가장 넓은 표면에 있다</strong>는 것이다.</p>
+            <ul>
+                <li><strong>D-1 악용이 표준이 됐다:</strong> NemesIIS는 공개 24시간 내 악용(12-10 글), Ivanti ITSM은 공개 다음 날 허니팟에 공격이 들어왔고(12-10 글), 오늘은 Fortinet·PAN-OS·F5·Cisco가 같은 주에 '악용 확인'으로 줄을 섰다. 패치 주기는 이제 <strong>주말 포함 48시간</strong>을 기준으로 잡아야 한다 — 이번 KEV 마감도 12-12(토)·12-13(일)이다.</li>
+                <li><strong>수정본이 없는 결함:</strong> orjson은 <strong>패치 릴리스 자체가 없어</strong> 라이브러리 교체가 유일한 길이고, Exchange OWA는 <strong>임시 완화만 있고 영구 수정이 12월 업데이트에 없다</strong>. 두 사례 모두 노출 규모가 크다(월 2.38억 다운로드 / 3만 4,836대). '패치 적용률'만 보는 지표로는 잡히지 않는 위험이다.</li>
+                <li><strong>AI가 실행 주체로 이동:</strong> 17개 주 실업급여 시스템 공격에 AI 도구가 지목됐고, MopMonk-DS-1.0은 ExploitGym에서 프로티어 모델을 앞섰으며, AISI는 오픈웨이트 모델의 <strong>자율 침투 + 안티바이러스 우회</strong>를 실측했다. 공격의 병목이 '전문 인력'에서 '모델 접근 권한'으로 옮겨가는 중이다.</li>
+                <li><strong>공통 진입점은 여전히 '관리 평면':</strong> FortiManager 관리 인터페이스, PAN-OS Captive Portal, BIG-IP APM VDI 프로파일, Cisco SEG 헤더 파싱, IIS 경로 처리 — 전부 <strong>외부에 열려 있으면 안 되는 평면</strong>이거나 <strong>외부 입력을 그대로 해석하는 평면</strong>이다. 오늘 체크리스트의 절반은 '패치'가 아니라 '노출 제거'다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a>, <a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank">The Hacker News - orjson</a>, <a href="https://cybersecuritynews.com/mopmonk-ai-cybersecurity-llm-deepseek-exploit/" target="_blank">CyberSecurityNews - MopMonk AI</a></p>
+
+            <h2>17. 오늘의 실무 체크리스트</h2>
+            <table>
+                <tr><th>영역</th><th>할 일</th><th>기한</th></tr>
+                <tr><td>Fortinet</td><td>FortiManager·FortiAnalyzer 8.0.3 / 7.6.9 이상. <code>diagnose system filesystem list tmp</code>로 <code>a_auth_keys.bak</code> 확인, 공격 IP 4개 차단, FortiWeb 9.8 동시 적용</td><td><strong>12-13</strong></td></tr>
+                <tr><td>PAN-OS</td><td>SAML 프로파일 활성 장비의 최소 핫픽스 확인, Captive Portal을 신뢰 내부 IP로 제한, 관리 UI 인터넷 노출 제거</td><td>12-24</td></tr>
+                <tr><td>F5 / Cisco</td><td>BIG-IP APM 21.1.0·17.5.x·17.1.x 핫픽스, AI Guardrails SSRF 설정 점검, AsyncOS Anti-Spam 3.13.3-118 이상(재시작 불필요)</td><td><strong>12-12</strong></td></tr>
+                <tr><td>Apache</td><td>2.4.72로 업그레이드. <code>Require host</code>·<code>HostnameLookups</code> 사용 여부로 노출 여부 판정, Debian 13 패키지 상태 추적</td><td>이번 주</td></tr>
+                <tr><td>리눅스</td><td>Debian 12 <code>6.1.194-1</code> / 13 <code>6.12.121-1</code> 이상, 5.10·5.15 LTS 수정본 확인. 컨테이너 호스트 우선</td><td>이번 주</td></tr>
+                <tr><td>Python</td><td><code>pip list</code>에서 orjson 확인 → 다른 JSON 라이브러리로 이전 검토. JWT·토큰 파싱 경로가 orjson을 쓰는지 우선 점검</td><td>즉시</td></tr>
+                <tr><td>Exchange</td><td>Health Checker로 EEMS 완화 적용 확인, 2016·2019는 격리·메일 흐름 재검토, 인터넷 노출 34,836대 규모 자체 인벤토리 대조</td><td><strong>즉시</strong></td></tr>
+                <tr><td>계정·인증</td><td>실업급여 사기 패턴(사망자 명의 청구·연락처/계좌 변경) 모니터링 규칙, Entra ID 대량 변경 알림</td><td>이번 주</td></tr>
+                <tr><td>AI 에이전트</td><td>개발·운영 에이전트의 실행 권한 최소화, 아웃바운드 도메인 허용목록, PDF 뷰어·드라이버 자동 업데이트 주체 확인</td><td>이번 주</td></tr>
+                <tr><td>CISA KEV</td><td>12-12 4건 · 12-13 3건 마감, 경과 3건(Exchange·Danfoss·Mitel) 예외 승인 확인</td><td><strong>12-12</strong></td></tr>
+            </table>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
