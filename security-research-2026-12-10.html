@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐⚡ [최신] Orchestrated Chaos (arXiv 2612.14634, 2026) — '레이스 컨디션은 운빨'의 종말: HTTP/3 우선순위·QPACK으로 백엔드 실행 순서를 뒤집어 잔고 $1,000에서 16.4배 이중 지출, 상위 1만 도메인 87% 취약</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐⚡ [최신] ‘레이스 컨디션은 원래 운빨’이라는 통념을 프로토콜로 뒤집다 — HTTP/3 우선순위와 QPACK 블로킹으로 백엔드 실행 순서를 마이크로초 단위로 지배한 Orchestrated Chaos</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-10 · 카테고리: Research (최신 논문 · 웹/프로토콜 보안 · TOCTOU · HTTP/3 · QUIC)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Orchestrated Chaos: Transforming Stochastic Race Conditions into Deterministic Exploits<br>
+        <strong>저자:</strong> Efstratios Chatzoglou, Vyron Kampourakis, Georgios Kambourakis (University of the Aegean) · Angelos Stavrou (Virginia Tech)<br>
+        <strong>출처:</strong> arXiv:2612.14634 [cs.CR], 2026년 12월 9일 제출 (v1)<br>
+        <strong>분야:</strong> 웹 애플리케이션 보안 · 프로토콜 보안 · TOCTOU 레이스 컨디션 · HTTP/2·HTTP/3 · QPACK · 비즈니스 로직 결함<br>
+        <strong>키워드:</strong> Temporal Hijacking · Server-Side Race Orchestration · RFC 9218 · RFC 9204 · RFC 7540 · double spend · TimeOrch<br>
+        <strong>인용:</strong> 2026-12-09 게시 직후로 OpenAlex·S2 집계 전 (신규 논문)<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.14634" target="_blank" rel="noopener">arXiv 초록 페이지</a> · <a href="https://arxiv.org/pdf/2612.14634" target="_blank" rel="noopener">PDF 전문</a> · <a href="https://github.com/efchatz/timeorch" target="_blank" rel="noopener">TimeOrch 도구 (MIT, Go)</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — “레이스 컨디션은 재현이 안 된다”는 30년 된 전제가 깨졌다</h2>
+    <p>레이스 컨디션은 오랫동안 ‘이론적으로는 치명적이지만 실전에서는 운에 맡겨야 하는’ 취약점으로 취급됐습니다. 체크와 사용 사이의 창(window)이 마이크로초 단위인데, 인터넷 경로의 지터(jitter)와 서버 스케줄링이 그 창을 매번 다르게 흔들어 놓기 때문입니다. 2019년의 단일 패킷 공격(Single-Packet Attack, SPA)이 “여러 요청을 같은 TCP 세그먼트에 밀어 넣어 네트워크 잡음을 없앤다”는 방식으로 이 문제를 크게 개선했지만, 여전히 MTU·프록시 버퍼링·백엔드 실행 속도라는 물리적 한계에 묶여 있었습니다.</p>
+    <p>이 논문의 주장은 그 다음 단계입니다. <strong>“동기화를 네트워크에서 하지 말고, 서버 안에서 하자.”</strong> HTTP/2의 의존성 트리(RFC 7540), HTTP/3의 확장 우선순위(RFC 9218), 그리고 QPACK 필드 압축(RFC 9204)이 성능을 위해 도입한 기능들이 — 그 자체로 <strong>마이크로초 정밀도의 동기화 프리미티브</strong>로 전용될 수 있다는 것입니다. 공격자는 권한도, 코드 수정도, 온패스 위치도 필요 없습니다. 평범한 노트북에서 표준 클라이언트 라이브러리로 요청 헤더 몇 개만 조작하면 됩니다.</p>
+    <p>연구의 출발점은 2026년 8월 Black Hat USA 2026 브리핑이었고(논문 각주 1), 이 arXiv 판본은 전체 공격 분석과 실험 평가, 완화책을 담은 완성본입니다. 취약점은 CERT/CC에 <strong>VU#940968</strong>로 조정 공개(CVD)되었고, 탐지 도구 <strong>TimeOrch</strong>가 MIT 라이선스로 공개되어 있습니다. PoC 아티팩트는 CVD 진행 중이라 의도적으로 보류되어 있습니다.</p>
+
+    <h2><i class="fa-solid fa-layer-group"></i> 공격 클래스 두 개, 변형 아홉 개</h2>
+    <p>저자들이 제안하는 것은 두 개의 공격 클래스, 총 9개 변형입니다. 핵심은 “요청을 빠르게 보내는 것”이 아니라 <strong>“서버가 요청을 붙잡고 있다가 한꺼번에 놓게 만드는 것”</strong>입니다.</p>
+    <ul>
+        <li><strong>Temporal Hijacking (TH, 4종)</strong> — 백엔드가 지킬 것이라고 믿는 FIFO 실행 순서를 역전시키거나 정렬합니다. <code>Purchase</code> 요청에 가장 낮은 우선순위(<code>u=7</code>)를, 뒤이은 <code>Cancel</code> 요청에 가장 높은 우선순위(<code>u=0</code>)를 주면, RFC 9218을 <em>충실히 준수하는</em> 서버가 두 번째 요청을 먼저 처리합니다. 표준 준수가 곧 취약점이 되는 역설입니다. PRIORITY_UPDATE 프레임으로 스트림 중간에 우선순위를 올리는 변형, 레거시 H2 의존성 가중치를 쓰는 변형도 포함됩니다.</li>
+        <li><strong>Server-Side Race Orchestration (SSRO, 5종)</strong> — H3 고유 메커니즘으로 서버 메모리 안에 ‘동기화 게이트’를 만듭니다. QPACK 인코더 스트림의 타입 바이트(0x02)를 일부러 보내지 않은 채, 해독 불가능한 동적 헤더를 참조하는 스트림 100개를 밀어 넣으면 서버는 이를 <strong>blocked stream</strong>으로 큐에 쌓아둡니다. 그 뒤 타입 바이트를 풀어주는 순간, 쌓여 있던 요청들이 백엔드로 <em>완벽히 동시에</em> 쏟아집니다. QPACK 동적 테이블 용량을 고엔트로피 헤더로 포화시키는 변형은 배치 전체를 서버 RAM에 붙잡아 두는 가장 안정적인 게이트였습니다.</li>
+        <li><strong>JSON 패딩(SSRO v4)</strong> — JSON 본문 뒤에 CRLF를 잔뜩 붙여 파서가 닫는 중괄호에 도달하기 전까지 시간을 끕니다. 파싱 지연이 요청들을 ‘준비 완료’ 상태로 정렬시켜, 마지막 바이트가 처리되는 순간 DB 드라이버로 동시에 돌진하게 만듭니다. 이 논문에서 가장 실용적인 무기입니다.</li>
+        <li><strong>교차 프로토콜 동기화(SSRO v3)</strong> — 같은 세션/IP에서 H2와 H3의 동시 스트림 제한이 통합 관리되지 않는 점을 악용합니다. H3를 ‘마스터 클록’ 삼아 H2 트래픽을 정렬하는 방식으로, 개별 프로토콜의 스트림 제한을 우회합니다.</li>
+    </ul>
+    <p>실험 환경은 실제 N계층 배포를 흉내 낸 체인입니다: 로드밸런서(NGINX 1.28.0 / HAProxy 3.2.8 / Envoy 1.36.2) → 웹서버(Caddy, OpenLiteSpeed, Kestrel, Gunicorn/Uvicorn) → 백엔드(.NET 8, Spring, Go 1.22, FastAPI, LiteSpeed PHP) → Redis → MySQL 8.4 / PostgreSQL 18.1. 공격 시나리오는 동시 이행(Purchase-and-Cancel), 한도 초과(쿠폰 중복 적용), 이중 지출, 신원 상태 혼동(비밀번호 재설정 토큰 탈취) 네 가지입니다.</p>
+
+    <h2><i class="fa-solid fa-chart-line"></i> 결과 — SPA가 0%인 지점에서 99%가 나온다</h2>
+    <p>숫자가 이 논문의 설득력입니다. 특히 <strong>기존 SPA가 완전히 실패하는 조합</strong>에서 결정적(deterministic) 성공이 나온다는 점이 핵심입니다.</p>
+    <table>
+        <tr><th>지표</th><th>결과</th><th>의미</th></tr>
+        <tr><td>동시 이행(Purchase-and-Cancel)</td><td>TH v1·v2·v4 <strong>RSR 50%</strong> (CV 0.10) / SSRO v2 <strong>RSR 90%</strong> (CV 0.03)</td><td>이진 상태 순서 역전의 통계적 상한에 근접, 변동계수 0.03 = 사실상 결정적. 같은 시나리오에서 SPA는 <strong>0%</strong></td></tr>
+        <tr><td>이중 지출 (잔고 $1,000 · 단가 $100)</td><td>HAProxy + SSRO v3 <strong>TA 16.4배</strong> (논문 결론 16.37x)</td><td>허용된 10건 대신 160건 이상 승인 — 체크-앤-액트 검증 붕괴</td></tr>
+        <tr><td>JSON 패딩 효과</td><td>NGINX <strong>RSR 88.2%</strong> · HAProxy <strong>88.9%</strong>, TA 9.0~9.1배</td><td>패딩 없던 기준선 대비 최대 <strong>EEM 20.0배</strong>(FastAPI+PostgreSQL), Go 스택 10.0배</td></tr>
+        <tr><td>DB 계층 편차</td><td>MySQL이 PostgreSQL보다 약 <strong>67%</strong> 더 취약</td><td>JSON 패딩 시 중앙값 성공 9.0 vs 2.5~3.0 — 행 수준 잠금(<code>SELECT FOR UPDATE</code>)의 유무가 갈랐다</td></tr>
+        <tr><td>상위 1만 도메인 실측</td><td>TH v2 <strong>87%</strong> · TH v3 56% · TH v4 70%에서 실행 순서 역전</td><td>Tranco 상위 4만 중 H2·H3 동시 지원 사이트 대상, 5회 배치 반복. 20%는 QPACK 게이트 요건(blocked streams 100+ · 테이블 4KB+)까지 충족</td></tr>
+    </table>
+    <p>주목할 부산물도 있습니다. 고성능 비동기 파이프라인이 오히려 더 취약합니다. Go의 goroutine 모델은 전송 프로토콜 버전과 무관하게 EEM 10.0배, FastAPI+PostgreSQL 조합은 20.0배였습니다. 반면 전통적인 스레드-퍼-프로세스 모델인 LiteSpeed PHP가 가장 견고했습니다. “빠른 이벤트 루프”가 곧 “쌓아둘 수 있는 버퍼”이기 때문입니다.</p>
+    <blockquote>“프록시는 스트림 간 원자성을 갖지 않는다. 따라서 경계 계층(edge)은 보안 경계가 아니라 <em>전달 수단</em>일 뿐이고, 실제 회복탄력성은 백엔드 DB의 트랜잭션 무결성에 달려 있다.” — §6.7</blockquote>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 완화책 — 프로토콜 설정 + 시간 지터 + 트랜잭션 원자성</h2>
+    <ul>
+        <li><strong>프로토콜 계층:</strong> <code>SETTINGS_QPACK_MAX_TABLE_CAPACITY=0</code>, <code>SETTINGS_QPACK_BLOCKED_STREAMS=1</code>(또는 0)로 배치 버퍼링 자체를 봉쇄합니다. 고가치 엔드포인트는 <code>SETTINGS_MAX_CONCURRENT_STREAMS</code>와 <code>initial_max_streams_bidi</code>를 1로 낮춰 병렬 실행 창을 게이트웨이에서 닫습니다.</li>
+        <li><strong>프록시 계층:</strong> 프록시→백엔드 구간에 1~5ms의 인위적 지터를 주입해 마이크로초 정렬을 깨뜨립니다(RSR 하락·CV 상승). H2/H3 간 백엔드 커넥션 풀 재사용을 금지해 ‘마스터 클록’ 효과를 차단합니다.</li>
+        <li><strong>애플리케이션·DB 계층:</strong> <code>SELECT FOR UPDATE</code> 같은 비관적 잠금, 금융 로직에는 <code>SERIALIZABLE</code> 격리 수준. Redis의 단일 스레드 특성을 분산 락의 대체물로 믿지 말고 Redlock 등을 명시적으로 구현해야 합니다.</li>
+    </ul>
+    <p>저자들의 결론은 냉정합니다. 프록시 계층의 국지적 강화는 “전술적” 완화일 뿐이고, MySQL 대비 PostgreSQL의 67% 우위가 보여주듯 <strong>최종 방어선은 백엔드 트랜잭션 원자성</strong>입니다. 딥 멀티플렉싱이 기본값이 된 인프라에서 “FIFO로 도착한 순서대로 처리된다”는 가정은 더 이상 안전하지 않습니다.</p>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 읽고 나서 남는 생각</h2>
+    <p>이 논문이 흥미로운 이유는 새로운 취약점 클래스를 발명했다는 점보다, <strong>성능 최적화 기능이 보안 가정을 조용히 뒤집는 구조</strong>를 정량화했다는 점입니다. 우선순위 헤더는 지연을 줄이려고 만들어진 표준이고, QPACK은 대역폭을 아끼려고 만들어진 압축입니다. 둘 다 “요청의 처리 시점을 서버가 통제한다”는 성질을 갖고, 그 통제권이 공격자에게 넘어가는 순간 애플리케이션 계층의 원자성 가정이 무너집니다. 논문의 마지막 절이 이 동일한 타이밍·순서 가정이 <em>에이전틱 AI 파이프라인</em>과 MPC 프로토콜에도 깔려 있다고 지적하는 대목은, 이 연구가 웹에만 국한된 이야기가 아님을 시사합니다.</p>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>논문: <a href="https://arxiv.org/abs/2612.14634" target="_blank" rel="noopener">Orchestrated Chaos: Transforming Stochastic Race Conditions into Deterministic Exploits</a> (Chatzoglou, Kampourakis, Kambourakis, Stavrou; arXiv:2612.14634 [cs.CR], 2026-12-09) — Table 1·4·6 및 §6.1~6.7 수치 인용</li>
+        <li>전문 PDF: <a href="https://arxiv.org/pdf/2612.14634" target="_blank" rel="noopener">arXiv PDF</a> — 위협 모델(§3), 9개 변형 정의(§5), 완화책(§7)</li>
+        <li>도구: <a href="https://github.com/efchatz/timeorch" target="_blank" rel="noopener">efchatz/timeorch</a> — TimeOrch (Go, MIT): RFC 9218 우선순위·RFC 9204 QPACK 기반 TH/SSRO 자동화 프레임워크</li>
+        <li>조정 공개: CERT/CC <strong>VU#940968</strong> (CVD 진행 중, PoC 아티팩트 한시 보류) · 사전 발표: Black Hat USA 2026 Briefings</li>
+        <li>관련 표준: <a href="https://www.rfc-editor.org/rfc/rfc9218" target="_blank" rel="noopener">RFC 9218 (Extensible Prioritization)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9204" target="_blank" rel="noopener">RFC 9204 (QPACK)</a> · <a href="https://www.rfc-editor.org/rfc/rfc7540" target="_blank" rel="noopener">RFC 7540 (§5.3 의존성 트리)</a></li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-12-04.html" target="_blank" rel="noopener">Hey, You, Get Off of My Cloud (CCS 2009)</a> — 공유 자원의 ‘타이밍 가정’을 공격 표면으로 바꾼 고전 · <a href="https://mr-newbe.github.io/security-research-2026-11-24.html" target="_blank" rel="noopener">Beak (arXiv 2611.29260, 2026)</a> — 명세와 구현 사이 간극을 겨냥한다는 같은 문제의식</li>
+    </ul>
+    <p>※ 수치·인용문은 arXiv HTML 전문의 표와 본문에서 직접 확인했습니다. RSR(원시 성공률)·CV(변동계수)·TA(허용 배수)·EEM(패딩 효과 배수)은 논문이 정의한 지표이며, 실측 환경은 저자들의 N계층 테스트베드(2026년) 결과입니다. CERT/CC VU#940968은 조정 공개 진행 중인 건으로, 세부 PoC는 아직 공개되지 않았습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
