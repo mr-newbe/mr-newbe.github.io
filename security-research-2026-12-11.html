@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊🛰️ [클래식] Inferring Internet Denial-of-Service Activity (Moore·Voelker·Savage, USENIX Security 2001) — ‘인터넷은 얼마나 자주 맞고 있나’: 되돌아온 응답 1억 9,100만 패킷으로 3주간 12,805건의 DoS를 세고, 679,000 pps 공격까지 찾아낸 backscatter 분석 (OpenAlex 830회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊🛰️ [클래식] 인터넷은 ‘얼마나 자주’ 맞고 있는가 — 백스캐터 1억 9,100만 패킷으로 12,805건의 DoS를 세다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-11 · 카테고리: Research (클래식 논문 · 네트워크 보안 · DDoS 측정 · 백스캐터 분석)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Inferring Internet Denial-of-Service Activity<br>
+        <strong>저자:</strong> David Moore (CAIDA, San Diego Supercomputer Center) · Geoffrey M. Voelker · Stefan Savage (UC San Diego, CSE)<br>
+        <strong>출처:</strong> Proceedings of the 10th USENIX Security Symposium, Washington, D.C., 2001년 8월<br>
+        <strong>분야:</strong> 네트워크 보안 · DDoS 측정 · 인터넷 규모 측정 방법론 · 스푸핑 · 트래픽 분석<br>
+        <strong>키워드:</strong> backscatter analysis · IP spoofing · denial-of-service · network telescope · /8 monitoring · attack characterization<br>
+        <strong>인용:</strong> OpenAlex 기준 830회 (ACM TOCS 2006 저널 확장판, 2026-12-11 조회)<br>
+        <strong>원문:</strong> <a href="https://www.usenix.org/legacy/events/sec01/full_papers/moore/moore.pdf" target="_blank" rel="noopener">전문 PDF (USENIX)</a> · <a href="https://www.usenix.org/conference/10th-usenix-security-symposium/inferring-internet-denial-service-activity" target="_blank" rel="noopener">USENIX 발표 페이지</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — “DDoS는 뉴스에만 나오는 사건”이던 시절의 질문</h2>
+    <p>2000년 2월, Yahoo·eBay·E*Trade·Amazon이 연달아 멈췄습니다. 2001년 1월에는 마이크로소프트의 네임서버 인프라가 같은 방식으로 쓰러졌습니다. 그런데 2001년 당시 인터넷 전체에서 DDoS가 <strong>얼마나 자주, 얼마나 길게, 누구를 향해</strong> 일어나는지 숫자로 답할 수 있는 사람은 아무도 없었습니다.</p>
+    <p>논문이 인용한 유일한 공개 데이터는 CSI/FBI 설문으로, “2000년에 보안 담당자의 27%가 DoS 공격을 탐지했다”는 자기보고 수준이었습니다. 서비스 제공자들은 공격 트래픽을 민감정보로 취급했고, 인터넷 전체를 대표할 만한 지점에서 트래픽을 모으는 일은 물류적으로 불가능했습니다. 그래서 저자들이 던진 질문은 의외로 단순합니다.</p>
+    <blockquote>“How prevalent are denial-of-service attacks in the Internet today?” — 오늘날 인터넷에서 서비스 거부 공격은 얼마나 흔한가?</blockquote>
+    <p>이 질문에 <strong>피해자·ISP·정부 어느 누구의 협조도 없이</strong> 답한 방법이 이 논문의 핵심 기여입니다. 그리고 그 답은 “생각보다 훨씬 흔하고, 대부분은 뉴스에 나오지 않는다”였습니다. 2001년 2월의 3주 동안 <strong>12,805건의 공격</strong>, <strong>5,000개가 넘는 피해 호스트</strong>, <strong>2,000개가 넘는 도메인</strong>이 관측됩니다.</p>
+
+    <h2><i class="fa-solid fa-satellite-dish"></i> 아이디어 — 공격자가 위조한 주소로 ‘답장’이 날아온다</h2>
+    <p>DDoS 도구는 자신의 위치를 숨기려고 출발지 IP를 무작위로 위조(spoof)합니다. 그러면 피해자는 그 가짜 주소로 응답을 보냅니다. SYN에 SYN/ACK, 닫힌 포트에 RST, ICMP Echo에 Echo Reply — <strong>피해자가 공격을 받는 동안, 공격받지 않은 제3자에게 ‘요청하지 않은 응답’이 쏟아지는</strong> 것입니다. 논문은 이 역류를 <em>backscatter</em>라고 부릅니다.</p>
+    <p>따라서 인터넷 주소 공간의 일부를 조용히 모니터링하면, 그 주소로 되돌아오는 응답만 세어도 <strong>전 세계에서 벌어지는 직접 DDoS의 존재·규모·지속시간</strong>을 추정할 수 있습니다. 저자들은 UCSD 인근의 사용률이 낮은 <strong>/8 네트워크</strong>(약 1,670만 개 주소, 전체 IPv4 공간의 <strong>1/256</strong>)로 들어오는 트래픽을 3주간 캡처했습니다. 위조 주소가 균등분포라면, 관측된 백스캐터에 <strong>256을 곱하면</strong> 전체 공격량이 됩니다.</p>
+    <table>
+        <tr><th>공격 패킷</th><th>피해자의 응답</th></tr>
+        <tr><td>TCP SYN (열린 포트)</td><td>TCP SYN/ACK</td></tr>
+        <tr><td>TCP SYN (닫힌 포트) · ACK · DATA · NULL</td><td>TCP RST (ACK)</td></tr>
+        <tr><td>ICMP Echo Request</td><td>ICMP Echo Reply</td></tr>
+        <tr><td>UDP (닫힌 포트)</td><td>ICMP Port Unreachable</td></tr>
+    </table>
+    <p>이 방법의 아름다움은 <strong>수동성</strong>입니다. 패킷을 주입하지도, 피해자에게 접근하지도, 개인정보를 들여다보지도 않습니다. 이미 인터넷이 흘려보내고 있는 ‘주소를 잘못 찾아간 응답’만 세면 됩니다. 논문은 이 관측소를 훗날 <strong>network telescope</strong>라고 부르는 개념의 원형으로 남겼고, CAIDA는 지금도 UCSD 네트워크 텔레스코프를 운영합니다.</p>
+
+    <h2><i class="fa-solid fa-flask"></i> 실험 — 2001년 2월, 3주의 기록</h2>
+    <p>수집 구간은 2001년 2월 1일부터 25일까지, 각각 약 일주일짜리 세 개의 트레이스입니다. 공격 하나를 정의하는 기준은 두 가지로 나눴습니다.</p>
+    <ul>
+        <li><strong>플로우 기반:</strong> 같은 피해자로 향하는 백스캐터를 묶어 ‘하나의 공격’으로 취급 — 개수·지속시간 분석에 사용.</li>
+        <li><strong>이벤트 기반:</strong> 1분 창에서 피해자가 백스캐터를 10개 이상 내보내면 ‘공격 이벤트’ — 동시 공격 수·순간 강도 분석에 사용.</li>
+    </ul>
+    <table>
+        <tr><th>구간 (2001)</th><th>기간</th><th>피해 IP</th><th>피해 도메인</th><th>공격 수</th><th>백스캐터 패킷</th></tr>
+        <tr><td>Trace-1</td><td>2/01–2/08 (7.5일)</td><td>1,942</td><td>750</td><td>4,173</td><td>5,083만</td></tr>
+        <tr><td>Trace-2</td><td>2/11–2/18 (6.2일)</td><td>1,821</td><td>693</td><td>3,878</td><td>7,823만</td></tr>
+        <tr><td>Trace-3</td><td>2/18–2/25 (7.1일)</td><td>2,385</td><td>876</td><td>4,754</td><td>6,223만</td></tr>
+        <tr><td><strong>합계</strong></td><td><strong>약 3주</strong></td><td><strong>5,000+</strong></td><td><strong>2,000+</strong></td><td><strong>12,805</strong></td><td><strong>1억 9,100만</strong></td></tr>
+    </table>
+    <p>이벤트 기준으로는 3주 동안 <strong>32만 4,686건</strong>의 공격 이벤트가 잡혔습니다. 백스캐터 1억 9,100만 패킷은 전체 공격 트래픽의 극히 일부(관측 주소 공간 1/256)에 불과하므로, 실제 공격량은 이보다 훨씬 컸습니다. 즉 이 논문의 모든 수치는 <strong>하한선(lower bound)</strong>입니다.</p>
+
+    <h2><i class="fa-solid fa-chart-simple"></i> 결과 1 — 규모: 한 주에 12,000건, TCP가 90% 이상</h2>
+    <p>먼저 공격의 ‘모양’입니다. 응답 프로토콜 기준으로 <strong>TCP가 90~94%</strong>를 차지했고, 그중 절반 이상이 RST 응답, 즉 닫힌 포트를 향한 SYN/ACK/DATA 플러드였습니다. 나머지는 ICMP host unreachable(약 15%)이 뒤를 이었습니다. 공격 대상 포트는 단일 포트보다 <strong>여러 포트에 동시에</strong> 쏘는 경우가 60% 안팎이었고, 고정 포트 중에서는 <strong>IRC(6667), HTTP(80), Telnet(23), Authd(113)</strong>가 눈에 띄었습니다.</p>
+    <p>피해자는 대형 이커머스만이 아니었습니다. aol.com, akamai.com, amazon.com, hotmail.com 같은 대표 사이트도 포함됐지만, 그보다 <strong>중소 상거래·교육기관·채팅 서버·정부기관·개인 회선</strong>이 압도적으로 많았습니다. 홈 브로드밴드 7~9%, 다이얼업 4~6%, IRC 서버 2~3%, <strong>네임서버 2~3%, 라우터 1~3%</strong>가 공격 대상이었습니다. 라우터 공격은 “라우터 하나가 멈추면 그 뒤의 모든 호스트가 인터넷을 잃는다”는 점에서 특히 위험하다고 논문은 지적합니다.</p>
+    <p>최상위 도메인으로 보면 .com과 .net이 각각 약 15%, .edu와 .org는 2~4%였습니다. 흥미로운 건 국가 도메인입니다. 네트워크 인프라가 상대적으로 낙후된 <strong>루마니아(.ro)가 .com·.net에 맞먹는 빈도</strong>로 공격받았고, <strong>브라질(.br)은 .edu와 .org를 합친 것보다 많았습니다</strong>. 자율시스템(AS) 단위로는 특정 AS에 공격이 몰리지 않았고, 가장 많이 맞은 STARNETS조차 전체의 4~5% 수준이었습니다.</p>
+
+    <h2><i class="fa-solid fa-gauge-high"></i> 결과 2 — 속도: 중앙값 350 pps, 최대 679,000 pps</h2>
+    <p>논문의 가장 실용적인 숫자는 ‘공격이 실제로 서버를 죽일 만큼 센가’입니다. 백스캐터 도착률에 256을 곱해 추정한 공격 속도의 분포는 이렇습니다.</p>
+    <table>
+        <tr><th>지표</th><th>전체 공격 이벤트</th><th>출발지가 균등분포인 이벤트</th></tr>
+        <tr><td>중앙값</td><td>350 pps 이상</td><td>250 pps 이상</td></tr>
+        <tr><td>최대</td><td><strong>679,000 pps</strong></td><td><strong>517,000 pps</strong></td></tr>
+        <tr><td>500 pps 이상 비율</td><td>46%</td><td>38%</td></tr>
+        <tr><td>14,000 pps 이상 비율</td><td>2.4%</td><td>0.3%</td></tr>
+    </table>
+    <p>당시 실험에 따르면 <strong>500 SYN pps만으로도 상용 서버가 쓰러지고</strong>, SYN 플러드 전용 방화벽조차 <strong>14,000 pps</strong> 앞에서는 버티지 못합니다. 즉 관측된 공격의 <strong>절반 가까이가 일반 서버를 죽일 수 있는 속도</strong>였고, 2.4%는 최적화된 방어 장비까지 뚫는 속도였습니다. 논문의 결론은 “관측된 공격 대다수는 상용 방어책을 overwhelm하기에 충분히 빠르고, 일부는 최적화된 대응책도 뚫는다”입니다.</p>
+
+    <h2><i class="fa-solid fa-clock"></i> 결과 3 — 지속시간: 절반은 10분, 그러나 꼬리는 며칠</h2>
+    <p>공격 지속시간의 누적분포는 ‘짧고 잦은’ 패턴을 보여줍니다.</p>
+    <ul>
+        <li><strong>50%</strong>가 10분 미만, <strong>80%</strong>가 30분 미만, <strong>90%</strong>가 1시간 미만.</li>
+        <li>반대로 <strong>2%는 5시간 이상, 1%는 10시간 이상</strong>, 수십 건은 <strong>며칠에 걸쳐</strong> 이어졌습니다.</li>
+        <li>분포에는 사람이 만든 듯한 마디가 있습니다. 3분·5분·10분·20분·30분에 봉우리가 있고, 긴 꼬리에는 2시간 봉우리가 있습니다.</li>
+    </ul>
+    <p>이 ‘둥근 숫자’ 봉우리는 공격이 자동화된 도구의 기본 설정값(타임아웃·지속시간)을 그대로 따르는 경우가 많다는 정황입니다. 짧은 공격 다수 + 소수의 장기 공격이라는 이 구조는 오늘날 DDoS 완화 제품의 과금·방어 정책 설계에도 그대로 이어집니다.</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계 — 이 방법이 보지 못하는 것</h2>
+    <ul>
+        <li><strong>위조가 전제입니다.</strong> 출발지 주소를 위조하지 않는 공격(감염 호스트가 자기 주소로 보내는 플러드)은 백스캐터를 만들지 않습니다. 논문도 “대부분의 인기 DDoS 도구는 무작위 위조를 한다”는 관측에 기대고 있습니다.</li>
+        <li><strong>하한선일 뿐입니다.</strong> 패킷 손실, 경로 필터링, 모니터 링크의 병목 때문에 실제보다 적게 잡힙니다. 반대로 리플렉터 증폭 공격은 왜곡을 만들 수 있어 논문은 §3.3에서 별도로 다룹니다.</li>
+        <li><strong>공격자를 지목할 수 없습니다.</strong> 누가 공격했는지, 어떤 봇넷인지는 알 수 없습니다. 관측 대상은 ‘피해자와 공격의 형태’입니다.</li>
+        <li><strong>간접 피해는 안 보입니다.</strong> 라우터·네임서버가 받는 공격의 2차 효과, 대역폭 포화로 인한 정상 사용자 피해는 이 측정 밖입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> 유산 — DDoS를 ‘측정 가능한 현상’으로 바꾼 논문</h2>
+    <p>이 논문 이전의 DDoS 담론은 사건 보고와 추정이었습니다. 이 논문 이후로는 <strong>“인터넷 규모에서 몇 건, 얼마나 세게, 얼마나 길게”</strong>를 숫자로 말하는 것이 표준이 됐습니다. 방법론은 그대로 후속 연구의 인프라가 됩니다. 같은 팀의 <em>Code-Red</em>(2002)와 <em>Inside the Slammer Worm</em>(2003)은 웜 확산을 텔레스코프 데이터로 측정했고, 백스캐터 분석은 오늘날 <strong>network telescope</strong> 연구의 교과서적 기법이 됐습니다.</p>
+    <p>내용적으로도 오래 남은 발견이 있습니다. DDoS는 <strong>대형 사이트만의 문제가 아니라 인터넷의 일상적 배경 소음</strong>이며, 대부분은 <strong>짧고, 조용하고, 보도되지 않는다</strong>는 것. 홈 회선과 IRC 서버, 심지어 라우터와 네임서버까지 표적이 된다는 관측은 “DDoS는 서비스 거부가 아니라 인프라 거부”라는 인식을 심었습니다.</p>
+    <p>물론 2026년의 시선으로 읽으면 조건이 달라진 부분도 분명히 해야 합니다. BCP 38(출발지 주소 검증) 보급으로 위조 패킷은 줄었고, 공격의 주류는 <strong>위조 없는 볼류메트릭 플러드, TLS/HTTP 응용 계층 공격, 봇넷·프록시 대여</strong>로 옮겨갔습니다. 그래서 백스캐터만으로 오늘의 DDoS를 다 볼 수는 없습니다. 그럼에도 이 논문이 세운 질문 — <strong>“협조 없이, 수동적으로, 인터넷 전체 규모를 어떻게 측정할 것인가”</strong> — 는 오늘의 텔레스코프·허니팟·아무것도 묻지 않는 관측(oblivious measurement) 연구의 출발점 그대로입니다.</p>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 결론 — 세 줄 요약</h2>
+    <ul>
+        <li><strong>공격자는 흔적을 남긴다, 다만 피해자 쪽이 아니라 제3자 쪽에.</strong> 위조된 출발지로 날아간 응답을 모으면 공격의 존재·규모·지속시간이 보입니다.</li>
+        <li><strong>DDoS는 뉴스가 아니라 배경 소음이다.</strong> 3주에 12,805건, 5,000개 피해 호스트 — 그 절반은 10분 미만, 2.4%는 전용 방화벽도 뚫는 속도였습니다.</li>
+        <li><strong>측정이 방어의 시작이다.</strong> “얼마나 흔한가”를 숫자로 답한 순간, DDoS는 일화에서 공학 문제로 바뀌었습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://www.usenix.org/legacy/events/sec01/full_papers/moore/moore.pdf" target="_blank" rel="noopener">Inferring Internet Denial-of-Service Activity</a> (Moore, Voelker, Savage, 10th USENIX Security Symposium, 2001) — 백스캐터 가설(§3.1), 트레이스 요약(Table 2), 프로토콜·포트 분포(Table 4·5), 속도·지속시간(Fig. 4–6), 피해자 분류(Table 6) 수록</li>
+        <li>발표 정보: <a href="https://www.usenix.org/conference/10th-usenix-security-symposium/inferring-internet-denial-service-activity" target="_blank" rel="noopener">USENIX 컨퍼런스 페이지</a> — 초록·저자·소속 확인</li>
+        <li>저널 확장판: <a href="https://doi.org/10.1145/1132026.1132027" target="_blank" rel="noopener">ACM Transactions on Computer Systems 24(2), 2006</a></li>
+        <li>인용 수: <a href="https://api.openalex.org/works?search=Inferring%20Internet%20denial-of-service%20activity" target="_blank" rel="noopener">OpenAlex</a> 기준 830회 (2026-12-11 조회, ACM TOCS 저널판)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-11-25.html" target="_blank" rel="noopener">Denial of Service via Algorithmic Complexity Attacks (2003)</a> — 대역폭이 아닌 알고리즘을 겨냥한 DoS · <a href="https://mr-newbe.github.io/security-research-2026-10-02.html" target="_blank" rel="noopener">Insertion, Evasion, and Denial of Service (1998)</a> — IDS 회피의 고전</li>
+    </ul>
+    <p>※ 수치·인용문은 논문 본문과 표에서 직접 확인했습니다. 12,805건은 플로우 기반 3주 합계이고, 이벤트 기반으로는 32만 4,686건입니다. 모든 수치는 /8 관측(주소 공간의 1/256)에 기반한 하한선이며, 인용 횟수는 2026-12-11 OpenAlex 조회값입니다. BCP 38·현대 공격 양상 변화는 이 논문 이후의 맥락으로, 논문 자체의 실험 범위와 구분해 서술했습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
