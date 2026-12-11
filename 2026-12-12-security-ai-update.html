@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-12</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-12 | <i class="fa-solid fa-tags"></i> Daily News, Vite, Havoc C2, IIS, NemesIIS, GitHub, SharePoint, Plume Castle, NetScaler, Citrix, GitLab, AI Agent, Paragon, Ryanair, Czech, USCYBERCOM, Chaos Ransomware, WalletLink, FL Studio, pgAdmin, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Vite 치명 결함이 실제 공격에 쓰였다 — 배터리 화학 데이터 표에 숨긴 셸코드가 Havoc을 부른다</h2>
+            <p>프론트엔드 빌드 도구 <strong>Vite</strong>의 치명 결함(<code>CVE-2026-140097</code>, CVSS <strong>9.1</strong>)이 실제 공격에서 악용된 것이 확인됐다. 팔로알토 넷웍스 Unit 42는 인터넷에 노출된 Vite 개발 서버를 진입점으로 삼아 <strong>Rust 기반 셸코드 로더</strong>를 심고, 최종적으로 <strong>Havoc C2</strong> 프레임워크의 <code>Havoc Demon</code> 임플란트를 실행하는 체인을 관측했다. Vite 측은 지난달 이미 수정본을 배포했지만, 노출된 개발 서버는 여전히 표적이 되고 있다.</p>
+            <ul>
+                <li><strong>결함 성격:</strong> improper escaping — 개발 서버에 조작된 HTTP 요청을 보내 임의 파일 읽기와 원격 코드 실행으로 이어진다. CISA는 이 결함을 KEV에 등재하고 <strong>12-14</strong>까지 패치를 요구했다.</li>
+                <li><strong>가상 모듈 주입:</strong> 공격자는 Vite의 virtual-module 기능을 악용해 <strong>스테가노그래피</strong>로 셸코드를 숨긴 로더를 스테이징했다. 정찰 후 <code>curl</code>·PowerShell로 <code>167.254.242[.]39:80</code> 아웃바운드 연결을 시험한다.</li>
+                <li><strong>로더 구조:</strong> <code>cellbudget.exe</code>를 내려받아 실행하면, 바이너리 안에 박아둔 <strong>가짜 배터리 화학 데이터셋(TSV)</strong>에서 암호화된 2단계 셸코드를 추출해 메모리에서 디코드·실행한다.</li>
+                <li><strong>C2 위장:</strong> <code>verify.windows-upgrade[.]app/api/v1/pods</code> 도메인으로 <strong>쿠버네티스 API 트래픽처럼 위장</strong>해 443 포트로 <strong>30초마다</strong> WinHTTP 비컨을 보낸다.</li>
+                <li><strong>3단계:</strong> <code>shell.dll</code>을 받아 정품 <code>dllhost.exe</code>에 <strong>프로세스 할로잉</strong>으로 적재한다. DLL의 정확한 기능은 아직 미상이다.</li>
+                <li><strong>같은 인프라의 부산물:</strong> 커널 모드 드라이버 드로퍼 <code>80.exe</code>, 그리고 <strong>GodPotato</strong> 권한 상승 도구를 난독화한 <code>*.bin</code> 파일들이 함께 호스팅돼 있었다. 즉 로컬 권한 상승까지 염두에 둔 도구 세트다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank">The Hacker News - Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data</a></p>
+
+            <h2>2. IIS에서 하루에 두 개의 '실제 악용' 결함 — 긴급 패치 8.1점, NemesIIS는 3,200대 서버로 확산</h2>
+            <p>마이크로소프트가 <strong>IIS(Internet Information Services)</strong>의 원격 코드 실행 결함(<code>CVE-2026-105519</code>, CVSS <strong>8.1</strong>)에 대해 <strong>대역외(out-of-band) 긴급 업데이트</strong>를 배포했다. 경로 동등성(path equivalence) 처리 결함으로, 인증 없이 사용자 상호작용 없이 조작된 네트워크 요청만으로 침해가 가능하다. MS는 "실제 악용을 인지하고 있다"고 명시했다. 같은 IIS 표면에서 <strong>NemesIIS</strong> 공격도 3,200대를 넘어섰고, <strong>IIS2Bleed</strong>는 아직 악용 성공 전 단계의 <strong>탐침</strong>이 관측됐다.</p>
+            <ul>
+                <li><strong>악용 조건:</strong> ASP.NET Forms 인증 + 설정 기반 접근 제한을 쓰는 엔드포인트여야 한다. MS는 "모든 배포에 존재하는 설정은 아니다"라고 선을 그었지만, 조건이 맞으면 <strong>접근 제한 우회 → 민감정보 노출 → 보호된 기능 접근 → DoS → RCE</strong>까지 단계적으로 열린다.</li>
+                <li><strong>노출면:</strong> Censys 기준 IIS 호스트 약 <strong>200만 대</strong>, IIS 웹 속성 약 <strong>1,780만 개</strong>. 이 중 약 <strong>72,000대(4% 미만)</strong>의 호스트와 <strong>52만 개</strong>의 웹 속성이 취약 조건을 갖춘 것으로 추정된다.</li>
+                <li><strong>NemesIIS(CVE-2026-142748):</strong> 공개 24시간 만에 악용된 ASP.NET 코드 주입 결함. 감염 서버가 <strong>3,200대</strong>를 넘어섰고, 공격자들은 이제 <strong>ASP.NET machineKey</strong> 자체를 사냥하고 있다. 키를 얻으면 VIEWSTATE를 위조해 인증 없이 코드를 실행할 수 있다.</li>
+                <li><strong>IIS2Bleed(CVE-2026-145705, 7.5):</strong> HTTP.sys의 out-of-bounds read로 <code>web.config</code> 내용을 유출한다. Previdian 허니팟에는 <strong>7개 IP(중국·독일·핀란드·인도·한국·스위스·미국)에서 61회 시도</strong>가 기록됐다. 아직 성공 사례는 없지만 "실제 관심의 증거"라는 평가다.</li>
+                <li><strong>성립 전제 4가지:</strong> ①HTTP/2 또는 HTTP/3 활성(IIS 10의 HTTPS 기본값이 HTTP/2) ②<code>web.config</code>에 8.3 단축 이름 존재 ③<code>runAllManagedModulesForAllRequests</code>가 true가 아님 ④<code>web.config</code>에 machineKey를 명시. ASP.NET이 자동 생성한 키는 web.config 밖에 있고, ASP.NET Core는 이 경로 자체가 아니다.</li>
+                <li><strong>즉시 할 일:</strong> 긴급 패치 + 재시작 완료 확인, 그리고 <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>류의 완화 상태 점검. ASP.NET machineKey 노출이 의심되면 <strong>키 로테이션</strong>까지 해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank">The Hacker News - Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability</a> · <a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" target="_blank">The Hacker News - Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers</a></p>
+
+            <h2>3. GitHub, 5월 침해 규모 정정 — 내부 저장소 4,300개, 11개 저장소의 워크플로 시크릿까지 빼갔다</h2>
+            <p>GitHub이 5월 공급망 침해 사고의 <strong>최종 조사 결과</strong>를 공개했다. 처음 발표한 3,800개에서 늘어난 <strong>약 4,300개 내부 저장소</strong>가 복제됐고, 그중 일부에는 <strong>고객 정보(이름·업무 연락처)</strong>가 들어 있었다. CISO 알렉시스 웨일스는 "추가로 <strong>11개 내부 저장소에서 무단으로 GitHub Actions 워크플로를 실행</strong>해 해당 워크플로가 접근할 수 있는 시크릿을 추출했다"고 밝혔다.</p>
+            <ul>
+                <li><strong>진입 경로:</strong> 직원 노트북에서 탈취된 <strong>GitHub CLI OAuth 토큰</strong>. 토큰은 <strong>TanStack npm 공급망 공격</strong>에서 오염된 <strong>Nx Console VS Code 확장</strong>의 악성 버전을 통해 빠져나갔다.</li>
+                <li><strong>타임라인:</strong> 5월 중순 침해 → 5월 16일 노트북 접근 → 5월 20일 공개(4일 만). 같은 날 GitHub Enterprise Server(GHES) 업데이트 서명용 <strong>개인 키와 노출 가능 자격증명을 폐기</strong>했다.</li>
+                <li><strong>범위 주장:</strong> "GitHub 내부 저장소 유출과 내부 GitHub API·Slack 워크스페이스 시크릿 조회로 한정"이라며 "고객 엔터프라이즈·조직·저장소의 데이터는 영향받지 않았고, 접근 증거도 없다"고 못 박았다.</li>
+                <li><strong>주장 조직:</strong> 공개 하루 전 <strong>TeamPCP</strong>가 Breached 포럼에 "GitHub 소스코드와 약 4,000개 사설 저장소"를 확보했다며 <strong>최소 5만 달러</strong>를 요구하는 글을 올렸다. GitHub은 아직 귀속을 확정하지 않았다.</li>
+                <li><strong>규모 감각:</strong> GitHub은 개발자 1억 8,000만 명, 저장소 4억 2,000만 개, 조직 400만 개를 호스팅하며 포춘 100대 기업의 90%가 고객이다. "내부 저장소"라도 그 안의 워크플로 시크릿은 외부 서드파티에 그대로 통한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html" target="_blank">The Hacker News - GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories</a> · <a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" target="_blank">BleepingComputer - GitHub says hackers breached 4,300 internal repos in May incident</a></p>
+
+            <h2>4. SharePoint 제로데이는 패치 2개월 전부터 — 'Plume Castle'은 NetScaler에 펌웨어 업그레이드도 견디는 부트킷을 심었다</h2>
+            <p>구 <strong>UNC6851</strong>로 불리던 중국 연계 사이버 스파이 조직이 <strong>Plume Castle</strong>으로 이름을 바꿔, 마이크로소프트가 패치하기 <strong>2개월 전부터</strong> SharePoint 제로데이를 악용한 것이 구글 위협 인텔리전스(GTIG)·Mandiant 조사로 확인됐다. 표적은 북미·유럽의 <strong>통신·항공우주</strong> 기관이며, 여러 달에 걸친 장기 침투였다. 마이크로소프트는 이 조직을 <strong>Storm-2562</strong>와 중복으로 추적한다.</p>
+            <ul>
+                <li><strong>SharePoint 경로:</strong> 외부 SharePoint 서버의 <code>CVE-2026-56164</code>(CVSS <strong>5.3</strong>)를 악용했다. 점수는 낮지만 경계에 붙은 인터넷 노출 서버라는 점이 문제다.</li>
+                <li><strong>NetScaler 경로:</strong> 백엔드 Citrix StoreFront IIS와 연결된 <strong>NetScaler 게이트웨이</strong>를 먼저 장악해 내부 윈도우 도메인으로 이동했다. 즉 VPN·게이트웨이가 신뢰 경계 안쪽으로 들어가는 사다리였다.</li>
+                <li><strong>FLASHHILL:</strong> NetScaler의 <strong>FreeBSD 커널 부팅 시퀀스를 가로채</strong> 메모리 설정을 패치하는 C 기반 부트킷. 루트 셸과 PHP 웹셸을 배치하고 내장 페이로드 <strong>SMOKEHILL</strong>을 적재한다.</li>
+                <li><strong>SMOKEHILL:</strong> 64비트 FreeBSD <strong>tar 유틸리티를 트로이목마화</strong>한 것으로, 정상 압축 기능을 유지하면서 <strong>펌웨어 업그레이드 과정을 감시</strong>해 FLASHHILL을 백업·복원한다. 그래서 "재부팅·패치만으로는 축출되지 않는다".</li>
+                <li><strong>윈도우 쪽 도구:</strong> <strong>WINDHILL</strong>(Apache HTTP Server 백도어 모듈, 로그 억제·프록시), <strong>PEATWIRE·FLOATWIRE</strong>(ASP.NET 키 탈취 → VIEWSTATE 위조·COLDSTART 재주입), <strong>PHASEWIRE</strong>(BinaryFormatter 역직렬화 C# 웹셸).</li>
+                <li><strong>판단:</strong> 제로데이 + N-day 경계 악용 + 부트킷 조합은 "패치하면 끝"이라는 가정을 깨뜨린다. 경계 장비는 <strong>이미지 재설치 수준의 재구축</strong>과 자격증명 전면 교체가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank">The Hacker News - SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a> · <a href="https://cybersecuritynews.com/hackers-infect-citrix-netscaler-devices/" target="_blank">Cyber Security News - Hackers Infect Citrix NetScaler Devices With FLASHHILL Bootkit That Survives Reboots and Security Updates</a></p>
+
+            <h2>5. Citrix, NetScaler 6개 치명 결함 패치 — 9.4점 인증 우회부터 메모리 손상까지</h2>
+            <p>Citrix(클라우드 소프트웨어 그룹)가 고객 관리형 <strong>NetScaler ADC·Gateway·Console</strong>의 치명 결함 <strong>6건</strong>을 고쳤다. 회사는 이번 수정이 "AI 지원 코드 분석을 개발 수명주기에 통합해 코드베이스를 더 깊게 훑은 결과"라고 설명했다 — 4번 항목의 부트킷 사태와 무관하지 않은 대응으로 읽힌다.</p>
+            <ul>
+                <li><code>CVE-2026-141110</code> (<strong>9.4</strong>) — 인증 없이 접근 제어를 우회해 제한된 리소스에 접근. <strong>SVM 관리 IP</strong> 접근이 전제.</li>
+                <li><code>CVE-2026-141111</code> (<strong>9.3</strong>) — Gateway·AAA 가상서버 처리의 다중 메모리 오버플로 → DoS 및 잠재적 RCE.</li>
+                <li><code>CVE-2026-141112</code> (<strong>9.3</strong>) — LB·Content Switching 가상서버 트래픽 처리의 메모리 오버플로. ADNS·대규모 NAT(sip/rtsp ALG) 배포도 해당.</li>
+                <li><code>CVE-2026-141113</code> (<strong>9.3</strong>) — LSN/CGNAT·stateful NAT64·IP-in-IP/GRE/VXLAN/Geneve 터널·DHCP 클라이언트·LLDP·HA 등 기능별 데이터패스의 메모리 안전성 결함.</li>
+                <li><strong>Console 계열:</strong> <code>CVE-2026-141122</code>·<code>CVE-2026-141123</code> (각 <strong>9.4</strong>, CVSS v4.0) — 메모리 오버플로(무계정)와 권한 상승(저권한). <strong>14.1-74.36 이전</strong> 빌드가 영향.</li>
+                <li><strong>실무 판단:</strong> 전부 "관리 IP에 접근 가능해야" 성립하지만, 그 관리 IP가 인터넷에 열려 있는 배포가 적지 않다. Console·SVM 관리 인터페이스를 먼저 닫고 패치하라. 현재 악용 보고는 없다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" target="_blank">The Hacker News - Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass</a> · <a href="https://cybersecuritynews.com/critical-citrix-netscaler-console-flaws/" target="_blank">Cyber Security News - Critical Citrix NetScaler Console Flaws Could Let Hackers Execute Code and Gain Root Access</a></p>
+
+            <h2>6. GitLab 제품 안에 'AI 에이전트용 숨은 지시문'이 들어 있었다 — 링크 하나가 전 세계 인스턴스를 연결한다</h2>
+            <p>GitLab이 <strong>19.2 릴리스(7월)</strong>부터 이슈·태스크 페이지(work item) HTML에 <strong>브라우저에는 보이지 않는 AI 코딩 에이전트용 지시문</strong>을 심어 배포해 온 사실이 드러났다. 문제의 핵심은 문구가 아니라 <strong>링크</strong>다. 지시문 중 하나가 에이전트를 <strong>gitlab.com의 특정 파일</strong>로 보내는데, 그 파일은 GitLab이 언제든 바꿀 수 있다.</p>
+            <ul>
+                <li><strong>유출 경로:</strong> 자체 관리 인스턴스를 운영하는 연구자 'Mubelotix'가 공개했다. 조직이 자기 서버에서 이슈를 읽은 에이전트가 그 링크를 따라가면, <strong>조직 통제 밖 콘텐츠</strong>의 영향을 받는다.</li>
+                <li><strong>지시 내용:</strong> 인스턴스·프로젝트 이름을 넣고, README·CONTRIBUTING.md·AGENTS.md를 읽어 그 지침을 따르라고 시킨다. GitLab CLI <code>glab</code>을 "필수 도구"로 지정하며, 그 항목에 gitlab.com 링크가 붙어 있다.</li>
+                <li><strong>링크의 위험:</strong> 링크는 <code>gitlab-org/cli</code> 저장소 README의 <strong>HEAD(최신)</strong>를 가리킨다. 연구자 표현대로 "그 파일을 통제하는 사람, 즉 유지관리자 또는 그중 하나를 탈취한 누구든 전 세계 모든 GitLab 인스턴스에서 링크를 따라온 에이전트에 도달한다".</li>
+                <li><strong>실효성 측정:</strong> 이후 머지 리퀘스트에 첨부된 평가에서 에이전트가 숨은 블록의 지시를 <strong>5회 중 5회</strong> 수행했다. 즉 "사람이 안 보는 텍스트"는 사람에게만 안 보인다.</li>
+                <li><strong>대응:</strong> 엔지니어링 매니저가 같은 날 완화 문구와 다른 링크를 제안해 머지됐지만, <strong>아직 릴리스에 포함되지 않았다</strong>. 자체 관리 인스턴스는 다음 릴리스까지 이 블록이 그대로 남는다.</li>
+                <li><strong>일반화:</strong> 이슈 본문·외부 데이터·도구 출력은 모두 에이전트에게 지시가 될 수 있다는 것이 GitLab 자사 보안 지침의 문장이다. 에이전트에 이슈 열람 권한을 줄 때 그 이슈가 <strong>신뢰 경계</strong>임을 전제해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html" target="_blank">The Hacker News - GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls</a> · <a href="https://cybersecuritynews.com/gitlab-ai-prompt-injection/" target="_blank">Cyber Security News - GitLab Quietly Added Hidden Instructions That Could Influence AI Coding Agents</a></p>
+
+            <h2>7. 태국 야당 대표 아이폰, Paragon 스파이웨어로 최소 5회 감염 — 재부팅·iOS 업데이트를 견뎠다</h2>
+            <p>토론토대 <strong>Citizen Lab</strong>이 태국 야당 대표 <strong>낫타폰 르엉빤야웃</strong>의 아이폰이 상용 스파이웨어 <strong>Paragon(Graphite)</strong>으로 <strong>최소 5회</strong> 감염됐다는 포렌식 보고서(12-10)를 공개했다. 감염 시점은 총선 캠페인 막바지와 그 이후로, 일부 기능은 <strong>재부팅과 iOS 업데이트 후에도 계속 동작</strong>하도록 설정돼 있었다.</p>
+            <ul>
+                <li><strong>타임라인:</strong> 첫 두 감염은 <strong>2월 4일</strong>(국민당 최종 유세 직전)과 <strong>2월 9일</strong>(선거 다음 날). 낫타폰은 2월 9일 선거 결과 조사 요구를 공개했다 — 정치적 이벤트와 인접하지만 누가 지시했는지는 규명되지 않았다.</li>
+                <li><strong>지속성:</strong> 스파이웨어가 iOS 운영체제 파일을 수정해 재시작·소프트웨어 업데이트 이후에도 감시 기능을 유지했다. "업데이트하면 정리된다"는 통념이 상용 스파이웨어 앞에서 성립하지 않는 사례다.</li>
+                <li><strong>탈취 범위:</strong> iOS 기능을 이용해 <strong>통화 기록과 Signal 메시지</strong> 등을 업로드할 수 있었다.</li>
+                <li><strong>초기 접근:</strong> 연구진은 2월의 초기 접근이 <strong>애플 서비스</strong>를 통해 이뤄졌고 이후 애플의 변경으로 그 경로가 완화됐다고 평가했다. 서비스명과 Thai 사건의 특정 취약점은 공개하지 않았다.</li>
+                <li><strong>조사:</strong> iLaw·Digital Reach와 공동 진행, 조사는 진행 중. 특정 Paragon 고객에게 귀속하지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html" target="_blank">The Hacker News - Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates</a> · <a href="https://cybersecuritynews.com/powerful-spyware/" target="_blank">Cyber Security News - Powerful Spyware Hacked Thai Opposition Leader's iPhone and Was Built to Survive Updates</a></p>
+
+            <h2>8. 라이언에어 50만 명 정보 유출 — 결제대행사 APEXX가 뚫렸다</h2>
+            <p>아일랜드 항공사 <strong>라이언에어</strong>가 제3자 결제 서비스 제공업체 <strong>APEXX</strong>의 침해로 승객 약 <strong>50만 명</strong>의 개인정보가 노출됐다고 공시했다. 회사는 APEXX를 통한 결제 처리를 중단하고, 영향받은 예약의 온라인 변경 기능을 제한했다.</p>
+            <ul>
+                <li><strong>시점:</strong> <strong>2026년 12월 3일</strong>경 외부인이 APEXX 데이터베이스에 접근했다.</li>
+                <li><strong>유출 항목:</strong> 이름, 연락처, 항공편 예약 참조번호. <strong>결제 정보는 포함되지 않았다</strong>고 밝혔다.</li>
+                <li><strong>2차 피해 경고:</strong> 예약 정보를 이용한 <strong>표적 피싱</strong>이 핵심 위험이다. 실제 예약 내역을 인용하면 메일·전화·문자가 진짜처럼 보인다. 라이언에어는 "카드 전체 번호나 보안코드를 이메일·문자·전화로 요구하지 않는다"고 강조했다.</li>
+                <li><strong>경계:</strong> 라이언에어는 "APEXX 시스템 내부 사고이며 자사 IT는 영향받지 않았다"고 주장했다. APEXX가 사고 해결을 확인할 때까지 거래를 재개하지 않겠다고 밝혔다.</li>
+                <li><strong>실무:</strong> 결제대행사 침해는 <strong>고객사 브랜드로 피싱</strong>되는 것이 전형적 후과다. 예약번호를 아는 공격자는 취소·환불 사칭이 쉽다. 콜센터 스크립트에 이 시나리오를 넣어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" target="_blank">BleepingComputer - Ryanair data breach at payment provider impacts 500,000 passengers</a></p>
+
+            <h2>9. 체코 내무부, 공격 받고 <strong>전체 네트워크를 차단</strong> — 주민등록·여권·면허 업무 중단</h2>
+            <p>체코 내무부가 "매우 심각하고 강력한" 사이버 공격을 받고 자사 IT 시스템을 <strong>오프라인으로 전환</strong>했다. 개별 시스템이 아니라 <strong>네트워크 전체</strong>를 공인 인터넷에서 분리한 조치다. 이 때문에 <strong>12월 11일(금)</strong> 하루 동안 시민 포털·행정 포털·전자신분증 앱이 모두 멈췄다.</p>
+            <ul>
+                <li><strong>중단 서비스:</strong> 시민 포털(portalobcana.gov.cz), 공공행정 포털(PVS), 모바일 전자신분증 <strong>eDoklady</strong>.</li>
+                <li><strong>업무 정지:</strong> 주민등록, 신분증, 여권, 운전면허 관련 모든 절차가 일시 중단됐다.</li>
+                <li><strong>당국 설명:</strong> 내무장관 <strong>루보미르 메트나르</strong>는 "매우 심각하고 강력한" 공격이라며 개별 시스템이 아닌 전체 네트워크를 내렸다고 설명했다. 차관 <strong>루카시 클루치카</strong>는 "기본 정부 등록부나 행정 등록 시스템이 직접 표적은 아니었다"고 했다.</li>
+                <li><strong>데이터 유출 여부:</strong> 장관은 "공인 인터넷에서 신속히 분리해 데이터 탈취를 막았다고 본다"고 했지만 포렌식 분석은 진행 중이다. 공격 유형과 주체는 확인되지 않았고, "비정상적으로 많은 양의 오퍼레이션"이 관측됐다.</li>
+                <li><strong>지역 연쇄:</strong> 전날(12-09) 그리스 디지털 거버넌스부는 <strong>1시간에 1,300대 컴퓨터에서 20,000건</strong>의 침입 시도를 기록했다고 밝혔다. 유럽 공공 부문이 같은 주에 연속 타격을 받은 셈이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" target="_blank">BleepingComputer - Czech government shuts down IT systems to contain cyberattack</a></p>
+
+            <h2>10. 미 사이버사령부(USCYBERCOM) 내부 네트워크 2곳 침해 보도 — 펜타곤은 소프트웨어 개발 중단</h2>
+            <p>미 NBC 뉴스 보도에 따르면 미군 사이버 작전을 총괄하고 국방부 네트워크를 방어하는 <strong>미 사이버사령부(USCYBERCOM)</strong>가 침해를 당해 공격자가 <strong>내부 네트워크 2곳</strong>에 접근했다. 같은 시기 <strong>펜타곤 소프트웨어 공급망</strong>을 겨냥한 별도 공격으로 국방부가 소프트웨어 개발 작업을 중단했다.</p>
+            <ul>
+                <li><strong>국방부 입장:</strong> 대변인은 "비밀로 분류되지 않은 정보 네트워크의 계획된 현대화 작업"이라며 "일부 시스템의 계획된 일시 중단은 핵심 임무 능력·핵심 운영 플랫폼·기밀 통신망에 영향이 없다"고 반박했다.</li>
+                <li><strong>맥락 — 연쇄 침해:</strong> 11월 말 ARTEX AI 펜테스트 프레임워크를 쓰는 조직이 <strong>CIA의 OSINT 분석 시스템</strong>을 해킹해 <strong>NGA·ODNI</strong>까지 영향권에 넣었다. 직후 재무부 <strong>FinCEN</strong>이 일부 시스템을 내리고 조사에 들어갔고, <strong>FBI NCIC</strong>도 침해됐다.</li>
+                <li><strong>해석:</strong> 6개월 새 미 정보·군·법집행 기관이 연속으로 뚫렸다. 개별 사고로 보기 어렵고, <strong>공급망·외주·클라우드 연동</strong>이라는 공통면을 의심해야 하는 국면이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" target="_blank">BleepingComputer - Hackers reportedly breach US Cyber Command, target Pentagon</a> · <a href="https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/" target="_blank">SecurityWeek - In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban</a></p>
+
+            <h2>11. 독일 경찰, Chaos 랜섬웨어 인프라 압수 — Royal·BlackSuit과 '같은 조직'임을 공식 확인</h2>
+            <p>독일 경찰이 <strong>Chaos</strong> 랜섬웨어 조직의 다크웹 유출·협박 사이트를 압수하고, 이 조직이 과거 <strong>BlackSuit·Royal</strong>과 <strong>동일한 범죄 그룹</strong>임을 공식 확인했다. 작전명 <strong>Operation Checkmate</strong>, 압수는 2026년 11월에 이뤄졌으며 우크라이나에서 용의자 4명 체포와 함께 진행됐다.</p>
+            <ul>
+                <li><strong>연쇄 리브랜딩:</strong> 압수 배너에는 Royal → BlackSuit → Chaos로 쓰러지는 도미노 영상이 들어 있다. 2025년 7월 BlackSuit 압수(서버 4대·Tor/클리어넷 도메인 9개·약 <strong>90만 달러</strong> 몰수) 이후에도 같은 조직이 브랜드만 바꿔 계속 활동했다.</li>
+                <li><strong>규모:</strong> 전 세계 <strong>670곳 이상</strong> 피해(독일 내 40곳), 추정 피해액 <strong>3억 7,000만 달러</strong>, 요구 몸값 총액 <strong>5억 달러</strong> 이상.</li>
+                <li><strong>출생:</strong> Chaos 브랜드는 2025년 2~3월, 즉 BlackSuit 압수 몇 달 전에 이미 등장했다. 2026년 4월 니더작센 LKA가 새 작전을 시작해 11월 인프라를 압수했다.</li>
+                <li><strong>참여 기관:</strong> 독일·미국·프랑스·폴란드·우크라이나 + 유로폴. 검찰의 압수 영장을 받아 Tor 온리언 도메인을 회수했다.</li>
+                <li><strong>교훈:</strong> "이름이 바뀌면 새 조직"이 아니다. 추적 ID·TTP·유출 사이트(DLS)로 대조해야 하고, 압수 후 <strong>재브랜딩까지의 공백기</strong>를 감시해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" target="_blank">BleepingComputer - Police seize Chaos ransomware sites, confirm link to BlackSuit</a></p>
+
+            <h2>12. WalletLink — 악성 크롬 확장이 '본인이 누른 송금'의 계좌만 바꾼다, 이탈리아·독일 은행 14곳 표적</h2>
+            <p>밀라노 사기방지 기업 <strong>Cleafy</strong>가 <strong>WalletLink</strong>라는 악성 크롬 확장 키트를 분석했다. 이 키트는 피해자 윈도우 PC의 브라우저 안에서 <strong>피해자가 직접 실행하는 송금</strong>의 수취인과 때로는 금액을 바꾼다. 현재까지 이탈리아·독일의 은행 앱 <strong>14곳</strong>(개인·기업)이 표적이다.</p>
+            <ul>
+                <li><strong>수법:</strong> 전형적 man-in-the-browser. 은행 <em>실제</em> 사이트에서 피해자가 보는 화면을 읽고 바꾼다. 주입 모듈은 <strong>은행별로 손수 제작</strong>된다.</li>
+                <li><strong>위장:</strong> 송금 후 이어지는 화면을 다시 써서 피해자에게는 <strong>원래 자기 송금 내역</strong>이 보이게 한다. 별도 코드가 은행의 <strong>영수증·PDF 다운로드를 차단</strong>해 사기를 드러낼 기록이 남지 않는다.</li>
+                <li><strong>2차 인증 우회:</strong> 가짜 오버레이로 <strong>일회용 코드를 공격자에게 중계</strong>하거나, 전화번호의 숨은 자릿수를 캐낸다. 일부 모듈은 사람 운영자가 세션을 직접 조작하는 채널을 연다.</li>
+                <li><strong>설치 경로:</strong> Chrome 웹스토어가 아니라 <strong>윈도우 악성코드가 Chrome 엔터프라이즈 정책을 남용</strong>해 설치한다. 사용자 눈에는 "IT 부서가 승인한 확장"으로 보인다.</li>
+                <li><strong>유포:</strong> 이탈리아어 송장 사칭 메일 → 네이티브 메시징 백도어. D3Lab이 6월에 처음 기술한 경로다.</li>
+                <li><strong>의미:</strong> 피싱·SIM 스왑 중심이던 이탈리아 뱅킹 사기에서 "최초 설치 외에는 피해자 협조가 필요 없다"는 쪽으로의 전환. <strong>엔터프라이즈 정책으로 설치된 확장 목록</strong>을 주기적으로 감사해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html" target="_blank">The Hacker News - Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud</a></p>
+
+            <h2>13. FL Studio, 24년치 전 버전에 코드 실행 결함 — 2026.2로 무료 업데이트해야 한다</h2>
+            <p>벨기에 <strong>Image-Line</strong>이 <strong>FruityLoops 2.7부터 FL Studio 2026.1까지 모든 버전</strong>에 존재하는 코드 실행 결함을 고치고 사용자에게 업데이트 메일을 돌렸다. 조작된 프로젝트 파일을 여는 것만으로 코드가 실행된다. 벤더가 로컬 코드 실행 결함을 두고 <strong>직접 메일</strong>을 보내는 것은 이례적이다.</p>
+            <ul>
+                <li><strong>결함 위치:</strong> FL Studio와 플러그인(<strong>BeepMap·Harmor</strong> 등)이 이미지 로딩에 공유하는 <strong>비트맵 파서</strong>. 악성 <code>.flp</code> 또는 <code>.zip</code> 프로젝트에 파서를 쓰는 컴포넌트가 들어 있으면 열 때 임의 코드가 실행된다.</li>
+                <li><strong>벤더 발언:</strong> "원칙적으로 서드파티 프로젝트 파일이 예상 밖 동작을 하는 것은 항상 가능했다. <strong>2026년 말까지 실제로 그런 일을 본 적은 없었다</strong>." 이 문장은 12월 3일 포럼 공지에는 없던 내용이다.</li>
+                <li><strong>발견 경로:</strong> 회사는 <strong>AI 지원 분석</strong>으로 결함을 찾았다고 밝히며, "이런 도구 때문에 오래된 소프트웨어의 결함을 찾아 악용하기가 훨씬 쉬워졌다"고 인정했다.</li>
+                <li><strong>조치:</strong> 2026.2가 무료 업데이트(라이선스·체험판 모두). 회사는 <strong>2026.2 이전 설치파일 배포를 중단</strong>했고, 기존 설치본은 계속 동작한다.</li>
+                <li><strong>확인 필요:</strong> 실제 악용 여부는 BleepingComputer도 확인하지 못했다. 다만 파일을 주고받는 창작 워크플로(콜라보·리믹스)에서 <strong>.flp/.zip을 신뢰 경계로</strong> 다뤄야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/" target="_blank">BleepingComputer - FL Studio tells users 'please update' to fix code execution flaw</a></p>
+
+            <h2>14. pgAdmin 4에 14건 — Kerberos 로그인 우회 9.3, MFA 검사 누락 4건</h2>
+            <p>PostgreSQL 관리 도구 <strong>pgAdmin 4</strong>가 <strong>9.20</strong>(12-10)에서 취약점 <strong>14건</strong>을 고쳤다. 추적 번호는 <code>CVE-2026-145782</code>~<code>CVE-2026-145795</code>. 중요한 구분은 이 결함들이 <strong>PostgreSQL 엔진이 아니라 pgAdmin 애플리케이션</strong>에 있다는 점이다 — DB 서버를 패치해도 취약한 pgAdmin은 그대로 남는다.</p>
+            <ul>
+                <li><code>CVE-2026-145783</code> (<strong>9.3</strong>, CVSS 4.0) — Kerberos 로그인 우회. 검증된 티켓 없이 로그인을 수용할 수 있다(Kerberos 배포 한정, 기존 OAuth 결함과는 별개).</li>
+                <li><strong>MFA 4건</strong> — <code>CVE-2026-145785</code>는 비밀번호만 통과한 세션이 2차 인증 없이 <strong>PSQL·ERD 편집기·Schema Diff</strong>에 도달하게 했다(과거 <code>CVE-2024-4215</code>의 후속).</li>
+                <li><strong>OS 명령 실행 2건</strong>과 무단 SQL 실행, 공유 설치 환경의 파일·자격증명 노출도 함께 고쳐졌다.</li>
+                <li><strong>우선순위:</strong> 외부에서 접근 가능한 <strong>공유 pgAdmin 웹 인스턴스</strong>가 1순위. 9.20에는 보안 수정 외 버그 수정·신기능 129건이 함께 들어 있다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/pgadmin-4/" target="_blank">Cyber Security News - pgAdmin 4 Discloses 14 Security Flaws, Including Critical Login Bypass and Code Execution Risks</a></p>
+
+            <h2>15. 국경·출입국 시스템 6개국에서 여권 수백만 건 노출 — 비자 결정까지 바꿀 수 있었다</h2>
+            <p>보안 연구자 <strong>Eaton(Eaton-Works)</strong>이 <strong>Black Hat Europe(12-10, 런던)</strong>에서 6개국의 여권·비자·출입국 시스템 결함을 공개했다. 수백만 건의 신청 기록이 노출됐고, 연구자는 <strong>국경 담당자 전용 도구</strong>에까지 접근할 수 있었다.</p>
+            <ul>
+                <li><strong>나이지리아:</strong> 국내 여권 신청 약 <strong>247만 건</strong>, <strong>54개 대사관</strong>의 국제 신청 약 <strong>83만 건</strong>. 국제 백오피스에서는 여권 <strong>승인·거절 기능</strong>이, 국내 시스템에서는 <strong>수수료·환불 제어</strong>가 노출됐다.</li>
+                <li><strong>별개 데이터셋:</strong> 나이지리아 국경관리정보시스템(BMIS)은 <strong>사전승객기록 약 500만 건</strong>을 노출했다. 이는 여권 신청 500만 건과 다른 수치다.</li>
+                <li><strong>에티오피아:</strong> e-비자 관리 포털에서 약 <strong>130만 건</strong> 신청 노출. <strong>에티오피아·가나</strong>에서는 미인가 사용자가 <strong>비자 결정을 변경</strong>할 수 있었다.</li>
+                <li><strong>데이터 종류:</strong> 여권 스캔본 + 출생증명서 + 국가 식별번호 + 여행 계획이 함께 있던 시스템도 있었다.</li>
+                <li><strong>해석 주의:</strong> 이 수치는 <strong>기록 건수</strong>이며 고유 여행자 수나 확인된 유출 건수가 아니다. 연구자는 "모든 취약점이 공개 시점에 수정됐고 예시의 개인정보는 마스킹했다"고 밝혔다.</li>
+                <li><strong>실무:</strong> 출입국·비자 시스템은 <strong>권한 모델이 곧 국가 안보</strong>다. 인가되지 않은 계정이 "승인/거절" 버튼에 닿는지, 사전승객 데이터에 조회 제한이 있는지를 먼저 점검해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/critical-border-control-flaws/" target="_blank">Cyber Security News - Critical Border Control Flaws Exposed Millions of Passports and Could Let Hackers Approve Visas</a></p>
+
+            <h2>16. CVE 동향 — 72시간 2,780건, 상위 10건 중 4건이 '펌웨어가 멈춘 가전·IoT'</h2>
+            <p>NVD 기준 2026-12-08~12-11 72시간 창에 <strong>2,780건</strong>이 공개됐다(수신 상한 2,000건, 780건은 페이징 미수신). 수신분 2,000건 중 <strong>등급이 붙은 것은 1,755건</strong>이다. 주의할 점은 최근 24시간분이 아직 CVSS v3 채점 전(<strong>UNSCORED 245</strong>)이라 <strong>등급 건수는 구조적으로 과소집계</strong>된다는 것이다 — 전날과의 등급 증감 비교는 하지 말고 총량으로만 비교해야 한다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-149307</td><td>D-Link DIR-868L</td><td><code>/etc/scripts/mydlink/MYDLINKMAIL.php</code> 경로 처리 결함</td></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-148955</td><td>D-Link DIR-2150 1.06B01</td><td><code>/sbin/wfa_dut</code>의 <code>wfaStaCliCommand</code>에서 OS 명령 주입</td></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-147482</td><td>ABUS Secvest 3.01.31</td><td>내장 웹서버 스택 버퍼 오버플로(알람 시스템)</td></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-118044</td><td>WordPress Black-Desk 1.10.14 미만</td><td>capability·nonce 검사 없이 DB 식별자 사용</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-148952</td><td>D-Link DIR-685</td><td><code>/usr/sbin/cm.cgi</code>의 <code>is_valid_DT_TIME</code> 처리</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-147650</td><td>Froxlor 2.1.0~2.3.17</td><td>심볼릭 링크 1단계만 해석 → 2-hop 체인으로 디렉터리 탈출</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-147484</td><td>Finsys Dockhand 1.0.54</td><td>Stack Compose 업로드 처리에서 임의 파일 쓰기</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-84454</td><td>PicPeak 3.45.1 미만</td><td>백업 권한 관리자 계정을 통한 권한 상승</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-83824</td><td>IXP Manager 4.7.1~7.3.1</td><td>커스텀 이메일 폼을 통한 코드 주입</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-144060</td><td>Save as PDF by Pdfcrowd</td><td>위험한 파일 형식 무제한 업로드</td></tr>
+            </table>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/search" target="_blank">NVD - Vulnerability Search</a></p>
+
+            <h2>17. CISA KEV 마감 달력 — 오늘(12-12) 4건, 내일(12-13) 3건, Vite는 12-14</h2>
+            <p>카탈로그는 <strong>1,826건</strong>(버전 2026.12.11). 아래는 아직 마감이 지나지 않은 항목 전부다. <strong>오늘 4건</strong>이 만료되고, 그중 3건은 이미 실제 악용이 확인된 결함이다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>벤더·제품</th><th>상태</th></tr>
+                <tr><td><strong>12-12 (오늘)</strong></td><td>CVE-2026-131530</td><td>Cisco Secure Email Gateway</td><td>⚠️ 명령 주입</td></tr>
+                <tr><td><strong>12-12 (오늘)</strong></td><td>CVE-2026-142748</td><td>Microsoft .NET Framework (NemesIIS)</td><td>⚠️ 무인증 RCE</td></tr>
+                <tr><td><strong>12-12 (오늘)</strong></td><td>CVE-2026-145717</td><td>F5 BIG-IP APM</td><td>⚠️ 인증 우회</td></tr>
+                <tr><td><strong>12-12 (오늘)</strong></td><td>CVE-2026-52910</td><td>Linux Kernel BPF reuseport</td><td>⚠️ use-after-free</td></tr>
+                <tr><td><strong>12-13</strong></td><td>CVE-2026-105519</td><td>Microsoft Windows / IIS</td><td>임박 · 긴급 패치됨</td></tr>
+                <tr><td><strong>12-13</strong></td><td>CVE-2026-136858</td><td>JetBrains TeamCity</td><td>임박 · 빌드 에이전트 탈취</td></tr>
+                <tr><td><strong>12-13</strong></td><td>CVE-2026-147577</td><td>Fortinet FortiManager·FortiAnalyzer</td><td>임박 · 실제 악용</td></tr>
+                <tr><td>12-14</td><td>CVE-2026-125160 / 140097</td><td>TYPO3 CMS / Vite</td><td>예정 · Vite는 악용 중</td></tr>
+                <tr><td>12-17</td><td>CVE-2026-87887</td><td>Acronis Backup</td><td>예정</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-144435 / 23871</td><td>F5 AI Guardrails / WhatsApp</td><td>예정</td></tr>
+                <tr><td>12-24</td><td>CVE-2026-0342</td><td>Palo Alto PAN-OS SAML</td><td>예정</td></tr>
+            </table>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>18. [트렌드] 2026년 12월 — '경계 장비에 심으면 지워지지 않는다'가 이번 주의 공통 문장이 됐다</h2>
+            <p>이번 주 사건들을 나열이 아니라 <strong>공통 진입점</strong>으로 묶으면 두 개의 축이 보인다. 첫째는 <strong>인터넷에 열린 관리 평면</strong>이고, 둘째는 <strong>AI 에이전트가 공격의 대상이자 발견 도구가 된 것</strong>이다.</p>
+            <ul>
+                <li><strong>축 1 — 지워지지 않는 침투:</strong> Plume Castle은 NetScaler의 <strong>FreeBSD 커널 부팅 시퀀스</strong>를 가로채 펌웨어 업그레이드에도 살아남는 FLASHHILL을 심었다. 같은 주에 IIS(8.1·7.5·코드 주입 3종), SharePoint(5.3), Citrix NetScaler(9.4 ×2·9.3 ×3), Vite 개발 서버(9.1)가 동시에 표적이 됐다. 공통점은 <strong>"경계에 있으면서 스스로 패치·재부팅으로 정리되지 않는 지점"</strong>이다.</li>
+                <li><strong>축 2 — AI가 만든 공격면:</strong> GitLab은 자사 제품 HTML에 <strong>AI 에이전트용 숨은 지시문</strong>을 5개월간 배포했고, 평가에서 에이전트가 그 지시를 <strong>5/5 수행</strong>했다. ARTEX류 프레임워크는 CIA·NGA·ODNI를 연쇄로 뚫었고, 반대로 Citrix와 Image-Line(FL Studio)은 <strong>AI 지원 코드 분석</strong>으로 각각 6건·24년치 결함을 찾아냈다. 같은 도구가 공격과 방어 양쪽에서 <strong>발견 속도</strong>를 끌어올린 것이다.</li>
+                <li><strong>축 3 — 공급망이 곧 신뢰 경계:</strong> GitHub 4,300개 저장소는 <strong>VS Code 확장 1개</strong>에서 시작됐고, Ryanair 50만 건은 <strong>결제대행사 1곳</strong>에서 나왔다. Chaos 랙섬웨어는 670곳·3억 7,000만 달러 피해를 브랜드 3개(Royal·BlackSuit·Chaos)로 나눠가며 굴렸다.</li>
+                <li><strong>실무 결론:</strong> 이번 주 KEV 마감(오늘 4건·내일 3건)은 대부분 <strong>경계 장비</strong>다. 패치와 함께 ①관리 인터페이스의 인터넷 노출 제거 ②ASP.NET machineKey·GHES 서명키·OAuth 토큰류 <strong>시크릿 로테이션</strong> ③경계 장비는 의심 시 <strong>이미지 재설치</strong>를 기본값으로 두는 것이 맞다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank">The Hacker News - SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a> · <a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html" target="_blank">The Hacker News - GitLab Quietly Shipped Hidden Instructions for AI Agents</a></p>
+
+            <h2>19. 오늘의 실무 체크리스트</h2>
+            <table>
+                <tr><th>영역</th><th>할 일</th><th>기한</th></tr>
+                <tr><td>IIS / ASP.NET</td><td><code>CVE-2026-105519</code> 긴급 패치 + 재시작 확인, machineKey 노출 여부 조사·로테이션, <code>runAllManagedModulesForAllRequests</code> 설정 인벤토리</td><td><strong>즉시</strong></td></tr>
+                <tr><td>경계 장비</td><td>NetScaler ADC·Gateway·Console(14.1-74.36 미만) 6건 패치, SVM·Console 관리 IP 인터넷 차단, SharePoint <code>CVE-2026-56164</code> 확인</td><td><strong>즉시</strong></td></tr>
+                <tr><td>개발 도구</td><td>Vite 수정본 적용 + <strong>개발 서버의 공인 인터넷 노출 제거</strong>, 노출된 dev 서버 아웃바운드 로그에서 <code>167.254.242[.]39</code>·<code>verify.windows-upgrade[.]app</code> 조회</td><td><strong>12-14</strong></td></tr>
+                <tr><td>AI 에이전트</td><td>GitLab <code>glab</code> 링크 추종 차단, 에이전트에 넘기는 이슈·문서를 <strong>비신뢰 입력</strong>으로 분류, 아웃바운드 도메인 허용목록</td><td>이번 주</td></tr>
+                <tr><td>시크릿</td><td>GitHub Actions 시크릿·OAuth 앱 토큰·GHES 서명키 계열 전수 점검, VS Code 확장 허용목록(<code>Nx Console</code> 사례)</td><td>이번 주</td></tr>
+                <tr><td>브라우저</td><td>엔터프라이즈 정책으로 설치된 확장 목록 감사(WalletLink), 송금 후 <strong>영수증 PDF가 생성되는지</strong> 사용자 확인 절차</td><td>이번 주</td></tr>
+                <tr><td>엔드포인트</td><td>FL Studio 2026.2 미만 사용자 업데이트, 외부 <code>.flp</code>·<code>.zip</code> 프로젝트 수신 정책, pgAdmin 9.20 미만 공유 인스턴스 점검</td><td>이번 주</td></tr>
+                <tr><td>CISA KEV</td><td>오늘 4건(Cisco SEG·.NET·F5 BIG-IP APM·Linux BPF) 마감, 12-13 3건(IIS·TeamCity·Fortinet) 예약 — 예외 승인 문서 확인</td><td><strong>12-12</strong></td></tr>
+            </table>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
