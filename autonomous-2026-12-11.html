@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Kendall &amp; Gal (University of Cambridge, NIPS 2017): '정확도가 아니라 "모른다"를 출력하게 하라' — 테슬라 오토파일럿 첫 사망사고로 연 논문, aleatoric·epistemic을 한 손실로 묶어 CamVid IoU 67.5·NYUv2 depth rms 0.506, 데이터 4배에 epistemic 7.73→2.78·분포 밖 15.0 (피인용 7,413)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Kendall &amp; Gal (University of Cambridge, NIPS 2017): '정확도가 아니라 "모른다"를 출력하게 하라'</h1>
+            <p class="date">2026-12-11</p>
+        </header>
+
+        <div class="content">
+<h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?</em> (NIPS 2017, arXiv 1703.04977)</li>
+                    <li><strong>저자:</strong> Alex Kendall, Yarin Gal — University of Cambridge (둘 다 같은 소속, agk34@cam.ac.uk · yg279@cam.ac.uk)</li>
+                    <li><strong>분야:</strong> cs.CV — 베이지안 딥러닝 · 불확실성 정량화 · 픽셀 단위 시맨틱 분할 · 단안 깊이 회귀</li>
+                    <li><strong>피인용:</strong> <span class="hl">7,413회</span> (Semantic Scholar, influential 764 · 2026-12-11 조회) / OpenAlex 5,035회 · NIPS 2017 (Long Beach)</li>
+                    <li><strong>arXiv:</strong> 2017-03-15 제출(v1) → 2017-10-05 개정(v2, NIPS 카메라레디)</li>
+                    <li><strong>구현:</strong> <strong>공식 코드 없음</strong>(논문·부록·보조 영상만). 사실상의 레퍼런스는 저자들의 선행 코드 — <a href="https://github.com/yaringal/DropoutUncertaintyExps" target="_blank">yaringal/DropoutUncertaintyExps</a> <span class="hl">⭐583</span>(MC dropout 실험), <a href="https://github.com/alexgkendall/SegNet-Tutorial" target="_blank">alexgkendall/SegNet-Tutorial</a> <span class="hl">⭐879</span>(CamVid 학습 파이프라인), <a href="https://github.com/yaringal/multi-task-learning-example" target="_blank">multi-task-learning-example</a> <span class="hl">⭐872</span>(불확실성 가중 손실)</li>
+                    <li><strong>한 줄 요약:</strong> 첫 문단이 <em>2016년 5월 테슬라 오토파일럿 첫 사망사고</em>(흰 트레일러 옆면을 밝은 하늘로 오인)다. "모델이 무엇을 모르는지"를 <strong>출력 항으로 추가</strong>하면 정확도까지 올라간다는 것을 분할·깊이 두 과제에서 보였다 — CamVid mIoU <span class="hl">67.5</span>, NYUv2 depth rms <span class="hl">0.506</span>, 그리고 <em>데이터를 4배로 늘리면 epistemic이 7.73→2.78로 줄지만 aleatoric은 0.49~0.52에 머문다</em>는 표.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>인식 스택은 오랫동안 softmax 확률을 '신뢰도'로 써 왔다. 하지만 softmax는 <em>정규화된 점수 벡터</em>일 뿐이다. 학습 때 한 번도 본 적 없는 장면을 넣어도 합이 1인 벡터를 자신 있게 뱉는다. 이 논문의 첫 문단은 그 대가를 사례로 시작한다. 2016년 5월, assisted driving 시스템의 첫 사망 사고 — 인지 시스템이 <strong>흰 트레일러의 옆면을 밝은 하늘로 혼동</strong>했다(NHTSA PE 16-007). 두 번째 사례로 구글 포토가 두 사람을 고릴라로 분류한 사건을 든다. 논문의 문장은 이렇게 이어진다. <em>두 알고리즘이 자기 예측에 높은 불확실성을 붙일 수 있었다면, 시스템은 더 나은 결정을 했을 것이고 아마 참사를 피했을 것</em>이다.</p>
+            <p>그래서 이 논문이 하는 일은 정확도 경쟁이 아니라 <strong>출력 스키마의 변경</strong>이다. 예측값 <code>ŷ</code> 옆에 분산 <code>σ²</code>를 나란히 출력하게 하고, 둘을 하나의 손실함수로 함께 학습한다. 불확실성은 두 종류로 나뉜다. <strong>Aleatoric(우연적)</strong> 불확실성은 관측 자체의 잡음이다 — 센서 노이즈, 모션 블러, 가려짐, 젖은 노면의 반사. 데이터를 아무리 모아도 줄지 않는다. <strong>Epistemic(인식적)</strong> 불확실성은 모델 파라미터의 무지다 — 학습 데이터가 부족해서 생기고, 데이터가 쌓이면 사라진다. 자율주행 언어로 옮기면 전자는 <em>안개·역광</em>, 후자는 <em>학습에 없던 상황</em>이다. 이 둘을 구분하지 않으면 "위험한 프레임"과 "처음 보는 프레임"을 구별할 수 없다.</p>
+
+            <h3>반전 1 — aleatoric은 라벨 없이 손실함수에서 저절로 배워진다</h3>
+            <ul>
+                <li>방법은 단순하다. 네트워크 헤드를 둘로 쪼개 평균 <code>ŷ</code>와 로그분산 <code>s = log σ²</code>를 뱉고, 가우시안 음의 로그우도를 최소화한다: <code>L = (1/D) Σ [ ½·exp(−s_i)·‖y_i − ŷ_i‖² + ½·s_i ]</code>. <strong>분산 라벨은 필요 없다.</strong> 회귀 손실 하나만 있으면 σ²는 손실함수의 형태에서 <em>암묵적으로</em> 학습된다.</li>
+                <li>이 식이 하는 일이 이 논문의 실질적 기여다. 잔차 항에 <code>exp(−s_i)</code>가 곱해지므로, 모델은 <strong>"내가 틀릴 것 같은 픽셀"의 오차 영향력을 스스로 깎는다</strong>. 논문의 표현으로 <em>learned attenuation</em>(학습된 감쇠) — 지능형 로버스트 회귀와 같은 효과이고, 라벨이 잘못된 데이터까지 무해해진다.</li>
+                <li>두 번째 항 <code>½·s_i</code>가 붕괴를 막는 브레이크다. 모든 픽셀에 무한대 분산을 주면 첫 항이 0이 되지만, 그때는 이 정규화 항이 벌점을 준다. 반대로 큰 잔차에 분산을 작게 주면 잔차가 과대평가된다. 이 균형이 <strong>ad-hoc 트릭이 아니라 확률모델의 필연적 결과</strong>라는 것이 논문이 강조하는 지점이다.</li>
+                <li>부작용이 곧 성능 향상이다. CamVid에서 이 항만 추가해 mIoU <span class="hl">67.1 → 67.4</span>, NYUv2 40-class IoU <span class="hl">36.5 → 37.1</span>, NYUv2 depth rms <span class="hl">0.517 → 0.508</span>, Make3D rel <span class="hl">0.167 → 0.149</span>(−10.8%). <em>불확실성을 예측하게 했더니 정확도가 올랐다</em> — 이 문장이 논문의 제목에 대한 답이다.</li>
+            </ul>
+
+            <h3>반전 2 — 분류에는 그 식을 그대로 쓸 수 없다. logit에 노이즈를 얹는다</h3>
+            <ul>
+                <li>분류에서 heteroscedastic을 다루는 것은 미묘하다. 논문의 표현대로 "기술적으로 <em>모든</em> 분류 과제는 입력 의존 불확실성을 갖기" 때문이다. 저자들은 회귀 불확실성을 <strong>logit 공간에</strong> 놓는 방식으로 확장한다: <code>x̂_i ~ N(f_i^W, (σ_i^W)²)</code>를 두고 softmax를 통과시킨 뒤, 그 기댓값 로그우도를 최대화한다.</li>
+                <li>적분이 해석적으로 안 되므로 <strong>logit에서 몬테카를로 샘플링</strong>해 근사한다(논문 식 12). 중요한 건 비용이다. 샘플링이 네트워크 <em>전체</em>가 아니라 마지막 logit에서 일어나므로, "테스트 시간을 크게 늘리지 않는다"고 논문은 명시한다. epistemic 쪽(뒤에 나오는 MC dropout)과 비용 구조가 완전히 다르다.</li>
+                <li>효과는 CamVid mIoU 67.4, NYUv2 40-class 37.1 IoU. 그리고 여기서 논문은 <strong>aleatoric이 이 데이터 규모에서 더 중요하다</strong>고 결론짓는다 — "epistemic은 큰 데이터 상황에서 대부분 설명되어 사라지기" 때문이다. 반대로 epistemic을 추가하면 67.2로 aleatoric 단독(67.4)보다 낮다. <em>둘을 다 넣었을 때</em> 67.5로 최고가 된다.</li>
+            </ul>
+
+            <h3>반전 3 — epistemic은 '데이터가 늘면 사라진다'를 표로 증명한다</h3>
+            <p>이 논문에서 가장 인용되는 표는 성능표가 아니라 <strong>Table 3</strong>이다. 학습 데이터를 1/4 · 1/2 · 전체로 줄여가며 같은 테스트셋(그리고 <em>다른</em> 데이터셋)에서 두 불확실성의 평균값을 측정했다.</p>
+            <table>
+                <thead>
+                    <tr><th>Make3D 깊이 (회귀)</th><th>RMS</th><th>Aleatoric 분산</th><th>Epistemic 분산</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>학습 1/4</td><td>5.76</td><td>0.506</td><td class="hl">7.73</td></tr>
+                    <tr><td>학습 1/2</td><td>4.62</td><td>0.521</td><td>4.38</td></tr>
+                    <tr><td>학습 전체</td><td>3.87</td><td>0.485</td><td>2.78</td></tr>
+                    <tr><td>학습 1/4 → <strong>NYUv2로 테스트</strong>(분포 밖)</td><td>—</td><td>0.388</td><td class="hl">15.0</td></tr>
+                    <tr><td>학습 전체 → <strong>NYUv2로 테스트</strong></td><td>—</td><td>0.461</td><td>4.87</td></tr>
+                </tbody>
+            </table>
+            <p class="date">논문 Table 3(a) 그대로. CamVid(분류) 쪽도 같은 방향이다 — epistemic logit 분산 1.96 → 1.66 → 1.36(데이터 4배), NYUv2로 테스트하면 10.9~11.8로 뛴다. aleatoric 엔트로피는 0.106 → 0.156 → 0.111로 <em>데이터 양과 무관</em>하다.</p>
+            <ul>
+                <li><strong>aleatoric은 지워지지 않는다:</strong> 학습 데이터를 4배로 늘려도 0.506 → 0.485. 관측 잡음은 데이터가 아니라 <em>센서와 장면</em>의 성질이므로 당연하다.</li>
+                <li><strong>epistemic은 지워진다:</strong> 7.73 → 2.78(2.8배 감소). "데이터를 모으면 사라지는 무지"라는 정의가 수치로 확인된다.</li>
+                <li><strong>그런데 분포 밖에서는 폭발한다:</strong> 실내(NYUv2) 이미지로 테스트하면 aleatoric은 오히려 <em>낮아지고</em>(0.388~0.461) epistemic만 15.0으로 뛴다. 즉 <strong>"본 적 없는 상황"을 탐지할 수 있는 신호는 epistemic 하나뿐</strong>이다. 안전 critical 시스템에서 epistemic이 선택이 아니라 필수인 이유가 이 두 줄에 있다.</li>
+                <li>교차 확인은 precision-recall 곡선(Fig 2)과 캘리브레이션 플롯(Fig 3)이다. 불확실성이 큰 픽셀부터 버리면 정밀도가 단조 증가하고, 결합 모델의 캘리브레이션이 y=x에 가장 가깝다.</li>
+            </ul>
+
+            <h3>표 1·2 — 결합이 최고, 그러나 모든 칸에서 이기지는 않는다</h3>
+            <table>
+                <thead>
+                    <tr><th>CamVid (11-class, mIoU)</th><th>IoU</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SegNet</td><td>46.4</td></tr>
+                    <tr><td>DeepLab-LFOV</td><td>61.6</td></tr>
+                    <tr><td>Bayesian SegNet</td><td>63.1</td></tr>
+                    <tr><td>Dilation8 + FSO</td><td>66.1</td></tr>
+                    <tr><td>DenseNet (공개 수치)</td><td>66.9</td></tr>
+                    <tr><td>DenseNet (저자 재현)</td><td>67.1</td></tr>
+                    <tr><td>+ Aleatoric</td><td>67.4</td></tr>
+                    <tr><td>+ Epistemic</td><td>67.2</td></tr>
+                    <tr><td class="hl">+ Aleatoric &amp; Epistemic</td><td class="hl">67.5</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead>
+                    <tr><th>NYUv2 40-class</th><th>Accuracy</th><th>IoU</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>SegNet</td><td>66.1</td><td>23.6</td></tr>
+                    <tr><td>FCN-8</td><td>61.8</td><td>31.6</td></tr>
+                    <tr><td>Bayesian SegNet</td><td>68.0</td><td>32.4</td></tr>
+                    <tr><td>Eigen &amp; Fergus</td><td>65.6</td><td>34.1</td></tr>
+                    <tr><td>DeepLab-LFOV</td><td>70.1</td><td>36.5</td></tr>
+                    <tr><td>+ Aleatoric</td><td>70.4</td><td>37.1</td></tr>
+                    <tr><td>+ Epistemic</td><td>70.2</td><td>36.7</td></tr>
+                    <tr><td class="hl">+ Aleatoric &amp; Epistemic</td><td class="hl">70.6</td><td class="hl">37.3</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead>
+                    <tr><th>NYUv2 Depth</th><th>rel</th><th>rms</th><th>log10</th><th>δ1</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Eigen &amp; Fergus</td><td>0.158</td><td>0.641</td><td>—</td><td>76.9%</td></tr>
+                    <tr><td>Laina et al.</td><td>0.127</td><td>0.573</td><td>0.055</td><td>81.1%</td></tr>
+                    <tr><td>DenseNet 베이스라인</td><td>0.117</td><td>0.517</td><td>0.051</td><td>80.2%</td></tr>
+                    <tr><td>+ Aleatoric</td><td>0.112</td><td>0.508</td><td>0.046</td><td>81.6%</td></tr>
+                    <tr><td>+ Epistemic</td><td>0.114</td><td>0.512</td><td>0.049</td><td>81.1%</td></tr>
+                    <tr><td class="hl">+ Aleatoric &amp; Epistemic</td><td class="hl">0.110</td><td class="hl">0.506</td><td class="hl">0.045</td><td class="hl">81.7%</td></tr>
+                </tbody>
+            </table>
+            <ul>
+                <li><strong>주장의 강도:</strong> CamVid 67.5는 직전 SOTA(Dilation8+FSO 66.1) 대비 +1.4, 저자 재현 베이스라인 대비 +0.4. NYUv2 depth는 rel 0.117→0.110(−6.0%)·rms 0.517→0.506·δ1 80.2→81.7%. <em>불확실성은 공짜가 아니라 정규화로 작동한다</em>는 증거다.</li>
+                <li><strong>정직하게 봐야 할 칸:</strong> Make3D에서는 결합 모델의 rms가 <span class="hl">4.08</span>로 베이스라인 3.92보다 <em>나쁘다</em>(rel은 0.167→0.149로 좋아진다). Laplacian(L1) 우도를 쓰는 쪽에서 분산 항이 rms 같은 제곱 오차 지표와 어긋나기 때문이다. "결합이 항상 최고"라는 요약은 NYUv2·CamVid 한정이다.</li>
+                <li><strong>학습 설정:</strong> DenseNet 백본, 224×224 크롭·배치 4, dropout p=0.2를 각 conv 뒤에, MC dropout 샘플 50회(선행 연구 관행). CamVid는 367장 학습/233장 테스트(11클래스, 주간·황혼), NYUv2는 1,449장·464씬·40클래스.</li>
+            </ul>
+
+            <h3>반전 4 — 대가는 명확하다: epistemic은 50배 느리다</h3>
+            <ul>
+                <li>DenseNet 기반 모델은 640×480 한 장을 <strong>NVIDIA Titan X에서 150 ms</strong>에 처리한다(약 6.7 FPS). aleatoric 헤드는 계산이 사실상 공짜다 — conv 출력 채널 하나를 더 뱉을 뿐이다.</li>
+                <li>반면 epistemic은 MC dropout으로 <strong>같은 네트워크를 50번 샘플링</strong>해야 한다. DenseNet처럼 dropout이 전 레이어에 깔린 구조는 전체를 다시 돌려야 하고, GPU 메모리 때문에 병렬화도 어려워 논문은 <span class="hl">50배 느려진다</span>고 적는다.</li>
+                <li>그래서 결론은 이렇게 갈린다. <strong>대규모 데이터 + 실시간 → aleatoric</strong>, <strong>안전 critical + 소규모 데이터 → epistemic</strong>. 그리고 "실시간 epistemic"은 논문이 스스로 <em>미해결 과제</em>로 남긴다. 2017년의 이 문장이 이후 앙상블·MC dropout 경량화·단일 forward 불확실성(evidential) 연구의 출발점이 됐다.</li>
+            </ul>
+
+            <blockquote>"understanding what a model does not know is a critical part of many machine learning systems ... If both these algorithms were able to assign a high level of uncertainty to their erroneous predictions, then the system may have been able to make better decisions and likely avoid disaster." — 첫 문단. 이 논문의 문제 설정은 성능이 아니라 <em>시스템이 자기 오류를 알 수 있는가</em>다.</blockquote>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>어휘를 정착시킨 논문이다:</strong> 피인용 <span class="hl">7,413회</span>(S2, influential 764) / 5,035회(OpenAlex). "aleatoric vs epistemic"이라는 구분은 이 논문 이후 컴퓨터비전 논문의 표준 문법이 됐다. 2017년 같은 해 <em>Deep Ensembles</em>(7,660회)와 함께 불확실성 추정의 양대 기준선으로 쓰인다 — 하나는 앙상블로, 하나는 손실함수로 같은 문제를 푼다.</li>
+                <li><strong>저자 이력이 이후 산업 궤적과 겹친다:</strong> Alex Kendall은 이듬해 Wayve를 창업해 end-to-end 주행(블로그 2026-10-04 'Learning to Drive in a Day')으로 이어졌고, Yarin Gal은 MC dropout 원저자로 Oxford OATML을 이끌었다. 즉 이 논문은 <em>베이지안 딥러닝이 자율주행 인식에 닿는 접점</em>이다.</li>
+                <li><strong>실무에서 바로 쓰이는 세 가지:</strong> ① <strong>라벨 노이즈 방어</strong> — 크라우드소싱 라벨·경계가 흐릿한 세그멘테이션에서 attenuation은 추가 비용 없는 정규화다. ② <strong>안전 모니터</strong> — 픽셀별 분산을 planner에 넘겨 "이 프레임은 믿지 말라"는 신호로 쓴다. ③ <strong>분포 이동 감지</strong> — epistemic은 OOD에서만 반응하므로, 도로 유형·날씨·지역 변화 모니터의 기준선이 된다.</li>
+                <li><strong>후속 계보가 두껍다:</strong> Deep Ensembles(7,660회) · Evidential Deep Learning(2,482회) · Bayesian SegNet(915회) · 같은 저자들의 multi-task 불확실성 가중(<a href="https://github.com/yaringal/multi-task-learning-example" target="_blank">⭐872</a>). 지금 양산 스택의 "인식 신뢰도 → 플래너" 인터페이스는 이 계보 위에 있다.</li>
+                <li><strong>한계도 분명하다(논문이 직접 인정):</strong> epistemic은 실시간 불가(50×) · aleatoric 단독으로는 OOD를 못 잡음 · 평가가 CamVid 367장·실내 RGB-D 수준의 소규모 · 3D 검출·추적·플래닝에는 적용되지 않음. 이후 캘리브레이션 연구(Guo et al., 2017)는 현대 신경망의 softmax가 체계적으로 과신한다는 것을 보였고, 그래서 "불확실성을 뽑는 것"과 "그 불확실성이 캘리브레이션되어 있는 것"은 별개 문제로 남는다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>이 논문의 진짜 주장은 "불확실성을 넣으면 0.4%p 오른다"가 아니다. <strong>평균 정확도는 안전의 지표가 될 수 없다</strong>는 것이다. CamVid 67.5와 67.1의 차이는 반올림 오차처럼 보이지만, 그 0.4%p를 만든 메커니즘은 "내가 틀릴 픽셀을 표시하는 능력"이다. 안전은 평균이 아니라 <em>꼬리</em>에서 결정되고, 꼬리를 다루려면 모델이 자기 꼬리를 보고할 수 있어야 한다.</p>
+            <p>자율주행 스택에 옮기면 설계 규칙이 하나 나온다. <strong>인식 모듈의 출력 스키마를 (클래스 확률)에서 (예측, 신뢰도) 쌍으로 바꿔라.</strong> planner가 소비해야 하는 것은 "차선일 확률 0.83"이 아니라 "차선이고, 이 판단의 분산은 이만큼"이다. 감속·차선 변경·핸드오버 같은 정책은 분산이 임계값을 넘을 때 발동해야 하는데, 확률 하나만 넘겨주면 그 임계값을 정의할 수 없다. 이 논문의 aleatoric/epistemic 구분은 그 임계값을 <em>두 개</em>로 나눠야 한다는 뜻이기도 하다 — 관측이 나쁜 프레임(안개)과 상황이 낯선 프레임(공사 구간)은 대응이 다르다.</p>
+            <p>실무 체크리스트: (1) 라벨이 noisy한 구간에는 <strong>heteroscedastic 손실</strong>을 기본값으로 검토하라 — 성능 손해 없이 라벨 오류를 흡수한다. (2) 안전 채널에는 <strong>epistemic</strong>을 별도로 두라. aleatoric으로는 "본 적 없음"을 절대 알 수 없다(Table 3의 0.39 vs 15.0). (3) <strong>비용 예산을 먼저 정하라</strong> — MC dropout 50샘플은 50배다. 10 Hz가 필요하면 앙상블 축소·마지막 레이어만 dropout·단일 forward 근사(evidential) 중에서 골라야 한다. (4) <strong>캘리브레이션을 지표로 삼아라</strong> — 불확실성을 뽑았다고 그것이 정확한 것은 아니다. reliability diagram·ECE를 검증셋 리포트에 넣어라. (5) <strong>정책을 명시하라</strong> — "불확실성 상위 5% 프레임 → 감속/핸드오버"처럼 불확실성을 <em>행동</em>에 연결하지 않으면 지표만 남고 안전은 오르지 않는다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/1703.04977" target="_blank">https://arxiv.org/abs/1703.04977</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/1703.04977v2" target="_blank">https://arxiv.org/pdf/1703.04977v2</a></p>
+            <p>선행 코드(MC dropout 실험): <a href="https://github.com/yaringal/DropoutUncertaintyExps" target="_blank">https://github.com/yaringal/DropoutUncertaintyExps</a></p>
+            <p>CamVid 학습 파이프라인: <a href="https://github.com/alexgkendall/SegNet-Tutorial" target="_blank">https://github.com/alexgkendall/SegNet-Tutorial</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+        </div>
+    </div>
+</body>
+</html>
