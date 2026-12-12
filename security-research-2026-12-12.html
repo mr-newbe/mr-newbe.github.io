@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦀🔍 [최신] FerroLens (arXiv 2612.15912, 2026) — ‘안전 주석이 거짓말을 한다’: Rust-for-Linux 주석 3,729개를 LLM으로 감사해 결함 391개·사운드니스 버그 26개(14건 확인·패치 5건 머지), 정밀도 81.23%·주석당 $0.17</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        header { border-bottom: 2px solid var(--border-color); padding-bottom: 24px; margin-bottom: 32px; }
+        h1 { font-size: 1.75rem; line-height: 1.45; color: #f1f5f9; margin-bottom: 12px; }
+        .date { color: var(--text-muted); font-size: 0.92rem; }
+        h2 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin: 36px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2 i { margin-right: 8px; }
+        h3 { font-size: 1.08rem; color: #cbd5e1; margin: 24px 0 10px; }
+        p { margin-bottom: 16px; }
+        ul, ol { margin: 0 0 18px 24px; }
+        li { margin-bottom: 10px; }
+        strong { color: #f8fafc; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
+        code {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace;
+            font-size: 0.88em;
+            color: #7dd3fc;
+        }
+        pre {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+        pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
+        .paper-info {
+            background-color: rgba(56, 189, 248, 0.06);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+        .paper-info strong { color: var(--accent-color); }
+        .note {
+            background-color: rgba(250, 204, 21, 0.07);
+            border-left: 4px solid #facc15;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 9px 12px; text-align: left; }
+        th { background-color: rgba(56, 189, 248, 0.1); color: #e0f2fe; }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .back-link {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 12px 22px;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .back-link:hover { background-color: var(--accent-hover); color: #0f172a; text-decoration: none; }
+        @media (max-width: 640px) {
+            .container { padding: 22px; }
+            h1 { font-size: 1.35rem; }
+            table { font-size: 0.82rem; }
+            th, td { padding: 6px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦀🔍 [최신] 안전 주석이 거짓말을 한다 — R4L 주석 3,729개를 LLM으로 감사해 사운드니스 버그 26개를 찾아낸 FerroLens</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-12 · 카테고리: Research (최신 논문 · 커널 보안 · Rust-for-Linux · LLM 기반 감사)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux<br>
+        <strong>저자:</strong> Priya Govindasamy · Dylan Zueck · Joseph Bursey · Brian Kyle Le · Ardalan Amiri Sani (UC Irvine) · Yuan Tan · Chengyu Song · Zhiyun Qian (UC Riverside)<br>
+        <strong>출처:</strong> arXiv:2612.15912 [cs.CR], 2026년 12월 9일 제출 (본문 13쪽 + 참고문헌 2쪽 + 부록 3쪽, 그림 3개·표 8개)<br>
+        <strong>분야:</strong> 커널 보안 · Rust 안전성(soundness) · LLM 기반 코드 감사 · 취약점 발견<br>
+        <strong>키워드:</strong> Rust-for-Linux · unsafe Rust · safety comment · soundness bug · Send/Sync · LLM harness · caller analysis<br>
+        <strong>인용:</strong> OpenAlex 기준 0회 (2026-12-12 조회 — 제출 3일 된 논문이라 아직 피인용이 없습니다. Semantic Scholar는 이번 조회에서 429로 응답하지 않았습니다)<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.15912" target="_blank" rel="noopener">arXiv 초록 페이지</a> · <a href="https://arxiv.org/html/2612.15912v1" target="_blank" rel="noopener">전문 HTML</a> · <a href="https://arxiv.org/pdf/2612.15912" target="_blank" rel="noopener">PDF</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — “Rust면 안전하다”는 말의 빈칸</h2>
+    <p>2026년의 커널은 더 이상 C만의 세계가 아닙니다. Rust-for-Linux(R4L)는 드라이버와 커널 모듈을 Rust로 작성하는 공식 경로가 되었고, 그 명분은 언제나 하나였습니다. <strong>타입 시스템과 소유권 모델이 컴파일 시점에 메모리 안전성을 보장한다</strong>는 것. 버퍼 오버플로우, use-after-free, 데이터 레이스 같은 30년 된 커널 버그 계열을 언어 차원에서 없앤다는 약속입니다.</p>
+    <p>그런데 이 약속에는 조용한 단서가 붙습니다. <strong>“안전한(safe) Rust 코드에 한해서”</strong>. 커널은 원시 포인터를 다루고, C 코드와 맞물리고, 하드웨어 레지스터를 직접 만져야 합니다. 이런 연산은 safe Rust에서 금지되므로, 커널의 Rust 코드는 <code>unsafe</code> 블록을 생각보다 많이 씁니다. 컴파일러가 검증할 수 없는 영역에서는 <strong>사람이 자연어로 증명을 대신 씁니다</strong> — “이 unsafe 블록이 왜 건전한가”를 적어둔 <strong>안전 주석(safety comment)</strong>입니다.</p>
+    <p>이 논문의 출발점은 불편할 만큼 단순합니다. <strong>그 증명을 쓴 사람도 틀릴 수 있고, 주석은 코드와 어긋날 수 있다.</strong> 주석이 틀리면 그 위에 얹힌 “안전하다”는 가정 전체가 틀어지고, 그것이 사운드니스 버그(soundness bug)로 이어집니다. 저자들은 이 어긋남 자체를 탐지 신호로 씁니다. 그리고 그 신호를 커널 전체 규모에서 캐기 위해 LLM을 하네스로 감쌉니다.</p>
+
+    <h2><i class="fa-solid fa-layer-group"></i> 배경 — unsafe, 그리고 Send/Sync라는 함정</h2>
+    <p>논문이 정리하는 개념은 세 가지입니다.</p>
+    <ul>
+        <li><strong>soundness(건전성)는 API의 속성</strong>입니다. safe Rust만으로 정의되지 않은 동작(UB)을 유발할 수 있거나, 안전 요구사항을 지켰는데도 UB가 가능하면 그 API는 unsound합니다. 컴파일러가 잡지 못하는 종류의 결함이죠.</li>
+        <li><strong>안전 주석은 “계약 문서”</strong>입니다. safety precondition(호출자가 지켜야 할 조건), safety assertion(코드가 보장하는 성질), 그리고 타입 불변식(invariant)에 대한 설명으로 구성됩니다. R4L은 이 주석을 커널 코딩 가이드라인으로 요구합니다.</li>
+        <li><strong>Send/Sync는 unsafe trait</strong>입니다. 커널의 Rust 타입 상당수는 C 타입을 감싼 래퍼라 원시 포인터를 품고 있어서, 스레드 안전성을 자동으로 얻지 못하고 개발자가 <code>unsafe impl Send/Sync</code>로 직접 선언해야 합니다. 여기서 한 번 잘못 선언하면 데이터 레이스가 열립니다.</li>
+    </ul>
+    <p>논문이 든 실제 사례가 <strong>CVE-2025-68260</strong>입니다. Rust로 작성된 커널 코드에서 나온 <em>첫 번째</em> CVE로, Android binder 드라이버의 Rust 구현에 있던 경쟁 조건(race condition)이 데이터 손상을 일으켰습니다. 안전 주석과 코드 사이의 불일치가 실제 취약점으로 이어진 대표 사례로, 저자들은 이 사건을 동기(motivating example)로 삼습니다.</p>
+
+    <h2><i class="fa-solid fa-microscope"></i> FerroLens는 어떻게 동작하나</h2>
+    <p>FerroLens는 단일 프롬프트가 아니라 <strong>여러 단계로 조립된 LLM 하네스</strong>입니다. 파이프라인은 이렇게 흐릅니다.</p>
+    <ol>
+        <li><strong>주석 수집:</strong> 커널 소스의 <code>.rs</code> 파일 전체를 정규식으로 훑어 안전 주석을 뽑습니다.</li>
+        <li><strong>결함 판정:</strong> Codex(GPT-5.4)에 <strong>커널 소스 전체 읽기 권한</strong>을 주고, “주석에 적힌 조건과 관련 불변식이 성립한다고 가정할 때 이 unsafe 코드가 UB를 일으킬 수 있는가”를 추론시킵니다. 핵심 설계는 <strong>주석 하나를 고립해서 보지 않는다</strong>는 점입니다 — 관련 타입의 불변식, 인접 안전 주석, 호출 관계까지 문맥으로 넣습니다. 저자들에 따르면 주석만 따로 판정하는 초기 프롬프트는 오탐이 폭발했고, 문맥을 넣자 정밀도가 살아났습니다(대신 미탐이 늘어남 — 대규모 감사에서는 정밀도가 더 중요하다는 판단).</li>
+        <li><strong>일관성 분석(consistency analysis):</strong> 불완전한 주석이 <em>주석만 고쳐서</em> 해결되는지 봅니다. 주석 수정만으로는 정당화가 안 되면 <strong>코드 자체가 건전하지 않다는 신호</strong>입니다.</li>
+        <li><strong>호출자 분석(caller analysis):</strong> 주석에서 빠진 전제조건을 실제 호출자가 위반하는지 추적합니다. 문서화되지 않은 조건을 깨는 호출자가 있으면 그것이 곧 unsound API입니다.</li>
+        <li><strong>수동 검증:</strong> LLM이 올린 보고는 사람이 직접 확인하고, 필요하면 PoC와 패치까지 만들어 커널 커뮤니티에 제출합니다.</li>
+    </ol>
+    <p>결함 유형은 <strong>표 I</strong>의 2축 분류를 씁니다. 대상(안전 전제조건 / 안전 단언 / 불변식 / 불변식 단언) × 결함 종류(불완전(Incomplete) / 불필요(Unnecessary) / 잘못됨(Wrong))입니다. 예를 들어 <code>Inc-SP</code>는 “호출자가 지켜야 할 조건이 주석에 빠져 있다”, <code>Wrg-SA</code>는 “코드가 보장한다고 적은 성질이 실제로는 보장되지 않는다”는 뜻입니다.</p>
+
+    <h2><i class="fa-solid fa-chart-column"></i> 결과 — 주석 3,729개, 결함 391개, 버그 26개</h2>
+    <p>평가 대상은 커널 <strong>6.15-rc6</strong>과 <strong>7.1-rc1(rust-next 브랜치)</strong>입니다. 총 <strong>3,729개</strong>의 안전 주석을 분석해 <strong>391개</strong>의 결함 주석을 찾았습니다. 내역은 <strong>불완전 383개, 불필요 12개, 잘못됨 10개</strong>입니다.</p>
+    <table>
+        <tr><th>커널 버전</th><th>안전 전제조건 분석</th><th>Inc-SP 결함</th><th>안전 단언 분석</th><th>Inc-SA 결함</th><th>unsafe trait</th><th>문서 부족</th></tr>
+        <tr><td>6.15-rc6</td><td class="num">176</td><td class="num">25</td><td class="num">939</td><td class="num">42</td><td class="num">28</td><td class="num">5</td></tr>
+        <tr><td>7.1-rc1</td><td class="num">368</td><td class="num">120</td><td class="num">2,246</td><td class="num">196</td><td class="num">40</td><td class="num">6</td></tr>
+    </table>
+    <p><em>(표 II·III 축약. 최신 커널일수록 Rust 코드가 늘어 결함 수도 함께 늘어납니다 — 7.1-rc1에서만 Inc-SP 120건·Inc-SA 196건.)</em></p>
+
+    <h3>사운드니스 버그 26개 — 그리고 커뮤니티 반응</h3>
+    <ul>
+        <li><strong>26개</strong>의 사운드니스 버그를 발견했고, 이 가운데 <strong>15개를 커널 커뮤니티에 보고해 14개가 확인</strong>되었습니다(1개는 최근 보고라 회신 대기). 나머지는 보고 절차 진행 중입니다.</li>
+        <li>제출한 패치 중 <strong>5개가 커널에 반영(accepted)</strong>, <strong>7개가 리뷰 중</strong>, 2개는 채택되지 않았습니다(버그 자체는 확인됨).</li>
+        <li>부산물로 <strong>정확성 버그(correctness bug) 4개</strong>도 발견했습니다 — 보안 영향은 낮지만 의도와 다르게 동작하는 결함입니다.</li>
+        <li>버그 유형은 고전적인 <strong>use-after-free, 타입 혼동(type confusion), 초기화되지 않은 메모리 읽기</strong>에 더해, Rust 특유의 <strong>가변 참조 중복(overlapping mutable references)</strong>과 <strong>스레드 안전하지 않은 타입을 Send/Sync로 잘못 선언</strong>한 사례까지 포함됩니다.</li>
+    </ul>
+    <p>일관성 분석에서는 <strong>23개</strong>의 지점에서 “주석만 고쳐서는 해결되지 않는” 사례를 찾았습니다. 논문이 든 예가 Rust 잠금 인터페이스의 <code>Lock&lt;T, B&gt;</code> / <code>Guard&lt;'_, T, B&gt;</code> 조합입니다. <code>Lock</code>은 <code>T: Send</code>일 때 Send/Sync를 얻지만, <code>Guard</code>는 <code>T: Sync</code>만으로 Sync가 됩니다. 그런데 <code>Guard::lock_ref()</code>가 <code>&amp;'a Lock&lt;T, B&gt;</code>를 돌려주기 때문에, <code>T</code>가 Sync이지만 Send가 아닌 경우 다른 스레드가 <strong>Sync가 아닌 Lock에 대한 참조</strong>를 손에 넣는 unsound 시나리오가 만들어집니다. 주석을 고쳐서 되는 문제가 아니라 <strong>코드 수정이 필요한</strong> 결함입니다.</p>
+    <p>호출자 분석에서는 <strong>9개</strong>의 사운드니스 버그가 나왔고(6개는 일관성 분석 결과와 중복, <strong>3개는 신규</strong>), 7.1-rc1 기준 <strong>in-tree 호출자가 전제조건을 위반할 수 있는 unsafe 함수가 20개</strong>였습니다. 그중 <strong>16개는 “문서에 없는” 전제조건</strong>을 깨는 경우, 5개는 문서화된 조건을 깨는 경우였습니다. 즉 위험은 대개 <em>적혀 있지 않은</em> 가정에서 나옵니다. 또 전제조건이 빠진 unsafe 함수 중 <strong>public API로 노출된 것이 14개(6.15-rc6)·43개(7.1-rc1)</strong> — out-of-tree 모듈이 쉽게 잘못 호출할 수 있는 표면입니다.</p>
+
+    <h3>정밀도·재현율·비용</h3>
+    <table>
+        <tr><th>지표</th><th>값</th><th>비고</th></tr>
+        <tr><td>정밀도(전체)</td><td class="num">81.23%</td><td>485건 보고 / 394건 진양성 (7.1-rc1은 단언 85.22%·전제조건 86.33%)</td></tr>
+        <tr><td>재현율</td><td class="num">최대 73.9%</td><td>최신 모델 사용 시 (수동 라벨링 데이터셋 기준)</td></tr>
+        <tr><td>비용</td><td class="num">주석당 $0.17</td><td>7.1-rc1 전체 실행 추정 약 $454</td></tr>
+        <tr><td>수동 검증</td><td class="num">약 20분</td><td>보고된 결과를 사람이 확인하는 데 드는 시간</td></tr>
+    </table>
+    <p>비용 추정의 근거도 투명합니다. 7.1-rc1 주석의 10%(273개)를 분석하는 데 토큰 5,545만 개·<strong>$45.35</strong>가 들었고, 이를 전체로 외삽해 약 $454, 주석당 $0.17이라는 숫자를 얻었습니다. 커널 전체를 한 번 감사하는 비용이 GPU 한 장 값보다 싸다는 뜻입니다.</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 비판적으로 읽기 — 이 논문이 증명한 것과 아닌 것</h2>
+    <ul>
+        <li><strong>“현재 익스플로잇 가능”은 아닙니다.</strong> 저자들 스스로 이 26개 버그가 <em>현재 userspace에서 도달 가능하지 않고</em> 공격 표적으로 삼기 어렵다고 명시합니다. 지금의 가치는 “당장 터지는 0-day”보다 <strong>잠재 결함을 조기에 청소하는 파이프라인</strong> 쪽입니다.</li>
+        <li><strong>LLM 의존성이라는 구조적 약점.</strong> 판정 모델이 GPT-5.4이고, GPT-5.6-Sol·GPT-6-Sol에서 더 많이 잡힌다고 보고합니다. 즉 <strong>결과가 모델 버전에 따라 달라지는 감사</strong>입니다. 저자들도 26개 중 4개는 테스트한 커널 <em>이후</em> 버전에서 이미 고쳐져 있었고, 모델이 학습 과정에서 그 수정을 봤을 가능성을 인정합니다(1건은 우연히 고쳐진 것이라 가능성이 낮다고 반박).</li>
+        <li><strong>정밀도 81%는 “사람 검증 전제”의 숫자</strong>입니다. 오탐 19%를 자동으로 걸러내는 시스템이 아니라, <strong>사람의 검토 시간을 20분 수준으로 줄여주는 도구</strong>로 봐야 합니다.</li>
+        <li><strong>그럼에도 문제 설정은 정확합니다.</strong> Rust 도입은 unsafe를 없애는 게 아니라 <strong>unsafe를 문서화된 계약으로 격리</strong>하는 일이고, 계약이 틀리면 안전성은 문서 수준에서 무너집니다. 이 논문은 “메모리 안전 언어로 갈아타면 보안 인력이 필요 없어진다”는 흔한 기대에 대한 가장 구체적인 반례입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 결론 — 세 줄 요약</h2>
+    <ul>
+        <li><strong>Rust의 안전 보장은 unsafe 블록 앞에서 멈추고, 그 앞에는 사람이 쓴 자연어 증명이 서 있습니다.</strong> 증명이 틀리면 컴파일러는 침묵하고, 커널은 조용히 unsound해집니다.</li>
+        <li><strong>“주석과 코드의 불일치”는 훌륭한 버그 탐지 신호입니다.</strong> 3,729개 주석 → 391개 결함 → 26개 사운드니스 버그, 그중 14개 확인·패치 5개 머지. 주석당 $0.17로 커널 전체를 훑은 결과입니다.</li>
+        <li><strong>LLM 감사는 만능이 아니라 “고정밀 1차 필터”입니다.</strong> 정밀도 81.23%, 사람 검증 20분 — 이 조합이 현실적인 자동화의 형태이고, 남은 19%는 여전히 사람의 몫입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.15912" target="_blank" rel="noopener">FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux</a> (Govindasamy et al., UC Irvine·UC Riverside, arXiv:2612.15912, 2026-12-09) — 결함 분류(표 I), 커널별 결함 통계(표 II·III·IV), public API 노출(표 V), 정밀도(표 VI), 토큰·비용(표 VII·VIII), 사운드니스 버그 사례(§VII) 수록</li>
+        <li>전문: <a href="https://arxiv.org/html/2612.15912v1" target="_blank" rel="noopener">arXiv HTML 전문</a> · <a href="https://arxiv.org/pdf/2612.15912" target="_blank" rel="noopener">PDF</a></li>
+        <li>배경 사례: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68260" target="_blank" rel="noopener">CVE-2025-68260</a> — Rust 커널 코드에서 나온 첫 CVE(Android binder 드라이버 경쟁 조건), 논문 §II-C의 동기 사례</li>
+        <li>인용 수: <a href="https://api.openalex.org/works?search=FerroLens%20Detecting%20Flawed%20Safety%20Comments%20and%20Resulting%20Soundness%20Bugs%20in%20Rust-for-Linux" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-12-12 조회, 제출 3일 경과)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-12-09.html" target="_blank" rel="noopener">StackGuard (USENIX Security 1998)</a> — 반환 주소를 지키는 카나리아, 메모리 안전 완화의 원형 · <a href="https://mr-newbe.github.io/security-research-2026-10-16.html" target="_blank" rel="noopener">클래식 제어 흐름 무결성(CFI, CCS 2005)</a> — “제어 흐름을 증명한다”는 발상이 Intel CET·Clang CFI로 이어진 계보</li>
+    </ul>
+    <p>※ 모든 수치는 논문 본문과 표(II·III·V·VI·VII) 및 초록에서 직접 확인했습니다. 391개(불완전 383·불필요 12·잘못됨 10)와 26개 사운드니스 버그는 초록·§VI·§VII의 값을 그대로 옮겼고, 정밀도 81.23%는 표 VI의 전체(485건 보고 / 394건 진양성) 값입니다. 인용 0회는 OpenAlex 조회 결과이며 Semantic Scholar는 429로 응답하지 않아 교차 확인하지 못했습니다. “현재 userspace에서 도달 불가”라는 서술은 저자들의 명시적 단서(§I)를 따른 것이고, 모델 버전 의존성·학습 데이터 오염 가능성은 논문이 스스로 밝힌 한계입니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
