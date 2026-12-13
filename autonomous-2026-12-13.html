@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - KISS-Matcher (MIT SPARK Lab · KAIST · ICRA 2025): 'TEASER++가 느려지는 곳은 솔버가 아니라 그래프다' — 최대 클리크(지수)를 최대 k-코어(선형)로 바꿔 대응점 20만 개에서 20배, 파이프라인 14 Hz vs 6 Hz, 맵 단위 정합은 이것만 성공 (⭐828 · 피인용 51)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        pre { background: #0b1220; padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border-color); }
+        pre code { background: none; padding: 0; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - KISS-Matcher (MIT SPARK Lab · KAIST · ICRA 2025): 'TEASER++가 느려지는 곳은 솔버가 아니라 그래프다'</h1>
+            <p class="date">2026-12-13</p>
+        </header>
+
+        <div class="content">
+<h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>KISS-Matcher: Fast and Robust Point Cloud Registration Revisited</em> — arXiv <a href="https://arxiv.org/abs/2409.15615" target="_blank">2409.15615</a> (v1 2024-09-23 → v3 2025-07-16) · <strong>ICRA 2025</strong> (DOI 10.1109/ICRA55743.2025.11127458) · 9 pages · cs.CV / cs.RO</li>
+                    <li><strong>저자/소속:</strong> Hyungtae Lim · Jingnan Shi · Luca Carlone (<strong>MIT LIDS</strong>) / Daebeom Kim · Gunhee Shin · Hyun Myung (<strong>KAIST</strong> 전기및전자공학부) / Jaesik Park (<strong>서울대</strong> CS) / Ignacio Vizzo (<strong>Dexory</strong>, UK — <em>KISS-ICP</em> 저자)</li>
+                    <li><strong>코드:</strong> <a href="https://github.com/MIT-SPARK/KISS-Matcher" target="_blank">MIT-SPARK/KISS-Matcher</a> · <span class="hl">⭐828</span> · 🍴102 · 열린 이슈 9 · <strong>MIT</strong> · C++ (+Python 바인딩) · 생성 2024-09-10 · 최근 푸시 2026-09-29 · 최신 릴리스 <strong>v1.0.2 (2026-05-10)</strong> (2026-12-13 조회)</li>
+                    <li><strong>실측 채택:</strong> PyPI <code>kiss-matcher</code> 최근 30일 <span class="hl">838회</span> / 7일 156회 / 하루 9회 (pypistats, 2026-12-13 조회) — 2026-05-19 첫 배포, ROS 2 Humble 예제·macOS 빌드까지 포함</li>
+                    <li><strong>피인용:</strong> <span class="hl">51회</span>(OpenAlex) / 23회(Crossref, 2025-05-19 ICRA 게재) — 게재 약 1년 6개월 기준</li>
+                    <li><strong>설치:</strong> <code>make deps &amp;&amp; make cppinstall</code> · <code>pip install kiss-matcher</code> · ROS 2 예제는 저장소 <code>ros2/</code> 디렉터리</li>
+                    <li><strong>한 줄 요약:</strong> 전역 점군 정합(global registration) 파이프라인은 <em>특징 추출 → 대응점 생성 → 이상치 제거 → 자세 추정</em> 네 칸으로 되어 있고, 기존 연구는 한 칸씩만 개선했다. KISS-Matcher는 네 칸을 <strong>동시에</strong> 손봤다 — 반경 탐색을 1회로 줄인 <strong>Faster-PFH</strong>(FPFH 대비 4.5배), 지수시간 최대 클리크를 선형시간 <strong>최대 k-코어</strong>로 바꾼 이상치 제거, 실패를 스스로 판정하는 <strong>GNC</strong> 솔버. 결과는 KITTI 10 m 벤치에서 <strong>성공률 100%(유일)</strong>·파이프라인 <span class="hl">14 Hz</span>(다른 이상치 강건 파이프라인 ~6 Hz, Predator 0.1 Hz = 쌍당 9.57초), 복셀 점 20만 개 초과 구간에서 TEASER++ 대비 <span class="hl">20배 이상</span> 빠르다.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>ICP 계열의 국소 정합은 초기값이 필요하다. 자율주행에서 그 초기값이 없는 순간이 두 번 온다 — <strong>루프 클로저</strong>(수백 미터를 돌아 같은 자리로 돌아왔을 때)와 <strong>다중 세션 맵 병합</strong>(어제 만든 지도에 오늘 주행을 붙일 때)이다. 이때 필요한 것이 <em>초기 추정 없이 두 점군의 상대 자세를 찾는</em> 전역 정합이고, 문제는 언제나 같은 곳에서 막힌다. 스캔 한 장에서 뽑은 특징점이 수천~수만 개면 대응점 후보의 조합이 폭발하고, 그중 <strong>99%가 틀린 대응</strong>이다(TEASER++ 글이 다룬 상황이다).</p>
+            <p>KISS-Matcher의 이름은 KISS-ICP의 문법을 잇는다. KISS-ICP는 "ICP는 원래 충분했다, 파라미터만 줄이자"였고, 이 논문은 "정합도 부품을 다 잘 조립하면 충분하다"다. 저장소 첫 줄에 붙은 문장이 그대로 철학이다 — <em>Keep it simple, make it scalable.</em> 차이는 목표다. KISS-ICP는 <strong>연속 스캔 오도메트리</strong>, KISS-Matcher는 <strong>초기값 없는 전역 정합</strong>이다. 두 논문에 Ignacio Vizzo가 함께 이름을 올렸고(전자는 1저자), 여기에 Quatro/Quatro++를 쓴 Hyungtae Lim(KAIST→MIT)이 1저자로 붙으면서 "도시 환경의 퇴화(degeneracy) 문제"와 "파이프라인 단순화"가 한 논문에서 만났다.</p>
+
+            <h3>반전 1 — 세 부품을 각각 고치고, 하나의 파이프라인으로 묶었다</h3>
+            <ul>
+                <li><strong>Faster-PFH (특징):</strong> 고전 FPFH는 법선 추정과 특징 추출에서 <strong>반경 탐색을 3번</strong> 돈다. 그래서 64채널 라이다를 복셀화한 1만~3만 점에 FPFH를 돌리면 멀티스레드로도 <em>0.1초 이상</em>이 걸린다 — 전역 정합을 실시간에 못 쓰는 이유였다. Faster-PFH는 두 단계가 같은 반경을 쓴다는 점에 착안해 <strong>반경 탐색을 1회</strong>로 합치고, 노이즈 점을 미리 걸러낸다. 논문 보고 기준 <strong>단일 스레드 4.5배 · 멀티 스레드 2.4배</strong> 빠르면서 성능은 유지된다.</li>
+                <li><strong>최대 k-코어 (이상치 제거):</strong> 아래 반전 2에서 자세히.</li>
+                <li><strong>GNC 비최소 솔버 (자세 추정):</strong> 이상치를 다 걸러도 남는 것이 있다. GNC(graduated non-convexity)는 로버스트 커널의 폭을 점점 좁혀가며 최소제곱을 다시 푸는 방식으로, 여기서 <strong>추가 기능</strong>이 하나 나온다 — 최종 인라이어 집합의 크기를 세어 <em>"이 정합이 성공했는지"를 스스로 판정</em>할 수 있다. 학습 기반 방법은 이 판정이 없다(틀려도 틀렸다고 말하지 않는다).</li>
+                <li>세 부품은 모두 <strong>복셀 크기 하나로 파라미터화</strong>된다. 법선 반경·FPFH 반경·대응점 임계가 전부 "복셀 × 배수"로 표현되므로, 데이터셋이 바뀌어도 사용자가 조정할 숫자는 사실상 하나다.</li>
+            </ul>
+
+            <h3>반전 2 — TEASER++의 병목은 솔버가 아니라 '최대 클리크'다</h3>
+            <ul>
+                <li>TEASER++의 구조는 <em>대응점 그래프를 만들고 → 최대 클리크(maximum clique)로 서로 일관된 대응 집합을 찾고 → 로버스트 솔버로 자세를 푼다</em>. 문제는 두 번째 단계다. 최대 클리크 탐색은 <strong>지수 시간</strong>이고, 논문이 실측한 전환점은 <strong>대응점 500~1,000개</strong>다. 스캔 한 쌍이면 몰라도, 서브맵·맵 단위로 가면 대응점이 수만 개가 되므로 파이프라인이 그대로 무너진다.</li>
+                <li>KISS-Matcher의 대체품은 <strong>최대 k-코어(maximum k-core)</strong>다. 클리크가 "모든 쌍이 연결된 완전 부분그래프"라면, k-코어는 "각 정점이 최소 k개와 연결된 부분그래프"로 조건이 느슨하다. 느슨한 대신 <strong>선형 시간</strong>에 풀린다. 논문은 Shi et al.의 결과를 인용해 <em>"최대 k-코어는 MCIS의 성능을 근사하면서 선형 시간에 동작한다"</em>고 못 박는다.</li>
+                <li>세부 최적화도 실무적이다. ① 그래프를 인접 행렬이 아니라 <strong>CSR(compressed sparse row)</strong>로 저장해 대규모 희소 그래프의 메모리를 줄였다 ② 그래도 대응점이 너무 많으면 선형 증가가 남으므로, 그 전에 <strong>디스크립터 거리비(ratio test) 상위 K개</strong>만 남겨 대응점 수에 상한을 둔다.</li>
+                <li>즉 이 논문의 논지는 "더 좋은 솔버를 만들었다"가 아니라 <strong>"솔버에 들어가기 전 단계의 조합 폭발을 없앴다"</strong>이다. 같은 자세 추정기를 쓰고도 맵 단위에서 돌아가고 안 돌아가고가 갈린다.</li>
+            </ul>
+            <blockquote>"finding the maximum k-core approximates the performance of MCIS but operates with a linear time complexity ... In contrast, the fastest algorithm for identifying the maximum clique in arbitrary graphs ... grows exponentially" — §3.4. 이 한 문장이 논문의 교체 지점을 그대로 설명한다. 정확도를 조금 양보하고 <em>복잡도 클래스</em>를 바꾼 것이다.</blockquote>
+
+            <h3>반전 3 — 표를 보면 정확도는 최하위, 성공률은 유일한 100%</h3>
+            <p>이 글에서 꼭 봐야 할 표는 성능 자랑이 아니라 <strong>Table 1 (KITTI 10 m 벤치마크)</strong>이다. 세 열은 상대 이동 오차(RTE, cm) · 상대 회전 오차(RRE, °) · 성공률(%)이고, 숫자가 작을수록 좋은 앞 두 열에서 KISS-Matcher의 <em>코스(coarse) 결과는 최하위권</em>이다.</p>
+            <table>
+                <thead>
+                    <tr><th>방법 (KITTI 10 m)</th><th>RTE [cm] ↓</th><th>RRE [°] ↓</th><th>성공률 [%] ↑</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Predator (학습 기반)</td><td class="hl">5.60</td><td>0.24</td><td>99.82</td></tr>
+                    <tr><td>FCGF (학습 기반)</td><td>6.47</td><td>0.23</td><td>99.82</td></tr>
+                    <tr><td>FPFH + FGR</td><td>6.94</td><td>0.33</td><td>98.92</td></tr>
+                    <tr><td>FPFH + TEASER++</td><td>9.36</td><td>0.59</td><td>99.64</td></tr>
+                    <tr><td>FPFH + Quatro</td><td>13.15</td><td>0.94</td><td>99.64</td></tr>
+                    <tr><td><strong>KISS-Matcher (코스만)</strong></td><td>18.10</td><td>0.94</td><td class="hl">100.00</td></tr>
+                    <tr><td>FPFH + FGR + G-ICP</td><td>1.22</td><td>0.04</td><td>99.28</td></tr>
+                    <tr><td>FPFH + TEASER++ + G-ICP</td><td>1.10</td><td>0.02</td><td>99.64</td></tr>
+                    <tr><td>FPFH + Quatro + G-ICP</td><td>1.10</td><td>0.03</td><td>99.64</td></tr>
+                    <tr><td><strong>KISS-Matcher + G-ICP</strong></td><td class="hl">1.10</td><td class="hl">0.02</td><td class="hl">100.00</td></tr>
+                </tbody>
+            </table>
+            <p class="date">논문 Table 1 원표 그대로(arXiv v3, PDF로 재확인). 아래 4행은 전역 정합 결과를 G-ICP로 국소 보정한 값이다.</p>
+            <ul>
+                <li><strong>코스 정합의 일은 정밀도가 아니라 '수렴 영역 안으로 밀어넣기'다:</strong> 18.10 cm는 Predator의 3배가 넘는 오차다. 그러나 성공률은 <strong>100.00%</strong>로 이 표에서 유일하다. 전역 정합의 출력은 최종 자세가 아니라 <em>ICP가 수렴할 초기값</em>이라는 점을 표가 그대로 보여준다 — 실제로 G-ICP를 붙이면 1.10 cm / 0.02°가 되어 이 표에서 가장 좋은 칸이 된다.</li>
+                <li><strong>학습 기반과의 비교는 조건이 붙는다:</strong> Predator·FCGF의 낮은 RTE는 <em>KITTI로 학습했기 때문</em>이다. 논문은 곧바로 MulRan에서 재측정하는데, 64채널 라이다라는 같은 센서 조건에서도 <strong>레이 패턴이 다르면 Predator의 성능이 크게 떨어진다</strong>(Fig. 5a). 학습 없는 쪽이 교차 데이터셋에서 더 정확했다는 것이 이 그림의 요지다.</li>
+                <li><strong>STD·MapClosures와의 비교가 실무적으로 중요하다:</strong> 이 둘은 루프 클로저 <em>검출</em> 파이프라인의 자세 추정 모듈로, 서브맵 단위를 겨냥해 설계됐다. 스캔 단위(KITTI 10 m)에서는 KISS-Matcher가 더 정확하고, 결정적으로 <strong>맵 단위에서는 이 둘이 실패하고 KISS-Matcher만 성공</strong>했다(Fig. 6). "설계된 범위를 넘어서도 돈다"가 이 절의 주장이다.</li>
+                <li><strong>처리율은 표가 아니라 문장에 있다:</strong> i9-13900 CPU에서 파이프라인 전체(특징 추출 → 매칭 → 자세 추정) 기준 <strong>KISS-Matcher 약 14 Hz</strong>, 다른 이상치 강건 파이프라인 약 <strong>6 Hz</strong>, Predator 약 <strong>0.1 Hz</strong>(쌍당 9.57초, RANSAC 반복 때문). 라이다 10 Hz 주행에서 "스캔이 들어오는 속도로 전역 정합이 돈다"는 뜻이다.</li>
+            </ul>
+            <table>
+                <thead>
+                    <tr><th>파이프라인 처리율 (i9-13900, 논문 §4.3)</th><th>Hz</th><th>쌍당 시간</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>KISS-Matcher (특징~자세 전체)</td><td class="hl">~14</td><td>~70 ms</td></tr>
+                    <tr><td>다른 이상치 강건 파이프라인 (FGR/TEASER++ 계열)</td><td>~6</td><td>~170 ms</td></tr>
+                    <tr><td>Predator (학습 기반, RANSAC 반복)</td><td>~0.1</td><td>9.57 s</td></tr>
+                </tbody>
+            </table>
+            <p class="date">논문 §4.3 본문 수치. Hz는 원문 반올림값이며 쌍당 시간은 그 역수다.</p>
+
+            <h3>반전 4 — 스캔 → 서브맵 → 맵: 같은 코드로 스케일이 바뀐다</h3>
+            <ul>
+                <li><strong>파라미터 상식이 뒤집힌다:</strong> FPFH 계열의 관행은 "법선 반경 = 복셀의 2배, FPFH 반경 = 5배"다. 논문의 소거 실험(Fig. 7)에서는 <strong>3.5배 / 5.0배</strong>가 최고 성공률이었다. 이유를 논문은 이렇게 적는다 — <em>3D 라이다 점군은 성기므로 법선 추정에 더 큰 반경이 필요하다</em>. 책에 있는 기본값을 그대로 쓰면 성공률이 떨어진다는 뜻이고, 저장소가 파라미터를 복셀 배수로만 노출하는 이유이기도 하다.</li>
+                <li><strong>맵 단위 정합이 진짜 목표다:</strong> 논문의 서브맵·맵 점군은 <em>수백 미터 규모로 라이다 스캔 한 장보다 100배 크고</em>, 게다가 SLAM이 만든 결과물이라 자세 오차와 노이즈가 이미 섞여 있다. 즉 "정합기가 틀린 지도를 다시 맞추는" 최악 조건이다. 여기서 지는 것이 곧 실패라서, 논문은 표 대신 <em>성공/실패를 색 상자로 표시한 그림</em>으로 보여준다(Fig. 6, Kimera-Multi 데이터셋·FAST-LIO2 기반 맵).</li>
+                <li><strong>20만 점에서 20배:</strong> 복셀화된 점 개수가 20만을 넘는 구간에서 TEASER++ 대비 <strong>20배 이상</strong> 빨라진다(Fig. 1b). 이 구간이 바로 킬로미터급 맵 정합이고, k-코어 교체가 가장 크게 기여한 지점이다.</li>
+                <li><strong>실패를 말할 수 있다:</strong> GNC 솔버의 인라이어 카디널리티 검사 덕분에, 정합이 실패하면 낮은 점수를 스스로 낸다. 루프 클로저에 이 모듈을 넣을 때 <em>오검출(false loop)</em>을 걸러내는 안전장치가 파이프라인 안에 있다는 뜻이라, 지도가 조용히 망가지는 경로를 하나 줄인다.</li>
+            </ul>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>세 계보가 한 논문에서 만났다:</strong> MIT SPARK Lab의 Luca Carlone은 <strong>TEASER++</strong>(이 블로그 2026-12-06)의 저자이고, KAIST의 Hyungtae Lim은 <strong>Quatro/Quatro++</strong>의 1저자이며, Dexory의 Ignacio Vizzo는 <strong>KISS-ICP</strong>(2026-11-27)의 1저자다. 이 논문은 <em>그 셋을 상대로 비교표를 만들고, 셋의 약점을 각각 하나씩 가져와 고친</em> 결과물이다. 1저자가 Quatro를 만든 사람이라는 점이 특히 중요하다 — 도시 환경의 퇴화 문제를 알던 사람이 "그 문제를 푸는 알고리즘"이 아니라 "그 알고리즘을 감싸는 파이프라인"을 고쳤다.</li>
+                <li><strong>ICRA 2025 + 게재 1년 반에 피인용 51회(OpenAlex):</strong> ⭐828·🍴102는 C++ 로보틱스 라이브러리로는 큰 규모이고, 저장소가 <strong>2026년 9월까지 푸시</strong>되어 논문 이후에도 유지되고 있다. ROS 2 Humble 예제와 Python 패키지(2026-05-19 첫 배포)가 함께 제공돼 <em>논문 코드가 곧 배포물</em>이 된 드문 사례다.</li>
+                <li><strong>"부품"이 아니라 "조립품"을 공개했다:</strong> FGR·TEASER++·Quatro는 각각 솔버나 이상치 제거 모듈이다. KISS-Matcher는 특징 추출부터 실패 판정까지 <strong>한 번에 도는 C++ 라이브러리</strong>이고, 같은 인터페이스로 스캔·서브맵·맵을 처리한다. 실제 시스템에 넣을 때 접착 코드를 덜 쓰게 하는 것이 채택 이유다.</li>
+                <li><strong>자율주행에서 바로 쓰이는 자리:</strong> ① 라이다 SLAM의 루프 클로저 자세 추정(STD·MapClosures 대체) ② 다중 로봇/다중 세션 맵 병합(Kimera-Multi 같은 협업 SLAM) ③ HD맵 갱신 시 과거 맵과의 재정렬 ④ GNSS 음영 지역에서의 재측위. 14 Hz면 ①④는 온라인, 0.1 Hz면 ②③은 오프라인 배치라는 식으로 <em>용도가 처리율로 갈린다</em>.</li>
+                <li><strong>한계도 논문이 직접 말한다(추측 아님):</strong> ① <em>코스 정합 정밀도는 경쟁자보다 나쁘다</em> — 18.10 cm, G-ICP 같은 국소 보정이 전제다 ② <em>대응점이 계속 늘면 선형 증가</em>는 남는다(ratio test로 상한을 두는 방식) ③ <em>맵 단위 성공은 정량 표가 아니라 그림 증거</em>다(Fig. 6) — 재현하려면 Kimera-Multi 데이터셋과 FAST-LIO2 맵 생성 과정이 필요하다 ④ <em>실험 데이터셋이 KITTI·MulRan 두 개</em>로, 64채널 라이다 도시 주행에 한정된다(3DMatch·RGB-D 벤치 없음) ⑤ Python 패키지는 2026-05부터라 C++ API에 비해 예제가 적다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>이 논문이 남기는 가장 실용적인 교훈은 <strong>"전역 정합의 병목은 자세 솔버가 아니라 그 앞단의 조합 폭발"</strong>이라는 것이다. TEASER++는 대응점 99%가 틀려도 전역 최적을 증명하는 놀라운 솔버지만, 그 증명을 위한 최대 클리크 탐색이 지수 시간이라 대응점 500~1,000개에서 이미 한계에 닿는다. KISS-Matcher는 그 지점을 <em>정확도 일부를 내주고 복잡도 클래스를 선형으로 바꾸는</em> 방식으로 통과했다. 결과적으로 표에서 코스 정밀도는 최하위, 성공률은 유일한 100%가 됐다 — 그리고 G-ICP를 붙이면 최상위 칸이 된다.</p>
+            <p>설계 규칙으로 옮기면 네 가지다. 첫째, <strong>파이프라인의 병목을 부품별로 재라</strong> — 여기서는 솔버가 아니라 그래프 알고리즘이었다. 둘째, <strong>전역 정합의 출력을 최종 자세로 쓰지 마라</strong> — 항상 국소 정합(ICP 계열)으로 마감해야 하고, 그래서 코스 단계의 정밀도는 목표가 아니다. 셋째, <strong>실패 판정을 파이프라인 안에 넣어라</strong> — 인라이어 수 같은 내부 지표 하나가 오검출 루프를 막는 안전장치가 된다. 넷째, <strong>파라미터를 데이터 단위(복셀)로 정규화하라</strong> — 센서와 해상도가 바뀌는 자율주행에서 튜닝 비용이 곧 채택 비용이다.</p>
+            <p>인지 모델이 매년 갈아치워지는 동안, 그 인지 결과를 <em>하나의 지도 위에 꿰매는</em> 계층은 조용히 남는다. KISS-ICP가 오도메트리에서, GTSAM이 백엔드 최적화에서 그랬듯이, KISS-Matcher는 "다른 세션의 지도를 붙이는" 자리에서 그 역할을 노린다. 화려한 데모가 아니라 <strong>14 Hz로 도는 조립품</strong>이라는 점이 이 프로젝트의 정체다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2409.15615" target="_blank">https://arxiv.org/abs/2409.15615</a></p>
+            <p>코드: <a href="https://github.com/MIT-SPARK/KISS-Matcher" target="_blank">https://github.com/MIT-SPARK/KISS-Matcher</a></p>
+            <p>PDF: <a href="https://arxiv.org/pdf/2409.15615v3" target="_blank">https://arxiv.org/pdf/2409.15615v3</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+        </div>
+    </div>
+</body>
+</html>
