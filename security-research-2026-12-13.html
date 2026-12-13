@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️🧱 [최신] CET Shadow Stacks Demystified (arXiv 2612.15916, 2026) — 6년째 아무 OS도 기본으로 못 켠 그림자 스택: AMD는 4~6% 느려지고, Zen 4에는 에라툼(erratum)이 있었다</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        header { border-bottom: 2px solid var(--border-color); padding-bottom: 24px; margin-bottom: 32px; }
+        h1 { font-size: 1.75rem; line-height: 1.45; color: #f1f5f9; margin-bottom: 12px; }
+        .date { color: var(--text-muted); font-size: 0.92rem; }
+        h2 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin: 36px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2 i { margin-right: 8px; }
+        h3 { font-size: 1.08rem; color: #cbd5e1; margin: 24px 0 10px; }
+        p { margin-bottom: 16px; }
+        ul, ol { margin: 0 0 18px 24px; }
+        li { margin-bottom: 10px; }
+        strong { color: #f8fafc; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
+        code {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace;
+            font-size: 0.88em;
+            color: #7dd3fc;
+        }
+        pre {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+        pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
+        .paper-info {
+            background-color: rgba(56, 189, 248, 0.06);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+        .paper-info strong { color: var(--accent-color); }
+        .note {
+            background-color: rgba(250, 204, 21, 0.07);
+            border-left: 4px solid #facc15;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 9px 12px; text-align: left; }
+        th { background-color: rgba(56, 189, 248, 0.1); color: #e0f2fe; }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .back-link {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 12px 22px;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .back-link:hover { background-color: var(--accent-hover); color: #0f172a; text-decoration: none; }
+        @media (max-width: 640px) {
+            .container { padding: 22px; }
+            h1 { font-size: 1.35rem; }
+            table { font-size: 0.82rem; }
+            th, td { padding: 6px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️🧱 [최신] CET Shadow Stacks Demystified (arXiv 2612.15916, 2026) — 6년째 아무 OS도 기본으로 못 켠 그림자 스택: AMD는 4~6% 느려지고, Zen 4에는 에라툼(erratum)이 있었다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-13 · 카테고리: Research (최신 논문 · 하드웨어 보안 · 제어 흐름 무결성 · OS 배포)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> CET Shadow Stacks Demystified<br>
+        <strong>저자:</strong> Anand Balaji · Abhishek Sharma · Taehyun Noh · Shravan Narayan (UT Austin) · Zachary Yedidia (Stanford) · Hovav Shacham (UCSD)<br>
+        <strong>출처:</strong> arXiv:2612.15916 [cs.CR], 2026년 12월 9일 제출 (v1)<br>
+        <strong>분야:</strong> 하드웨어 보안 · 제어 흐름 무결성(CFI) · OS/런타임 배포 · 마이크로아키텍처 성능 분석<br>
+        <strong>키워드:</strong> Intel CET · SHSTK · shadow stack · ROP · backward-edge CFI · Firefox SpiderMonkey · Zen 4 erratum · Fedora/Debian<br>
+        <strong>인용:</strong> OpenAlex 기준 0회 (2026-12-13 조회 — 제출 4일 된 논문입니다. Semantic Scholar는 이번 조회에서 429로 응답하지 않았습니다)<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.15916" target="_blank" rel="noopener">arXiv 초록 페이지</a> · <a href="https://arxiv.org/html/2612.15916v1" target="_blank" rel="noopener">전문 HTML</a> · <a href="https://arxiv.org/pdf/2612.15916" target="_blank" rel="noopener">PDF</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — “하드웨어가 다 해줄 것”이라는 6년짜리 착각</h2>
+    <p>2020년, Intel은 11세대 Tiger Lake에 <strong>CET(Control-flow Enforcement Technology)</strong>를 넣었고 AMD도 곧 Zen 3부터 같은 기능을 넣었습니다. 그중 <strong>그림자 스택(shadow stack, SHSTK)</strong>은 함수 반환 주소의 사본을 하드웨어가 관리하는 별도 스택에 쌓아두고, <code>ret</code>이 실행될 때 두 값을 비교합니다. 다르면 즉시 프로세스를 죽입니다. ROP(return-oriented programming)로 반환 주소를 덮어쓰는 고전적 익스플로잇 체인은 이 지점에서 끊깁니다. 소프트웨어 완화책(카나리아, SafeStack)보다 빠르고, 스택을 아예 못 쓰게 만드는 W⊕X와 달리 JIT·예외 처리와도 공존할 수 있다는 것이 원래의 약속이었습니다.</p>
+    <p>6년이 지났습니다. 소비자 하드웨어의 상당 부분이 이 기능을 갖고 있는데도, <strong>userspace에서 기본으로 켜는 OS는 하나도 없습니다</strong>. Linux 배포판도 없습니다. Windows 11만 예외적으로 “켜는” 쪽에 가깝지만 애플리케이션이 명시적으로 opt-in해야 하고, 그나마 주류 브라우저 중 완전히 켠 것은 없습니다. Microsoft 자신의 Edge조차 JavaScript 엔진에서는 지원하지 못합니다 — Windows 커널이 노출하는 ABI가 부족하기 때문입니다.</p>
+    <p>이 논문은 그 “왜?”를 하드웨어 문서가 아니라 <strong>시스템 소프트웨어 전체의 설계 결정</strong>에서 찾습니다. 저자 구성이 이 접근을 설명합니다. Hovav Shacham은 ROP라는 용어와 공격 모델을 정립한 사람(CCS 2007)이고, Shravan Narayan은 “Intel TDX Demystified”(ACM CSUR 2024, OpenAlex 201회)로 같은 계열의 방법론을 이미 세웠습니다. 즉 <strong>공격 기술의 원저자가 방어 기술의 배포 실패를 해부하는</strong> 구도입니다.</p>
+
+    <h2><i class="fa-solid fa-layer-group"></i> 배경 — ROP, CFI, 그리고 그림자 스택의 자리</h2>
+    <p>논문이 정리하는 계보는 세 단계입니다.</p>
+    <ul>
+        <li><strong>ROP</strong>는 코드를 주입하지 않고 <em>기존 코드 조각(gadget)을 재사용</em>해 임의 계산을 완성하는 기법입니다. W⊕X가 코드 주입을 막자 공격은 “새 코드”에서 “기존 코드 재조합”으로 옮겨갔습니다.</li>
+        <li><strong>CFI(control-flow integrity)</strong>는 간접 분기·반환의 목적지가 프로그램의 제어 흐름 그래프(CFG) 안에 있는지 검사합니다. 앞쪽 경계(간접 호출)는 IBT·Clang CFI·Windows CFG로 상당히 자리 잡았습니다.</li>
+        <li><strong>뒤쪽 경계(반환)</strong>는 정적 정책이 <em>control-flow bending</em>으로 우회되고, 동적 정책(반환 주소를 별도 보호 메모리에 복제해 비교)은 소프트웨어로만 하면 너무 느립니다. 그 동적 정책을 하드웨어로 옮긴 것이 <strong>SHSTK</strong>입니다.</li>
+    </ul>
+    <p>중요한 구분: <strong>SHSTK는 뒤쪽 경계만 지킵니다.</strong> Intel CET에는 앞쪽 경계용 IBT도 들어 있지만 AMD는 SHSTK만 구현했습니다. 그래서 “CET를 켰다”는 말은 실제로는 “반환 주소 위조만 막았다”는 뜻인 경우가 많습니다.</p>
+
+    <h2><i class="fa-solid fa-sitemap"></i> 왜 안 켜지나 — 4개의 결정, 그리고 모두에게 주어진 거부권</h2>
+    <p>논문의 첫 번째 기여는 SHSTK 활성화가 “커널 설정 하나”가 아니라 <strong>일곱 가지 설계 결정</strong>의 연쇄라는 분석입니다. 각 결정마다 호환성/보안/성능의 상충이 있고, <strong>어느 한 계층이라도 “우리는 안 한다”고 하면 전체가 멈춥니다(veto)</strong>.</p>
+    <ul>
+        <li><strong>누가 켜는가</strong> — 커널이 바이너리 메타데이터를 보고 판단? 로더가 의존성까지 보고 판단? 아니면 애플리케이션이 스스로? 커널은 애플리케이션의 의존성을 모르고, 로더가 켜면 표준 라이브러리와의 협조가 필요합니다.</li>
+        <li><strong>누가 그림자 스택을 매핑하는가</strong> — 커널만? 커널+userspace? 후자는 유연하지만 새로운 시스템 인터페이스가 필요합니다.</li>
+        <li><strong>스레드 단위 vs 프로세스 단위</strong> — 하드웨어는 per-thread 상태를 노출합니다. 다중 스레드 프로그램에서 “이 라이브러리만 잠시 끄기”가 불가능해지는 순간 호환성 문제가 터집니다.</li>
+        <li><strong>비표준 제어 흐름</strong> — <code>setjmp/longjmp</code>, on-stack replacement, 스택 전환은 그림자 스택을 “수선”해야 합니다. 수선 인터페이스를 누가 제공하고, 그 인터페이스가 안전한가?</li>
+        <li><strong>호환되지 않는 라이브러리를 만났을 때</strong> — 끄기? 완화 적용? 로드만 허용? 어느 쪽이든 한 줄의 정책이 생태계 전체의 빌드 플래그를 결정합니다.</li>
+    </ul>
+    <p>그 결과가 표 1입니다. <strong>Debian 13</strong>은 Trixie부터 SHSTK를 “지원한다”고 표기했지만, 실제로는 glibc를 <code>--enable-cet</code> 없이 빌드했습니다 — <strong>테스트 하나가 실패</strong>했기 때문입니다(일부 하드웨어가 불일치를 보고하지 않음). Ubuntu 26.04·Fedora 44·Arch 2026.09는 커널과 glibc가 준비됐지만 <strong>기본값은 꺼짐</strong>이고 <code>GLIBC_TUNABLES</code>로 수동 opt-in해야 합니다. Alpine 3.24는 musl이 런타임 지원을 하지 않고, OpenBSD 7.9·FreeBSD 15.0은 커널 지원이 없습니다. Windows 11만 “선택적 활성화”입니다.</p>
+    <p>가장 상세한 사례는 Fedora입니다. 2024년 Fedora 40부터 스택 전체가 SHSTK 호환인데도 켜지 못했고, 2026년 7월 전체 활성화를 시도했다가 <strong>Fedora 45 → 46으로 연기</strong>했습니다. 발목을 잡은 것은 Python 생태계였습니다. 휠에 <code>-fcf-protection=return</code>을 강제하자는 제안은 Python 메인테이너에게 거부됐고, 스택을 바꾸는 <code>greenlet</code>과 SHSTK 호환 표시가 없는 CUDA/ROCm 라이브러리를 쓰는 PyTorch는 그대로 깨집니다. musl 쪽은 더 근본적입니다 — 메인테이너들은 <strong>기존 인터페이스 계약을 깨는 구현은 받아들이지 않는다</strong>는 입장이고, 오히려 “<code>system()</code>이 있는데 그림자 스택의 강화 효과가 비용 대비 크지 않다”고 봅니다.</p>
+
+    <h2><i class="fa-solid fa-gauge-high"></i> 성능 — “하드웨어니까 공짜” 신화의 붕괴</h2>
+    <p>논문이 정면으로 반박하는 두 번째 통념은 “하드웨어 구현이므로 성능 영향은 미미하다”입니다. Intel의 마케팅 문구(“deep hardware integration at the foundation…”)를 인용한 뒤, 저자들은 6개 CPU(Intel Alder Lake·Raptor Lake·Lunar Lake, AMD Zen 3·4·5)에서 직접 측정합니다.</p>
+    <ul>
+        <li><strong>SPEC CPU2017 intspeed geomean</strong>: Intel <strong>1.5~2%</strong>, AMD <strong>4.1~5.5%</strong>. AMD가 두 배 이상 느려집니다.</li>
+        <li><strong>개별 프로그램</strong>: <code>leela</code>·<code>deepsjeng</code>·<code>omnetpp</code>은 AMD에서 <strong>10% 안팎</strong>, 최악은 <strong>11.6%</strong>까지 느려집니다. 세 프로그램 모두 반환 밀도가 1,000명령당 약 20회 이상(<code>leela</code> 29.5, <code>omnetpp</code> 29.4)인 공통점이 있습니다.</li>
+        <li><strong>Firefox Speedometer 3.1</strong>: Lunar Lake <strong>1.43% ± 0.44%</strong>, Zen 5 <strong>3.65% ± 0.27%</strong>. 저자들은 이 정도면 “기본 활성화로 출시할 만하다”고 판단합니다.</li>
+    </ul>
+    <p>원인은 마이크로아키텍처입니다. 카운터를 뜯어보니 SHSTK가 켜질 때 <code>call</code>/<code>ret</code>에 추가되는 op 수가 다릅니다. <strong>Intel은 +5개</strong>(스토어 1, 로드 1, 정수 3), <strong>AMD는 +10~12개</strong>(스토어 1, 로드 1, 정수 최대 10). 더 나쁜 것은 AMD의 <code>call</code>/<code>ret</code>이 <strong>마이크로코드(MSROM)로 처리</strong>된다는 점입니다. 느린 시퀀서 ROM을 거치고, op cache에도 남지 않아 매번 다시 실행됩니다. Intel은 일부 정수 op가 <strong>포트 1 ALU에 고정</strong>되어 5개 ALU로 부하를 분산하지 못하고, Zen 3는 4개 ALU에 10개 op를 던져도 기대한 2.5사이클이 아니라 5사이클 이상 지연됩니다.</p>
+    <p>그리고 논문의 부산물 — <strong>Zen 4의 겉보기 에라툼(erratum)</strong>입니다. Zen 3와 캐시 구성이 비슷한데도 Zen 4만 <code>omnetpp</code>·<code>xalancbmk</code>에서 유난히 느립니다. 원인은 SHSTK가 켜진 상태에서 <strong>store-bypass 예측</strong>이 잘못 동작해, “반환 → 연속 로드 → 짧은 호출” 패턴에서 파이프라인 재동기화가 폭증하는 것입니다. 측정된 값은 <strong>재동기화 약 1.5배, 반환 오예측 약 15.3배</strong>. 저자들은 AMD에 보고했습니다.</p>
+
+    <h2><i class="fa-brands fa-firefox-browser"></i> Firefox — “가장 복잡한 애플리케이션”의 마지막 거부권을 넘다</h2>
+    <p>배포 체인의 마지막 거부권자는 애플리케이션 자신입니다. 브라우저는 특히 어렵습니다. Chrome·Edge·Firefox 모두 JIT를 쓰지 않는 프로세스에서만 SHSTK를 켰습니다. 렌더러(신뢰할 수 없는 웹 콘텐츠를 처리하는 프로세스)가 빠지면 보안 효과의 핵심이 빠지는 셈입니다. Edge의 enhanced security mode는 렌더러에서 켜지만, 그 대가로 <strong>JIT를 끕니다</strong> — 페이지 로딩 2배, JavaScript 실행 3.5~7배 느려집니다.</p>
+    <p>Firefox는 여기에 고유한 문제가 하나 더 있습니다. <strong>JavaScript 엔진이 웹사이트뿐 아니라 브라우저 UI(비밀번호 관리자, 자동완성, 북마크, 방문 기록)까지 구현</strong>한다는 점입니다. JS 엔진이 SHSTK와 호환되지 않으면 브라우저 전체가 호환되지 않습니다. 저자들이 SpiderMonkey에서 고친 것은 네 가지입니다.</p>
+    <ul>
+        <li><strong>예외 처리</strong> — JS 예외가 JIT 코드에서 발생하면 엔진이 네이티브 스택을 걷어 올리며 핸들러를 찾습니다. SHSTK에서는 버려지는 프레임 수만큼 그림자 스택 항목도 <code>incssp</code>로 pop해야 합니다. 문제는 SpiderMonkey가 반환 주소 없이 데이터·프레임 포인터만 있는 “가짜 프레임”을 만든다는 것. 해법은 언와인더가 프레임 카운트와 현재 그림자 스택 포인터를 함께 추적하며 반환 주소 슬롯과 그림자 스택 항목을 <strong>비교</strong>하고, 일치할 때만 카운트를 올리는 방식입니다.</li>
+        <li><strong>JIT bailout</strong> — 최적화 티어의 프레임 하나가 인라인된 여러 JS 호출을 대표하므로, 인터프리터 프레임으로 재구성하면 반환 주소가 그림자 스택에 없는 프레임이 생깁니다. 저자들은 반환 주소를 직접 <em>쓰는</em> 대신, 재구성 지점마다 <strong>bailout stub</strong>(간접 호출 1개 + 복귀 점프)을 심어 <code>call</code>로 양쪽 스택에 주소가 쌓이게 했습니다.</li>
+        <li><strong>디버거 계측</strong> — 브레이크포인트를 걸면 엔진이 기존 JIT 코드를 버리고 문장마다 계측을 넣어 재컴파일하며, 살아있는 프레임의 반환 주소를 새 코드로 <em>덮어씁니다</em>. 그림자 스택에서는 덮어쓸 수 없습니다. 해법은 <strong>코드 패칭</strong>입니다. 원래 JIT 코드를 즉시 버리지 않고, 그 반환 지점을 계측 코드로 점프하도록 패치합니다. 반환은 일단 옛 코드로 돌아갔다가 즉시 새 코드로 넘어갑니다.</li>
+        <li><strong>Wasm 스택 전환</strong> — WebAssembly의 stack-switching 제안은 continuation마다 네이티브 스택을 줍니다. 그런데 OS는 스레드당 그림자 스택 하나를 주므로, 서로 다른 continuation의 반환 주소가 한 그림자 스택에 뒤섞입니다. 해법은 <code>map_shadow_stack</code> 시스템 콜로 <strong>continuation마다 별도 그림자 스택</strong>을 할당하고, 전환 시 <code>rstorssp</code>/<code>saveprevssp</code>로 활성 그림자 스택을 바꾸는 것입니다. 이게 가능한 이유는 두 가지 제약 덕분입니다 — continuation 스택은 <strong>고정 크기</strong>라 재배치가 필요 없고, <strong>일회성</strong>이라 복제가 필요 없습니다. Windows에는 userspace가 새 그림자 스택을 매핑할 API가 없어, 같은 설계를 하려면 Fiber로 표현해야 합니다.</li>
+    </ul>
+    <p>결과: <strong>수정된 Firefox 160이 전체 테스트 스위트를 CET 그림자 스택을 켠 상태로 통과</strong>했습니다. 저자들이 아는 한 <strong>어떤 OS의 어떤 브라우저도 해내지 못한 첫 사례</strong>이고, 패치는 Firefox에 업스트림됐습니다(초기 제출본에서는 링크가 익명화되어 있습니다).</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 반론</h2>
+    <ul>
+        <li><strong>SHSTK는 뒤쪽 경계만 지킵니다.</strong> 앞쪽 경계(간접 호출)는 IBT/CFG가 필요하고, AMD는 IBT를 구현하지 않았습니다. “CET 켜면 CFI 완성”은 과장입니다.</li>
+        <li><strong>성능 수치는 워크로드 의존적입니다.</strong> 반환 밀도가 높고 캐시 미스가 적은 프로그램(SPEC int 일부)에서 최악이 나옵니다. 브라우저(Speedometer)에서는 1~4%로 훨씬 온건합니다.</li>
+        <li><strong>Zen 4 문제는 “에라툼(erratum)”으로 단정되지 않습니다.</strong> 논문도 “apparent erratum”이라고 쓰고 AMD에 보고한 단계입니다. 마이크로코드 업데이트로 사라질 수도, 문서화된 동작일 수도 있습니다.</li>
+        <li><strong>Firefox 사례는 Linux 기준입니다.</strong> Windows ABI 제약(그림자 스택 매핑 API 부재) 때문에 같은 설계를 Windows에 그대로 옮길 수 없고, CHOP류 언와인더 공격에 대한 완화는 향후 과제로 남겨두었습니다.</li>
+        <li><strong>논문 자체가 새것입니다.</strong> 인용 0회, 동료평가 전(preprint)입니다. 성능 측정은 재현 가능하지만 “왜 배포가 막혔나”의 서술은 메일링 리스트·버그트래커 해석에 의존합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 결론 — 세 줄 요약</h2>
+    <ul>
+        <li><strong>보안 기능의 실패는 하드웨어가 아니라 조정(coordination)에서 옵니다.</strong> 커널·로더·libc·런타임·애플리케이션 중 하나만 거부해도 전체가 멈춥니다. 2020년에 칩에 들어간 기능이 2026년에도 기본값이 아닌 이유입니다.</li>
+        <li><strong>“하드웨어니까 공짜”는 벤더별로 참이 아닙니다.</strong> Intel 1~2%, AMD 4~6%(최악 11.6%). 차이는 op 수와 MSROM 경로, 그리고 Zen 4의 store-bypass 예측 버그에서 나옵니다.</li>
+        <li><strong>가장 복잡한 소프트웨어도 적응할 수 있습니다.</strong> Firefox의 예외 처리·bailout·디버거·Wasm 스택 전환을 고쳐 전체 테스트를 통과시킨 사례는, ARM GCS와 RISC-V Zicfiss를 준비하는 다음 세대에도 그대로 적용되는 청사진입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.15916" target="_blank" rel="noopener">CET Shadow Stacks Demystified</a> (Balaji, Sharma, Noh, Narayan, Yedidia, Shacham — UT Austin·Stanford·UCSD, arXiv:2612.15916, 2026-12-09) — OS/배포판 현황(표 1), Firefox 오버헤드(표 2), call/ret op 수(표 3), 반환 밀도(표 4), CPU 목록(표 5), filler별 페널티(표 6), Zen 4 재동기화·오반환 분석(§8.2) 수록</li>
+        <li>전문: <a href="https://arxiv.org/html/2612.15916v1" target="_blank" rel="noopener">arXiv HTML 전문</a> · <a href="https://arxiv.org/pdf/2612.15916" target="_blank" rel="noopener">PDF</a></li>
+        <li>배경: <a href="https://web.archive.org/web/20170320213641/https://software.intel.com/sites/default/files/managed/4d/2a/control-flow-enforcement-technology-preview.pdf" target="_blank" rel="noopener">Intel CET 사양 초안(2016, 웹 아카이브)</a> — SHSTK·IBT의 원래 설계 의도 · 후속 하드웨어 그림자 스택인 ARM GCS와 RISC-V Zicfiss에도 같은 배포 문제가 적용됩니다(논문 §9)</li>
+        <li>인용 수: <a href="https://api.openalex.org/works?search=CET%20Shadow%20Stacks%20Demystified" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-12-13 조회, 제출 4일 경과)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-12-09.html" target="_blank" rel="noopener">StackGuard (USENIX Security 1998)</a> — 반환 주소를 지키는 카나리아, 소프트웨어 완화의 원형 · <a href="https://mr-newbe.github.io/security-research-2026-10-16.html" target="_blank" rel="noopener">클래식 제어 흐름 무결성(CFI, CCS 2005)</a> — “제어 흐름을 증명한다”는 발상이 Intel CET로 이어진 계보 · <a href="https://mr-newbe.github.io/security-research-2026-12-12.html" target="_blank" rel="noopener">FerroLens (Rust-for-Linux 안전 주석 감사)</a></li>
+    </ul>
+    <p>※ 모든 수치는 논문 초록·본문·표(1~6)에서 직접 확인했습니다. Intel 1.5~2% / AMD 4.1~5.5%는 §8 SPEC CPU2017 intspeed geomean, 11.6%는 §1의 개별 프로그램 최악값, Firefox 1.43%·3.65%는 표 2(Speedometer 3.1, Firefox 160), 재동기화 1.5배·반환 오예측 15.3배는 §8.2의 Zen 4 분석 값입니다. 인용 0회는 OpenAlex 조회 결과이며 Semantic Scholar는 429로 응답하지 않아 교차 확인하지 못했습니다. “apparent erratum”은 저자들의 표현 그대로이며 Zen 4의 확정된 결함으로 단정하지 않았습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+
+</body>
+</html>
