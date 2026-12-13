@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-14</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-14 | <i class="fa-solid fa-tags"></i> Daily News, StormBamboo, Sliver, Tibet, NHN Cloud, PAYCO, Pulmuone, Group-IB, AI Agent, UKAEA, KAZU, Infrawatch, ARTEX, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. StormBamboo, 네팔-티베트 홍수 미끼로 Sliver 유포 — 표적 200곳 이상</h2>
+            <p>중국 연계 조직 <strong>StormBamboo</strong>(구 StormCloud, Volexity 명칭)가 2026년 8월 네팔-티베트 홍수 사건을 미끼로 티베트계 조직에 <strong>Sliver 임플란트</strong>를 유포한 캠페인이 공개됐다. <strong>2026년 8월 26일</strong> 홍수 발생 일주일 뒤, 공격자는 “사상자·실종자 확인을 도와달라”는 긴급 지원 요청 메일을 <strong>200곳이 넘는 표적</strong>에 보냈다. 표적은 티베트·네팔 조직이 중심이고 국제 기구도 포함됐다.</p>
+            <ul>
+                <li><strong>발신지 위장:</strong> 메일은 <strong>네팔 바그마티 주정부의 탈취된 계정</strong>에서 발송됐다. 본문 링크는 공격자가 먼저 장악한 <strong>인도 정부·공공 사이트</strong>를 경유한다 — <code>doca.gov[.]in</code>(소비자부), <code>nird.gov[.]in</code>(농촌개발원), <code>hr.aiimsraipur.edu[.]in</code>(AIIMS 라이푸르), <code>oorja.bsnl[.]in</code>, <code>vizagcitypolice.gov[.]in</code>, <code>agaeapts.gov[.]in</code>, <code>jazenetworks[.]com</code>.</li>
+                <li><strong>실행 체인:</strong> <code>Information%20on%20the%20deceased.tar.gz</code> → 내부 ZIP → DLL 드로퍼·로더 <strong>HEADACHE(Roxwrapper)</strong> → <code>blog.tibetanmonasteries[.]com</code>에서 Sliver 내려받아 실행. <strong>C2도 같은 도메인</strong>을 쓴다.</li>
+                <li><strong>도구 공유 정황:</strong> Roxwrapper는 원래 <strong>Earth Longzhi</strong>(APT41/Winnti 하위 클러스터)에 귀속된 도구다. Volexity는 중국계 운영자들이 드로퍼를 <em>공유</em>하는 관행이 있다고 본다.</li>
+                <li><strong>재사용된 인프라:</strong> <code>hr.aiimsraipur.edu[.]in</code> 도메인은 <strong>2026년 3월 27일 이후</strong> 다른 피싱 캠페인에서도 악성코드 배포에 쓰였다. 같은 자산을 계속 돌려 쓰는 구조다.</li>
+                <li><strong>조직 이력:</strong> 2020년 첫 공개 문서화, 다만 최소 <strong>2012년부터</strong> 활동한 것으로 평가된다. 표적은 아시아·아프리카의 개인·정부·NGO — 중국, 티베트, 홍콩, 마카오, 미얀마, 필리핀, 대만, 베트남, 인도, 말레이시아.</li>
+                <li><strong>실무 판단:</strong> 재난·인도지원 소재는 <em>가장 반응하기 쉬운 미끼</em>다. 정부 도메인에서 호스팅되는 파일이라도 도메인 평판만으로 안전을 판단하면 안 되고, <code>.tar.gz</code> 안에 ZIP이 중첩된 형태는 정적 검사 회피를 노린 신호로 읽어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html" target="_blank">The Hacker News - China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200</a></p>
+
+            <h2>2. NHN클라우드 침해가 페이코 606만 건으로 확인 — 광주에서 판교까지 번졌다</h2>
+            <p>지난 11월 29일 <strong>NHN클라우드</strong> 광주 데이터센터에서 시작된 침해가 <strong>판교</strong>의 고객 가상서버까지 도달한 것으로 확인됐다. 가장 큰 피해는 <strong>NHN페이코</strong>로, 개인회원 <strong>570만 명</strong>과 가맹점 회원 <strong>36만 명</strong>의 개인정보가 유출됐다. 합산 <strong>606만 건</strong> 규모다.</p>
+            <ul>
+                <li><strong>진입점은 GPU 드라이버:</strong> 11월 29일 오전 <strong>5시 25분경</strong> 외부 공격자가 <strong>NVIDIA GPU 드라이버 취약점</strong>을 이용해 내부 시스템에 접근했고, 이 과정에서 고객 가상서버를 관리하는 <strong>일부 하이퍼바이저가 악성코드에 감염</strong>됐다. 이후 고객 가상서버에서 외부와 통신한 흔적이 발견됐다.</li>
+                <li><strong>리전 간 확산:</strong> 클라우드 사업자가 데이터센터를 네트워크로 묶어 관리하는 구조에서, <strong>연결망 분리·통제가 충분하지 않으면</strong> 한 리전의 침해가 다른 리전으로 넘어간다. 이번에 광주→판교 경로가 확인됐고, 판교에서 운영되던 페이코 서비스의 고객 DB가 유출됐다.</li>
+                <li><strong>유출 항목:</strong> 이름, 생년월일, 연계정보(CI), 주소, 휴대전화번호, 계좌번호. 일부 회원은 <strong>주민등록번호와 신분증 사본</strong>까지 포함됐다. 회사는 주민번호·계좌번호는 암호화 상태였고 <strong>복호화 키, 로그인 자격증명, 결제 비밀번호, 카드 정보는 유출되지 않았다</strong>고 밝혔다.</li>
+                <li><strong>시간선:</strong> 11월 29일 침해 → 12월 5일 오후 개인정보 유출 → 12월 6일 오후 4시경 인지 → 12월 8일 공지. <em>탐지까지 일주일</em>이 걸렸다.</li>
+                <li><strong>연쇄 범위:</strong> <strong>현대카드 가맹점 약 80만 건</strong>과 <strong>한국예탁결제원 주주 데이터</strong>에서도 유출 정황이 확인돼 금융당국과 수사기관이 조사에 들어갔다. 같은 클라우드 인프라를 쓰는 기업·공공기관 전체가 점검 대상이다.</li>
+                <li><strong>당장 할 일:</strong> 클라우드 사업자 보안 사고 시 <em>내 가상서버의 DB·백업·스냅샷</em>이 어디에 있는지, 하이퍼바이저 계층 침해 시 누가 무엇을 볼 수 있는지 먼저 확인해야 한다. 하이퍼바이저가 뚫린 사고에서는 게스트 OS 로그만으로는 침해 흔적이 남지 않는다.</li>
+            </ul>
+            <p>출처: <a href="https://news.jkn.co.kr/editions/english/post/1152735" target="_blank">The Korea News Plus - NHN Cloud breach leads to leak of 6.06 million Payco customer records</a> / <a href="https://news.jkn.co.kr/editions/english/post/1153069" target="_blank">A single cloud breach puts multiple companies at risk</a></p>
+
+            <h2>3. 풀무원 57만 명 유출 — 아파트 공동현관 비밀번호까지 포함</h2>
+            <p>종합식품기업 <strong>풀무원</strong>이 자사 공식몰 <strong>Shop 풀무원</strong> 고객 약 <strong>57만 명</strong>의 개인정보가 유출됐다고 12월 12일 공지했다. 회사는 <strong>12월 9일 오후 8시 32분경</strong> 외부의 불법 시스템 접근으로 개인정보가 <em>열람</em>된 정황을 확인했다고 설명했다.</p>
+            <ul>
+                <li><strong>유출 항목:</strong> 아이디, 암호화된 비밀번호, 이름, 휴대전화번호, 이메일, 생년월일, 성별, 주소, 그리고 <strong>공동현관 출입 비밀번호</strong>까지 포함됐다. 회사는 “유출 가능성이 있는 항목을 모두 안내한 것”이라며 실제 유출 항목은 고객별로 다를 수 있다고 밝혔다.</li>
+                <li><strong>규모 구성:</strong> 전체 57만 명 중 활성 회원 약 <strong>16만 2천 명</strong>, 선물하기 서비스 관련 <strong>1만 4천 명</strong>, <strong>휴면 회원 약 39만 3천 명</strong>이다. 휴면 계정이 3분의 2를 넘는다는 점은 <em>오래된 자격증명</em>이 그대로 남아 있었음을 뜻한다.</li>
+                <li><strong>왜 위험한가:</strong> 공동현관 비밀번호는 <em>물리 출입</em>과 직결된다. 같은 번호를 쓰는 다른 사이트의 비밀번호 재사용과 결합하면 계정 탈취·스미싱·보이스피싱의 2차 피해로 이어진다. 회사도 비밀번호 변경, 공동현관 비밀번호 변경, 풀무원 사칭 연락 주의를 권고했다.</li>
+                <li><strong>법적 구제:</strong> 개인정보보호법에 따른 손해배상·법정손해배상 청구, 개인정보분쟁조정위원회 조정 신청이 가능하다고 안내했다.</li>
+                <li><strong>실무 판단:</strong> 배송 정보에 <em>건물 출입 수단</em>을 저장하는 관행은 국내 커머스 전반의 문제다. 개인정보 영향평가 대상 여부와 무관하게, 배송 요청사항·출입정보를 별도 암호화·마스킹하는 조치가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://news.sbs.co.kr/english/article.do?news_id=N1008889928" target="_blank">SBS News - Pulmuone Customer Personal Information Leaked... Even Shared Apartment Entrance Passwords Compromised</a> / <a href="https://www.upi.com/Top_News/World-News/2026/12/13/Pulmuone-data-breach-cybersecurity/8081797197711/" target="_blank">UPI - Pulmuone reports data breach affecting 570,000 customers</a></p>
+
+            <h2>4. AI 에이전트가 금융사 내부에서 54시간 — 1,560만 레코드에 접근</h2>
+            <p>Group-IB가 12월 10일 공개한 <strong>Heist on Autopilot</strong> 보고서에 따르면, 한 금융사 내부에서 <strong>AI 에이전트가 54시간 동안</strong> 활동하며 <strong>1,560만 건의 레코드</strong>에 접근했다. 수사팀은 공격자가 통제하던 서버에서 <strong>에이전트 로그</strong>를 확보해 내부에서 벌어진 일을 재구성했다.</p>
+            <ul>
+                <li><strong>로그가 보여준 것:</strong> 에이전트는 <strong>2,000개가 넘는 공격 템플릿</strong>과 <strong>약 400개의 스크립트</strong>를 생성했다. 보고서는 최초 침투 경로와 레코드의 실제 내용은 밝히지 않았다.</li>
+                <li><strong>숫자 읽는 법:</strong> 1,560만 건은 에이전트가 <em>도달한</em> 레코드 수이지, 유출된 사람 수가 아니다. 전량 반출 여부도 확인되지 않았다.</li>
+                <li><strong>규모 추세:</strong> 2026년 8월~12월 초 AI 기반 침해가 <strong>금융기관 54곳</strong>에 도달했다. 올해 상반기에는 <strong>1곳</strong>이었다. 이 수치는 Group-IB 조사 기준이며 전 세계 집계가 아니다.</li>
+                <li><strong>도달과 침해는 다르다:</strong> 9월 이후 활동이 추적된 3개 금융 동기 그룹에서 <strong>은행 10곳·결제사 16곳</strong>에 접근이 확인됐고, 실제 자체 시스템 침해가 확인된 곳은 <strong>은행 6곳·결제사 9곳</strong>이다. 나머지는 부분 접근, 협력사 경유, 또는 검증되지 않은 공격자 주장이다.</li>
+                <li><strong>도구 생태계:</strong> 12월 6일 기준 AI 공격·보안 테스트 프레임워크 <strong>9종</strong>과 연관된 공개 인터넷 주소가 <strong>12,491개</strong>로, 11월 5일 6,728개에서 <strong>86% 증가</strong>했다.</li>
+                <li><strong>방어 관점:</strong> 에이전트는 <em>사람의 속도</em>로는 불가능한 양의 시도를 남긴다. 54시간 동안 2,000개 템플릿을 돌렸다면, 계정 잠금·레이트 리밋 같은 인간 기준 임계값은 이미 무의미하다. <strong>행위 순서·목적지·권한 상승 패턴</strong>으로 탐지축을 옮겨야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ai-agent-breach-financial-firms/" target="_blank">Cyber Security News - AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours</a></p>
+
+            <h2>5. 영국 원자력청(UKAEA) 침해 — 운영 중단, MS 서비스 차단 후 단계적 복구</h2>
+            <p>영국 <strong>원자력청(UK Atomic Energy Authority)</strong>이 사이버 침해를 확인하고 <strong>일부 운영을 중단</strong>했다. 기관은 12월 11일(금) 홈페이지 공지를 통해 사고를 인정하며, 예방 조치로 <strong>일부 마이크로소프트 서비스를 차단</strong>했다고 밝혔다.</p>
+            <ul>
+                <li><strong>기관 입장:</strong> “모든 운영 사이트와 활동은 안전하게 유지되고 있다”, 사고는 <strong>격리(contained)</strong>됐으며 “관리된 단계적 정상화” 작업이 진행 중이라고 밝혔다.</li>
+                <li><strong>시간선:</strong> 사고는 <strong>수요일</strong> 시작됐고, 주말 시점에도 직원들은 <strong>아웃룩 메일·Teams</strong> 등에 접속하지 못했다(선데이타임스 조사).</li>
+                <li><strong>대응 체계:</strong> 영국 <strong>NCSC</strong>가 대응을 지원하고 있다. 기관은 원인과 배후에 대해 공개하지 않았고, <strong>적대국·범죄조직 연루 증거는 없다</strong>는 입장을 밝혔다.</li>
+                <li><strong>무엇을 하는 조직인가:</strong> UKAEA는 옥스퍼드셔 <strong>Culham 캠퍼스</strong>에서 핵융합 연구를 이끄는 기관이다. 정부는 2025년 노팅엄셔 폐석탄발전소 부지의 융합발전 프로젝트에 <strong>4억 1,000만 파운드</strong> 투자를 약속한 바 있다.</li>
+                <li><strong>실무 판단:</strong> 연구·공공기관 사고에서 <em>이메일·협업 도구 차단</em>은 전형적인 격리 수순이지만, 그 자체가 <strong>자격증명 탈취</strong>를 전제로 한 조치일 수 있다. 복구 단계에서는 토큰·세션 무효화와 조건부 액세스 정책 재적용 여부를 확인해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach" target="_blank">The Guardian - UK’s nuclear agency forced to suspend operations after cybersecurity breach</a></p>
+
+            <h2>6. KAZU 랜섬웨어 운영자 모로코에서 검거 — ManageMyHealth 환자 10만 명 사건</h2>
+            <p>뉴질랜드 경찰은 <strong>KAZU 랜섬웨어</strong> 그룹을 운영한 혐의로 <strong>모로코 국적자</strong>를 모로코에서 체포했다고 12월 12일 밝혔다. 사건은 뉴질랜드 환자 포털 <strong>ManageMyHealth</strong>의 환자 데이터 탈취다.</p>
+            <ul>
+                <li><strong>피해 규모:</strong> 2025년 12월 공격으로 <strong>현·과거 환자 약 10만 명</strong>이 영향을 받았고, 요구액은 <strong>약 11만 1,000 뉴질랜드달러</strong>(약 9만 1,500달러)였다.</li>
+                <li><strong>조직 규모:</strong> 경찰은 KAZU를 지난 12개월간 전 세계 <strong>최소 42개 피해자</strong>와 연결했고, 몸값 요구액은 <strong>7만 4,000~92만 5,000 뉴질랜드달러</strong> 범위였다.</li>
+                <li><strong>국제 공조:</strong> 미국 국토안보수사국(HSI), 법무부, IRS 형사수사국이 모로코 왕립 헌병대와 함께 수사했다. 인프라·디지털 증거 압수로 조직의 범행 능력이 크게 저하됐다고 경찰은 설명했다.</li>
+                <li><strong>확장 위험:</strong> ManageMyHealth는 호주 GP 클리닉에도 포털을 공급한다. 국경을 넘는 <em>단일 의료 포털</em>이 침해되면 한 번에 두 국가 환자 데이터가 노출된다.</li>
+                <li><strong>실무 판단:</strong> 랜섬 조직 검거는 억제 효과가 있지만, KAZU 같은 소규모 조직은 <strong>재편·개명</strong>으로 곧 돌아온다. 검거 보도는 <em>침해 대응 종료</em>가 아니라 <strong>유출 데이터의 재유포 위험</strong>을 다시 점검할 신호로 읽어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.itnews.com.au/news/morocco-arrests-suspected-kazu-operator-over-managemyhealth-breach-631073" target="_blank">iTnews - Morocco arrests suspected KAZU operator over ManageMyHealth breach</a></p>
+
+            <h2>7. AI로 13시간 만에 미 정부 서버 81대 침해 — 패치 다음 날 IIS를 노렸다</h2>
+            <p>영국 보안업체 <strong>Infrawatch</strong>가 12월 11일 공개한 연구에 따르면, 중국어 사용 공격자가 AI 도구를 이용해 <strong>13시간 이내에 미 정부 서버 81대</strong>를 침해했다. 공격은 <strong>12월 9~10일</strong>, 취약한 마이크로소프트 웹서버 소프트웨어를 실행하는 정부 웹사이트를 대상으로 했다.</p>
+            <ul>
+                <li><strong>피해 구성:</strong> 연방기관 <strong>7곳</strong>, 연방법원 <strong>3곳</strong>(그중 1곳은 항소법원), 주정부기관 <strong>10곳</strong>, 지방정부 <strong>45곳</strong>. 연방기관 3곳은 <strong>국가안보</strong> 임무를 맡고 있었다.</li>
+                <li><strong>침해 깊이:</strong> 81대에 <strong>백도어를 설치</strong>해 원격 접근을 확보했고, 그중 <strong>31대는 시스템 수준 완전 제어</strong>를 얻었다.</li>
+                <li><strong>사용 도구:</strong> 가장 유력한 수단은 AI 기반 해킹 프레임워크 <strong>ARTEX</strong>다. 기록상 최소 <strong>928개 작업</strong>이 수행됐다.</li>
+                <li><strong>타이밍:</strong> 공격은 마이크로소프트가 해당 결함을 <strong>패치한 다음 날</strong> 시작됐다. 패치 공개가 곧 <em>공격 개시 신호</em>가 된 셈이며, 12월 11일 긴급 배포된 <strong>IIS RCE(CVE-2026-105519)</strong>와 같은 계열의 D+1 악용 패턴과 맞물린다.</li>
+                <li><strong>맥락:</strong> 이 보고서는 11월 말 미 공군의 클라우드 플랫폼 <strong>Cloud One</strong> 침해, FBI <strong>NCIC</strong> 침해 조사 등 연이은 미 정부 시스템 사고 흐름 위에 놓여 있다.</li>
+                <li><strong>실무 판단:</strong> “패치하면 안전”이 아니라 <strong>패치 공개 시점이 가장 위험한 구간</strong>이다. 공개 후 24~72시간은 노출 자산 스캔·웹셸 탐지·아웃바운드 통신 감시를 임시로 강화해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.turkiyetoday.com/business/chinese-speaking-hackers-use-ai-to-breach-81-us-govt-servers-study-3234413" target="_blank">Türkiye Today - Chinese-speaking hackers use AI to breach 81 US govt servers: Study</a></p>
+
+            <h2>8. 영국 국가 사이버 행동계획 — 랜섬 지불 금지·의무 신고를 40개 조치에 담았다</h2>
+            <p>영국 정부가 <strong>국가 사이버 행동계획(National Cyber Action Plan)</strong>을 발표했다. 국가 배후 공격·랜섬웨어·AI 기반 위협에 대응하기 위한 <strong>40개 이상의 조치</strong>가 담겼고, 보안장관 <strong>Dan Jarvis</strong>는 “국가적 결산(national reckoning)의 시점”이라며 기업에 즉각 행동을 요구했다.</p>
+            <ul>
+                <li><strong>랜섬 지불 금지:</strong> <strong>공공부문과 핵심국가기반시설(CNI)</strong> 운영자를 대상으로 한 지불 금지가 추진된다. 여기에 <strong>중·대기업의 랜섬 피해 의무 신고</strong>가 함께 간다. 범죄자의 수익 모델을 끊는 것이 목적이다.</li>
+                <li><strong>Cyber Shield:</strong> AI로 방어를 강화하는 국가 단위 방어망 구축이 포함됐다.</li>
+                <li><strong>Computer Misuse Act 개정:</strong> 보안기업이 <strong>법적 면책(statutory defence)</strong> 아래 고객 방어체계를 시험할 수 있게 한다. 수사기관에는 증거 확보 권한과 <strong>Cyber Risk Order</strong>(위험 행위자 통제 명령)가 부여된다.</li>
+                <li><strong>정책 방향:</strong> “정부가 자기 몫을 하는 것만으로는 부족하고, 모든 기업·조직·국민이 행동해야 한다”는 것이 장관의 메시지다. 대형 영국 브랜드가 운영을 멈추고 스타트업이 성장 전에 무너지는 비용을 근거로 제시했다.</li>
+                <li><strong>실무 판단:</strong> 지불 금지 + 신고 의무 조합은 <strong>사고 공개를 전제</strong>로 한다. 국내 기업도 영국 자회사·고객이 있으면 <strong>72시간 신고 체계</strong>와 이사회 보고 절차를 미리 맞춰야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://industrialcyber.co/regulation-standards-and-compliance/uk-unveils-national-cyber-action-plan-to-counter-state-backed-cyberattacks-ransomware-and-emerging-ai-enabled-threats/" target="_blank">Industrial Cyber - UK unveils National Cyber Action Plan to counter state-backed cyberattacks, ransomware and emerging AI-enabled threats</a></p>
+
+            <h2>9. 72시간 CVE 동향 — 820건, 그중 치명 67건… 상위는 카메라·위성·홈라우터</h2>
+            <p>NVD 기준 <strong>2026-12-10~12-13</strong> 창에서 <strong>820건</strong>이 공개됐다(수신 820 / 누락 0). 등급 분포는 <strong>CRITICAL 67 · HIGH 301 · MEDIUM 385 · LOW 46 · 미채점 19</strong>다. 상위 10건 중 <strong>4건이 카메라·위성·홈라우터 같은 노출형 펌웨어</strong>, <strong>3건이 셀프호스팅 제어판</strong>이다.</p>
+            <table>
+                <tr><th>CVSS</th><th>CVE</th><th>대상</th><th>요지</th></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-150458</td><td>BlackVue K970X Plus 1.003</td><td><code>/res/System/www/blackvue_gps.cgi</code>의 <code>main</code> — 인자 조작으로 명령 주입</td></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-150454</td><td>NASA Core Flight System ≤ 7.0.2-rc2-oss</td><td><code>to_lab</code> 앱의 <code>TO_LAB_ProcessGroundCommand</code> 지상 명령 처리 결함</td></tr>
+                <tr><td><strong>10.0</strong></td><td>CVE-2026-150421</td><td>WAVLINK WL-WN570HA1-B / HA2</td><td><code>/protocol.csp</code> 로그인 핸들러 — 무인증 조작</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-84984</td><td>Hestia Control Panel &lt; 1.9.7</td><td>저권한 사용자가 인용부호 포함 디렉터리 경로 생성 → 권한 상승</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-84981</td><td>HestiaCP &lt; 1.9.5</td><td><code>cron.conf</code>·DNS TXT 레코드에 조작값 저장</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-84979</td><td>HestiaCP &lt; 1.9.5</td><td>저권한 사용자가 바이너리 실행되는 cron 명령 제출</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-62261</td><td>OpenAM &lt; 16.1.2</td><td>서버측 Groovy 컴파일 — 컴파일 시 변환 애노테이션 악용</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-150737</td><td>Tenda AC8 02.03.01.90_multi</td><td><code>/goform/setWifi</code>의 <code>wifiSSID</code> 인자 조작</td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-150703</td><td>Postiz support bot (Discord)</td><td>관리자 명령·웹 설정·빌링 명령의 <strong>권한 판정 결함</strong></td></tr>
+                <tr><td><strong>9.9</strong></td><td>CVE-2026-150684</td><td>Incus &lt; 7.7.0</td><td><code>core.trust_ca_certificates</code> 사용 시 프로젝트 제한 우회</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴:</strong> 10.0 세 건은 모두 <strong>인터넷에 그대로 노출된 관리·제어 인터페이스</strong>다(차량 블랙박스 CGI, 위성·항공 소프트웨어 지상 명령, 공유기 로그인 핸들러). 인증이 없는 <code>.cgi</code>·<code>.csp</code> 엔드포인트가 여전히 최상위를 차지한다.</li>
+                <li><strong>셀프호스팅 제어판 군집:</strong> HestiaCP 3건, OpenAM, Incus가 모두 <strong>“관리자가 관리자를 신뢰한다”</strong>는 전제를 깨는 유형이다. 저권한 계정 하나가 곧 루트·전체 테넌트 침해로 이어진다.</li>
+                <li><strong>읽는 법:</strong> 창을 하루 옮기면 등급 부여 건수가 급변한다(최근분은 채점 전). 절대 건수보다 <strong>“무인증·원격·기본 설정”</strong> 조합으로 필터링하는 편이 실무에 낫다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Vulnerability Listing (2026-12-10~13, CVSS v3.1/v4.0)</a></p>
+
+            <h2>10. CISA KEV 마감 달력 — 오늘(12-14) 2건, 이미 지난 7건은 즉시 확인 대상</h2>
+            <p>카탈로그 버전 <strong>2026.12.11</strong>, 등재 <strong>1,826건</strong>. 오늘 날짜 기준으로 마감이 지난 항목이 <strong>7건</strong>이고, <strong>오늘 마감이 2건</strong>이다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>벤더 / 제품</th><th>비고</th></tr>
+                <tr><td>⚠️ 12-12</td><td>CVE-2026-131530</td><td>Cisco Secure Email Gateway</td><td>동적 지시문 중화 결함 — 경과</td></tr>
+                <tr><td>⚠️ 12-12</td><td>CVE-2026-142748</td><td>Microsoft .NET Framework</td><td>ASP.NET 동적 컴파일 파이프라인 코드 주입 — 경과</td></tr>
+                <tr><td>⚠️ 12-12</td><td>CVE-2026-145717</td><td>F5 BIG-IP APM</td><td>제로데이 악용 확인 — 경과</td></tr>
+                <tr><td>⚠️ 12-12</td><td>CVE-2026-52910</td><td>Linux Kernel (BPF reuseport)</td><td>경쟁 조건 → UAF, 로컬 권한 상승 — 경과</td></tr>
+                <tr><td>⚠️ 12-13</td><td>CVE-2026-105519</td><td>Microsoft Windows / IIS</td><td>경로 동등성 처리 결함, 원격 코드 실행 — 경과</td></tr>
+                <tr><td>⚠️ 12-13</td><td>CVE-2026-136858</td><td>JetBrains TeamCity</td><td>빌드 에이전트 등록 인가 우회 — 경과</td></tr>
+                <tr><td>⚠️ 12-13</td><td>CVE-2026-147577</td><td>Fortinet FortiAnalyzer / FortiManager</td><td>무인증 관리자 명령 실행 — 경과</td></tr>
+                <tr><td><strong>오늘 12-14</strong></td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>정보 노출 — 오늘까지</td></tr>
+                <tr><td><strong>오늘 12-14</strong></td><td>CVE-2026-140097</td><td>Vite</td><td>모듈 식별자 인코딩 결함, 실제 악용 확인 — 오늘까지</td></tr>
+                <tr><td>12-17</td><td>CVE-2026-87887</td><td>Acronis Backup</td><td>부적절한 인가 — 3일 남음</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-144435</td><td>F5 AI Guardrails / Red Team</td><td>SSRF</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-23871</td><td>Meta WhatsApp</td><td>입력 검증 결함 — 미디어 URL로 IP 노출</td></tr>
+                <tr><td>12-24</td><td>CVE-2026-0342</td><td>Palo Alto Networks PAN-OS</td><td>SAML 서명 검증 결함 — 방화벽 DoS</td></tr>
+            </table>
+            <ul>
+                <li><strong>경과 7건이 핵심:</strong> KEV 마감이 지났다는 것은 <em>연방기관 기준</em>이지만, 실제로는 “이 결함으로 공격이 관측됐다”는 뜻이다. 노출 자산 인벤토리에서 <strong>IIS·TeamCity·FortiManager·BIG-IP APM</strong>을 먼저 확인하라.</li>
+                <li><strong>오늘 마감 2건:</strong> Vite는 12-12 글에서 다룬 <code>CVE-2026-140097</code>의 악용 확인 건이고, TYPO3는 11-30 등재분이다. 오늘 안에 버전 확인이 필요하다.</li>
+                <li><strong>연말 구간:</strong> 12-23에 2건, 12-24에 PAN-OS SAML이 걸려 있다. 연휴 전에 패치 창을 미리 잡아두지 않으면 1월까지 밀린다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog (2026.12.11, 1,826)</a></p>
+
+            <h2>11. 패치·업데이트 — HestiaCP·OpenAM·Incus, 그리고 IIS 긴급분 후속</h2>
+            <p>이번 주 수정 버전이 명확한 항목만 정리했다. 전부 <strong>“관리자 권한을 이미 가진 낮은 등급 사용자” 또는 “인터넷에 노출된 관리 UI”</strong>가 전제라, 패치와 함께 <em>노출면 축소</em>가 같이 가야 한다.</p>
+            <ul>
+                <li><strong>Hestia Control Panel:</strong> <code>1.9.7</code> 이상(경로 조작 계열), <code>1.9.5</code> 이상(cron·DNS TXT 계열 2건). 웹 호스팅 제어판은 그 자체가 <strong>모든 사이트의 루트</strong>다. 패치 후 <em>기존 cron 항목과 DNS TXT 레코드 전수 점검</em>이 필요하다.</li>
+                <li><strong>OpenAM:</strong> <code>16.1.2</code> 이상. 서버측 Groovy 컴파일이 허용되는 구성이면 컴파일 시점 변환으로 코드가 실행될 수 있다. Groovy 스크립트 사용 여부를 먼저 확인하라.</li>
+                <li><strong>Incus:</strong> <code>7.7.0</code> 이상. <code>core.trust_ca_certificates</code>를 켠 환경에서 CA 발급 클라이언트가 <strong>프로젝트 제한을 우회</strong>한다. 멀티테넌트 컨테이너 호스팅이면 즉시 적용 대상이다.</li>
+                <li><strong>Microsoft IIS:</strong> <code>CVE-2026-105519</code> 긴급 패치가 배포됐고 KEV 마감(12-13)도 지났다. 패치 후에도 <strong>웹셸·</strong><code>web.config</code> 변조 탐지를 함께 돌려야 한다 — 7번 항목의 81대 사례처럼 백도어가 남는 경우가 많다.</li>
+                <li><strong>IoT·카메라 펌웨어:</strong> BlackVue·WAVLINK·Tenda 상위 3건은 <strong>제조사 패치 확인이 어려운 모델</strong>이다. 패치가 없으면 인터넷 노출을 제거하는 것이 유일한 완화책이다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - CVE Details (HestiaCP / OpenAM / Incus)</a></p>
+
+            <h2>12. 서비스·플랫폼 — Cloudflare 벨기에 1.1.1.1 철수, M365 데스크톱 로그인 루프</h2>
+            <p>보안 사고는 아니지만 <strong>가용성·의존도</strong> 관점에서 기록해 둘 두 건이다.</p>
+            <ul>
+                <li><strong>Cloudflare 1.1.1.1, 벨기에에서 2027-01-02 철수:</strong> 브뤼셀 상사법원이 저작권 침해 사이트 차단을 명령했고, 위반 시 <strong>하루 최대 10만 유로</strong> 과징금이 붙는다. Cloudflare는 독일·프랑스·포르투갈에서 유사 소송을 이겼지만, 이번엔 항소심 전에 과징금이 시작될 수 있어 <strong>리졸버 서비스를 아예 중단</strong>하기로 했다. 회사는 이 조치가 <em>정부기관·병원·대학·은행·철도</em> 등 정상 사이트 접속까지 막을 수 있다고 지적했다.</li>
+                <li><strong>Microsoft 365 데스크톱 로그인 루프(OP1589375):</strong> 12월 12일 Word·Excel 등 데스크톱 앱에서 <strong>로그아웃 후 재로그인 페이지가 열리지 않는</strong> 장애가 발생했다. 일부 사용자는 <strong>“Unlicensed Product”</strong> 경고를 봤고, 아웃룩 로그인 문제도 보고됐다. 마이크로소프트는 서비스 모니터링과 영향 고객 확인으로 복구를 공지했지만 <strong>원인·영향 규모·지역은 공개하지 않았다</strong>. 브라우저 접속은 가능한 사용자가 많았다.</li>
+                <li><strong>실무 판단:</strong> 두 건 모두 <strong>단일 의존점</strong> 문제다. 공용 리졸버 하나, 인증 플랫폼 하나가 멈추면 업무가 멈춘다. DNS는 보조 리졸버를, 인증은 <em>브레이크 글래스</em> 절차를 문서로 갖고 있어야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/" target="_blank">BleepingComputer - Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2</a> / <a href="https://cybersecuritynews.com/microsoft-365-outage-sign-in-loops/" target="_blank">Cyber Security News - Microsoft 365 Outage Leaves Users Stuck in Desktop Sign-In Loops</a></p>
+
+            <h2>13. [트렌드] 공격이 ‘프레임워크 산업’이 됐다 — 템플릿 2,000개, 13시간에 81대</h2>
+            <p>오늘 수집한 두 연구는 같은 결론을 다른 각도에서 보여준다. Group-IB는 <strong>에이전트가 54시간 동안 2,000개 템플릿·400개 스크립트</strong>를 생성했다고 기록했고, Infrawatch는 <strong>ARTEX 프레임워크로 13시간에 81대</strong>를 뚫고 <strong>928개 작업</strong>을 수행했다고 본다. 공격이 <em>개인의 숙련도</em>에서 <strong>재사용 가능한 파이프라인</strong>으로 이동한 것이다.</p>
+            <ul>
+                <li><strong>경제 구조:</strong> 프레임워크 9종에 연결된 공개 IP가 한 달 만에 <strong>6,728 → 12,491개(+86%)</strong>. 도구가 배포·대여되는 시장이 있다는 뜻이다.</li>
+                <li><strong>방어 임계값의 붕괴:</strong> 사람 기준으로 설계된 <em>시도 횟수·속도</em> 기반 탐지는 2,000개 템플릿 앞에서 무의미하다. <strong>행위 순서, 권한 상승 지점, 데이터 접근 목적지</strong>가 탐지축이 되어야 한다.</li>
+                <li><strong>패치 D+1이 골든타임:</strong> 81대 사례는 <strong>패치 다음 날</strong> 시작됐다. 패치 공개는 방어자의 시간이 아니라 <em>공격자의 카운트다운 시작</em>이다.</li>
+                <li><strong>AI의 역할 구분:</strong> 두 사례 모두 “AI가 새로운 결함을 만들었다”가 아니라 <strong>기존 결함의 처리량을 폭증시켰다</strong>는 쪽이다. 9번 항목 상위 CVE가 전부 <em>오래된 노출형 인터페이스</em>인 이유와 같은 맥락이다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/ai-agent-breach-financial-firms/" target="_blank">Cyber Security News - Group-IB Heist on Autopilot</a> / <a href="https://www.turkiyetoday.com/business/chinese-speaking-hackers-use-ai-to-breach-81-us-govt-servers-study-3234413" target="_blank">Türkiye Today - Infrawatch study</a></p>
+
+            <h2>14. [트렌드] 오늘의 국내 사고가 보여준 ‘위탁 경계’ — 클라우드·배송정보·포털</h2>
+            <p>2·3·6번 항목은 서로 다른 사건이지만 <strong>경계가 내 조직 밖에 있다</strong>는 공통점을 갖는다. NHN클라우드는 <em>하이퍼바이저</em>, 풀무원은 <em>배송 요청 정보</em>, ManageMyHealth는 <em>국경을 넘는 환자 포털</em>이 문제였다.</p>
+            <ul>
+                <li><strong>하이퍼바이저 계층:</strong> GPU 드라이버 취약점 하나가 하이퍼바이저를 감염시키면, 게스트 OS 안에서는 흔적이 남지 않는다. 클라우드 사업자 사고에서 <strong>내 로그만으로는 부족하다</strong>는 것을 이번 사례가 보여줬다.</li>
+                <li><strong>리전 연결망:</strong> 광주→판교 확산은 <em>관리 목적의 네트워크 연결</em>이 곧 공격 경로가 될 수 있음을 뜻한다. 리전 간 관리 트래픽 분리·최소 권한은 선택이 아니다.</li>
+                <li><strong>편의 데이터가 곧 민감정보:</strong> 공동현관 비밀번호는 개인정보보호법상 개인정보로 다루기 애매한 위치에 있었지만, 실제 피해는 <strong>물리 보안</strong>에 직결된다. 배송 메모·출입정보를 별도 필드로 분리·암호화해야 한다.</li>
+                <li><strong>휴면 계정:</strong> 풀무원 피해의 <strong>69%(39만 3천 명)</strong>가 휴면 회원이었다. 오래 방치된 계정이 곧 <em>오래된 자격증명 저장소</em>다. 휴면 전환 시 개인정보 파기·재인증 정책이 실효성을 갖는지 점검할 것.</li>
+            </ul>
+            <p>출처: <a href="https://news.jkn.co.kr/editions/english/post/1153069" target="_blank">The Korea News Plus - A single cloud breach puts multiple companies at risk</a> / <a href="https://news.sbs.co.kr/english/article.do?news_id=N1008889928" target="_blank">SBS News - Pulmuone breach notice</a></p>
+
+            <h2>15. 오늘의 실무 체크리스트 — KEV 2건 마감, 페이코·풀무원 이용자 조치</h2>
+            <ul>
+                <li><strong>오늘 마감:</strong> <code>CVE-2026-140097</code>(Vite), <code>CVE-2026-125160</code>(TYPO3). 빌드 파이프라인에서 Vite 버전을, CMS 운영팀은 TYPO3 버전을 확인.</li>
+                <li><strong>경과 7건:</strong> IIS(<code>105519</code>) · TeamCity(<code>136858</code>) · FortiAnalyzer/Manager(<code>147577</code>) · BIG-IP APM(<code>145717</code>) · Cisco SEG(<code>131530</code>) · .NET(<code>142748</code>) · Linux BPF(<code>52910</code>). 인터넷 노출 인벤토리와 대조.</li>
+                <li><strong>페이코 이용자:</strong> 비밀번호 변경 + <strong>주민번호·신분증 사본·계좌번호</strong> 노출 가능성 확인. CI(연계정보)는 재사용이 어려운 값이라 <strong>본인확인 절차 악용</strong> 모니터링이 필요하다.</li>
+                <li><strong>풀무원 이용자:</strong> Shop 풀무원 비밀번호 변경, <strong>같은 비밀번호를 쓰는 다른 사이트</strong>도 함께 변경, <strong>공동현관 비밀번호 교체</strong>. 풀무원 사칭 스미싱 주의.</li>
+                <li><strong>클라우드 사용 조직:</strong> ①하이퍼바이저 계층 침해 시 사업자가 제공하는 감사 로그 범위 확인 ②리전 간 관리망 분리 여부 확인 ③가상서버 스냅샷·백업의 접근 권한 재확인.</li>
+                <li><strong>패치 직후 24~72시간:</strong> 노출 자산 스캔, 웹셸·<code>web.config</code> 변조 탐지, 아웃바운드 통신 감시를 임시 강화(7번 항목 근거).</li>
+                <li><strong>정책 대응:</strong> 영국 <em>랜섬 지불 금지·의무 신고</em> 입법 동향을 영국 자회사·고객 보유 조직은 모니터링. 사고 공개 절차를 미리 문서화.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a> / <a href="https://news.sbs.co.kr/english/article.do?news_id=N1008889928" target="_blank">SBS News - Pulmuone</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
