@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧨🔑 [클래식] Differential Fault Analysis of Secret Key Cryptosystems (Biham·Shamir, CRYPTO '97) — ‘비트 하나만 틀리게 하라’: DES 전체 키가 50~200개의 오류 암호문에서 나오고, 두 번 계산해 비교하는 방어도 10만 번이면 뚫린다 (OpenAlex 1,922회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧨🔑 [클래식] 연산 중 비트 하나만 뒤집어라 — DES 키는 ‘틀린 출력’ 50~200개에서 나온다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-14 · 카테고리: Research (클래식 논문 · 하드웨어 보안 · 결함 주입 · 암호분석)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Differential Fault Analysis of Secret Key Cryptosystems<br>
+        <strong>저자:</strong> Eli Biham (Technion — Israel Institute of Technology) · Adi Shamir (Weizmann Institute of Science)<br>
+        <strong>출처:</strong> Advances in Cryptology — CRYPTO '97, LNCS 1294, pp. 513–525, Springer, 1997년 8월<br>
+        <strong>분야:</strong> 하드웨어 보안 · 결함 주입 공격(fault injection) · 대칭키 암호분석 · 변조 방지 장치(tamper-resistant device)<br>
+        <strong>키워드:</strong> differential fault analysis · transient fault · DES · triple DES · SkipJack · tamper-resistant smartcard · ciphertext-only attack<br>
+        <strong>인용:</strong> OpenAlex 기준 1,922회 · Semantic Scholar 기준 1,825회 (2026-12-14 조회)<br>
+        <strong>원문:</strong> <a href="https://doi.org/10.1007/BFb0052259" target="_blank" rel="noopener">Springer LNCS 1294 (DOI 10.1007/BFb0052259)</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 공개키만 뚫던 공격을 ‘대칭키’로 옮긴 1997년의 반전</h2>
+    <p>1996년 9월, 벨코어(Bellcore)의 Dan Boneh·Richard DeMillo·Richard Lipton이 이상한 발표를 합니다. <strong>스마트카드의 연산 도중 전원을 흔들거나 클럭을 튀겨 ‘한 비트만 틀리게’ 만들면, 그 틀린 출력으로 RSA 개인키가 나온다</strong>는 것이었습니다. 언론은 “현금카드 보안의 잠재적 결함”이라 썼고(<em>New York Times</em>, 1996년 9월 26일, John Markoff), 학계는 즉시 반응했습니다.</p>
+    <p>그런데 벨코어 공격은 <strong>모듈러 연산의 대수적 성질</strong>에 기대고 있었습니다. RSA에서는 <code>gcd(s'^e − m, N)</code>이 곧 N의 인수가 되지만, DES처럼 <strong>비트 셔플·S-box 테이블 룩업·치환</strong>으로 이루어진 암호에는 그런 방정식이 없습니다. Boneh 본인이 언급한 그대로입니다.</p>
+    <blockquote>“우리가 장치의 잘못된 계산에 적용하는 알고리즘은 공개키 암호가 쓰는 대수적 구조를 겨냥한다. 대칭키 기법이 쓰는 비(非)대수적 연산을 겨냥하려면 다른 알고리즘이 필요할 것이다.”</blockquote>
+    <p>Biham과 Shamir는 그 “다른 알고리즘”을 <strong>9개월 뒤에</strong> 내놓습니다. 차분 분석(differential cryptanalysis)을 만들었던 두 사람답게, 발상은 이렇습니다. <strong>틀린 출력과 맞는 출력의 ‘차이’는 오류가 지나간 경로를 가리키는 화살표이고, 그 화살표는 키 비트를 하나씩 지워준다.</strong> 이 논문이 <em>Differential Fault Analysis</em>(DFA)의 원논문입니다.</p>
+
+    <h2><i class="fa-solid fa-bolt"></i> 위협 모델 — “스마트카드는 주인이 환경을 통제한다”</h2>
+    <p>논문이 상정하는 공격자는 원격 서버 해커가 아닙니다. <strong>손안에 든 카드의 전원 전압·외부 클럭 주파수·방사선 조사량을 직접 조절할 수 있는 소유자</strong>입니다. 변조 방지(tamper-resistant) 설계는 카드를 열어 키를 읽는 것을 막지만, 카드가 <em>계산 도중 잠깐 틀리는 것</em>까지 막지는 못합니다.</p>
+    <ul>
+        <li><strong>오류 모델:</strong> 한 번의 암호화에 확률적으로 <strong>1개(때로 몇 개)</strong>의 레지스터 비트가 뒤집힌다. 0→1, 1→0 어느 쪽이든 가능하고 <strong>위치와 시점은 공격자도 모른다</strong>.</li>
+        <li><strong>관측 절차:</strong> 같은 (모르는) 평문을 두 번 암호화해 결과를 비교한다. 두 값이 다르면, 둘 중 하나가 오류를 포함한다. 공격자는 어느 쪽이 ‘틀린 쪽’인지 몰라도 되고, 평문을 몰라도 된다.</li>
+        <li><strong>탐색 공간:</strong> DES는 16라운드이고 매 라운드 오른쪽 절반 32비트가 갱신되므로, 오류가 들어갈 수 있는 자리는 <strong>16 × 32 = 512개</strong>. 저자들은 “마지막 라운드 오른쪽 절반의 한 비트만 다르면, 그 오류는 반드시 16라운드에서 났다”는 사실을 출발점으로 씁니다.</li>
+    </ul>
+    <p>핵심은 <strong>차분분포표(difference distribution table)</strong>입니다. DES의 각 S-box는 6비트 입력을 받아 4비트를 내보내고, 입력 차이 Δ가 주어졌을 때 출력 차이가 어떻게 나오는지가 표로 정리돼 있습니다. 마지막 라운드의 S-box 하나에 대해 6비트 서브키 후보 <strong>64개</strong>를 모두 시험하면, 관측된 출력 차이를 설명하지 못하는 후보는 평균 <strong>4개만 남기고 전부 탈락</strong>합니다. 라운드 15에서 난 오류는 마지막 라운드의 두 S-box 이상에 정보를 주고, 라운드 14까지 거슬러 올라가면 서브키 전체가 드러납니다.</p>
+
+    <h2><i class="fa-solid fa-table-list"></i> 결과 — ‘암호문 200개’로 DES 전체 키</h2>
+    <p>논문은 실제로 DES에 DFA를 구현했습니다. 오류가 16개 라운드에 균등하게 흩어지는 일반 모델에서, 전체 56비트 DES 키를 복원하는 데 필요한 것은 <strong>오류 암호문 50~200개</strong>입니다. 평문은 “알 수 없지만 서로 관련된” 것이면 충분합니다.</p>
+    <table>
+        <tr><th>상황 (오류 모델)</th><th>필요한 오류 암호문</th></tr>
+        <tr><td>표준 DFA — 512개 위치에 균등 분포 (위치·시점 미지)</td><td><strong>50~200개</strong></td></tr>
+        <tr><td>특수한 경우(구현·오류 형태에 따라)</td><td>5개</td></tr>
+        <tr><td>마지막 2~4개 라운드에만 균등하게 오류 유도</td><td>약 10개</td></tr>
+        <tr><td>오류 위치를 공격자가 정확히 선택</td><td>약 3개</td></tr>
+        <tr><td>3DES(168비트 키) · 독립 서브키 DES(768비트)</td><td>동일한 공격 적용</td></tr>
+    </table>
+    <p>주목할 점은 <strong>“두 번 계산해서 같을 때만 출력”이라는 방어가 무력하다</strong>는 대목입니다. 오류 위치가 512개뿐이므로, 두 번의 계산에서 <em>같은 자리</em>에 오류가 날 확률은 1/512입니다. 공격자는 두 계산이 모두 오염된 출력을 얻을 때까지 시도 횟수를 512배로 늘리면 되고, 계산으로 치면 <strong>약 200회 대신 약 10만 회</strong>의 암호화를 요구할 뿐입니다. 저자들은 여기에 각주까지 답니다 — “이런 설계는 조심해야 한다. 일부 오류 모델에서는 두 결과를 비교하는 것 자체가 키 정보를 흘린다.”</p>
+
+    <h2><i class="fa-solid fa-user-secret"></i> 응용 — 이름도 모르는 암호(SkipJack)의 키와 구조까지</h2>
+    <p>이 논문이 단순한 ‘DES 공격’을 넘어서는 이유는 뒤의 두 절입니다.</p>
+    <ul>
+        <li><strong>완전히 모르는 암호의 키 찾기:</strong> 키가 저장된 메모리가 <em>비대칭적</em>이라고 가정합니다(예: EEPROM에 자외선을 쬐면 1→0만 잘 일어난다). 그러면 반복 스트레스로 키가 서서히 0으로 무너지고, 공격자는 “키를 넣어 암호화시키는” 오라클만으로 <strong>O(n²)</strong> 번의 암호화 안에 원래 키에 도달합니다. 논문은 “알려진 구조가 전혀 없는 암호 시스템의 비밀키를 다항 시간에 찾는 최초의 공격”이라고 표현합니다. 대상으로 든 것이 NSA가 설계한 <strong>SkipJack</strong>입니다.</li>
+        <li><strong>DES-like 암호의 명세 복원:</strong> 최종 치환 → 라운드 → S-box 순으로 거꾸로 벗겨냅니다. PC 구현 실측치가 있습니다. 오른쪽 절반 비트 식별에 <strong>약 500개</strong>, S-box 입·출력 비트 식별에 <strong>최대 5,000개</strong>, S-box 내용까지 완전 복원에 <strong>약 10,000개</strong>의 오류 암호문. DES를 ‘미지의 암호’로 놓고 실제로 재구성해 본 결과입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-screwdriver-wrench"></i> “과도기 모델은 비현실적이다” — 그래서 레이저를 꺼냈다</h2>
+    <p>논문의 앞 절반은 발표 직후 반론에 부딪힙니다. 방사선으로 순간 오류를 만드는 모델이 <strong>물리적으로 실증된 적이 없다</strong>는 스마트카드 업계의 지적입니다. 저자들의 대응은 사과가 아니라 <em>더 강한 가정</em>이었습니다.</p>
+    <p>좁은 레이저 빔으로 실리콘의 특정 배선을 끊거나 메모리 셀 하나를 파괴해 <strong>영구 고정(stuck-at) 결함</strong>을 만듭니다. 그러면 오류가 난 뒤에 생성된 암호문만으로, <strong>평문 통계도, 정상 암호문도, related plaintext도 필요 없는</strong> 순수 암호문 전용 공격이 됩니다. 심지어 카드가 스스로 평문을 고르고 카운터·난수를 넣어 차분 공격을 막아도 통합니다.</p>
+    <ul>
+        <li>L 레지스터 최하위 비트를 0으로 고정 → S7의 출력 1비트가 ciphertext LSB와 같아짐 → 64개 후보 중 절반씩 제거, <strong>암호문 약 6개</strong>로 6비트 서브키 확정.</li>
+        <li>16라운드가 <strong>펼쳐진(unrolled) 하드웨어</strong>라면 L15를 통째로 파괴해 <strong>암호문 2개</strong>로 키 복원.</li>
+        <li>S-box 입력 1·6번 비트까지 함께 파괴하면 F 함수가 가역이 되어, 마지막 서브키 32비트를 <strong>정확히 1개</strong>의 암호문으로 특정.</li>
+    </ul>
+    <p>즉 이 논문의 진짜 메시지는 “DES가 약하다”가 아니라, <strong>암호 알고리즘이 수학적으로 안전해도 구현이 계산 도중 물리적 오류를 내면 키가 샌다</strong>는 것입니다. 그리고 그 오류는 공격자가 <em>일부러</em> 만들 수 있습니다.</p>
+
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> 이후 30년 — DFA는 ‘결함 주입’이라는 분야가 되었다</h2>
+    <ul>
+        <li><strong>벨코어 공격의 표준화:</strong> 짝을 이루는 Boneh–DeMillo–Lipton의 EUROCRYPT '97 논문(<em>On the Importance of Checking Cryptographic Protocols for Faults</em>, OpenAlex 1,903회)은 “RSA-CRT 서명은 내보내기 전에 반드시 검증하라”는 관행을 만들었습니다. 오류 서명 하나면 <code>gcd(s'^e − m, N)</code>이 N을 두 소수로 쪼갭니다.</li>
+        <li><strong>공격 표면의 확장:</strong> 이후 DFA는 AES·타원곡선·경량 암호로 번졌고, 오류를 만드는 수단도 전압 글리치·클럭 글리치·전자기 펄스·레이저·냉각·<strong>Rowhammer식 비트 플립</strong>으로 늘었습니다. 2017년 TRITON/TRISIS가 산업 안전 컨트롤러(SIS)를 겨냥했을 때도 논리는 같았습니다 — <em>안전 로직의 계산을 틀리게 만든다</em>.</li>
+        <li><strong>방어의 현재형:</strong> 두 번 계산해 비교하기(이 논문이 이미 무력화), 오류 검출 코드(EDC), 랜덤화·블라인딩, 그리고 “결함이 들어오면 결과를 버리고 다시 계산”하는 대신 <strong>결함이 들어왔다는 사실 자체를 키 소거 트리거로 쓰는</strong> 설계. 스마트카드 보안 평가(Common Criteria, ISO 17825)에서 결함 주입 저항성은 이제 필수 항목입니다.</li>
+        <li><strong>왜 지금도 읽히나:</strong> “암호학적 강도(수학)와 구현 강도(물리)는 별개”라는 이 논문의 구도는, 2026년의 신경망 가속기·양자내성 서명·TEE에서도 그대로 반복됩니다. 부채널·결함 계열 논문이 인용하는 최상위 고전 중 하나입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 한계와 반론 — 저자들이 먼저 인정한 것</h2>
+    <ul>
+        <li><strong>순간 오류 모델은 실험으로 증명되지 않았다:</strong> 논문 자체가 “우리가 신뢰하는 방사선 유발 오류 공격은 가능하다고 보지만, 실증되지 않았다”고 명시합니다. 그래서 후반부에 레이저 영구 결함 모델을 따로 세운 것입니다.</li>
+        <li><strong>“알 수 없는 암호” 공격의 가정은 강하다:</strong> 비대칭 메모리 + 키 재적재 오라클 + 물리적 스트레스라는 조건은 실제 카드에서 항상 성립하지 않습니다. O(n²)도 이론적 상한입니다.</li>
+        <li><strong>구조 복원은 DES급 S-box(64엔트리)에서 실용적:</strong> LOKI(4,096엔트리)나 F 함수 전체(2³² 엔트리)로 가면 필요한 오류 암호문 수가 급증합니다. 논문도 “여전히 실용적”이라고만 표현합니다.</li>
+        <li><strong>방어가 불가능한 것은 아니다:</strong> 이후 연구는 결함을 <em>탐지·차단</em>하는 것과, 탐지 시 키를 파기하는 것, 그리고 연산을 무작위화해 오류의 <em>효과</em>를 예측 불가능하게 만드는 것이 조합되어야 실효가 있다는 쪽으로 정리됐습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 교훈</h2>
+    <ul>
+        <li><strong>“틀린 답”은 정답보다 많은 것을 말한다.</strong> 올바른 암호문 하나는 아무것도 알려주지 않지만, 한 비트 틀린 암호문은 키 비트를 지목합니다. 오류는 곧 정보입니다.</li>
+        <li><strong>이중 계산은 보안이 아니다.</strong> 같은 오류가 두 번 날 확률이 1/512라면, 방어의 강도는 512배의 시도로 상쇄됩니다. 방어 설계는 <em>공격 비용의 증가율</em>로 평가해야 합니다.</li>
+        <li><strong>수학적 안전성 증명은 구현의 물리를 덮지 못한다.</strong> DES의 56비트 키는 대수적으로는 멀쩡했습니다. 무너진 것은 실리콘 위의 계산이었습니다.</li>
+        <li><strong>고전은 지금의 언어로 다시 쓰인다.</strong> 1997년의 DFA는 2026년의 글리치·Rowhammer·TEE 결함 공격의 문법 그대로입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://doi.org/10.1007/BFb0052259" target="_blank" rel="noopener">Differential Fault Analysis of Secret Key Cryptosystems</a> (Biham &amp; Shamir, CRYPTO '97, LNCS 1294, pp. 513–525) — 512개 오류 위치 모델(§2), DES 결과(§2.1), 미지 암호 키 복원(§3), 암호 구조 재구성(§4), 영구 결함 공격(§5) 수록</li>
+        <li>짝 논문: <a href="https://doi.org/10.1007/3-540-69053-0_4" target="_blank" rel="noopener">On the Importance of Checking Cryptographic Protocols for Faults</a> (Boneh·DeMillo·Lipton, EUROCRYPT '97, pp. 37–51) — RSA-CRT 결함 공격(벨코어 공격)</li>
+        <li>당시 보도: <a href="https://www.nytimes.com/1996/09/26/business/potential-flaw-seen-in-cash-card-security.html" target="_blank" rel="noopener">“Potential Flaw Seen in Cash Card Security”</a> (John Markoff, <em>The New York Times</em>, 1996-09-26) — 논문 참고문헌 [11]</li>
+        <li>인용 수: <a href="https://api.openalex.org/works/doi:10.1007/bfb0052259" target="_blank" rel="noopener">OpenAlex</a> 기준 1,922회 · Semantic Scholar 1,825회 (2026-12-14 조회)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-10-07.html" target="_blank" rel="noopener">Differential Power Analysis</a> — 전력 소비로 키를 캐낸 부채널의 원논문 · <a href="https://mr-newbe.github.io/security-research-2026-08-31.html" target="_blank" rel="noopener">Timing Attacks (1996)</a> — 시간 차이로 키를 읽은 사이드채널의 시작</li>
+    </ul>
+    <p>※ 수치·인용문은 논문 본문(§1–§5)에서 직접 확인했습니다. “50~200개”는 16라운드 전체에 오류가 균등 분포하는 표준 모델의 실측치이고, “약 10만 회”는 이중 계산 비교 방어를 1/512 확률로 우회할 때 필요한 암호화 횟수입니다(논문 §2.1). SkipJack 키 복원의 O(n²)는 이론적 상한이며, 구조 재구성의 500·5,000·10,000개는 DES를 미지의 암호로 둔 저자들의 PC 구현 실측치입니다. 인용 수는 2026-12-14 OpenAlex·Semantic Scholar 조회값입니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
