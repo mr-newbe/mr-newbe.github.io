@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - SUSTechPOINTS (SUSTech · Intel · IEEE IV 2020): '10Hz 200프레임 중 사람이 확정하는 건 2Hz 40프레임뿐' — 34클래스·9-DoF 박스로 V2V4Real(피인용 450)의 라벨을 만든 웹 기반 3D 라벨링 도구 (⭐1,188 · 피인용 100)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        pre { background: #0b1220; padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border-color); }
+        pre code { background: none; padding: 0; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - SUSTechPOINTS (SUSTech · Intel · IEEE IV 2020): '10Hz 200프레임 중 사람이 확정하는 건 2Hz 40프레임뿐'</h1>
+            <p class="date">2026-12-14</p>
+        </header>
+
+        <div class="content">
+<h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>SUSTech POINTS: A Portable 3D Point Cloud Interactive Annotation Platform System</em> — <strong>IEEE Intelligent Vehicles Symposium (IV) 2020</strong>, pp. 1108–1115 · DOI 10.1109/IV47402.2020.9304562 · 8 pages</li>
+                    <li><strong>저자/소속:</strong> E Li · Dachuan Li · Qi Hao (<strong>SUSTech</strong>, Sifakis Research Institute of Trustworthy Autonomous Systems) / Shuaijun Wang (<strong>Harbin Institute of Technology</strong>) / Chengyang Li (SUSTech 컴퓨터공학과) / Xiangbin Wu (<strong>Intel</strong> Collaborative Research Institute on Intelligent and Automated Connected Vehicles)</li>
+                    <li><strong>코드:</strong> naurril/SUSTechPOINTS · <span class="hl">⭐1,188</span> · 🍴259 · 열린 이슈 109 · <strong>GPL-3.0</strong> · JavaScript(WebGL 화면) + Python(CherryPy 서버) · 생성 2020-01-21 · 기본 브랜치 <code>dev-auto-annotate</code> 최신 커밋 2024-06-13 · 저장소 푸시 2026-06-13 · 릴리스 <strong>0.1</strong>(2020-04-02) 하나뿐 · 기여자 4명(커밋 528개가 naurril) (2026-12-14 조회)</li>
+                    <li><strong>피인용:</strong> <span class="hl">100회</span>(OpenAlex) / 86회(Semantic Scholar, influential 9) — IV 2020 게재 후 6년 경과</li>
+                    <li><strong>실측 채택:</strong> V2V4Real(CVPR 2023, 피인용 450) 본문이 "We employ SusTechPoint … to annotate 3D bounding boxes"로 명시 · 자율주행 데이터셋 서베이(T-ITS 2024, 피인용 238)가 같은 사실을 확인 · TUMTraf V2X(2024, 피인용 252) Table 5의 3D 라벨링 도구 9종 비교에 포함</li>
+                    <li><strong>설치:</strong> <code>pip install -r requirement.txt</code> → 릴리스 0.1의 <code>deep_annotation_inference.h5</code>를 <code>algos/models</code>에 내려받기 → <code>python main.py</code> → <code>http://127.0.0.1:8081</code> (Docker·uwsgi 문서 저장소 <code>doc/</code>에 별도)</li>
+                    <li><strong>한 줄 요약:</strong> 브라우저에서 도는 3D 박스 라벨러다. 20초 장면 200프레임 중 <strong>2Hz 40프레임만 사람이 확정</strong>하고 나머지 160프레임은 보간으로 채우며, yaw는 3° 간격 120클래스로 분류하는 Keras 모델이 뽑는다. 클래스는 <strong>34개</strong>(크레인·불도저·전동 삼륜차까지), 박스는 9-DoF. 6년 뒤인 2024년에도 3D 라벨링 도구 비교표의 기준선이었고, V2V4Real 데이터셋의 라벨이 이 도구로 만들어졌다.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>이 블로그가 다룬 3D 검출기들 — PointPillars(09-05) · CenterPoint(09-10) · SECOND(11-06) · OpenPCDet(09-01) — 의 숫자는 전부 <em>"같은 라벨 위에서의 비교"</em>라는 전제 위에 서 있다. 그 라벨을 누가 어떤 도구로 그렸는지는 검출 논문의 표에 나오지 않는다. SUSTechPOINTS는 그 조연을 IEEE IV 2020 논문으로 만든 드문 사례다. 정확히 말하면 "라벨링을 잘하는 방법"을 논문으로 만든 것이고, 저장소에는 그 방법이 <strong>워크플로와 UI로 구현</strong>되어 있다.</p>
+            <p>구조는 단순하다. 서버는 <code>main.py</code>의 CherryPy + Jinja2, 화면은 WebGL이다. 데이터는 폴더 규약으로 읽는다 — <code>data/scene/lidar/*.pcd</code>, <code>camera/front,left,.../*.jpg</code>, <code>aux_lidar</code>, <code>radar/front_points·front_tracks</code>, <code>calib/camera/*.json</code>, <code>label/</code>. 라이다 1대 + 카메라 N대(+보조 라이다·레이더 트랙)를 한 화면에 놓고, 박스를 선택하면 그 객체가 찍힌 카메라로 이미지가 <em>자동 전환</em>된다. 박스는 위치 3 · 크기 3 · 회전 3의 <strong>9-DoF</strong>다.</p>
+
+            <h3>반전 1 — 라벨의 8할은 사람이 만들지 않는다</h3>
+            <ul>
+                <li><strong>2Hz로만 손대고 8할은 보간한다:</strong> 저장소의 <code>README_guide.md</code>가 권하는 절차는 "20초 장면 하나를 2Hz, 즉 40프레임만 손으로"다. 수집은 10Hz(100 ms 간격)이므로 같은 20초가 <strong>200프레임</strong>이고, 나머지 <span class="hl">160프레임(80%)</span>은 선형 보간으로 채운다. 문서의 문장은 이렇다 — 2Hz 라벨 결과로 "나머지 8프레임"을 선형 보간해 채운다. 즉 라벨링 비용의 5분의 1만 사람 몫이다.</li>
+                <li><strong>자동 모드는 3단, 실패율은 함께 오른다:</strong> ① 보간(interpolation) ② 자동(회전 없음) ③ 전자동(full auto). 문서는 "자동화가 올라갈수록 복잡한 장면에서 오류 확률이 높아진다"고 직접 적고, "알고리즘 실행 → 박스 1~2개 수정 → 다시 실행"의 교대를 권한다. 문서가 스스로 밝힌 한계라서 더 유용하다.</li>
+                <li><strong>finalize = 다음 실행의 씨앗:</strong> 사람이 확인한 박스를 확정(finalize)해 두면 다음 자동 실행이 그것을 참조한다. 문서 표현은 "이미 잘 그린 박스가 많을수록 알고리즘 효과가 좋아진다"이다. 이 도구에서 자동 라벨링은 사람을 <em>대체</em>하는 기능이 아니라 <strong>사람이 확정한 박스를 씨앗으로 쓰는</strong> 기능이다.</li>
+                <li><strong>10Hz와 2Hz가 라벨을 공유한다:</strong> 붐비는 장면에서 추적이 안 되면 <code>goto/10Hz</code>로 전환해 ID를 확인하고 다시 2Hz로 돌아온다. 두 해상도가 같은 라벨 파일을 본다 — "10Hz에서 ID를 잡고, 2Hz에서 빠르게"라는 배분이 문서에 명시돼 있다.</li>
+                <li><strong>검수는 궤적 뷰로:</strong> 한 객체의 전체 프레임 궤적을 그려 방향 급변 같은 이상을 눈으로 거른다(trajectory). ID·클래스별 색칠, 배경 점을 숨기는 focus mode, 다중 카메라 화면이 모두 이 검수를 돕는 장치다.</li>
+            </ul>
+            <blockquote>"두 프레임을 먼저 표시하는 목적은 자동 라벨링 시 추적에 초기 속도를 주기 위해서다." — <code>README_guide.md</code>. 자동 라벨러의 입력은 학습 데이터가 아니라 <em>사람이 찍어 둔 두 개의 박스</em>라는 뜻이고, 이 한 문장이 도구 전체의 설계를 설명한다.</blockquote>
+
+            <h3>반전 2 — 9 DoF 중 어려운 건 yaw 하나, 그 하나를 딥러닝에 맡겼다</h3>
+            <ul>
+                <li><strong>auto box fitting:</strong> 점군 형태에 맞춰 박스 크기·위치를 맞추는 기능이 내장이다. 2024년 TUMTraf V2X 논문은 이 기능을 SUSTechPoints의 <em>"One major advantage"</em>로 꼽으면서 곧바로 단서를 붙인다 — 맞춘 박스의 정확도가 <strong>점밀도에 크게 의존</strong>한다.</li>
+                <li><strong>yaw는 120클래스 분류다:</strong> <code>algos/pre_annotate.py</code>는 TensorFlow/Keras로 <code>deep_annotation_inference.h5</code>를 로드해 객체 점 <strong>512개</strong>를 샘플링(10회 리샘플)하고, 출력 클래스 c를 <code>(c×3 + 1.5)°</code>로 바꾼다. 즉 회전을 회귀하지 않고 <strong>3° 간격 120classes 분류</strong>로 푼다. 3° 이하 정밀도가 필요한 라벨(근접 차량의 방향)에는 이 자동값만으로 부족하다.</li>
+                <li><strong>모델은 저장소에 없다:</strong> <code>algos/models</code>에는 35바이트짜리 <code>readme.txt</code>만 있고, h5는 릴리스 0.1의 자산에서 따로 받아야 한다. 즉 clone만으로 자동 라벨링이 켜지지 않고, TF/Keras 의존이 선택적으로 붙는다.</li>
+                <li><strong>batch mode:</strong> 한 객체의 여러 프레임 인스턴스를 한 화면에 띄워 동시에 편집한다(batch mode max box number 설정). 우클릭 메뉴에는 <em>sync object type</em>, <em>sync object size</em>, <em>follows ref</em>(상대 위치 고정), <em>sync followers</em>가 있다 — "박스 크기는 다른 프레임에서 복사한다"는 문서 규칙이 UI 기능으로 구현된 것이다.</li>
+                <li><strong>보간에는 칼만이 없다:</strong> <code>algos/trajectory.py</code>에는 칼만 필터 코드가 <em>주석으로</em> 남아 있고, 실제 경로는 <code>MAFilter</code>(속도 이동평균) + <code>interpolate_segment</code>(키프레임 사이 선형 보간)다. 학습이 필요한 부분(yaw)과 필요 없는 부분(보간)이 파일 단위로 갈려 있다.</li>
+            </ul>
+
+            <h3>반전 3 — 클래스 34개는 도시의 초상이다</h3>
+            <ul>
+                <li><strong>스키마:</strong> Car · Van · PoliceCar · Pedestrian · RoadWorker · Child · Cone · FireHydrant · ReflectiveTriangle · PlatformCart · ConstructionCart · RoadBarrel · TrafficBarrier · ScooterRider · MotorcyleRider · BicycleRider · Bicycle · Babycart · LongVehicle · Motorcycle · Scooter · BicycleGroup · Bus · Truck · ConcreteTruck · Tram · Animal · ForkLift · Trimotorcycle · FreightTricycle · Crane · Excavator · Roadroller · Bulldozer — <strong>34개</strong>.</li>
+                <li><strong>속성까지 붙는다:</strong> 보행자는 우산·수하물·앉음·쪼그려앉음·허리굽힘, 라이더는 우산·승객 1~2명, Car는 문 열림, Bicycle은 넘어짐. KITTI의 3클래스(Car·Pedestrian·Cyclist)와 나란히 두면 라벨 스키마가 곧 도시 교통의 목록임이 드러난다 — 크레인·불도저·도로롤러·콘크리트 믹서·전동 삼륜차는 중국 도심·공사현장 라벨의 요구다.</li>
+                <li><strong>기하 규칙이 문서에 있다:</strong> 완전히 가려진 객체는 라벨하지 않는다. 박스는 후방거울·열린 문까지 포함한 실물 크기. 보행자 박스는 팔을 포함하고, <em>사람은 경사면에서도 중력 방향으로 선다</em>(차와 다른 규칙). 같은 객체의 크기를 모르면 다른 프레임의 같은 차종 박스를 복사하라고 못 박는다.</li>
+                <li><strong>ID 규칙:</strong> 장면 내 유일, 추적이 끊겨도 같은 ID를 다시 쓴다. 이 ID가 그대로 3D 다중객체추적의 ground truth가 된다 — <a href="autonomous-2026-12-08.html">AB3DMOT(12-08)</a>가 채점하는 바로 그 값이고, 평가 공간을 3D로 두느냐 2D 투영으로 두느냐에 따라 IDS가 5와 121로 갈리는 그 ID다.</li>
+            </ul>
+
+            <h3>반전 4 — 6년 뒤에도 비교표의 기준선이었다</h3>
+            <p>2024년 TUMTraf V2X 논문은 3D 라벨링 도구 <strong>9종</strong>을 23개 기능으로 비교했다(Table 5). 2020년에 나온 SUSTechPoints가 2024년 도구들과 나란히, 그리고 대부분의 칸에서 체크를 받았다. 같은 표 기준으로 그때 SUSTechPoints는 670⭐·피인용 33이었고, 지금은 1,188⭐·피인용 100이다.</p>
+            <table>
+                <thead>
+                    <tr><th>기능 (TUMTraf V2X Table 5)</th><th>SUSTech POINTS (2020)</th><th>Xtreme1 (2023)</th><th>3D BAT (2023, TUMTraf 자체)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>V2X 지원</td><td>—</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>2D/3D 카메라+라이다 융합</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>Batch-mode 편집</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>보간 모드</td><td class="hl">✔</td><td>—</td><td>✔</td></tr>
+                    <tr><td>능동학습(active learning)</td><td class="hl">✔</td><td>—</td><td>—</td></tr>
+                    <tr><td>3D 추적</td><td>✔</td><td>—</td><td>✔</td></tr>
+                    <tr><td>다중 카메라</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>HD맵</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>웹 기반</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>포커스 모드</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>키보드만으로 조작</td><td>—</td><td>—</td><td class="hl">✔</td></tr>
+                    <tr><td>오프라인 라벨링</td><td>—</td><td>—</td><td class="hl">✔</td></tr>
+                    <tr><td>OpenLABEL 지원</td><td>—</td><td>—</td><td class="hl">✔</td></tr>
+                    <tr><td>GitHub stars (2024 표 기준)</td><td>670</td><td>542</td><td>543</td></tr>
+                    <tr><td>Citations (2024 표 기준)</td><td>33</td><td>0</td><td>54</td></tr>
+                    <tr><td>라이선스</td><td>GPL-3.0</td><td>Apache-2.0</td><td>MIT</td></tr>
+                </tbody>
+            </table>
+            <p class="date">TUMTraf V2X 논문(arXiv 2403.01316v1) Table 5 원표 기준. ✔=제공, —=미제공. Xtreme1 연도는 표 표기 그대로(저장소 생성은 2022-08). stars·citations는 2024년 표 작성 시점 값이며 지금 값이 아니다.</p>
+            <ul>
+                <li><strong>보간과 능동학습은 이 도구가 먼저였다:</strong> 9종 중 보간 모드를 2024년 3D BAT와 함께 가진 쪽은 SUSTechPoints뿐이고, 능동학습(active learning)은 9종 중 SUSTechPoints에만 체크가 있다. 2020년에 이미 "사람이 적게 개입하는 워크플로"를 제품 기능으로 넣었다는 뜻이다.</li>
+                <li><strong>없는 것은 배포 형태와 표준이다:</strong> V2X·키보드 전용·오프라인·OpenLABEL이 전부 빠져 있다. TUMTraf의 자체 도구(3D BAT)가 SUSTechPoints보다 앞선 항목이 정확히 이 네 개라, 2024년 시점의 격차는 알고리즘이 아니라 <em>배포 형태와 표준</em>에서 왔다.</li>
+                <li><strong>승계자는 기능을 넓혔다:</strong> TUMTraf 논문은 "Xtreme1은 SUSTechPoints의 기능 대부분을 제공한다"고 적는다(2D 검출·분할 자동화, 다중 뷰 포인트클라우드, 라벨 오류 식별 인터페이스 추가). Xtreme1은 Apache-2.0에 ⭐1,402로 더 활발하다.</li>
+            </ul>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <blockquote>"We employ SusTechPoint [19], a powerful opensource labeling tool, to annotate 3D bounding boxes for the collected LiDAR data. We hire two groups of professional annotators." — V2V4Real (CVPR 2023, 피인용 450) 본문. 도구 이름이 데이터셋 논문 본문에 명시된 사례다.</blockquote>
+            <ul>
+                <li><strong>벤치마크가 도구를 밝힌 드문 사례:</strong> 자율주행 데이터셋 서베이(arXiv 2401.01454)는 Waymo·KITTI를 "커스텀 라벨링 도구"로 분류하고, <em>"V2V4Real has used the SUSTechPoints labeling tool to generate the dataset"</em>이라고 따로 적는다. 라벨 제작 도구가 재현성의 일부로 취급된다는 뜻이고, 남이 쓴 데이터셋을 재라벨링·검수할 때 기준 도구가 된다.</li>
+                <li><strong>피인용 100회가 협력 인지(V2X) 계보에 집중돼 있다:</strong> OpenAlex 기준 V2V4Real 450 · EmbodiedScan 277 · TUMTraf V2X 252 · 데이터셋 서베이 238 · V2X-Real 189 · VIPS 188. 인프라 라이다·차량 협력 인지처럼 <em>라벨 품질이 곧 논문의 비교가능성</em>인 분야에서 먼저 채택됐다.</li>
+                <li><strong>포맷 변환 도구가 같이 온다:</strong> <code>tools/</code>에 KITTI 라벨 변환(<code>trans_kitti_labels.py</code>, <code>trans_label_format.py</code>), SUSTechscapes→KITTI(<code>sustechscapes_to_kitti.py</code>), 라이다-카메라 결합(<code>combine-lidar-camera.py</code>), 카메라 투영 시각화(<code>visualize-camera.py</code>)가 들어 있다. 라벨 JSON은 <code>psr</code>(position·scale·rotation) 구조라 3D 검출 학습 파이프라인에 바로 물릴 수 있다.</li>
+                <li><strong>자율주행에서 바로 쓰는 자리:</strong> ① 3D 검출·추적 학습용 라벨 제작 ② 인프라·협력 인지 라벨(공사 구역·크레인 같은 희귀 클래스 포함) ③ 기존 라벨 품질 감사(포커스 모드·궤적 뷰) ④ 라벨 포맷 변환 파이프라인의 레퍼런스 구현.</li>
+                <li><strong>한계도 문서가 직접 말한다:</strong> ① <em>유지보수 사실상 정지</em> — 최신 커밋 2024-06-13, 열린 이슈 109개, 릴리스는 0.1(2020-04-02) 하나, 커밋 528개가 한 사람 ② <em>GPL-3.0</em> — 상용 스택에 링크하면 전파 리스크, Apache-2.0인 Xtreme1과 갈리는 지점 ③ <em>yaw 자동값은 3° 양자화</em>이고 모델 h5를 릴리스에서 따로 받아야 한다 ④ <em>자동 박스 피팅 정확도가 점밀도에 종속</em>(TUMTraf 인용) ⑤ <em>V2X·오프라인·OpenLABEL 미지원</em>.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>이 도구의 진짜 기여는 편집 UI가 아니라 <strong>워크플로</strong>다. "2Hz로만 손대고 8할은 보간", "확정한 박스를 씨앗으로 자동 채우기", "궤적으로 궤적을 검수" — 세 문장이 라벨링 비용을 줄이는 실제 방법이고, 9-DoF 편집·색칠·포커스 모드는 그 워크플로를 받치는 부품이다. 3D 라벨러를 여럿 비교해 본 사람이 이 도구를 쓰면 기능 수보다 <em>어디서 사람이 개입하고 어디서 손을 떼는지</em>가 먼저 보인다.</p>
+            <p>설계 규칙으로 옮기면 넷이다. 첫째, <strong>라벨 도구는 기능 목록이 아니라 키프레임 밀도로 평가하라</strong> — 2Hz 40프레임과 10Hz 200프레임의 차이가 라벨 비용 5배다. 둘째, <strong>라이선스를 먼저 보라</strong> — GPL-3.0 도구로 만든 라벨을 상용 파이프라인에 넣을 때의 전파 문제는 나중에 해결되지 않는다. 셋째, <strong>자동 라벨링은 인터페이스 문제이기도 하다</strong> — 사람 확정물(finalize)을 어떻게 씨앗으로 되돌려 주는지가 자동 라벨 품질을 결정한다. 넷째, <strong>라벨 스키마가 데이터셋의 성격을 결정한다</strong> — 34클래스 목록은 그 데이터셋이 어떤 도시를 위해 만들어졌는지 그대로 보여준다.</p>
+            <p>이 블로그가 <a href="autonomous-2026-10-14.html">Cityscapes(10-14)</a>에서 "알고리즘보다 정답지가 먼저였다"고, <a href="autonomous-2026-10-30.html">SurroundOcc(10-30)</a>에서 "점유 예측의 병목은 모델이 아니라 정답지였다"고 썼다면, SUSTechPOINTS는 그 정답지를 <em>누가 어떤 손동작으로</em> 만드는지를 보여주는 글이다. 인지 모델은 매년 갈아치워지지만, 라벨을 만드는 손은 2020년과 2026년이 크게 다르지 않다. 그 손을 5분의 1로 줄이는 도구가 6년 전에 이미 이 워크플로를 갖고 있었다.</p>
+
+            <p>원문: <a href="https://ieeexplore.ieee.org/document/9304562" target="_blank">https://ieeexplore.ieee.org/document/9304562</a></p>
+            <p>코드: <a href="https://github.com/naurril/SUSTechPOINTS" target="_blank">https://github.com/naurril/SUSTechPOINTS</a></p>
+            <p>인용 근거: <a href="https://arxiv.org/abs/2303.07601" target="_blank">https://arxiv.org/abs/2303.07601</a> (V2V4Real) · <a href="https://arxiv.org/abs/2403.01316" target="_blank">https://arxiv.org/abs/2403.01316</a> (TUMTraf V2X)</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+        </div>
+    </div>
+</body>
+</html>
