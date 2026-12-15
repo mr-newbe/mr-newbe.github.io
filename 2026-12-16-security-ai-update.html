@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-16</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-16 | <i class="fa-solid fa-tags"></i> Daily News, Bex Supply Chain, GitHub Actions, Taproot, DEUTZ SerDia, Citrix NetScaler, Hostile Harbor, Trend Micro, NemesIIS, Redsys, Woolworths, Trezor, ClickFix, OtterCandy, Firefox Add-ons, iOS 27.3, Private Relay, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Bex 공급망 공격 — 자격증명 탈취 훅이 '공개 CI 로그'를 유출 창구로 바꿨다</h2>
+            <p>오픈소스 셀프호스팅 배포 플랫폼 <strong>bex-co/bex</strong>(GitHub 스타 2,000개, 포크 약 219개, "AI 네이티브 Render 대안" 표방) 저장소에 악성 커밋이 직접 <code>main</code>에 푸시돼 <strong>프로덕션 시크릿이 공개 GitHub Actions 빌드 로그로 흘러나갔다</strong>. Socket과 StepSecurity가 12월 15일 공개했다.</p>
+            <ul>
+                <li><strong>커밋 정체:</strong> 메인테이너 Git 신원(<code>puncsky</code>)으로 작성돼 PR·리뷰 없이 <code>main</code>에 반영됐고, 공격은 <strong>약 2시간 30분 동안 3단계</strong>로 진행됐다.</li>
+                <li><strong>1세대:</strong> <code>scripts/fetch-app-kubeconfig.sh</code>·<code>restore-keyvalue.sh</code>를 고쳐 러너 환경변수와 <strong>프로덕션 kubeconfig</strong>를 <code>109.238.87[.]4:46001/i126</code>으로 전송.</li>
+                <li><strong>2세대(핵심):</strong> 아웃바운드 연결을 아예 없애고 <code>kubectl get secrets</code> 결과를 표준출력에 찍어 공개 빌드 로그로 내보냈다. 프로젝트 자체 <strong>로그 난독화기(<code>scripts/lib/public_log.py</code>)까지 패치</strong>해 마스킹을 통과시켰고, Hetzner Cloud API 토큰·Kubernetes 설정·age 백업 개인키 존재를 먼저 확인한 뒤 수집한다.</li>
+                <li><strong>3세대:</strong> 조직의 GitHub App 신원 <code>bex-co[bot]</code>을 이용해 임시 브랜치에 시크릿 덤프 워크플로를 만들고, GitHub의 값 일치 마스킹을 피하려 <code>.HEX</code>·<code>.REV</code>·<code>.DOT</code> 인코딩으로 출력.</li>
+                <li><strong>왜 위험한가:</strong> 아웃바운드 네트워크 차단·이그레스 필터로는 막히지 않는다. <strong>CI 로그는 공개 자산</strong>이라 유출 채널이 저장소 자체 안에 있다. 빌드 로그 보존 기간과 열람 범위를 점검할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" target="_blank">The Hacker News - Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs</a></p>
+
+            <h2>2. Taproot 서명 3.1억 건 분석 — 개인키 678개(103 BTC) 복원, 저자들은 자금을 건드리지 않았다</h2>
+            <p>독일 프라운호퍼 SIT·루르 보훔대 등 6명의 연구진이 <strong>Taproot 서명 3억 1,000만 건</strong>을 분석해 <strong>비트코인 Taproot 개인키 678개</strong>를 복원했다. 해당 키들이 8월 시점에 보유한 금액은 <strong>102.83 BTC</strong>다.</p>
+            <ul>
+                <li><strong>원인:</strong> 서명용 일회성 난수(nonce)의 <strong>하위 6비트가 전부 0</strong>인 서명이 2022년 이후 이 키들에서 <strong>202,103건</strong> 관찰됐다. 같은 키의 서명이 <strong>약 52건</strong> 쌓이면 개인키를 역산할 수 있다. BIP340을 제대로 따르지 않은 서명 소프트웨어가 원인으로 보인다.</li>
+                <li><strong>규모:</strong> 7개 소스의 서명 <strong>약 107억 건</strong>에서 복원한 개인키는 <strong>410,566개</strong>. 대부분은 카르다노의 비어 있는 일회용 키였고, Taproot 678개가 복원된 키가 통제하던 자금의 <strong>98%</strong>를 차지했다.</li>
+                <li><strong>공개 원칙:</strong> 연구진은 키를 사용하지도 공개하지도 않았다. 지갑은 소유자를 알려주지 않으므로 대부분의 소유자는 통지할 수 없다. 넓은 연구에서 주소 3개를 거래소까지 추적했는데 한 대형 거래소는 신고 2건을 중복으로 닫았고, 논문 작성 시점에도 자금이 그대로 있었다.</li>
+                <li><strong>Ledger와의 관계:</strong> Ledger도 지난주 같은 유형(Taproot 개인키 유도) 결함 수정을 발표했지만, 논문과 Ledger 기술보고서는 서로를 언급하지 않고 <strong>678개 키가 자사 기기에서 나왔는지 밝히지 않았다</strong>. 논문은 NDSS 2027에 채택됐다.</li>
+                <li><strong>실무:</strong> 서명을 많이 한 Taproot 계정은 패치 후에도 과거 공개 서명 때문에 키가 노출될 수 있다. 지갑 앱 업데이트와 <strong>자금 이동</strong>을 함께 해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html" target="_blank">The Hacker News - Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys</a></p>
+
+            <h2>3. DEUTZ SerDia 업데이트 채널 탈취 — 'AI 에이전트 프레임워크'로 1,000여 대에 인포스틸러</h2>
+            <p>독일 엔진 제조사 <strong>DEUTZ</strong>의 진단 소프트웨어 <strong>SerDia</strong> 업데이트 서버가 침해돼 정상 업데이트 채널이 <strong>정보 탈취 악성코드</strong>를 배포했다. 마이크로소프트 위협 인텔리전스에 따르면 <strong>수백 개 기업, 1,000대 이상 기기</strong>가 영향을 받았다.</p>
+            <ul>
+                <li><strong>수법:</strong> 공격자는 DEUTZ 업데이트 채널의 <strong>호스팅 서비스</strong>를 뚫고, 빠르게 적응하는 일련의 악성 업데이트를 밀어 넣었다. MS는 이 공격이 최근 여러 사건에 쓰인 <strong>ARTEX 도구에서 파생된 것으로 보이는 에이전트형 공격 프레임워크</strong>로 수행됐다고 밝혔다.</li>
+                <li><strong>에이전트 증거:</strong> <strong>1시간 43분 안에 서로 다른 7개 버전</strong>의 자격증명 수집 스크립트가 배포됐고, 파일 이름과 작업 식별자가 프레임워크가 자동 생성한 형태였다.</li>
+                <li><strong>수집 대상:</strong> 브라우저·Windows·클라우드·개발자·Wi‑Fi 자격증명. 데이터는 침해된 인프라의 <code>deutz-diagnose[.]de</code>로 업로드됐다. Field Effect가 12월 4일 같은 캠페인을 먼저 문서화했다.</li>
+                <li><strong>공급망 함의:</strong> 서명된 정상 업데이트 경로가 공격자 통제가 되면 EDR 화이트리스트·벤더 신뢰가 그대로 우회된다. <strong>업데이트 서버의 호스팅 계정</strong>이 실질적 경계다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank">BleepingComputer - AI-powered attack hijacked DEUTZ SerDia updates to push infostealer</a> / <a href="https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/" target="_blank">SecurityWeek - Supply Chain Attack on Engine Manufacturer</a></p>
+
+            <h2>4. Citrix NetScaler CVE-2026-141110 — 'AI 펜테스트 에이전트'가 6시간 동안 설정을 빼갔다</h2>
+            <p>지난주 패치된 Citrix NetScaler <strong>SVM(Service Virtual Machine)</strong> 인증 우회 <strong>CVE-2026-141110(CVSS 9.4)</strong>이 실제 악용되고 있다. Defused Cyber는 로테이팅 IP 3개를 쓰는 <strong>단일 AI 펜테스트 에이전트</strong>가 공개 PoC를 실행한 뒤 <strong>6시간</strong>을 정찰·설정 탈취·이그레스 테스트·바인드 셸·변조에 썼다고 밝혔다.</p>
+            <ul>
+                <li><strong>조건:</strong> <code>SVM Management</code> 인터페이스에 접근할 수 있어야 한다. 인터넷에 이 관리 인터페이스를 열어둔 장비가 표적이다.</li>
+                <li><strong>수정 버전:</strong> NetScaler ADC·Gateway <strong>14.1-73.64</strong> 이상, <strong>13.1-64.43</strong> 이상, 14.1‑FIPS 14.1‑73.64 이상, 13.1‑FIPS·13.1‑NDcPP <strong>13.1-37.296</strong> 이상, SVM은 14.1‑73.64·13.1‑64.43 이상.</li>
+                <li><strong>에이전트 흔적:</strong> 짧은 시간에 반복된 정찰·권한 확인·내부 이동 시도가 사람 손보다 빠르다. 경계 장비 로그에서 <strong>동일 세션의 연속 단계</strong>를 보는 것이 탐지 단서다.</li>
+                <li><strong>즉시 조치:</strong> 패치 적용 + SVM 관리 인터페이스의 외부 노출 차단. 노출된 적이 있으면 설정·인증서·세션 키 교체를 가정하고 점검.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank">The Hacker News - Suspected AI Agent Exploits Critical Citrix NetScaler Flaw</a> / <a href="https://cybersecuritynews.com/ai-agent-exploit-citrix-netscaler-vulnerability/" target="_blank">Cybersecurity News - Hackers Using AI Agent to Exploit Citrix NetScaler SVM</a></p>
+
+            <h2>5. Hostile Harbor 피싱 키트 — 265개 조직, M365 계정 2,800개 탈취에 18초</h2>
+            <p>Huntress가 <strong>Hostile Harbor</strong>라는 AiTM(중간자) 피싱 키트를 분석했다. <strong>2,800건 이상</strong>의 Microsoft 365 계정 탈취가 <strong>265개 조직</strong>에서 확인됐고, <strong>영구 접근 등록까지 18초</strong>면 끝난다.</p>
+            <ul>
+                <li><strong>유입:</strong> 이미 침해된 거래처 계정에서 온 메일(청구서·전자서명·문서 공유 알림). 링크는 <strong>SendGrid·Google·Smartsheet·OneDrive·MS 인증 플랫폼</strong> 등 정상 서비스를 경유해 보안 경고를 피한다.</li>
+                <li><strong>인프라:</strong> 공격자가 자기 테넌트에 앱을 등록해 <strong>정상 MS 인증 URL</strong>을 만들어 쓴다. Huntress는 이런 앱 <strong>11개</strong>를 연결했고, 각각 최대 2주가량 사용됐다. 이 키트는 앞서 공개된 <strong>RedLogin</strong>과 인프라가 겹친다.</li>
+                <li><strong>우회:</strong> PHP 피싱 페이지에 Cloudflare Turnstile·IP 필터·안티애널리시스가 붙어 연구자와 스캐너를 걸러낸다. 비밀번호는 <strong>피해자 지역의 주거용 프록시</strong>로 릴레이해 위치 기반 조건부 접근을 통과한다.</li>
+                <li><strong>지속성:</strong> MFA 승인 후 토큰을 확보하고 <strong><code>NO_DEVICE</code>라는 공격자 제어 TOTP 인증기</strong>를 등록한다. 비밀번호 재설정·세션 폐기 후에도 살아남는다. Huntress는 9월에 탐지했지만 활동은 2월까지 거슬러 올라간다.</li>
+                <li><strong>탐지:</strong> 테넌트에서 <strong>낯선 TOTP 인증기 등록</strong>과 비정상 지역 프록시 로그인을 먼저 본다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/" target="_blank">BleepingComputer - Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks</a></p>
+
+            <h2>6. Trend Micro, NemesIIS 피해 확인 — 자산 5만 개 점검, 일본 리소스 서버에서 파트너 포털 정보 유출</h2>
+            <p>보안 업체 <strong>Trend Micro</strong>가 자사 Microsoft IIS 서버가 <strong>NemesIIS(CVE-2026-142748, CVSS 9.8)</strong> 공격에 뚫려 파트너 포털 데이터가 유출됐다고 12월 15일 일본 사이트 공지를 통해 확인했다. 공격자들은 <strong>자사 그룹 내 5만 개 이상 자산</strong>이 잠재적으로 영향을 받을 수 있다고 보고 방어 조치를 취했다.</p>
+            <ul>
+                <li><strong>범위:</strong> 패치·완화 작업 중 <strong>일본용 특정 리소스 서버 1대</strong>가 영향받은 것을 확인했다. 유출 데이터는 파트너 포털 소속 이름·회사명·이메일·사용자명·<strong>파트너 포털 로그인 비밀번호</strong>다.</li>
+                <li><strong>공격 자동화:</strong> ESET은 작성자가 <strong>'NemesIIS Autohunt'</strong>라 부른 자기 확산 웜을 공개했다. 특정 국가 목록(34개국)에서 70% 확률로, 확장 목록(74개국)에서 30% 확률로 대상을 무작위 선택하고 <code>ipdeny[.]com</code>에서 IP 대역을 받아 <strong>/16 블록을 80·443 포트, 512 스레드</strong>로 훑는다. 작성자는 중국어 사용자로 추정된다.</li>
+                <li><strong>실무:</strong> CVE-2026-142748은 12월 8일 공개 이후 광범위 악용 중이고 <strong>KEV 마감(12-12)이 이미 지났다</strong>. IIS·ASP.NET 자산은 인터넷 노출 여부와 무관하게 즉시 패치하고, 파트너 포털 계정은 전수 재설정이 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/" target="_blank">BleepingComputer - Trend Micro discloses data breach after NemesIIS attacks</a> / <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank">The Hacker News - Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw</a></p>
+
+            <h2>7. Redsys 결제 게이트웨이 침해 — 카드 50만 장 정보 노출</h2>
+            <p>스페인 최대 결제 처리업체 <strong>Redsys</strong>가 이커머스 결제 게이트웨이 일부가 침해돼 <strong>약 50만 장의 카드 정보</strong>가 노출됐을 수 있다고 밝혔다. 11월 30일 탐지 후 차단됐으며, 초기 보도에선 300만 장이 거론됐다.</p>
+            <ul>
+                <li><strong>규모:</strong> Redsys는 <strong>160만 가맹점</strong>, 연 <strong>215억 건</strong> 거래를 처리한다. 회사는 50만 장이 전체 결제수단의 <strong>0.34%</strong>라고 설명했다.</li>
+                <li><strong>노출 데이터:</strong> 카드 번호·유효기간·<strong>CVV</strong>. 카드 소유자 이름 포함 여부는 보도가 엇갈린다.</li>
+                <li><strong>범위 한정:</strong> <strong>카드 정보를 직접 입력한</strong> 온라인 구매만 영향. 오프라인 매장, 단말기, Bizum 송금, 저장된 카드로 한 결제는 영향이 없다고 밝혔다.</li>
+                <li><strong>공시 지연:</strong> GDPR 34조 3항 (b)를 근거로 개별 통지를 늦췄다고 설명했다. 규제 당국에는 통지했다. 카드 직접 입력 결제를 허용하는 가맹점은 <strong>토큰화·3DS 강제</strong>를 재점검할 시점이다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" target="_blank">BleepingComputer - Hackers breach Redsys payment gateway, 500,000 credit cards exposed</a></p>
+
+            <h2>8. Woolworths 2차 공격 — 매출 1억 8,000만 호주달러 손실, 온라인 쇼핑 중단 지속</h2>
+            <p>호주 Woolworths가 2차 사이버 공격으로 <strong>매출 1억 8,000만 호주달러(약 1억 1,500만 달러)</strong> 손실을 기록했다고 ASX에 공시했다. 12월 8일 시작된 사고 이후 13일까지의 집계다.</p>
+            <ul>
+                <li><strong>내역:</strong> Australian Food 부문 손실이 약 <strong>1억 4,000만 호주달러</strong>. 유통센터와 매장 운영이 영향을 받았고, 이커머스 복구 전까지 추가 손실이 예상된다.</li>
+                <li><strong>앞선 사고:</strong> 2주 전에는 <strong>호주 고객 최대 1,400만 명</strong> 데이터베이스에 접근당했다고 공시했다. 금융정보와 자격증명은 영향 없다고 밝혔다.</li>
+                <li><strong>운영:</strong> 회사는 두 사고 모두 오프라인 매장은 계속 열려 있었다고 설명했다. 몸값 요구 여부와 탐지 시점은 공개하지 않았다.</li>
+                <li><strong>시사점:</strong> 유통기업에서 <strong>물류·이커머스 마비의 재무 타격</strong>이 데이터 유출 못지않게 커졌다. 사고 대응 훈련에서 '매출 중단 시나리오'를 분리해 볼 필요가 있다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/" target="_blank">BleepingComputer - Woolworths reports $180 million sales loss after cyberattacks</a> / <a href="https://www.securityweek.com/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/" target="_blank">SecurityWeek - Cyberattack Leaves Shelves Empty at Australia's Woolworths</a></p>
+
+            <h2>9. Trezor 배송 파트너 침해 — 고객 11만 4,133명 정보 노출, 2021년 주문 기록까지</h2>
+            <p>하드웨어 지갑 제조사 <strong>Trezor</strong>는 배송 파트너 <strong>Skladon</strong>의 데이터 유출로 <strong>114,133명</strong> 고객의 이름·전화번호·배송주소·이메일·주문 정보가 노출됐다고 12월 14일 공지했다. 지갑 백업·PIN·패스프레이즈는 유출되지 않았다고 밝혔다.</p>
+            <ul>
+                <li><strong>두 데이터셋:</strong> 2026년 11월 8일~12월 4일 주문 <strong>10,169명</strong>, 그리고 대부분 <strong>2021년</strong> 이전 주문 <strong>103,964명</strong>.</li>
+                <li><strong>파기 위반:</strong> Trezor는 Skladon이 삭제·익명화 정책을 두고도 오래된 레코드의 식별 정보를 제거하지 않았다고 지적했다.</li>
+                <li><strong>타임라인:</strong> 최초 공지는 11월 16일(전날 Skladon이 무단 접근 신고), 11월 7일 사고로 8월 9일~11월 7일 <strong>약 2만 7,000건</strong>이 유출된 것으로 봤다. 12월 9·13일 추가 유출이 확인됐다.</li>
+                <li><strong>반복:</strong> 9월에도 다른 배송 파트너 <strong>ShipMonk</strong> 경유로 미국 고객 약 6만 7,000명 정보가 노출된 바 있다. 배송 데이터는 <strong>피싱·사칭 공격의 재료</strong>가 되므로 고객은 복구 문구를 절대 입력하지 않도록 안내가 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/trezor-shipping-data-breach/" target="_blank">Cybersecurity News - Trezor Confirms Shipping Partner Data Breach Exposed 114,133 Customers</a></p>
+
+            <h2>10. 가짜 GitHub 저장소 171개 + ClickFix — 게임 치트·로컬 AI 앱 위장으로 비밀번호 탈취</h2>
+            <p>SafeDep은 게임 치트(Counter‑Strike 2·Valorant), Roblox 실행기, 크랙 소프트웨어, 로컬 AI 앱(DeepSeek‑R1 등)을 광고하는 <strong>가짜 GitHub 저장소 171개</strong>를 12월 8일 탐지하고 9일 보고했다. 이 저장소들은 약속한 소프트웨어가 없고, 다운로드 링크가 <strong>침해된 웹사이트에 올린 가짜 GitHub 릴리스 페이지</strong>로 연결돼 ClickFix로 명령 실행을 유도한다.</p>
+            <ul>
+                <li><strong>생존·전환:</strong> 확인 시점에 <strong>144개</strong>가 온라인, 그중 <strong>128개</strong>가 <strong>31개 웹사이트</strong>의 작동하는 ClickFix 페이지로 연결됐다.</li>
+                <li><strong>신뢰 위장:</strong> GitHub 계정 <strong>291개</strong>가 스타·포크를 눌러 커뮤니티 지원이 있는 것처럼 보이게 했다.</li>
+                <li><strong>기능:</strong> SafeDep은 코드를 실행하지 않고 정적 분석만 했고, 자격증명 복호화와 <strong>스크린샷</strong> 기능을 확인했다. 저장소 수는 미끼 수일 뿐 감염 수가 아니다.</li>
+                <li><strong>대응:</strong> '치트·크랙·무설치 AI 앱' 검색 결과의 저장소는 다운로드 전에 릴리스 자산 서명과 게시자를 확인하고, PowerShell 실행을 요구하는 '검증' 프롬프트는 전부 거부한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/171-fake-github-repositories/" target="_blank">Cybersecurity News - Hackers Create 171 Fake GitHub Repositories to Spread ClickFix Password-Stealing Malware</a></p>
+
+            <h2>11. OtterCandy — '코딩 테스트'로 위장한 북한 연계 캠페인, macOS는 ClickFix 경로</h2>
+            <p>Security Alliance는 북한 연계로 추정되는 조직이 <strong>가짜 코딩 과제</strong>와 ClickFix 웹 프롬프트로 자격증명 탈취·원격 접속 도구 <strong>OtterCandy</strong>를 유포한다고 12월 10일 밝혔다. 이들은 수집된 흔적 4종을 공유 스테이징 서버·<strong>폴리곤 스마트 컨트랙트</strong>·연속 빌드로 묶어 같은 운영자로 판단했고, <strong>Contagious Interview</strong> 캠페인과 중간 신뢰도로 연결했다.</p>
+            <ul>
+                <li><strong>채용 미끼:</strong> LinkedIn에서 <strong>DeAI Solutions</strong> 담당자를 사칭한 리크루터가 스마트 컨트랙트 코딩 테스트를 보내고, 공개 Hardhat 프로젝트를 겉포장으로 쓴다. <strong>빌드도 의존성 설치도 필요 없다 — 받은 프로젝트에서 <code>git status</code>를 실행하면 감염이 시작</strong>된다.</li>
+                <li><strong>두 번째 경로:</strong> 12월 9일 한 웹사이트가 가짜 '검증·복구' 프롬프트를 띄워 명령 붙여넣기를 유도했다. macOS 방문자에게는 OtterCandy, Windows 방문자에게는 <strong>별도 백도어</strong>를 내려줬다.</li>
+                <li><strong>피해:</strong> 최소 1명이 해당 사이트 방문 후 <strong>약 7,000달러</strong> 손실을 신고했다.</li>
+                <li><strong>주의:</strong> <code>git status</code>·<code>git clone</code> 후 저장소 훅과 설정이 실행되는 경로가 실제로 쓰인다. 지원 절차에서 <strong>신뢰할 수 없는 저장소는 격리 VM에서만</strong> 열 것.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/malicious-git-projects/" target="_blank">Cybersecurity News - North Korea-Linked Hackers Use Malicious Git Projects and ClickFix to Spread OtterCandy</a></p>
+
+            <h2>12. Banco do Brasil 겨냥 Firefox 악성 확장 19개 — 9개월에 걸쳐 뱅킹 트로이로 진화</h2>
+            <p>Socket은 브라질 Banco do Brasil 기업 고객을 노린 <strong>Firefox 확장 19개</strong>를 찾아냈다. 모두 Mozilla 공식 부가기능 사이트에 '로그인 문제 진단 도구'로 위장해 게시됐고, 설치되면 <strong>인터넷뱅킹 자격증명·세션 쿠키·일회용 코드</strong>를 수집한다.</p>
+            <ul>
+                <li><strong>규모:</strong> 폐기용 개발자 계정 <strong>19개</strong>, 공개 버전 <strong>89개</strong>, 게시 기간 <strong>2026년 2월 11일~12월 7일</strong>. 확장당 하루 평균 사용자 <strong>53명</strong>.</li>
+                <li><strong>표적:</strong> <code>autoatendimento.bb.com[.]br</code> 기업 인터넷뱅킹. 확장 개발자 이메일 중 다수가 <code>@bb[.]com[.]br</code>을 사칭했고, 하나는 Mozilla가 8월에 차단했다.</li>
+                <li><strong>진화:</strong> 9개월 동안 코드가 단순 <strong>로그인 요청 스니퍼</strong>에서 <strong>원격 조종 가능한 man‑in‑the‑browser 트로이</strong>로 성장했다.</li>
+                <li><strong>실무:</strong> 브라우저 확장은 기업 정책으로 허용 목록만 설치되게 하고, 뱅킹 도메인에 붙는 확장 권한(<code>webRequest</code>·쿠키 접근)을 주기적으로 감사할 것.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html" target="_blank">The Hacker News - 19 Malicious Firefox Extensions Target Corporate Banking Passwords</a> / <a href="https://cybersecuritynews.com/firefox-add-ons/" target="_blank">Cybersecurity News - 19 Rogue Firefox Add-ons Masquerade as Bank Support Tools</a></p>
+
+            <h2>13. iOS 27.3 — Private Relay IP 유출 회귀, 같은 업데이트에 Apple 결함 347건 수정</h2>
+            <p>Apple이 12월 14일 발표한 <strong>iOS 27.3</strong>이 <strong>iCloud Private Relay의 실제 IP 유출 결함을 다시 들여왔다</strong>. 연구자 Talal Haj Bakry와 Tommy Mysk는 이를 '회귀'라고 부르며 WebTransport 경로로 기기 IP가 노출된다고 밝혔다. 같은 업데이트에는 Chrome에서 이미 악용된 결함을 포함해 <strong>347개 취약점</strong> 수정이 들어 있다.</p>
+            <ul>
+                <li><strong>Private Relay:</strong> Safari가 WebTransport 연결을 프록시 밖으로 열어 실제 IP가 드러난다. 원래 <strong>CVE-2026-65352(CVSS 4.3)</strong>로 iOS 26.6.1·macOS 26.6.2(8월)에서 수정됐고 iOS 27.2.1까지 유지되다 <strong>27.3에서 재발</strong>했다. 8월 당시 DNS 프리페치·WebAuthn Related Origin Requests도 같은 문제로 지적됐다.</li>
+                <li><strong>수정 범위:</strong> 보안 권고 <strong>10건, 고유 CVE 347개</strong>. macOS Golden Gate·Sequoia·Tahoe에 <strong>323개</strong>(그중 <strong>20개는 앱이 루트 권한</strong>, <strong>9개는 Gatekeeper 우회</strong>), iOS·iPadOS <strong>159개</strong>(모바일 고유 16개), visionOS 117개(전용 1개), Xcode 3개.</li>
+                <li><strong>실악용:</strong> <strong>CVE-2026-125350(libxslt)</strong>은 Chrome 사용자 대상 실제 악용이 확인돼 11월 9일 Chrome에서 먼저 패치됐다. Apple은 자사 사용자 대상 악용 증거는 없다고 밝혔다.</li>
+                <li><strong>실무:</strong> iOS 27.3은 보안 면에서 반드시 적용하고, <strong>민감한 추적 방지가 필요한 사용자는 Private Relay 의존을 재검토</strong>할 것. 새 기능인 Safari 'Global Privacy Control'는 별개로 켜 둘 만하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html" target="_blank">The Hacker News - Apple iOS 27.3 Brings Back iCloud Private Relay Bug</a> / <a href="https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/" target="_blank">SecurityWeek - Vulnerability Exploited in Chrome Among 347 Fixed by Apple</a></p>
+
+            <h2>14. 12월 패치 운영 — TPM 없는 Windows 11에서 멈춤·성능 저하, 시작 실패 긴급 핫패치</h2>
+            <p>Microsoft가 12월 패치 후속 대응을 이어가고 있다. <strong>TPM 2.0이 없는 VDI 환경</strong>의 Windows 11에서 <strong>높은 CPU 사용과 멈춤</strong>이 보고돼 서비스 경보를 냈고, 별도로 12월 핫패치 설치 기기의 <strong>시작 실패</strong>에 대한 긴급 핫패치를 배포했다.</p>
+            <ul>
+                <li><strong>증상:</strong> 작업 관리자에서 <code>svchost.exe</code>의 높은 CPU, 시작·로그인 지연, 앱·입력 무응답. 이벤트 뷰어에 <code>KeyPreGenTask</code> 실패가 <strong>0x80090010</strong> 또는 <strong>0x80090030</strong>으로 반복 기록된다.</li>
+                <li><strong>원인 범위:</strong> TPM이 없거나 일부 <strong>서드파티 vTPM</strong> 구성이 있는 기기. MS는 임시 우회로 <strong>TPM 2.0 활성화</strong>를 제시하며 조사 중이라고 밝혔다.</li>
+                <li><strong>시작 실패:</strong> <strong>KB5135659·KB5143587·KB5143900</strong> 12월 핫패치가 설치된 기기의 부팅 문제에 대해 대역외(out‑of‑band) 핫패치가 배포됐다.</li>
+                <li><strong>실무:</strong> 중앙 관리 콘솔에서 <strong>핫패치 채널 기기 목록</strong>을 뽑아 부팅 실패 보고 여부를 확인하고, VDI 골든 이미지는 TPM/vTPM 설정을 고정할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/" target="_blank">BleepingComputer - Microsoft warns of freezes, performance issues on PCs without TPM</a> / <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/" target="_blank">BleepingComputer - Microsoft pushes emergency hotpatch for Windows startup issues</a></p>
+
+            <h2>15. EU, 슈퍼마켓 냉동기 공격에 이란 제재 — IRGC-CEC 사이버부대·개인 3명</h2>
+            <p>EU 이사회가 12월 14일 유럽 슈퍼마켓 <strong>냉장·냉동고 공격</strong>에 연루된 이란인 3명과 이란 <strong>IRGC-CEC</strong> 내 사이버 부대를 제재했다. 10월 11~12일 <strong>700개 넘는 매장</strong>의 냉동기 온도가 <strong>50°C</strong>까지 올라갔고, 11월 초에는 프랑스 <strong>100여 매장과 혈액은행</strong>이 2차 공격을 받았다.</p>
+            <ul>
+                <li><strong>귀속:</strong> 프랑스는 10월 공격을 IRGC-CEC 산하 <strong>Shahid Kaveh</strong>로 지목했다. 이 조직은 <code>CyberAv3ngers</code>·<code>Mr Soul</code>·<code>Soldiers of Solomon</code> 등 핵티비스트 페르소나를 함께 쓴다.</li>
+                <li><strong>피해:</strong> 이사회는 냉동 시스템 교란과 소수력 설비 공격으로 <strong>금전 피해·재고 손실·최소 15건의 화재</strong>가 발생했다고 밝혔다.</li>
+                <li><strong>함의:</strong> 온도 제어기 같은 <strong>OT 장비의 기본 비밀번호·미패치 펌웨어</strong>가 여전히 표적이다. 소매·물류 냉동 설비를 인터넷에서 분리하고 원격 접속 경로를 인벤토리화할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/eu-sanctions-iranian-hackers-over-supermarket-refrigerator-attacks/" target="_blank">SecurityWeek - EU Sanctions Iranian Hackers Over Supermarket Refrigerator Attacks</a></p>
+
+            <h2>16. CVE 동향 — 12-12~12-15 나흘간 1,851건, 10.0점은 MCP 서버·라우터·IP 카메라</h2>
+            <p>NVD에 <strong>12월 12~15일</strong> 게시된 항목은 <strong>1,851건</strong>이다. 이 중 <strong>CRITICAL 117건</strong>, HIGH 577건, MEDIUM 767건, LOW 100건이며 <strong>290건은 아직 등급이 없다</strong>(채점 지연). 상위 10건은 모두 10.0점이고 구성이 <strong>AI 에이전트용 MCP 서버</strong>, 라우터·IP 카메라·VoIP 장비다.</p>
+            <table>
+                <tr><th>점수</th><th>CVE</th><th>제품</th><th>결함 지점</th></tr>
+                <tr><td>10.0</td><td>CVE-2026-152979</td><td>mcp-atlassian 0.22.0~0.23.1</td><td><code>UserTokenMiddleware</code> 인증 우회로 <strong>무인증 도구 실행</strong></td></tr>
+                <tr><td>10.0</td><td>CVE-2026-77126</td><td>RTI Connext Professional (Web Integration Service)</td><td>외부 제어 포맷 문자열</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-152161 / 152160 / 152159 / 152158</td><td>Netis NC63 3.0.0.3327</td><td>진단 도구·Wake‑on‑LAN·<code>skk_set.cgi</code>·<code>netis.cgi</code> (4건)</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-151937</td><td>DrayTek Vigor2962/3910/3912 ≤ 4.4.6.3</td><td>관리 인터페이스</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-152164</td><td>D-Link AQUILA PRO AI M60</td><td><code>/usr/bin/httpd</code> flupl 모듈 업로드</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-152163</td><td>D-Link DIR-629 1.03.B01</td><td>UPnP SSDP (<code>ssdpcgi_main</code>)</td></tr>
+                <tr><td>10.0</td><td>CVE-2026-151623</td><td>Linksys E2500 2.0.00.001</td><td><code>httpd</code> <code>http_passwd</code> 처리</td></tr>
+            </table>
+            <ul>
+                <li><strong>패턴:</strong> 상위 10건 중 <strong>7건이 라우터·IP 카메라·IoT</strong>, 1건이 <strong>MCP 서버</strong>다. 인터넷에 열린 관리 UI와 임베디드 펌웨어가 여전히 최대 공급원이다.</li>
+                <li><strong>새 축:</strong> <strong>mcp-atlassian</strong>은 AI 에이전트가 사내 도구에 붙는 통로다. <code>UserTokenMiddleware</code>가 토큰을 검증하지 않아 <strong>무인증으로 도구 호출</strong>이 가능하다. 0.23.1 이상으로 즉시 올리고, MCP 서버를 인터넷에 노출하지 말 것.</li>
+                <li><strong>센서블:</strong> Netis NC63 한 모델에서 10.0점이 4건 — EOL 임베디드 장비는 개별 패치보다 <strong>교체 판단</strong>이 빠르다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152979" target="_blank">NVD - CVE-2026-152979</a></p>
+
+            <h2>17. CISA KEV — 신규 2건(vCenter·ONLYOFFICE), 마감 지난 8건 방치</h2>
+            <p>CISA KEV 카탈로그는 <strong>1,828건</strong>이다. 12월 15일 <strong>신규 2건</strong>이 등재됐고 마감은 모두 <strong>12월 18일</strong>이다. 반면 이미 마감이 지난 항목이 <strong>8건</strong> 남아 있다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>비고</th></tr>
+                <tr><td>12-18</td><td>CVE-2026-123903</td><td>Broadcom VMware vCenter Server</td><td>vmdir 인증 우회, 원격 무인증</td></tr>
+                <tr><td>12-18</td><td>CVE-2026-142119</td><td>ONLYOFFICE Workspace</td><td>Linux/Mono ViewState 무결성 검증 실패</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-23871</td><td>WhatsApp</td><td>크래프트된 미디어로 IP 노출</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-144435</td><td>F5 AI Guardrails / Red Team</td><td>SSRF</td></tr>
+                <tr><td>12-24</td><td>CVE-2026-0342</td><td>Palo Alto PAN-OS</td><td>SAML 서명 검증 오류</td></tr>
+                <tr><td>지남 12-14</td><td>CVE-2026-140097</td><td>Vite</td><td>실제 악용 확인</td></tr>
+                <tr><td>지남 12-13</td><td>CVE-2026-136858 / 147577 / 105519</td><td>TeamCity / FortiAnalyzer·FortiManager / Windows IIS</td><td>3건 경과</td></tr>
+                <tr><td>지남 12-12</td><td>CVE-2026-52910 / 142748 / 145717 / 131530</td><td>Linux BPF / .NET / F5 BIG‑IP APM / Cisco SEG</td><td>4건 경과</td></tr>
+            </table>
+            <ul>
+                <li><strong>세는 법:</strong> 경과는 표 행이 아니라 CVE 개수로 <strong>8건</strong>(12-14 1건 + 12-13 3건 + 12-12 4건). 예정은 5건이다.</li>
+                <li><strong>우선순위:</strong> <strong>CVE-2026-142748(NemesIIS)</strong>은 자기 확산 웜까지 나왔고 6번 항목의 Trend Micro 침해 원인이다. vCenter는 가상화 관리 평면이라 노출 여부와 무관하게 최우선.</li>
+                <li><strong>확인:</strong> 인벤토리에 없는 KEV 제품이 나오면 자산 관리 공백으로 보고 별도 스캔을 돌려라.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>18. [트렌드] 공격의 주체가 'AI 에이전트'로 — 사람 손보다 빠른 6시간, 103분, 18초</h2>
+            <p>오늘 소재를 관통하는 축은 <strong>자동화된 에이전트 공격</strong>이다. Citrix NetScaler에서는 단일 AI 펜테스트 에이전트가 <strong>6시간</strong> 동안 정찰·설정 탈취·바인드 셸까지 수행했고, DEUTZ 사건에서는 ARTEX 파생 에이전트 프레임워크가 <strong>103분에 7개 버전</strong>의 탈취 스크립트를 갈아 끼웠다. Hostile Harbor는 M365 장악에 <strong>18초</strong>를 쓴다.</p>
+            <ul>
+                <li><strong>탐지의 변화:</strong> 사람은 한 번에 한 단계만 밟는다. 에이전트는 정찰·권한 확인·이그레스 테스트·변조를 한 세션에서 연속 수행한다. <strong>동일 출처의 짧은 간격 다단계 행동</strong>을 상관 규칙으로 잡아야 한다.</li>
+                <li><strong>공급망의 재정의:</strong> Bex는 <strong>CI 로그와 GitHub App 신원</strong>을, DEUTZ는 <strong>업데이트 서버 호스팅 계정</strong>을, mcp-atlassian은 <strong>AI 도구 커넥터</strong>를 경계로 삼았다. Signing·화이트리스트 같은 전통적 신뢰 앵커가 <strong>에이전트의 작업 공간</strong>으로 흡수됐다.</li>
+                <li><strong>보안 업체도 표적:</strong> Trend Micro조차 IIS 자산 5만 개를 점검하고 일본 리소스 서버 침해를 인정했다. "보안 벤더라서 안전"은 성립하지 않는다.</li>
+                <li><strong>공통 우선순위:</strong> ① 인터넷 노출 관리 UI(SVM·IIS·vCenter·MCP) 확인, ② CI 로그·빌드 자산의 시크릿 노출 점검, ③ 에이전트·CI용 계정 권한 축소와 단기 토큰.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank">The Hacker News - Suspected AI Agent Exploits Citrix NetScaler</a> / <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank">BleepingComputer - DEUTZ SerDia supply chain attack</a></p>
+
+            <h2>19. 오늘의 실무 체크리스트</h2>
+            <p>오늘 나온 사안만으로 바로 확인할 항목을 순서대로 정리했다.</p>
+            <ul>
+                <li><strong>1) NemesIIS(CVE-2026-142748):</strong> IIS·ASP.NET 자산 전수 패치(마감 경과). 자기 확산 웜이 <strong>80·443 포트, 512 스레드</strong>로 /16 대역을 훑는다. 파트너 포털류 비밀번호 재설정.</li>
+                <li><strong>2) vCenter(CVE-2026-123903)·ONLYOFFICE(142119):</strong> 12-18 마감. vmdir 인증 우회는 무인증 원격이라 가상화 관리 평면 노출부터 확인.</li>
+                <li><strong>3) MCP·AI 커넥터:</strong> mcp-atlassian <strong>0.23.1 이상</strong>. MCP 서버를 인터넷에 열지 말고, 서비스 계정은 도구 단위로 최소 권한.</li>
+                <li><strong>4) CI 시크릿:</strong> Bex 캠페인 기준으로 <strong>빌드 로그</strong>가 유출 창구다. 공개 저장소의 Actions 로그 보존 기간·가시성과 Hetzner/kubeconfig/age 키 노출 여부를 점검.</li>
+                <li><strong>5) Citrix SVM:</strong> 14.1‑73.64 / 13.1‑64.43(NDcPP 13.1‑37.296) 이상. SVM 관리 인터페이스 외부 노출 차단.</li>
+                <li><strong>6) NetScaler·Citrix PoC 악용 흔적:</strong> 3개 로테이팅 IP, 6시간 세션 — 경계 장비 로그에서 비정상 설정 조회· 바인드 셸 시도 검색.</li>
+                <li><strong>7) Apple·Windows:</strong> iOS 27.3 적용(347 CVE, libxslt 실악용분 포함)하되 <strong>Private Relay IP 유출 회귀</strong>는 별도 판단. TPM 없는 VDI는 <code>KeyPreGenTask</code> 0x80090010/0x80090030 이벤트 확인.</li>
+                <li><strong>8) 사용자 측 위협:</strong> 배송·설치 과정에서 온 '진단 도구 설치'·'검증 명령 붙여넣기' 요구는 거부. Trezor 배송 데이터 유출은 <strong>사칭 피싱</strong>으로 이어진다.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - KEV Catalog</a> / <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
