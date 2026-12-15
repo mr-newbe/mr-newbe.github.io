@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - Cylinder3D (CUHK · Inceptio · ShanghaiTech, CVPR 2021 Oral): '3D 복셀이 2D 투영을 못 이긴 이유는 커널이 아니라 격자였다' — 균일 큐브의 빈 셀 61%를 원통 89%로 바꾸고 비대칭 3×1×3 커널로 SemanticKITTI val 58.1→65.9·test 67.8(1위) (피인용 934회 · ⭐959 · Apache-2.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        pre { background: #0b1220; padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border-color); }
+        pre code { background: none; padding: 0; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - Cylinder3D (CUHK · Inceptio · ShanghaiTech, CVPR 2021 Oral): '3D 복셀이 2D 투영을 못 이긴 이유는 커널이 아니라 격자였다'</h1>
+            <p class="date">2026-12-15</p>
+        </header>
+
+        <div class="content">
+<h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>논문:</strong> <em>Cylindrical and Asymmetrical 3D Convolution Networks for LiDAR Segmentation</em> — <strong>CVPR 2021 (Oral)</strong>, pp. 9934–9943 · DOI 10.1109/CVPR46437.2021.00981 · 8 pages · arXiv 2011.10033 (v1, 2020-11-19)</li>
+                    <li><strong>저자/소속:</strong> Xinge Zhu* · Hui Zhou* · Tai Wang · Hongsheng Li · Dahua Lin (<strong>CUHK</strong>) / Fangzhou Hong (<strong>Nanyang Technological University</strong>) / Yuexin Ma (<strong>ShanghaiTech</strong>) / Wei Li (<strong>Inceptio</strong>) — 8명, *동등 기여</li>
+                    <li><strong>코드:</strong> xinge008/Cylinder3D · <span class="hl">⭐959</span> · 🍴185 · 열린 이슈 57 · <strong>Apache-2.0</strong> · Python 22개 / 95 KB · 생성 2020-08-02 · 기본 브랜치 <code>master</code> 최신 커밋 2022-06-28 · 저장소 푸시 2023-04-05 · 릴리스 0건 · 기여자 5명(xinge008이 32커밋) (2026-12-15 조회)</li>
+                    <li><strong>피인용:</strong> <span class="hl">934회</span>(OpenAlex) / 812회(Semantic Scholar, influential 126) — CVPR 2021 게재 후 5년</li>
+                    <li><strong>실측 채택:</strong> 인용 상위가 점유·3D 백본 계보 — Point Transformer V3(피인용 1,786) · FCOS3D(1,024) · TPVFormer(721) · SurroundOcc(618) · OccFormer(513) · RPVNet(475)</li>
+                    <li><strong>실행:</strong> PyTorch &gt;= 1.2 + <code>spconv==1.2.1</code>(CUDA 10.2로 테스트) + torch-scatter · <code>config/semantickitti.yaml</code> 수정 → <code>sh train.sh</code> · SemanticKITTI 사전학습 가중치 Google Drive/바이두 배포 · 데모 <code>python demo_folder.py</code></li>
+                    <li><strong>한 줄 요약:</strong> 실외 라이다는 <strong>멀수록 희박</strong>하다. 균일한 큐브 복셀은 이 분포를 무시해 3D 컨볼루션이 2D 투영을 이기지 못하게 만들었다. 저자들은 격자를 <strong>원통 좌표(480×360×32)</strong>로 바꿔 빈 셀 비율을 61%에서 <strong>89%</strong>로 올리고, 커널을 <strong>3×1×3 + 1×3×3</strong> 비대칭으로 쪼개 SemanticKITTI val mIoU를 58.1에서 <strong>65.9</strong>, test를 <strong>67.8</strong>까지 올렸다. 그 시점 리더보드 1위였고, 지금은 점유·3D 백본 논문들이 가장 많이 인용하는 라이다 분할 백본이다.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>이 블로그는 라이다 인지의 두 갈래를 이미 다뤘다. <a href="autonomous-2026-10-24.html">RangeNet++(10-24)</a>는 점군을 레인지 이미지로 펴서 2D CNN으로 밀었고(당시 SemanticKITTI 52.2), <a href="autonomous-2026-11-28.html">SECOND/spconv(11-28)</a>는 복셀의 99.5%가 빈칸이라는 사실 위에서 희소 컨볼루션을 세웠다. Cylinder3D는 그 사이의 질문 하나를 정면으로 붙든 논문이다 — <strong>"3D 복셀에 3D 컨볼루션을 쓰면 왜 2D 투영보다 못한가?"</strong> 답은 네트워크 용량도, 깊이도 아니었다. <em>격자</em>였다.</p>
+            <p>구조는 네 부품이다. ① 원통 분할(Cylindrical Partition) ② 비대칭 3D 컨볼루션(Asym-CNN) ③ 차원 분해 문맥 모델링(DDCM) ④ 포인트 단위 정제(PR). 저자들은 이 넷을 SemanticKITTI와 nuScenes 양쪽에서 하나씩 떼어내며 측정했고, 그 ablation 표가 이 논문의 논지 그 자체다.</p>
+
+            <h3>반전 1 — 3D 복셀은 2D 투영을 이기지 못했다</h3>
+            <ul>
+                <li><strong>저자들의 첫 시도가 실패였다:</strong> 논문 서두는 이렇게 적는다 — "우리는 3D 복셀화와 3D 컨볼루션 네트워크를 실외 라이다 점군에 직접 적용해 보았고, 성능 향상이 <em>매우 제한적</em>임을 발견했다." 이 한 문장이 논문 전체의 출발점이다.</li>
+                <li><strong>Fig. 1b의 순위가 그 증거다:</strong> SemanticKITTI test mIoU — RangeNet++ 52.2 · RandLA-Net 53.9 · PolarNet 54.3 · SAD 55.9 · <strong>3DVoxel 58.5</strong> · Cylinder3D 67.8. 정규 3D 복셀은 2D 투영 계열을 6.3포인트 앞섰지만, 그 58.5에서 67.8까지가 논문이 벌어들인 몫이다.</li>
+                <li><strong>원인은 실내·실외의 가정 차이:</strong> 실내 점군은 밀도가 균일하고 범위가 좁다. 실외 라이다는 <strong>멀수록 급격히 희박</strong>해진다. 그런데 기존 3D 복셀화는 점군을 균일하다고 가정하고 같은 크기의 큐브로 자른다. 그래서 대부분의 셀이 빈칸이 되고, 그 위의 3D 컨볼루션은 빈 셀에 커널을 낭비한다.</li>
+                <li><strong>숫자 하나가 논지를 끝낸다:</strong> Fig. 1a 기준으로 점이 들어 있는 셀의 비율은 큐브 분할 <strong>61%</strong>, 원통 분할 <strong>89%</strong>. 멀리 있는 영역만 보면 큐브가 원통보다 <strong>약 6배</strong> 더 비어 있다.</li>
+            </ul>
+            <blockquote>"An important reason is the property of the outdoor point cloud, namely sparsity and varying density." — 초록. 라이다 분할의 병목을 <em>모델</em>이 아니라 <em>샘플링 격자</em>에서 찾은 문장이다.</blockquote>
+
+            <h3>반전 2 — 격자를 원통으로 바꾸면 3D가 이긴다</h3>
+            <ul>
+                <li><strong>원통 좌표로 세 축을 자른다:</strong> 점 (x, y, z)를 (ρ, θ, z)로 옮겨 반지름·방위각·높이로 분할한다. 멀리 있는 영역은 셀이 커지므로 <em>거리에 따라 격자가 적응</em>한다. 논문은 두 데이터셋 모두에서 <strong>480 × 360 × 32</strong>(반지름 × 방위각 × 높이) 표현을 쓴다. 원통을 0도에서 펼쳐(unroll) 평범한 3D 텐서로 만든 뒤 3D 컨볼루션을 그대로 돌리는 구조다 — 2D 투영처럼 위상(topology)을 버리지 않으면서 밀도 불균형만 흡수한다.</li>
+                <li><strong>격자만 바꾼 대가가 +2.9포인트:</strong> SemanticKITTI val에서 3D 복셀 베이스라인 58.1 → 원통 분할만 적용 61.0. 논문은 "about 3% gain"이라고 적는다.</li>
+                <li><strong>커널을 쪼갠다:</strong> 정규 3×3×3 커널(가중치 27개) 대신 <strong>3×1×3</strong>과 <strong>1×3×3</strong> 두 커널을 쌓는다(18개). 이는 (1) 차·트럭·오토바이처럼 축에 정렬된 물체 분포에 맞춰 <em>수평·수직 뼈대(kernel skeleton)</em>에 가중치를 몰아 주고, (2) 정규 큐브 커널보다 연산·메모리를 줄인다.</li>
+                <li><strong>비대칭만으로 +2.6포인트, 희박 물체에서 그 이상:</strong> 같은 원통 격자 위에서 정규 residual 61.0 → 높이를 뺀 1D 비대칭 62.0 → 제안한 3×1×3 + 1×3×3 <strong>63.8</strong>. 논문은 truck·person·motorcycle 같은 인스턴스 클래스에서 <strong>약 10%</strong>의 이득이 나온다고 적는다 — 희박 클래스가 비대칭 커널의 직접적인 수혜자라는 뜻이다.</li>
+            </ul>
+            <table>
+                <thead>
+                    <tr><th>비대칭 residual 블록 변형 (SemanticKITTI val)</th><th>커널</th><th>mIoU</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Regular residual block</td><td>3×3×3</td><td>61.0</td></tr>
+                    <tr><td>1D-Asymmetrical residual block (높이 없음)</td><td>3×1×1 + 1×3×1</td><td>62.0</td></tr>
+                    <tr><td class="hl">Asymmetrical residual block (제안)</td><td class="hl">3×1×3 + 1×3×3</td><td class="hl">63.8</td></tr>
+                </tbody>
+            </table>
+            <p class="date">논문 Table 4 기준. 세 변형 모두 원통 분할 위에 쌓은 결과다(즉 격자 이득 61.0은 이미 포함).</p>
+
+            <h3>반전 3 — 복셀 라벨은 원래 손실적이다</h3>
+            <ul>
+                <li><strong>파티션 기반 방법의 운명:</strong> 원통이든 큐브든 셀 하나에 라벨 하나를 붙인다. 한 셀에 차와 사람이 같이 들어가면 둘 중 하나는 버려진다. 논문은 Fig. 6에서 "다수결 인코딩이든 소수결 인코딩이든 이상적인 인코딩의 <strong>100% mIoU 상한</strong>에 도달하지 못한다"는 것을 보인다 — 즉 <em>격자를 고쳐도 남는 손실</em>이 있다.</li>
+                <li><strong>① DDCM — 문맥을 저랭크 3개로 분해:</strong> 전역 문맥 특징은 랭크가 높아야 한다. 텐서 분해 이론에 따라 <strong>랭크-1 커널 3개</strong>로 저랭크 특징을 뽑아 합치는 방식으로 고랭크 문맥을 만든다. 이득 <strong>+1.4%p</strong>(63.8 → 65.2).</li>
+                <li><strong>② PR — 복셀 예측을 다시 점으로 되돌린다:</strong> 점-복셀 매핑 테이블로 복셀 특징을 점 단위로 투영하고, 3D 컨볼루션 <em>직전</em>의 점 특징과 융합해 최종 라벨을 낸다. 이득 <strong>+0.7%p</strong>(65.2 → 65.9). 이득은 작지만 학습 비용이 거의 없고, 손실 인코딩 위에 얹는 마지막 보험이다.</li>
+                <li><strong>손실함수는 두 항:</strong> 복셀 단위(가중 교차엔트로피 + Lovász-Softmax)와 점 단위(가중 교차엔트로피)의 합 <code>L = L_voxel + L_point</code>. Adam, 초기 학습률 1e-3.</li>
+            </ul>
+            <table>
+                <thead>
+                    <tr><th>SemanticKITTI val 누적 ablation</th><th>mIoU</th><th>증분</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Baseline (3D 복셀 + 3D CNN)</td><td>58.1</td><td>—</td></tr>
+                    <tr><td>+ Cylindrical partition</td><td>61.0</td><td>+2.9</td></tr>
+                    <tr><td>+ Asymmetrical 3D CNN</td><td>63.8</td><td>+2.8</td></tr>
+                    <tr><td>+ DDCM</td><td>65.2</td><td>+1.4</td></tr>
+                    <tr><td class="hl">+ Point-wise refinement (PR)</td><td class="hl">65.9</td><td class="hl">+0.7</td></tr>
+                </tbody>
+            </table>
+            <p class="date">논문 Table 3 기준. 네 부품이 모두 붙어야 65.9가 된다.</p>
+
+            <h3>반전 4 — 1등은 표 위에서만 1등이다</h3>
+            <ul>
+                <li><strong>67.8은 포스트프로세싱·TTA가 포함된 숫자다:</strong> 논문 Table 1 캡션은 "모든 결과는 문헌에서 가져온 것이며 post-processing, flip &amp; rotation test ensemble 등이 적용됐다"고 직접 밝힌다. 단일 패스 검증 성능은 <strong>65.9</strong>, 리더보드 제출 수치는 <strong>67.8</strong>. 두 숫자를 섞어 인용하면 다른 논문과 비교가 성립하지 않는다.</li>
+                <li><strong>nuScenes에서도 이긴다:</strong> val mIoU 76.1로 RangeNet++ 65.5 · PolarNet 71.0 · Salsanext 72.2를 <strong>4~7포인트</strong> 앞섰다. 논문 초록의 표현은 "about 4%".</li>
+                <li><strong>분할 밖으로 일반화:</strong> 자체로는 panoptic 분기가 아니라 <em>파티션 + 백본을 갈아끼우는</em> 부품이라는 주장을 실험으로 보인다. 파노픽틱(PQ) 56.4 vs KPConv+PV-RCNN 51.7, 3D 검출은 SECOND 31.6 mAP/46.8 NDS → SECOND+CyAs <strong>36.4/51.7</strong>, SSN 46.3/56.9 → 47.7/58.2.</li>
+                <li><strong>그리고 시점이 적혀 있다:</strong> arXiv 주석은 "CVPR 마감 전까지 리더보드 1위"라고 못 박고, README는 2022년 시점에 "multiscan 1위, nuScenes 챌린지 2위(mIoU 0.779, fwIoU 0.899, 10Hz)"를 주장한다. 5년 뒤에도 리더보드 1위라는 뜻은 아니다 — 1위 자리는 점유·멀티스캔 계열이 가져갔다.</li>
+            </ul>
+            <table>
+                <thead>
+                    <tr><th>SemanticKITTI test (논문 Table 1)</th><th>방식</th><th>mIoU</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>RangeNet++</td><td>2D range image</td><td>52.2</td></tr>
+                    <tr><td>PolarNet</td><td>2D polar BEV</td><td>54.3</td></tr>
+                    <tr><td>SqueezeSegV3</td><td>2D range image</td><td>55.9</td></tr>
+                    <tr><td>KPConv</td><td>포인트 직접</td><td>58.8</td></tr>
+                    <tr><td>Salsanext</td><td>2D range image</td><td>59.5</td></tr>
+                    <tr><td>FusionNet</td><td>3D 복셀</td><td>61.3</td></tr>
+                    <tr><td>KPRNet / TORANDONet</td><td>2D+포인트 / 멀티뷰</td><td>63.1</td></tr>
+                    <tr><td>SPVNAS</td><td>NAS 3D</td><td>66.4</td></tr>
+                    <tr><td class="hl">Cylinder3D</td><td class="hl">원통 3D + 비대칭 CNN</td><td class="hl">67.8</td></tr>
+                </tbody>
+            </table>
+            <p class="date">모두 문헌 보고값(표 캡션: post-processing·TTA 포함). 2D 투영 계열 최고가 59.5, 3D 복셀 계열이 61~66, Cylinder3D 67.8.</p>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <blockquote>"we found that the improvement obtained in this way is quite limited. An important reason is the property of the outdoor point cloud, namely sparsity and varying density." — 초록. 이 문장은 "3D가 2D보다 낫다"는 상식을 <em>조건부</em>로 바꿔 놓았다.</blockquote>
+            <ul>
+                <li><strong>CVPR 2021 Oral + 리더보드 1위:</strong> 저장소 설명과 README가 CVPR 2021 Oral, SemanticKITTI semantic(단일·멀티스캔) 및 panoptic 1위를 명시한다. arXiv 주석도 같은 주장을 시점과 함께 적는다.</li>
+                <li><strong>인용의 성격이 '백본'이다:</strong> OpenAlex 934 · Semantic Scholar 812(influential 126). 상위 인용 논문이 Point Transformer V3(1,786) · FCOS3D(1,024) · TPVFormer(721) · <a href="autonomous-2026-10-30.html">SurroundOcc(618)</a> · OccFormer(513) · RPVNet(475)로, <em>점유 예측과 3D 백본</em> 계보가 원통 격자를 그대로 가져다 쓴다. 이 블로그가 다룬 <a href="autonomous-2026-09-14.html">TPVFormer(09-14)</a>·SurroundOcc(10-30)가 Cylinder3D를 인용하는 논문이다.</li>
+                <li><strong>후속작이 가볍게 이겼다:</strong> README의 첫 뉴스가 PVKD(CVPR 2022) — "훨씬 높은 성능의 경량 Cylinder3D"이며 저장소(cardwing/Codes-for-PVKD, ⭐507, MIT, 2024-05 푸시)가 따로 있다. 원본을 그대로 쓰기보다 증류(distillation) 버전을 쓰라는 것이 저자들의 안내다.</li>
+                <li><strong>자율주행에서 바로 쓰는 자리:</strong> ① 주행 장면 라이다 시맨틱 분할 백본 ② 점유 예측·3D 검출의 인코더로 격자만 교체 ③ 3D 컨볼루션 네트워크를 처음 설계할 때 "균일 격자 vs 적응 격자"의 기준선 ④ SemanticKITTI 리더보드 비교표의 기준 행.</li>
+                <li><strong>한계와 반론:</strong> ① <em>저장소가 2022-06-28 이후 멈췄다</em> — 최신 커밋이 README 수정, 릴리스 0건, 열린 이슈 57, 기여자 5명, <code>spconv==1.2.1</code>+CUDA 10.2 고정이라 2026년 환경에서 빌드가 곧 일이다 ② <em>67.8은 TTA 포함</em>, 단일 패스는 65.9 ③ <em>1위 주장은 시점 한정</em>("until CVPR DDL")이고 2022년 README 문구를 지금 인용하면 과장 ④ <em>파노픽틱 분기는 저장소에 없다</em>(README TODO 미체크) ⑤ <em>nuScenes 챌린지는 2위</em>였고, 그 뒤 점유·멀티스캔 계열이 리더보드를 가져갔다 ⑥ <em>분할 전용</em>이라 검출·계획까지는 별도 검증(Table 6)이 필요하다.</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>이 논문의 진짜 기여는 "원통 격자"라는 트릭이 아니라 <strong>음의 결과를 양의 결과로 바꾼 절차</strong>다. 저자들은 3D 복셀 + 3D 컨볼루션이 2D 투영을 못 이긴다는 <em>실패</em>를 먼저 보고, 왜인지(밀도) 측정하고(89% vs 61%), 그 원인에 맞춰 격자와 커널을 하나씩 바꿔 58.1 → 65.9까지 4단계로 쌓았다. "3D가 2D보다 낫다"는 명제를 믿는 대신, <em>어떤 가정이 깨졌는지</em>를 찾은 것이다.</p>
+            <p>설계 규칙으로 옮기면 넷이다. 첫째, <strong>표현이 inductive bias다</strong> — 같은 라이다, 같은 라벨에서 격자 선택 하나가 3포인트를 만든다. 둘째, <strong>희박함은 격자 크기로 흡수하라</strong> — 거리에 따라 셀을 키우면 빈 셀 비율이 61%에서 89%로 올라간다. 셋째, <strong>커널 모양을 물체 모양에 맞춰라</strong> — 3×3×3을 3×1×3 + 1×3×3으로 쪼개는 것만으로 61.0 → 63.8이고, 희박 인스턴스 클래스에서 이득이 10%까지 커진다. 넷째, <strong>격자·커널·문맥·정제를 따로 재라</strong> — DDCM +1.4, PR +0.7처럼 작은 부품도 표로 남겨야 무엇이 실제로 일했는지 안다.</p>
+            <p>이 블로그가 <a href="autonomous-2026-10-24.html">RangeNet++(10-24)</a>에서 "투영은 3D 위상을 버린다", <a href="autonomous-2026-11-28.html">SECOND/spconv(11-28)</a>에서 "복셀의 99.5%는 빈칸이다"를 다뤘다면, Cylinder3D는 그 두 문장 사이에 놓인 질문 — <em>빈칸을 희소 컨볼루션으로 건너뛸 것인가, 격자 자체를 바꿀 것인가</em> — 에 대한 두 번째 답이다. 같은 시기 두 접근(spconv는 2018, Cylinder3D는 2020)이 지금 점유 예측 모델들의 백본 목록에서 나란히 보인다는 것이, 이 질문에 정답이 하나가 아니라는 증거다.</p>
+
+            <p>원문: <a href="https://arxiv.org/abs/2011.10033" target="_blank">https://arxiv.org/abs/2011.10033</a></p>
+            <p>코드: <a href="https://github.com/xinge008/Cylinder3D" target="_blank">https://github.com/xinge008/Cylinder3D</a></p>
+            <p>후속: <a href="https://github.com/cardwing/Codes-for-PVKD" target="_blank">https://github.com/cardwing/Codes-for-PVKD</a> (PVKD, CVPR 2022)</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+        </div>
+    </div>
+</body>
+</html>
