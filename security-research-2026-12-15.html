@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔑🕵️ [최신] Harvesting Private Keys at Internet Scale (arXiv 2612.18307, 2026) — ‘서명 100억 개를 훑으니 개인키 410,566개’: 약한 논스로 카르다노 지갑 779개·비트코인 $6.46M이 열렸다</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --border-color: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        header { border-bottom: 2px solid var(--border-color); padding-bottom: 24px; margin-bottom: 32px; }
+        h1 { font-size: 1.75rem; line-height: 1.45; color: #f1f5f9; margin-bottom: 12px; }
+        .date { color: var(--text-muted); font-size: 0.92rem; }
+        h2 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin: 36px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2 i { margin-right: 8px; }
+        h3 { font-size: 1.08rem; color: #cbd5e1; margin: 24px 0 10px; }
+        p { margin-bottom: 16px; }
+        ul, ol { margin: 0 0 18px 24px; }
+        li { margin-bottom: 10px; }
+        strong { color: #f8fafc; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
+        code {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-family: 'SF Mono', Consolas, 'Liberation Mono', monospace;
+            font-size: 0.88em;
+            color: #7dd3fc;
+        }
+        pre {
+            background-color: #0b1220;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+        }
+        pre code { background: none; border: none; padding: 0; color: #cbd5e1; }
+        .paper-info {
+            background-color: rgba(56, 189, 248, 0.06);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+        .paper-info strong { color: var(--accent-color); }
+        .note {
+            background-color: rgba(250, 204, 21, 0.07);
+            border-left: 4px solid #facc15;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 9px 12px; text-align: left; }
+        th { background-color: rgba(56, 189, 248, 0.1); color: #e0f2fe; }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .back-link {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 12px 22px;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .back-link:hover { background-color: var(--accent-hover); color: #0f172a; text-decoration: none; }
+        @media (max-width: 640px) {
+            .container { padding: 22px; }
+            h1 { font-size: 1.35rem; }
+            table { font-size: 0.82rem; }
+            th, td { padding: 6px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔑🕵️ [최신] Harvesting Private Keys at Internet Scale (arXiv 2612.18307, 2026) — ‘서명 100억 개를 훑으니 개인키 410,566개’: 약한 논스로 카르다노 지갑 779개·비트코인 $6.46M이 열렸다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-15 · 카테고리: Research (최신 논문 · 응용 암호 · 디지털 서명 · 인터넷 전역 측정)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures<br>
+        <strong>저자:</strong> Samson Umezulike · Fabian Bäumer · Sebastian Strasda · Sebastian Schinzel · Marcus Brinkmann · Fabian Ising (Fraunhofer SIT·ATHENE / Ruhr University Bochum / Münster University of Applied Sciences / HNFIZ Cybersecurity, Germany)<br>
+        <strong>출처:</strong> arXiv:2612.18307 [cs.CR], 2026년 12월 11일 제출 (v1, 18쪽) — <strong>NDSS 2027 accepted</strong><br>
+        <strong>분야:</strong> 응용 암호 · 디지털 서명(ECDSA·Schnorr·EdDSA) · 논스 편향/재사용 · 격자 공격 · 인터넷 전역 측정 · 블록체인·DNSSEC·TLS/SSH<br>
+        <strong>키워드:</strong> nonce reuse · biased nonce · cross-key nonce reuse · ECDSA · BIP340 Schnorr · EdDSA · hidden number problem · lattice attack · Taproot · Cardano · DNSSEC<br>
+        <strong>인용:</strong> OpenAlex 기준 0회 (2026-12-15 조회 — 제출 4일 된 신작으로, 대신 NDSS 2027 채택으로 검증된 논문입니다)<br>
+        <strong>원문:</strong> <a href="https://arxiv.org/abs/2612.18307" target="_blank" rel="noopener">arXiv 초록 페이지</a> · <a href="https://arxiv.org/html/2612.18307v1" target="_blank" rel="noopener">전문 HTML</a> · <a href="https://arxiv.org/pdf/2612.18307" target="_blank" rel="noopener">PDF</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — “표준이 이미 막아놨다”는 말을 100억 개로 반박하다</h2>
+    <p>ECDSA·Schnorr·EdDSA는 모두 <strong>서명마다 새로 만드는 일회용 비밀값(nonce)</strong>에 의존합니다. nonce가 한 번이라도 노출되거나 재사용되면 개인키가 <em>산술적으로 즉시</em> 풀립니다. 그래서 표준은 오래전부터 “충분한 난수로 뽑아라(RFC 6979 같은 결정적 생성 포함), 비밀값에서 결정적으로 유도하라(EdDSA)”고 지시해 왔습니다. 많은 사람이 이 지시가 사실상 문제를 닫았다고 생각합니다.</p>
+    <p>이 논문은 그 가정을 측정으로 부숩니다. 저자들은 <strong>10,696,664,061개의 서명</strong>(약 107억 개)을 7개 소스에서 모아 논스 생성 실패를 기계적으로 찾아냈고, 그 결과 <strong>410,566개의 개인키</strong>를 복구했습니다. 복구된 키가 보유한 금액은 약 <strong>660만 달러</strong>이며, 그중 <strong>98%가 비트코인 Taproot 키 678개</strong>의 지갑에 몰려 있습니다(≈102.83 BTC, ≈$6,463,174). 저자들 표현대로 <strong>Schnorr와 EdDSA를 이 규모로 분석한 첫 연구</strong>입니다.</p>
+
+    <h2><i class="fa-solid fa-calculator"></i> 배경 — 논스 하나가 키 전체를 무너뜨리는 산수</h2>
+    <ul>
+        <li><strong>재사용(nonce reuse)</strong>: 서명식은 <code>s = k⁻¹(h + r·d) mod n</code>입니다. 같은 <code>k</code>로 두 메시지를 서명하면 미지수 <code>k</code>와 개인키 <code>d</code>에 대한 방정식 두 개가 생기고, 연립해서 <code>d</code>를 바로 뽑습니다. 다른 키라도 <em>같은 <code>k</code></em>를 쓰면 <strong>그 키들 전부</strong>가 함께 털립니다.</li>
+        <li><strong>편향(biased nonce)</strong>: nonce의 상위/하위 몇 비트가 고정되어 있거나(예: 6비트), 특정 위치의 바이트가 편향되면 서명 몇십 개만으로 <strong>Hidden Number Problem</strong>을 격자(lattice)로 환원해 키를 계산할 수 있습니다. 1998년 Bleichenbacher, 2001년 Howgrave-Graham–Smart 계열의 고전 공격입니다.</li>
+        <li><strong>결정적 생성도 안전하지 않다</strong>: RFC 6979이나 EdDSA의 “비밀값 기반 유도”는 <em>난수 생성기 품질</em> 문제를 없애지만, 구현이 비밀 접두사(prefix)를 빼먹거나 <code>k = d</code>처럼 엉뚱한 값을 넣는 <strong>코드 버그</strong>는 그대로 남습니다. 그런 서명도 <em>검증은 통과</em>하므로 아무도 눈치채지 못합니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-database"></i> 무엇을 모았나 — 7개 소스, 107억 개 서명, 60개 커브</h2>
+    <p>수집 대상은 <strong>TLS, SSH, DNSSEC, Bitcoin, Ethereum, Solana, Cardano</strong> 7개 소스입니다. Certificate Transparency 로그는 키 다양성이 낮아 제외했고, Ripple은 전체 트랜잭션 기록을 가진 노드가 필요해 비용 대비 산출이 낮다고 판단해 제외했습니다.</p>
+    <ul>
+        <li><strong>규모</strong>: 서명 10,696,664,061개 · 공개키 2,037,900,739개 · 수집 소스 70곳 · 타원곡선 60종. ECDSA 9,468,123,103개, EdDSA 918,677,172개, BIP340 Schnorr 309,833,358개.</li>
+        <li><strong>스트리밍 파이프라인</strong>: 새 서명이 들어올 때마다 단일 서명 공격 → 논스 재사용(전체 코퍼스 대조) → 편향 재평가를 증분으로 돌립니다. 논문은 이 파이프라인도 공개합니다.</li>
+        <li><strong>시간 창 스테핑(stepping window)</strong>: “한때 편향이 있었다가 나중에 고쳐진” 키를 잡기 위해 시점별 구간을 나눠 분석 — 이 방식으로만 <strong>12개</strong>를 더 찾았습니다.</li>
+        <li><strong>편향 탐지의 확장</strong>: 접두/접미사뿐 아니라 임의 바이트 위치, 합성 nonce(BIP340)의 공통값 편향까지. <strong>키당 서명 52개로 6비트고정 편향까지</strong> 탐지할 수 있었습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-bug"></i> 결과 — 410,566개, 세 갈래로 열렸다</h2>
+    <p>복구된 키의 구성은 체계별로 <strong>ECDSA 4,880개 · Schnorr 678개 · EdDSA 405,008개</strong>입니다. 원인별로는 다음과 같습니다.</p>
+    <ul>
+        <li><strong>논스 재사용(같은 키 안 + 키 사이) — 401,608개</strong>: 압도적 다수가 여기서 나옵니다.</li>
+        <li><strong>단일 서명 파괴(single-signature break) — 9,243개</strong>: 서명 하나만으로 키가 나오는 구현 버그.</li>
+        <li><strong>편향 논스 격자 공격 — 1,290개</strong>: 몇십~몇백 개 서명의 편향을 모아 격자로 환원.</li>
+    </ul>
+
+    <h3>① 교차 키 논스 재사용(cross-key reuse) — 카르다노 지갑 779개가 한 번에</h3>
+    <p>이 논문의 가장 흥미로운 발견은 <strong>“한 연산에서 여러 키를 대신 서명하는 구조”</strong>에서 논스가 공유된다는 점입니다. 한 명의 운영자가 여러 키의 서명을 한 번에 처리하면, 그 공유된 nonce 하나가 <em>모든 키</em>를 노출합니다.</p>
+    <ul>
+        <li><strong>Cardano</strong>: UTXO 통합(consolidation) 서명에서 교차 키 재사용 → <strong>키 394,567개 · 지갑 779개</strong> 복구(지갑 잔고는 대부분 비어 있었다고 논문은 적습니다).</li>
+        <li><strong>Solana</strong>: 트랜잭션 수수료 지불자(fee payer) 구조에서 → <strong>키 2,876개</strong>.</li>
+        <li><strong>DNSSEC</strong>: 관리형(managed) 제공자에서 → <strong>키 707개</strong>.</li>
+        <li><strong>TLS 3개, SSH 4개</strong> — “거의 없음”. 즉 문제는 <em>스킴</em>이 아니라 <strong>서명 아키텍처</strong>를 따라갑니다.</li>
+    </ul>
+
+    <h3>② 비트코인 Taproot(BIP340) — 결정적 nonce인데도 678개</h3>
+    <p>BIP340 Schnorr는 비밀값 기반 <em>합성(synthetic) nonce</em>에 보조 난수를 더해 결정적으로 생성하도록 설계됐습니다. “nonce 재사용에 면역”이라고 여겨졌던 스킴인데도, 편향으로 <strong>키 678개</strong>가 복구됐습니다. 이 지갑들이 보유한 <strong>≈102.83 BTC(≈$6,463,174)</strong>가 전체 복구 금액의 <strong>98%</strong>입니다.</p>
+
+    <h3>③ 단일 서명 버그 — <code>SHA512(m)</code>, 그리고 <code>k = d</code></h3>
+    <ul>
+        <li>어떤 EdDSA 구현은 nonce를 <strong><code>SHA512(m) mod ℓ</code></strong>로 계산했습니다 — EdDSA가 요구하는 <em>비밀 접두사(secret prefix)</em>를 통째로 빼먹은 것입니다. 이 버그가 <strong>175,211개 서명</strong>에서 나타났고, 논문은 이것이 이미 공개된 <strong>SecondFi 사고</strong>와 일치한다고 적습니다.</li>
+        <li>비트코인 키 하나는 ECDSA nonce가 <em>서명한 메시지 해시와 정확히 같았습니다.</em></li>
+        <li>키 <strong>40개</strong>는 <strong>개인키 자체를 nonce로</strong> 썼습니다(<code>k = d</code>): DNSSEC 2개, 이더리움 1개, 비트코인 1개는 <code>k = n − d</code>의 부정형.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-scale-balanced"></i> 함의와 한계</h2>
+    <ul>
+        <li><strong>“결정적 생성 = 안전”이 아니다.</strong> BIP340·EdDSA처럼 표준이 nonce 유도를 못박아도, 구현 버그와 서명 아키텍처(일괄 서명)가 그 보장을 뚫습니다. 서명이 <em>유효하게 검증되는</em> 채로 키가 새는 것이 핵심입니다.</li>
+        <li><strong>공격자는 이미 필요한 데이터를 다 갖고 있다.</strong> 서명은 공개 데이터입니다(블록체인 원장, TLS 핸드셰이크, DNSSEC). 탐지도 수집도 “이미 공개된 것을 다시 계산”하는 일입니다.</li>
+        <li><strong>책임 있는 공개가 사실상 불가능하다.</strong> 블록체인의 가명성(pseudonymity) 때문에 취약 지갑 소유자에게 알릴 방법이 없는 경우가 많습니다. 논문은 공개 전략과 윤리적 딜레마를 별도로 논의합니다 — 7자리 금액이 걸린 지갑이 <em>지금도</em> 활성 상태라고 적습니다.</li>
+        <li><strong>한계</strong>: 분석 대상은 선별한 7개 소스이고(CT 로그·Ripple 제외), 값의 대부분은 소수 Taproot 키에 집중되며 Cardano·Solana 지갑은 대개 비어 있었습니다. ECDSA 쪽 대규모 재발견은 2012년 <em>Mining Your Ps and Qs</em>·2019년 Breitner–Heninger 계열의 연장선이고, 이 논문의 새로움은 <strong>Schnorr/EdDSA의 규모·교차 키 재사용·시간 창 편향 탐지</strong>에 있습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 결론 — 세 줄 요약</h2>
+    <ul>
+        <li><strong>서명 107억 개를 훑으니 개인키 41만 개가 나왔다.</strong> 그중 $6.46M(98%)이 비트코인 Taproot 키 678개에 몰려 있었고, 나머지는 카르다노 779개 지갑 등 대부분 빈 지갑이었다.</li>
+        <li><strong>진짜 원인은 난수 품질만이 아니다.</strong> 한 연산에서 여러 키를 대신 서명하는 아키텍처가 nonce를 공유해 키를 통째로 무너뜨렸고(카르다노 394,567키, Solana 2,876키, DNSSEC 707키), TLS·SSH에는 거의 없었다.</li>
+        <li><strong>표준은 구현을 강제하지 못한다.</strong> RFC 6979·BIP340·EdDSA의 결정적 유도조차 버그 하나(비밀 접두사 누락, <code>k=d</code>)로 무력화됐습니다 — 남은 방어선은 주기적 <em>측정</em>입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://arxiv.org/abs/2612.18307" target="_blank" rel="noopener">Harvesting Private Keys at Internet Scale</a> (Umezulike, Bäumer, Strasda, Schinzel, Brinkmann, Ising — Fraunhofer SIT·ATHENE·RUB·Münster UAS·HNFIZ, arXiv:2612.18307v1, 2026-12-11, NDSS 2027) — 소스별 표 I, 결과 §V-A, 교차 키 재사용 §V-C, 단일 서명 파괴 §V-D, 편향 논스 §V-E 수록</li>
+        <li>전문: <a href="https://arxiv.org/html/2612.18307v1" target="_blank" rel="noopener">arXiv HTML 전문</a> · <a href="https://arxiv.org/pdf/2612.18307" target="_blank" rel="noopener">PDF</a></li>
+        <li>배경: <a href="https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger" target="_blank" rel="noopener">Mining Your Ps and Qs (Heninger et al., USENIX Security 2012)</a> — “공개키를 대규모로 훑어 약한 키를 찾는다”는 측정 방법론의 원형 · <a href="https://eprint.iacr.org/2019/023" target="_blank" rel="noopener">Biased Nonce Sense (Breitner–Heninger, 2019)</a> — 편향 nonce와 격자 공격의 선행 연구</li>
+        <li>인용 수: <a href="https://api.openalex.org/works?search=Harvesting%20Private%20Keys%20at%20Internet%20Scale" target="_blank" rel="noopener">OpenAlex</a> 기준 0회 (2026-12-15 조회, 제출 4일 경과)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-12-14.html" target="_blank" rel="noopener">차분 오류 분석(DFA, Biham·Shamir, CRYPTO '97)</a> — 하드웨어 결함으로 DES 키를 뽑는 공격 · <a href="https://mr-newbe.github.io/security-research-2026-12-07.html" target="_blank" rel="noopener">A Cryptanalytic Time-Memory Trade-Off (Hellman, 1980)</a> — “시간은 메모리로 살 수 있다”는 키 복구의 고전</li>
+    </ul>
+    <p>※ 모든 수치는 논문 초록·본문(§I, §IV, §V-A~E)에서 직접 확인했습니다. 10,696,664,061 서명 / 2,037,900,739 공개키 / 70 소스 / 60 커브, 410,566 키(ECDSA 4,880·Schnorr 678·EdDSA 405,008), 원인별 401,608·9,243·1,290, BIP340 678키 ≈102.83 BTC ≈$6,463,174(98%), 카르다노 394,567키·779지갑, Solana 2,876키, DNSSEC 707키, TLS 3·SSH 4, 편향 “6비트·52서명”, <code>SHA512(m)</code> 구현 175,211서명은 각각 본문 해당 절의 값입니다. 인용 0회는 OpenAlex 조회 결과이며, NDSS 2027 채택은 arXiv 주석(comments)의 저자 표기입니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+
+</body>
+</html>
