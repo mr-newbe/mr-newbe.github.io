@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-17</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-17 | <i class="fa-solid fa-tags"></i> Daily News, Cisco ASA, SAP NetWeaver, Dirty Wrap, Oracle24Shell, FortiWeb, Redis, Julia, GitLab, ExifTool, RandReaper, Pendlock, Keenadu, MetLife, OMEGA, Optimizely, Telemancon, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Cisco ASA·FTD CVE-2026-131524 — CVSS 10.0 VPN 결함, 9월에 이미 고쳐졌는데 이제야 공개됐다</h2>
+            <p>Cisco가 <strong>Secure Firewall ASA·FTD</strong>의 최대 심각도 결함 <strong>CVE-2026-131524(CVSS 10.0)</strong>가 실제로 악용되고 있다고 12월 16일 경고했다. 결함은 <strong>VPN 웹 서버</strong>에 있고, 원격 접속 VPN이 켜져 있을 때 구동된다. 로그인 없이 원격에서 <strong>루트 권한 코드 실행</strong> 또는 장치 크래시가 가능하다.</p>
+            <ul>
+                <li><strong>공개가 늦어진 이유:</strong> 수정은 <strong>9월 16일 정기 하드닝 릴리스</strong>에 이미 들어갔다. Cisco의 공개 모델상 하드닝 릴리스의 버그는 개별 CVE 없이 그룹 CVE로 묶이므로, 이 결함에 고유 번호와 권고가 붙은 것은 하루 전이다. 회사는 <strong>11월에 PSIRT가 실제 악용을 인지</strong>했다고만 밝혔다.</li>
+                <li><strong>9월 패치만으로 부족:</strong> 같은 날 공개된 <strong>VPN 결함 4건</strong>은 9월 릴리스에 포함되지 않았고, 그중 하나는 <strong>인증 없이 VPN에 접속</strong>할 수 있게 한다. 9월에 패치한 방화벽도 최신 업데이트가 다시 필요하다.</li>
+                <li><strong>영향 범위:</strong> SSL VPN이 켜져 있거나 IKEv2 원격 접속 VPN의 클라이언트 서비스가 활성인 장치. CVE 레코드는 <strong>ASA 133개 릴리스·FTD 60개 릴리스</strong>를 나열하며 가장 오래된 것은 ASA 9.16.1·FTD 7.0.0이다. 관리 제품인 Secure FMC는 이 5개 결함의 영향을 받지 않는다.</li>
+                <li><strong>악용 이력:</strong> 올해 ASA·FTD VPN 결함이 악용된 것은 세 번째다. 8월·10월 결함은 크래시·리로드까지만 가능했다.</li>
+                <li><strong>대응:</strong> CISA가 KEV에 등재하고 연방기관에 <strong>토요일(12-19)</strong>까지 조치를 요구했으며 포렌식 트리아지 대상으로 표시했다. 패치는 결함만 제거하므로, 노출 상태로 방치된 장비는 <strong>침입 흔적 검토</strong>가 별도로 필요하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank">The Hacker News - Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls</a> / <a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank">BleepingComputer - Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</a></p>
+
+            <h2>2. SAP NetWeaver CVE-2026-120017 — SAML 응답을 위조해 임의 ABAP 사용자로 로그인</h2>
+            <p>Onapsis가 <strong>SAP NetWeaver AS ABAP·ABAP Platform</strong>의 <strong>CVE-2026-120017(CVSS 10.0)</strong>이 실제 공격에 쓰이고 있다고 밝혔다. SAP는 <strong>11월에 이미 패치</strong>했고, Onapsis는 12월 둘째 주에 악용 활동을 탐지했다. 패치 공개까지 약 한 달이 걸린 셈이다.</p>
+            <ul>
+                <li><strong>원인:</strong> SAML 2.0 서비스 프로바이더가 들어오는 <strong>인증 어설션의 서명을 검증하지 않아</strong>, 무인증 공격자가 SAML 인증 응답을 위조해 <strong>권한 계정을 포함한 임의의 ABAP 사용자로 로그인</strong>할 수 있다. 성공하면 전체 시스템 침해로 이어지고 연결된 컴포넌트까지 영향이 번질 수 있다.</li>
+                <li><strong>조건:</strong> 공격자에게 필요한 것은 <strong>ACS(Assertion Consumer Service)</strong> 또는 SAML 2.0을 로그인 방식으로 쓰는 <strong>ICF 서비스</strong>에 대한 접근과 <strong>존재하는 사용자 이름</strong>뿐이다.</li>
+                <li><strong>관측된 공격 순서:</strong> ①대상이 살아 있는 SAP 시스템인지 확인 ②<code>/sap/saml2/sp/metadata</code>에서 SP 메타데이터 다운로드 ③같은 클라이언트의 Fiori 런치패드(<code>/sap/bc/ui2/flp</code>) 요청 ④ACS에 위조 SAML 응답 POST.</li>
+                <li><strong>대응:</strong> 11월 패치 적용 여부를 먼저 확인하고, ACS·SAML 2.0 엔드포인트의 인터넷 노출을 점검한다. CISA KEV에도 12-16 등재돼 마감은 <strong>12-19</strong>다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank">The Hacker News - Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts</a> / <a href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/" target="_blank">SecurityWeek - Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks</a></p>
+
+            <h2>3. Dirty Wrap CVE-2026-145930 — kTLS 결함으로 임의 사용자가 루트, 컨테이너를 빠져나온다</h2>
+            <p>리눅스 커널 <strong>kTLS</strong>의 결함 <strong>CVE-2026-145930</strong>이 공개됐고, <strong>공개 익스플로잇</strong>까지 나왔다. 권한 없는 로컬 사용자가 루트를 얻거나, 조건에 따라 Docker 컨테이너에서 호스트로 탈출할 수 있다. 취약한 코드는 <strong>2018년 12월</strong>로 거슬러 올라간다.</p>
+            <ul>
+                <li><strong>원리:</strong> kTLS에서 TLS 암호화를 커널에 맡길 때, <strong>읽기 권한만 있는 파일</strong>의 <strong>page cache</strong>를 커널이 덮어쓰게 만들 수 있다. 디스크는 그대로이고 메모리의 캐시 사본만 바꿔치기되므로, <strong>재부팅이나 캐시 해제로 원복</strong>되고 디스크 기반 무결성 검사는 탐지하지 못한다.</li>
+                <li><strong>공격 시나리오:</strong> <code>/bin/su</code>의 캐시된 사본을 덮어쓰면, 다음 <code>su</code> 호출이 루트 셸이 된다. 익스플로잇 저자 Juan Agustin Niccolini는 <strong>6개 주요 배포판 계열의 기본 설정</strong>에서 루트를 얻었다고 밝혔고 Ubuntu·Debian·RHEL·Fedora가 포함된다.</li>
+                <li><strong>컨테이너:</strong> 호스트에 <strong>kTLS 모듈이 이미 로드된 경우</strong>에만 탈출이 성공했다. 저자는 Ubuntu 22.04·24.04 기본 Docker 컨테이너에서 추가 권한 없이 <strong>호스트 루트</strong>를 얻었고, 영향을 "호스트 루트가 최대, 컨테이너 간 측면 이동이 최소"로 정리했다.</li>
+                <li><strong>맥락:</strong> 같은 코드의 관련 결함 <strong>CVE-2024-0646</strong>이 2024년 1월 수정됐지만, 그 패치는 더 깊은 결함을 남겼다. 수정 커밋은 2018년 원 코드와 이 불완전한 픽스를 함께 지목한다.</li>
+                <li><strong>상태·우선순위:</strong> 패치는 10월 30일부터 공개 게시됐고 이번 주 지원 커널 전체에 반영됐다. 게시 시점에 공개된 실제 악용 보고는 없다. 원격 공격이 아니므로 <strong>공유 서버·빌드 러너·컨테이너·쿠버네티스 노드</strong>처럼 신뢰되지 않는 사용자가 코드를 실행하는 곳에서 위험하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank">The Hacker News - New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions</a></p>
+
+            <h2>4. Oracle24Shell CVE-2026-127507 — 24년 잠복한 XML DB 결함, 무인증 명령 실행</h2>
+            <p>Oracle Database의 <strong>XML DB</strong>에서 끝내 무인증 명령 실행으로 이어지는 결함이 나왔다. 발견 업체 Xint는 <strong>Oracle24Shell</strong>이라 명명했고, 결함은 <strong>CVE-2026-127507(CVSS 9.8)</strong>로 Oracle이 12월 15일 월간 업데이트에서 수정했다.</p>
+            <ul>
+                <li><strong>원인:</strong> XML DB가 <strong>Authorization 헤더를 파싱</strong>하는 경로에서 정수 언더플로가 나와, DB가 할당한 영역 밖에 <strong>1바이트</strong>를 쓰게 된다. 이 한 번의 쓰기가 DB를 돌리는 <strong>Oracle OS 계정 권한의 명령 실행</strong>으로 이어진다. ZDI의 기술 권고에 따르면 연구진은 <code>Oracle Database Free 23.26.3.0.0</code>(64비트 리눅스)에서 이를 시연했다.</li>
+                <li><strong>24년:</strong> 결함은 Database <strong>9.2.0.1</strong>에 들어와 <strong>23.26.3</strong>까지 남아 있었다. DB의 통상적 로그인 경로가 아니라 XDB의 HTTP 인증 파서에 있었기 때문에 길게 유지됐다.</li>
+                <li><strong>조건·버전:</strong> DB에 대한 <strong>네트워크 접근과 DB 이름</strong>만 있으면 된다(Free 에디션은 기본값으로 존재). 영향 버전은 19.3~19.32, 21.3~21.24, 23.4.0~23.26.3이고 수정본은 <strong>19.33 이상·23.26.4 이상</strong>, 21c는 12월 업데이트(<code>CPU465</code>) 적용이다. 정확한 패치 빌드 번호는 고객 패치 문서에만 있어 <strong>배너만으로는 패치 확인이 안 된다</strong>.</li>
+                <li><strong>12월 CSPU 규모:</strong> Oracle은 <strong>305개 패치</strong>를 발표했고 SecurityWeek 집계로 어드바이저리의 <strong>고유 CVE는 797건</strong>(이 중 약 280건이 위험 매트릭스에 등재)이다. <strong>160개 이상이 무인증 원격 악용 가능</strong>, 40개 패치는 36건의 치명 등급을 해결한다. 제품별로는 Oracle Communications 110, Fusion Middleware 62, E-Business Suite 27, Siebel CRM 21, Analytics·Virtualization 각 15, PeopleSoft 13개다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank">The Hacker News - 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</a> / <a href="https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/" target="_blank">SecurityWeek - Oracle Patches 797 Vulnerabilities With December 2026 CSPU</a></p>
+
+            <h2>5. FortiWeb CVE-2026-142383 — 관리자 계정을 심는 공격이 관측됐다, 발견자는 AI 모델</h2>
+            <p>Fortinet <strong>FortiWeb</strong>의 인증 우회 결함 <strong>CVE-2026-142383(CVSS 9.8)</strong>이 실제 악용에 들어갔다. 공격자는 이 결함으로 <strong>백도어 관리자 계정을 만들고</strong> 장치 설정을 빼내 내부 애플리케이션까지 접근한다.</p>
+            <ul>
+                <li><strong>결함:</strong> 관리 GUI의 <strong>경로 혼동(경로 순회, CWE-22)</strong>으로, 원격 무인증 공격자가 인증을 우회해 <strong>관리자 권한으로 임의 요청</strong>을 실행할 수 있다. Fortinet은 12월 9일 공개·패치했다.</li>
+                <li><strong>발견 경로가 특이하다:</strong> Fortinet 제품보안 연구원 Gwendal Guegniaud가 <strong>Claude Mythos AI 모델</strong>을 이용해 내부에서 찾았다. 벤더가 AI로 결함을 찾고 그 결함이 닷새 만에 실제 공격에 쓰인 사례다.</li>
+                <li><strong>타임라인:</strong> PoC가 12월 13일경 공개됐고, Lava Security는 <strong>12월 15일부터 공격 시도</strong>를 관측했다. 허니팟을 가동한 지 <strong>2시간 이내</strong>에 첫 시도가 들어왔고 <strong>8개 소스</strong>에서 접근했다.</li>
+                <li><strong>관측된 침해:</strong> 루트 admin 계정을 생성해 <strong>패치 후에도 지속 접근</strong>을 확보했고, 12월 16일 한 공격자가 그 계정으로 <strong>SSH 로그인해 2시간 반 넘게</strong> 침입을 이어갔다. SecurityWeek는 TLS 키와 저장된 자격증명 탈취, 내부 피벗도 함께 보고됐다고 전했다.</li>
+                <li><strong>대응:</strong> 패치와 함께 <strong>관리자 계정 목록·SSH 세션 로그</strong>를 직접 확인해야 한다. 계정이 만들어졌다면 패치만으로는 지워지지 않는다. CISA KEV 등재, 마감 12-19.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank">BleepingComputer - Hackers exploit critical FortiWeb flaw to create rogue admin accounts</a> / <a href="https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/" target="_blank">SecurityWeek - Recently Patched FortiWeb Vulnerability Comes Under Attack</a></p>
+
+            <h2>6. Redis 엔지니어 GitHub 계정 2개 탈취 — 리눅스 패키지 서명 키까지 손이 닿았다</h2>
+            <p>공격자가 <strong>Redis 엔지니어 2명의 GitHub 계정</strong>을 이용해 12월 15일(월) <strong>Redis 저장소 9개</strong>에 시크릿을 덤프하는 워크플로를 푸시했다. Redis는 12월 16일 공격을 확인했다. 두 워크플로는 <strong>리눅스 패키지 서명 키</strong>가 있는 빌드 시스템 영역에까지 접근했다.</p>
+            <ul>
+                <li><strong>유출 규모:</strong> Redis는 성명에서 악성 워크플로가 <strong>내부 저장소의 자격증명</strong>을 노출했고, 공격자가 별도로 <strong>고객 데이터베이스 26개의 백업 데이터</strong>를 가져갔다고 밝혔다. 검토한 기록에서는 패키지·컨테이너 이미지 변조가 확인되지 않았고 검토는 계속되고 있다.</li>
+                <li><strong>시작점:</strong> Redis는 침입 시점을 <strong>12월 13일</strong>로 본다. 소프트웨어 테스트 결과를 관리하는 서비스에 접근한 뒤 같은 날 <strong>탈취한 액세스 키</strong>로 저장된 자격증명을 읽었다. 최초 침투 경로는 밝히지 않았고, 저장소 푸시는 특정 엔지니어 계정이 아니라 <strong>탈취된 GitHub 토큰</strong> 탓으로 설명했다.</li>
+                <li><strong>서명 키가 노출된 경로:</strong> StepSecurity는 GitHub 공개 기록으로 사건을 재구성해 <strong>memtier_benchmark</strong>(Redis가 유지·배포하는 부하 테스트 도구)를 지목했다. 12월 8일 릴리스의 서명 작업이 <code>Build</code> 환경에서 <strong>packages.redis.io APT 인덱스 개인키</strong>를 로드했는데, 이 환경은 <strong>어느 브랜치가 쓸 수 있는지도, 누가 승인해야 하는지도 제한하지 않았다</strong>. 일회용 브랜치의 작업이 호출할 수 있었고 공격자 워크플로 두 개가 모두 그 키를 요청했다.</li>
+                <li><strong>왜 중요한가:</strong> 이 키는 Redis 설치 안내가 Debian·Ubuntu 사용자에게 신뢰하라고 알려주는 키고, 패키지가 진본인지 알려주는 인덱스에 서명한다. 키만 복사해 가짜 패키지를 배포하려면 저장소 스토리지에 대한 쓰기 권한도 필요하므로, 키 유출만으로 즉시 배포 가능한 것은 아니다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank">The Hacker News - Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key</a></p>
+
+            <h2>7. Julia CI 시크릿 탈취 — AWS 키 4개·PyPI 토큰 2개, 5월에 뚫린 봉인 키를 재사용했다</h2>
+            <p>Julia 언어의 빌드·배포용 <strong>CI 시스템에서 활성 시크릿이 탈취</strong>됐다. <strong>AWS IAM 액세스 키 4개</strong>와 <strong>PyPI 퍼블리싱 토큰 2개</strong>가 포함되며, 프로젝트 유지진이 이번 주 공개했다. 접근은 차단됐고 유지진은 사용자가 따로 할 일은 없다고 보고 있다.</p>
+            <ul>
+                <li><strong>어떻게 드러났나:</strong> 공개 당일 벡터 검색 업체 <strong>turbopuffer</strong> 보안팀이 Julia AWS 계정의 IAM 사용자가 자사 시스템 접근을 시도했다고 신고했다. 해당 사용자는 CI 스크립트 테스트용이었고, 그 저장소에 <strong>CI 시크릿을 봉인하는 키가 실수로 커밋</strong>돼 있었다.</li>
+                <li><strong>더 큰 문제:</strong> 다른 유출을 스캔하다 <strong>기본 CI의 봉인 키</strong>가 발견됐다. 5월 임의 코드 실행으로 유출된 바로 그 키였고, 팀은 "키가 분리돼 있다고 잘못 알고 있었다". 이 키가 에코시스템 전체 시크릿에 재사용돼 <strong>SciML 벤치마크 저장소 출력</strong>에서 다시 샜다.</li>
+                <li><strong>두 번째 침해:</strong> 올해 두 번째 CI 시크릿 사건이다. 6월 11일 공개 당시 프로젝트는 CI 서비스를 전면 중단했고 7월 3일까지 서명 시크릿을 회전했지만, 봉인 키 재사용 때문에 같은 결함이 되살아났다.</li>
+                <li><strong>공격자 행동:</strong> CloudTrail에는 각 키로 <strong>154~205회</strong>의 API 호출 시도가 찍혔고 대부분 <strong>AWS Bedrock</strong>에서 데이터를 모으거나 추론을 실행하려는 시도였다. 권한이 좁게 설정돼 거의 실패했다. PyPI 토큰 2개는 활성 상태였으나 변조된 산출물·악성 배포는 확인되지 않았고, <strong>로깅 공백</strong> 때문에 패키지 서버 접근 로그 유실 가능성은 배제하지 못했다.</li>
+                <li><strong>규모:</strong> Julia는 누적 다운로드 <strong>1억 회 이상</strong>을 기록한 오픈소스 언어다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank">The Hacker News - Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</a></p>
+
+            <h2>8. GitLab, ExifTool 결함 CVE-2026-151084 긴급 패치 — 이미지 메타데이터로 Perl 코드 실행</h2>
+            <p>GitLab이 Community·Enterprise Edition 보안 업데이트를 내고 <strong>Image::ExifTool</strong> 라이브러리의 치명 결함 <strong>CVE-2026-151084</strong>를 고쳤다. 태그를 복사할 때 이미지 메타데이터의 <strong>특수 제작된 JSON 객체에서 Perl 코드를 평가</strong>하는 결함으로, GitLab 조건에서는 <strong>코드 실행</strong>으로 이어질 수 있었다.</p>
+            <ul>
+                <li><strong>영향:</strong> ExifTool <strong>13.20 이상 13.68 미만</strong>. GitLab CE/EE는 <strong>18.7.0~19.4.12, 19.5~19.5.10, 19.6~19.6.3</strong>이 영향을 받는다.</li>
+                <li><strong>수정:</strong> GitLab은 번들 ExifTool을 갱신해 <strong>19.6.4·19.5.11·19.4.13</strong>에서 해결했고 GitLab.com에도 이미 적용됐다. 공식 리눅스 패키지와 컨테이너 이미지에는 패치된 ExifTool이 들어 있다.</li>
+                <li><strong>셀프 컴파일 설치:</strong> GitLab을 올리는 것과 함께 <strong>ExifTool 13.68 이상</strong>을 직접 확인해야 한다.</li>
+                <li><strong>탐지:</strong> GitLab은 자체 관리 인스턴스용 탐지 규칙을 배포했다. Workhorse 로그에서 <strong>업로드한 JPEG·TIFF의 메타데이터를 제거하는 중 Perl 런타임 오류</strong>로 실패한 ExifTool 실행을 감시한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank">The Hacker News - GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images</a></p>
+
+            <h2>9. RandReaper — 이란 연계 조직이 이스라엘 방산 연계 기업에 UEFI 와이퍼</h2>
+            <p>ESET이 <strong>Rust로 작성된 UEFI 와이퍼 RandReaper</strong>를 공개했다. 이란 연계 조직으로 추정되는 위협 그룹이 방산 연계성이 있는 이스라엘 건설·기기 제조 기업을 노렸고 사건은 <strong>2026년 3월 말</strong>에 발생했다. ESET은 이 활동을 <strong>Rusty Boots</strong>로 추적한다.</p>
+            <ul>
+                <li><strong>동기:</strong> ESET 연구원 Martin Smolár는 알려진 APT에 귀속할 수 없지만 와이퍼의 형태·기능과 표적 선택이 이란 연계 그룹의 악성코드 개발 역량과 맞는다고 밝혔다. 피해자에게 남긴 <strong>히브리어 메시지</strong>의 표현과 이미지로 볼 때 이념적 적대가 동기의 상당 부분으로 보인다.</li>
+                <li><strong>동작:</strong> <strong>RDRAND</strong> 명령으로 만든 난수로 <strong>모든 블록 장치를 덮어쓴다</strong>. CPU가 RDRAND를 지원하지 않으면 아예 삭제하지 않는다. Rust 인스톨러가 먼저 펌웨어 유형을 판별해 최종 와이퍼를 배치하고, 레거시 BIOS 기기에서는 <code>\\.\PhysicalDrive0</code>을 0으로 덮어쓴다.</li>
+                <li><strong>위장:</strong> BleepingComputer는 이 와이퍼가 삭제 작업을 <strong>정상적인 Windows CHKDSK</strong>처럼 보이게 꾸민다고 전했다.</li>
+                <li><strong>미지의 부분:</strong> 초기 침투 벡터와 호스트에서의 실행 방법은 불명이다. 서명되지 않았으므로 <strong>UEFI Secure Boot</strong>가 활성화돼 있으면 차단되며, Secure Boot 우회 흔적도 발견되지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank">The Hacker News - New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</a> / <a href="https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/" target="_blank">BleepingComputer - RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives</a></p>
+
+            <h2>10. Pendlock — '승인된 컴퓨터에서만' 실행되는 Rust 백도어, 환경 키잉으로 샌드박스를 이긴다</h2>
+            <p>Bitdefender가 <strong>승인된 기기에서만 실행되는 Rust 백도어 Pendlock</strong>을 분석했다. <strong>영국과 이탈리아 조직</strong> 두 곳의 침해에서 탐지됐고, 첫 발견은 <strong>2026년 10월</strong>이다.</p>
+            <ul>
+                <li><strong>승인 게이트:</strong> 스테이저가 호스트를 지문 채로 보내면 서버가 이를 <code>pending</code> 상태로 붙잡고, <strong>승인된 경우에만</strong> 본 임플란트를 내려준다. 임플란트는 <strong>새 키로 다시 암호화</strong>되고 스테이저가 보고한 컴퓨터 이름에 고정돼, 다른 기기에서 실행하면 즉시 종료한다.</li>
+                <li><strong>의미:</strong> 서버가 <code>denied</code>로 답하면 페이로드가 나오지 않는다. 샌드박스를 피할 뿐 아니라 다운로드마다 파일이 달라져 <strong>해시 기반 탐지</strong>도 무력화된다.</li>
+                <li><strong>기법:</strong> 컴퓨터 이름·네트워크 공유·볼륨 시리얼 같은 <strong>해당 기기에만 있는 값으로 복호화 키를 만들어</strong> 실행 환경을 제한하는 <strong>환경 키잉(environmental keying)</strong>이다. MITRE ATT&amp;CK도 샌드박스·백신 탐지와 역공학을 어렵게 만드는 기법으로 적고 있다.</li>
+                <li><strong>현장 결과:</strong> 영국 조직에서의 실행 시도는 엔드포인트 보안이 차단했다. 이탈리아 측에서는 실행에 성공했고, 그 과정에서 <strong>같은 인프라를 쓰는 구형 C++ 버전과 Go 기반 리눅스 RAT Orion</strong>이 함께 드러났다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" target="_blank">The Hacker News - New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection</a></p>
+
+            <h2>11. 독일 BSI, 악성코드 자체를 통지 채널로 썼다 — Keenadu 감염 기기 화면에 경고 표시</h2>
+            <p>독일 연방정보보안청(BSI)이 <strong>Keenadu 백도어에 감염된 안드로이드 기기 화면에 직접 경고를 띄우기 시작</strong>했다. Keenadu는 저가 태블릿의 <strong>펌웨어와 사전 설치 앱에 공장 단계부터 들어 있는</strong> 백도어다.</p>
+            <ul>
+                <li><strong>방식:</strong> BSI가 <strong>악성코드 자체에 명령을 보내</strong> 기기 연결을 BSI 서버로 우회해 두고, 악성코드가 화면에 경고를 그리게 했다. BSI가 기기에서 직접 사용자에게 경고한 것은 처음이다. 몇 대에 도달했는지는 밝히지 않았다.</li>
+                <li><strong>싱크홀:</strong> 이 작전은 5월에 시작됐다. BSI는 <strong>BSI법 제16조</strong>에 따라 독일 통신사에 감염 기기와 운영자 제어 서버 사이 트래픽을 BSI 서버로 우회하도록 명령했다. 공격자는 더 이상 해당 기기에 접근하거나 새 악성코드를 밀어넣을 수 없다. 싱크홀로 들어온 연결 시도는 통신사를 통해 사용자에게 통지된다.</li>
+                <li><strong>경고의 형태:</strong> 영어 버전은 "Potential malware has been detected on this device!"로 시작하고 <strong>15초 동안 닫히지 않으며</strong>, 닫아도 상태바에 리마인더가 남는다. 감염이 지속되면 <strong>최소 8시간 후 재표시</strong>된다.</li>
+                <li><strong>사칭 주의:</strong> 진짜 경고는 <strong>아무것도 요구하지 않는다</strong>. 링크 클릭, 비밀번호, 은행 정보를 요구하는 팝업은 BSI 것이 아니다.</li>
+                <li><strong>한계:</strong> 경고는 <strong>아무것도 삭제하지 않는다</strong>. 깨끗한 펌웨어 업데이트가 필요하고, 그 전까지 비밀번호·뱅킹 등 민감한 용도로 쓰지 말아야 한다. 연방정보보호감독관(BfDI)은 악성코드가 데이터를 훔치고 카메라·마이크를 몰래 켤 수 있다고 승인 문서에 적었다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html" target="_blank">The Hacker News - Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself</a></p>
+
+            <h2>12. 미국 보험사 3곳 동시 피격 — MetLife·Athene·Allstate, 한 곳은 'AI 지원 공격' 지목</h2>
+            <p>미국 대형 보험사 세 곳이 같은 주에 침해를 공시했다. <strong>MetLife</strong>는 데이터 노출, <strong>Athene</strong>은 개인정보 접근 정황, <strong>Allstate</strong>는 <strong>"AI가 주도한 사이버공격"</strong>이라며 서비스 중단을 설명했다.</p>
+            <ul>
+                <li><strong>MetLife:</strong> 11월 18일 탐지된 사건이 <strong>미국 그룹 혜택(Group Benefits) 포털</strong>에 영향을 줬다고 12월 15일 SEC에 공시했다. 일부 시스템을 <strong>하루 미만</strong> 내렸다가 복구했고 다른 시스템·고객 의무 이행에는 영향이 없었다고 밝혔다. 1868년 설립, 임직원 4만 6,000명 이상, 전 세계 고객 1억 명 이상. <strong>유출 정보 유형과 규모는 미공개</strong>이며 랜섬웨어·협박 조직의 주장도 없었다.</li>
+                <li><strong>Athene:</strong> 12월 9일 탐지된 침입을 월요일 공시했다. 조사팀은 <strong>상당수 개인의 개인정보에 접근했을 가능성</strong>을 보고 있으나 범위는 아직 불명이다. CEO Grant Kvalheim은 <strong>에이전틱 AI 시대의 공격 속도와 규모</strong>를 언급하면서, 자사가 투자한 <strong>AI 도구가 침입 탐지에 도움이 됐다</strong>고도 했다. 다만 공격자의 AI 활용을 명시적으로 귀속하지는 않았다.</li>
+                <li><strong>Allstate:</strong> 11월 18일 "기술 환경에서의 의심스러운 활동"이 <strong>AI가 주도한 공격</strong>으로 판단된다고 SEC에 제출했다. 앱과 시스템을 오프라인으로 전환하면서 고객 서비스·에이전트 지원·신규 영업이 중단됐고, <strong>11월 23일부터 전국 규모 장애</strong>가 이어져 오클라호마 주 의원들이 개입했다. 12월 1일 대부분 복구됐다고 했지만 <strong>일부 앱·시스템은 여전히 오프라인</strong>이다. AI가 공격에서 어떤 역할을 했는지는 설명하지 않았다. 고객 손실 보상과 연체료 면제를 약속했다.</li>
+                <li><strong>공통점:</strong> 세 곳 모두 <strong>11월 18일~12월 9일</strong> 사이에 탐지됐고, 피해 규모·공격자 귀속은 아직 공개되지 않았다. 같은 기간 Principal Financial도 전 시스템을 내렸다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank">BleepingComputer - Insurance giant MetLife discloses breach of groups benefits portals</a> / <a href="https://www.securityweek.com/cyberattack-wave-hits-us-insurers-as-metlife-athene-allstate-come-forward/" target="_blank">SecurityWeek - Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents</a> / <a href="https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/" target="_blank">BleepingComputer - Allstate blames service disruptions on AI-driven cyberattacks</a></p>
+
+            <h2>13. OMEGA·Hostelworld·Resy — 제3자 모듈, 예약 데이터, 7시간 중단</h2>
+            <p>대형 사건 사이에 묻히기 쉬운 중견 서비스 침해 세 건이 같은 날 나왔다. 세 곳 모두 <strong>고객 데이터 또는 예약 정보</strong>가 걸려 있고, 두 곳은 <strong>피싱으로 이어진다</strong>고 경고했다.</p>
+            <ul>
+                <li><strong>OMEGA:</strong> 스위스 럭셔리 시계 브랜드가 <strong>제3자 컴포넌트의 취약점</strong>으로 고객 개인정보가 노출됐다고 통지했다. 침해된 모듈은 <strong>온라인 스토어와 결제 사업자를 연결</strong>하는 부분이고, 공격자는 <strong>2017~2021년 주문</strong>에 연결된 데이터에 접근했다. 카드 정보·계좌·비밀번호는 유출되지 않았다고 밝혔다. 온라인 스토어를 내리고 취약점을 고친 뒤 <strong>피싱 위험</strong>을 경고하며 MyOmega 계정 비밀번호 변경을 권고했다.</li>
+                <li><strong>Hostelworld:</strong> <strong>12월 10일</strong> IT 시스템 취약점을 악용한 침해로 게스트 예약 정보가 노출됐다. <strong>12월 12일부터 예약 정보가 담긴 피싱 메일</strong>과 왓츠앱 메시지가 확인됐고, 다음 여행 정보로 예약 확인 링크를 누르게 유도했다. 180여 개국 <strong>1만 6,500개 호스텔</strong>을 중개하는 플랫폼이다. 비밀번호·프로필 사진·결제 정보는 제외됐다고 했고, 취약점은 <strong>수시간 내</strong> 해결됐으며 아일랜드 데이터보호기관에 신고했다. 유출 규모와 예약 기간 범위는 공개하지 않았다.</li>
+                <li><strong>Resy:</strong> 아메리칸 익스프레스 계열 레스토랑 예약 서비스가 시스템 의심 활동을 조사한다며 <strong>수요일에 7시간 넘게 서비스가 중단</strong>됐다고 확인했다.</li>
+                <li><strong>공통 교훈:</strong> OMEGA는 <strong>결제 연동 모듈</strong>, Hostelworld는 <strong>예약 데이터</strong>가 각각 침해의 급소였다. 두 곳 모두 "비밀번호·카드는 안전"이라고 안내하지만 <strong>예약·주문 정보 자체가 다음 피싱의 재료</strong>가 된다.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/" target="_blank">BleepingComputer - Luxury watchmaker OMEGA discloses data breach impacting customers</a> / <a href="https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/" target="_blank">BleepingComputer - Hostelworld data breach exposes guest bookings, contact details</a> / <a href="https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/" target="_blank">BleepingComputer - Resy dining reservation service taken offline after security incident</a></p>
+
+            <h2>14. Optimizely 후속 — Coruna·DarkSword iOS 익스플로잇 키트, 브랜드 랜딩 페이지에서 '탭 없이' 실행</h2>
+            <p>11월 18일 다룬 <strong>Optimizely 공급망 침해</strong>의 후속이다. 안티프로드 플랫폼 <strong>ADEX</strong>가 12월 16일, 국제 패션 리테일러와 유럽 소비자 브랜드의 광고 랜딩 페이지가 <strong>iOS 익스플로잇 키트 Coruna·DarkSword</strong>를 서빙하고 있었다고 공개했다.</p>
+            <ul>
+                <li><strong>조건:</strong> 방문자는 <strong>탭도, 리다이렉트도, 다운로드도 필요 없다</strong>. 페이지를 여는 순간 취약한 아이폰을 노린 코드가 로드된다.</li>
+                <li><strong>감염 경로:</strong> 두 브랜드 모두 이미 쓰고 있던 A/B 테스트 도구 <strong>Optimizely Web Experimentation</strong>의 스니펫을 통해 유입됐다. 광고 소재·리다이렉트·서버 측 코드는 <strong>정상</strong>이었고 서드파티 스니펫만 오염됐다. 두 브랜드 스니펫에서 <strong>같은 주입 라인</strong>이 발견됐다.</li>
+                <li><strong>규모:</strong> Report URI는 <strong>178개 조직, 188개 감염 스니펫</strong>을 식별했다. 악성 스크립트는 <strong>암호화폐 지갑 주소를 바꿔치기</strong>하고 <strong>결제 폼에 입력된 카드 정보를 가로채는</strong> 기능도 갖고 있었다.</li>
+                <li><strong>원인:</strong> Optimizely는 자사 <strong>가입 프로세스의 결함</strong>으로 공격자가 관리자를 사칭해 고객 프로젝트의 커스텀 JavaScript 필드를 수정할 수 있었다고 밝혔다.</li>
+                <li><strong>새로 확인된 것:</strong> ADEX의 이번 공개는 실제 브랜드 캠페인에서 <strong>iOS 컴포넌트가 어떻게 동작했는지</strong>에 대한 첫 상세 기술이다. 서드파티 스크립트 하나가 광고 랜딩의 신뢰 경계를 통째로 넘긴 사례다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/coruna-and-darksword-ios-exploit-kits-served-from-major-brand-landing-pages-via-hijacked-optimizely-script-adex-finds/" target="_blank">Cyber Security News - Coruna and DarkSword iOS Exploit Kits Served From Major Brand Landing Pages via Hijacked Optimizely Script, ADEX Finds</a></p>
+
+            <h2>15. Telemancon — 러시아 방산 공급사·군인을 조달 기록으로 유인, 안드로이드 스파이웨어 KisMe</h2>
+            <p>Malspark가 <strong>러시아 방산 공급사를 겨냥한 윈도우 백도어</strong>와 <strong>러시아 군인용 지원 사이트를 위장한 안드로이드 스파이웨어·GPS 추적</strong> 캠페인을 공개했다. 그룹은 <strong>Telemancon</strong>으로 추적된다.</p>
+            <ul>
+                <li><strong>미끼:</strong> 캠페인은 <strong>실제 군 조달 기록</strong>을 유인 자료로 썼다. 인쇄 장비 업체 Severny Press, 이동형 전원 장비 업체 Elektroagregat, 항공 장비 공급사 UAPO를 거명했다. 우크라이나 공무원을 겨냥한 <strong>가짜 군 자금 지원 공문</strong> 캠페인도 함께 확인됐다.</li>
+                <li><strong>노린 정보:</strong> 두 갈래다. ①방산 공급사가 <strong>얼마를 받고 언제 납품하는지</strong> ②군 부대가 <strong>무엇을 필요로 하고 어디에 있는지</strong>.</li>
+                <li><strong>KisMe:</strong> 러시아어로 <strong>'두 사람의 휴대폰을 페어링해 주는 앱'</strong>으로 위장했다. 2023년 12월 <code>wetdesire</code>, 2024년 6월과 2026년 3월 <code>KisMe</code> 빌드가 이어졌다. 연락처·사진·영상 등에 접근할 수 있었다.</li>
+                <li><strong>웹 인프라:</strong> 지원 사이트의 나중 버전은 <strong>방문자 기기를 프로파일링하고 브라우저에 정밀 위치 정보를 요구</strong>했다. Malspark는 공유 인증서로 모바일·웹 인프라를 윈도우 작전과 연결했고, 윈도우 쪽에는 <strong>TMCShell 백도어의 새 버전</strong>이 쓰였다.</li>
+                <li><strong>귀속:</strong> Malspark는 12월 13일 작동 중인 명령 서버를 확인했고 <strong>우크라이나 정렬(중간 신뢰도)</strong>로 평가했다. 특정 정부 기관은 특정하지 않았다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/hackers-target-russian-arms-makers/" target="_blank">Cyber Security News - Hackers Target Russian Arms Makers and Soldiers With Android Spyware and GPS-Tracking Website</a></p>
+
+            <h2>16. Salt Labs — 주요 브랜드 AI 챗봇 20개, 간단한 프롬프트로 가드레일 전부 이탈</h2>
+            <p>Salt Labs 연구진 Eliya Hadad·Roy Kopit이 12월 15일 보고서 <strong>"The Rise and Fall of Guardrails"</strong>에서, 주요 브랜드가 운영하는 <strong>공개 AI 챗봇 약 20개</strong>에서 <strong>7일간</strong> 대화형 가드레일을 우회했다고 밝혔다. <strong>테스트한 모든 시스템이 최소 한 번은</strong> 의도한 역할에서 벗어났다.</p>
+            <ul>
+                <li><strong>관찰된 일:</strong> 이전에 거부했던 질문에 답하거나, <strong>고객용이 아닌 내부 지시문</strong>을 노출했다. 한 항공사 어시스턴트는 역할·주제 제한·데이터 소스가 담긴 <strong>설정 텍스트</strong>를 '내부 구성'이라며 공개했다.</li>
+                <li><strong>표현만 바꾸면 통했다:</strong> 한 여행사 챗봇은 파이썬 코드를 처음엔 거부했다가 요청을 <strong>다르게 표현하자 생성</strong>했다. 게임사 어시스턴트는 API 통합 코드 논의를 거절했다가 이후 <strong>플랫폼 API 도구 제작을 논의</strong>했다.</li>
+                <li><strong>과장은 금물:</strong> 연구진은 기업이 침해를 당했다는 증거는 없다고 밝혔다. 어떤 챗봇도 개인정보·민감정보를 반환하지 않았고, <strong>계정 변경·데이터 접근 권한 검사를 우회</strong>하는 데에도 성공하지 못했다. 연구는 <strong>챗봇이 무엇을 말하는가</strong>에 집중했고, 보고서는 브랜드명·로고·인터페이스를 가상으로 바꿔 익명화했다.</li>
+                <li><strong>실무 함의:</strong> 고객 대면 챗봇의 <strong>시스템 프롬프트는 비밀이 아니다</strong>. 프롬프트에 내부 URL·키·정책 우회 경로를 넣지 말고, 도구 호출 권한은 <strong>대화가 아니라 별도 인증 계층</strong>에서 통제해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/security-guardrails/" target="_blank">Cyber Security News - Researchers Bypass Security Guardrails in 20 Major-Brand AI Chatbots Using Simple Prompts</a></p>
+
+            <h2>17. 오늘의 CVE 대장 — 악용 중인 10.0점 3건이 오늘의 우선순위다</h2>
+            <p>오늘 기사에서 확인된 주요 CVE를 한 표에 모았다. <strong>CVSS 10.0 두 건과 9.8 한 건이 이미 야생에서 악용 중</strong>이고 모두 KEV 마감이 <strong>12월 19일</strong>이다.</p>
+            <table>
+                <tr><th>CVE</th><th>CVSS</th><th>제품</th><th>요지</th><th>상태</th></tr>
+                <tr><td>CVE-2026-131524</td><td>10.0</td><td>Cisco Secure Firewall ASA·FTD</td><td>VPN 웹 서버 힙 버퍼 오버플로, 무인증 원격 루트</td><td><strong>야생 악용</strong>, KEV 12-19</td></tr>
+                <tr><td>CVE-2026-120017</td><td>10.0</td><td>SAP NetWeaver AS ABAP·Platform</td><td>SAML 서명 검증 누락, 임의 사용자로 로그인</td><td><strong>야생 악용</strong>, KEV 12-19</td></tr>
+                <tr><td>CVE-2026-142383</td><td>9.8</td><td>Fortinet FortiWeb</td><td>GUI 경로 혼동으로 인증 우회, 관리자 요청 실행</td><td>악용 관측(12-15~), KEV 12-19</td></tr>
+                <tr><td>CVE-2026-127507</td><td>9.8</td><td>Oracle Database XML DB</td><td>Authorization 헤더 정수 언더플로, 1바이트 OOB 쓰기</td><td>패치 19.33·23.26.4+, 24년 잠복</td></tr>
+                <tr><td>CVE-2026-145930</td><td>—</td><td>Linux kernel kTLS</td><td>page cache 덮어쓰기로 LPE 루트, 컨테이너 탈출</td><td>공개 PoC, 안정 커널 패치 완료</td></tr>
+                <tr><td>CVE-2026-151084</td><td>—</td><td>GitLab 번들 ExifTool</td><td>이미지 메타데이터 JSON에서 Perl 코드 평가</td><td>19.4.13·19.5.11·19.6.4</td></tr>
+                <tr><td>CVE-2026-123903</td><td>9.8</td><td>VMware vCenter Server</td><td>vmdir 인증 우회, PoC 5일 만에 공격</td><td>KEV 12-18, AI 지원 공격</td></tr>
+            </table>
+            <ul>
+                <li><strong>표 읽기:</strong> 점수가 없는 두 건은 벤더·매체가 CVSS를 공개하지 않은 경우다. 결함 유형과 영향 범위로 판단할 것.</li>
+                <li><strong>우선순위:</strong> ①Cisco·SAP·FortiWeb(악용 중, 마감 12-19) ②vCenter(관리 평면, 마감 12-18) ③Oracle(무인증이지만 네트워크 접근 필요) ④Linux kTLS(원격 아님, 빌드 러너 위험) ⑤GitLab.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a> / <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a></p>
+
+            <h2>18. CVE 동향 — 72시간 2,958건, 상위 10건은 어제와 같은 세트</h2>
+            <p>NVD에 <strong>12월 13~16일</strong> 게시된 항목은 <strong>2,958건</strong>이다(수신 2,000건 상한, 958건 미수신). 수신분 2,000건 중 <strong>등급이 붙은 것은 1,828건</strong>으로 <strong>CRITICAL 217 · HIGH 714 · MEDIUM 812 · LOW 85</strong>이고 <strong>172건은 아직 미채점</strong>이다.</p>
+            <ul>
+                <li><strong>상위 10건은 전부 10.0점인데, 어제 표와 같은 세트</strong>다. RTI Connext Professional, mcp-atlassian, Netis NC63 4건, D-Link AQUILA PRO AI M60·DIR-629, DrayTek Vigor2960·3910·3912, Linksys E2500이다. <strong>새로 등재된 10.0점은 없다.</strong></li>
+                <li><strong>구성:</strong> 10건 중 <strong>8건이 라우터·IoT 장비</strong>다. 관리 UI가 인터넷에 노출된 임베디드 장비가 5일째 최상단을 채우고 있다.</li>
+                <li><strong>해석:</strong> 오늘 실제 위험은 NVD 점수 순위가 아니라 <strong>악용이 확인된 10.0점 3건(Cisco·SAP·FortiWeb)</strong>이다. NVD 점수는 새 결함의 유입 속도를 보는 지표이고, 우선순위는 KEV와 벤더 권고로 정하는 것이 맞다.</li>
+                <li><strong>주의:</strong> 창이 하루씩 밀리므로 <code>totalResults</code>를 전날 숫자와 증감 비교하지 않는다. 등급 수치도 최근 24시간분이 채점 전이라 과소집계된다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a></p>
+
+            <h2>19. CISA KEV — 하루에 22건 등재, 12월 19일 마감만 18건</h2>
+            <p>CISA KEV 카탈로그는 <strong>1,850건</strong>(버전 2026.12.16)이다. <strong>12월 16일 하루에 22건</strong>이 새로 등재됐다. 최근 들어 가장 큰 배치이고, 그중 <strong>18건의 마감이 12월 19일(토)</strong>이다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>비고</th></tr>
+                <tr><td>12-17</td><td>CVE-2026-87887</td><td>Acronis Backup</td><td>오늘 마감</td></tr>
+                <tr><td>12-18</td><td>CVE-2026-123903 / 142119</td><td>VMware vCenter / ONLYOFFICE Workspace</td><td>2건, 어제 표의 연속</td></tr>
+                <tr><td rowspan="4">12-19</td><td>CVE-2026-131524 / 120017 / 142383</td><td>Cisco ASA·FTD / SAP NetWeaver / FortiWeb</td><td><strong>악용 중</strong> 3건</td></tr>
+                <tr><td>CVE-2025-29927 / 2024-37152 / 2023-45648 / 2024-38474</td><td>Next.js / Argo CD / Apache Tomcat / Apache HTTP Server</td><td>2023~2025년 CVE 소급 등재</td></tr>
+                <tr><td>CVE-2022-0342 / 2022-26771 / 2022-32793</td><td>Zyxel 방화벽 / Apple 제품군</td><td>2022년 CVE 소급 등재</td></tr>
+                <tr><td>CVE-2026-58072 / 58073 / 86934 / 41225 / 145705</td><td>Veeam VSPC / Claris FileMaker / F5 BIG-IP / Windows</td><td>5건</td></tr>
+                <tr><td>CVE-2025-4576 / 4388 / 46337</td><td>Liferay Portal·DXP / ADOdb</td><td>3건</td></tr>
+                <tr><td>12-30</td><td>CVE-2024-3157 / 2025-4123 / 2025-54249 / 2024-25608</td><td>Chromium / Grafana / Adobe Experience Manager / Liferay</td><td>여유 13일</td></tr>
+            </table>
+            <ul>
+                <li><strong>세는 법:</strong> 12-19 마감은 <strong>표 행이 아니라 CVE 개수로 18건</strong>(3 + 4 + 3 + 5 + 3, 중복 없음). 12-16 등재분은 22건이다.</li>
+                <li><strong>소급 등재가 눈에 띈다:</strong> 2022년 Zyxel 방화벽·Apple 제품군, 2023년 Apache Tomcat, 2024년 Apache HTTP Server·Argo CD·Liferay, 2025년 Next.js·Grafana가 한꺼번에 들어왔다. <strong>오래된 CVE도 다시 자산 대조 대상</strong>이라는 뜻이다.</li>
+                <li><strong>경과:</strong> 최근 마감분(12-07~12-14)만 세도 <strong>15건</strong>이 이미 마감을 넘겼다 — 12-07 3건(Azure APIM·PingIDM 2), 12-09 2건(Danfoss·Mitel MiCollab), 12-10 1건(Exchange), 12-12 4건, 12-13 3건, 12-14 2건(Vite·TYPO3).</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>20. [트렌드] AI가 취약점을 찾고, 공격을 몰고, 통지 채널까지 됐다</h2>
+            <p>오늘 소재를 관통하는 축은 <strong>AI의 양방향 사용</strong>이다. Fortinet 연구원은 <strong>Claude Mythos AI 모델로 FortiWeb 결함을 찾았고</strong>, 그 결함은 PoC 공개 후 이틀 만에 공격에 쓰였다. vCenter에서는 PoC가 공개 5일 만에 <strong>AI 지원 공격</strong>으로 재가공됐다. 반대편에서는 Athene가 자사 AI 도구로 침입을 탐지했고, 독일 BSI는 <strong>악성코드 자체를 경고 표시 채널로 역이용</strong>했다.</p>
+            <ul>
+                <li><strong>AI 지원 공격의 실제 모습:</strong> Hive Pro에 따르면 공격자는 11월 29일 임대한 VPS에서 vCenter PoC를 복제해 <strong>안전 검사와 자동 롤백을 제거</strong>하고 지속 접근 도구로 바꿨다. 첫 악용 후 <strong>69초 만에</strong> LDAP 세션으로 SSO 디렉터리 <strong>1,500여 항목</strong>(사용자·그룹·서비스 주체·ACL·인증서·라이선스 키)을 덤프했고, <strong>Kerberos 마스터 키와 SAML 서명 개인키</strong>까지 뽑아냈다. 관리자 그룹에 <code>svcmon</code> 계정을 만들어 패치 후에도 접근을 유지했다.</li>
+                <li><strong>주장은 검증이 필요하다:</strong> Allstate는 "AI가 주도한 공격"이라 썼지만 <strong>AI의 역할을 설명하지 않았다</strong>. Athene CEO도 에이전틱 AI 시대를 언급하면서 공격자의 AI 활용은 <strong>귀속하지 않았다</strong>. "AI 지원"이라는 표현만으로 위협 등급을 올리지 말고, 로그에서 실제 자동화 징후(짧은 간격의 다단계 행동, 대량 열거)를 확인해야 한다.</li>
+                <li><strong>방어의 역설:</strong> BSI는 감염 기기와 C2 사이 트래픽을 싱크홀로 돌리고 악성코드에 명령을 보내 경고를 띄웠다. 권한을 빼앗는 대신 <strong>공격자의 채널을 빌린</strong> 사례로, 패치가 불가능한 펌웨어 감염에서 쓸 수 있는 드문 수단이었다.</li>
+                <li><strong>대화형 AI의 경계:</strong> Salt Labs는 챗봇 20개 브랜드가 모두 최소 1회 가드레일을 내줬다고 보고했다. 반면 Pendlock은 <strong>승인 게이트</strong>를 사람 대신 서버가 판단하게 만들어 탐지를 피했다. <strong>승인·권한 확인은 대화 레이어가 아니라 별도 계층</strong>에 둬야 한다는 같은 결론이 양쪽에서 나온다.</li>
+                <li><strong>공통 우선순위:</strong> ① 악용 중인 경계 장비(Cisco·SAP·FortiWeb) 12-19 마감 ② vCenter는 패치 후 <strong>신규 관리자 계정·SSO 변경</strong> 확인 ③ AI 도구·CI 시크릿은 <strong>브랜치 제한·수동 승인·단기 토큰</strong> ④ 고객 대면 챗봇에 내부 정보를 넣지 않기.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/" target="_blank">SecurityWeek - Critical VMware vCenter Flaw Exploited in AI-Assisted Attack</a> / <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank">BleepingComputer - FortiWeb flaw exploitation</a> / <a href="https://cybersecuritynews.com/security-guardrails/" target="_blank">Cyber Security News - Salt Labs chatbot guardrails</a></p>
+
+            <h2>21. 오늘의 실무 체크리스트</h2>
+            <p>오늘 나온 사안만으로 바로 확인할 항목을 순서대로 정리했다.</p>
+            <ul>
+                <li><strong>1) Cisco ASA·FTD(CVE-2026-131524):</strong> 9월 하드닝 릴리스만으로는 부족하다. 같은 날 공개된 <strong>VPN 결함 4건</strong>까지 포함한 최신 수정을 적용하고, SSL VPN 또는 IKEv2 원격 접속 VPN이 켜진 장비를 전수 확인. 패치 후 <strong>신규 사용자·설정 변경·비정상 VPN 세션</strong>을 검토.</li>
+                <li><strong>2) SAP NetWeaver(CVE-2026-120017):</strong> 11월 패치 적용 여부 확인, ACS·SAML 2.0 ICF 서비스의 인터넷 노출 차단, <code>/sap/saml2/sp/metadata</code> 외부 조회 흔적과 비정상 ABAP 로그인(권한 계정) 확인.</li>
+                <li><strong>3) FortiWeb(CVE-2026-142383):</strong> 최신 패치 + <strong>관리자 계정 목록과 SSH 로그</strong>를 직접 검토(패치로 계정이 사라지지 않는다). 침해 정황이 있으면 TLS 키·저장 자격증명 교체.</li>
+                <li><strong>4) Oracle(CVE-2026-127507):</strong> 19.33 이상·23.26.4 이상·21c는 12월 CPU(<code>CPU465</code>). <strong>버전 배너가 아니라 고객 패치 문서로 빌드 확인</strong>. XML DB를 외부에 노출한 DB부터 조치.</li>
+                <li><strong>5) Linux kTLS(CVE-2026-145930):</strong> 지원 커널 최신화. 컨테이너 호스트에 <strong>kTLS 모듈이 로드돼 있는지</strong> 확인하고 공유 빌드 러너를 격리. 디스크 무결성 도구로는 탐지되지 않는다(page cache 변조).</li>
+                <li><strong>6) GitLab(CVE-2026-151084):</strong> 19.6.4·19.5.11·19.4.13으로 업그레이드, 셀프 컴파일 설치는 <strong>ExifTool 13.68 이상</strong> 확인, Workhorse의 Perl 런타임 오류 탐지 규칙 적용.</li>
+                <li><strong>7) CI·서명 키:</strong> Redis와 Julia가 모두 <strong>GitHub 토큰·CI 시크릿 경로</strong>로 뚫렸다. Actions 환경에 <strong>브랜치 제한과 필수 승인</strong>을 설정하고, 서명 키는 별도 환경·수동 승인 뒤에만 노출. 봉인된 시크릿 키는 <strong>재사용 금지·주기 회전</strong>.</li>
+                <li><strong>8) 엔드포인트·사용자:</strong> BSI 경고는 링크·비밀번호·계좌를 요구하지 않는다. Keenadu 감염 기기는 펌웨어 업데이트 전까지 금융·비밀번호 용도로 쓰지 말 것. RandReaper 대비 <strong>UEFI Secure Boot 활성</strong> 상태 확인. 여행·쇼핑 예약 정보를 인용한 메시지는 예약 앱에서 직접 확인.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - KEV Catalog</a> / <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
