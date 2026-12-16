@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자율주행 리서치 - evo (Michael Grupp · Rerun, 2017–2026): '같은 궤적, 정렬 플래그 하나로 오차가 391배 달라진다' — SLAM 궤적 평가의 사실상 표준 도구 (⭐4,387 · PyPI 30일 22만 다운로드 · GPL-3.0)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        h3 { color: var(--accent-color); font-size: 1.1rem; margin-top: 26px; margin-bottom: 8px; letter-spacing: 0.01em; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: #0b1220; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+        pre { background: #0b1220; padding: 14px 16px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border-color); }
+        pre code { background: none; padding: 0; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: center; }
+        th { background: #0b1220; color: var(--accent-color); font-weight: 600; }
+        td:first-child, th:first-child { text-align: left; }
+        .hl { color: #7dd3fc; font-weight: 600; }
+        blockquote { margin: 16px 0; padding: 12px 18px; border-left: 3px solid var(--accent-color); background: #0b1220; color: var(--muted-text); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>자율주행 리서치 - evo (Michael Grupp · Rerun, 2017–2026): '같은 궤적, 정렬 플래그 하나로 오차가 391배 달라진다'</h1>
+            <p class="date">2026-12-16</p>
+        </header>
+
+        <div class="content">
+<h2>주제 정보</h2>
+            <div class="paper-info">
+                <ul>
+                    <li><strong>저장소:</strong> <em>MichaelGrupp/evo — Python package for the evaluation of odometry and SLAM</em> · <strong>GPL-3.0</strong> · Python · <span class="hl">⭐4,387</span> · 🍴810 · 열린 이슈 1 · 구독 47 · 기여자 24명 · 생성 2017-09-13 · 기본 브랜치 <code>master</code> 최신 커밋 2026-12-11(<code>Clean up a few more type aliases</code>) (2026-12-16 조회)</li>
+                    <li><strong>개발자:</strong> Michael Grupp — GitHub 프로필은 <strong>Rerun(@rerun-io)</strong> 로보틱스 소프트웨어 엔지니어, München. PyPI 메타데이터의 저자 이메일은 tum.de 도메인이라 2017년 공개 당시 소속이 TUM이었음을 보여준다. 저장소에 <code>--rerun</code> 뷰어 연동이 선택 의존성으로 들어 있는 배경이기도 하다.</li>
+                    <li><strong>배포:</strong> PyPI <span class="hl">128개 릴리스</span> — <code>0.9.4.1</code>(2017-09-13) → <code>1.38.3</code>(2026-12-02) · Python 3.11+ · GitHub Releases는 없다(PyPI가 유일한 배포 채널) · 이 글의 실측도 1.38.3으로 돌렸다</li>
+                    <li><strong>실측 규모:</strong> pypistats <span class="hl">30일 220,151</span> · 7일 45,386 · 1일 7,368회 다운로드 · GitHub 코드 검색 <code>evo_ape</code> <span class="hl">3,896개 파일</span> · dependents 358개 저장소 / 9개 패키지 (2026-12-16 조회)</li>
+                    <li><strong>구성:</strong> CLI 5개 — <code>evo_ape</code>(절대 자세 오차) · <code>evo_rpe</code>(상대 자세 오차) · <code>evo_traj</code>(궤적 분석·플롯) · <code>evo_res</code>(결과 비교·표) · <code>evo_config</code>, 그리고 <code>evo_ipython</code>. 입력 포맷 TUM · KITTI · EuRoC MAV · ROS/ROS2 bag(<code>nav_msgs/Odometry</code>·<code>PoseStamped</code>·<code>TransformStamped</code>·TF 등)</li>
+                    <li><strong>설치:</strong> <code>pip install evo</code> — README는 venv/uv/pipx 안에서 쓰라고 못 박고 <code>sudo pip</code>를 금지한다</li>
+                    <li><strong>한 줄 요약:</strong> SLAM·오도메트리 궤적을 채점하는 CLI 겸 라이브러리. 같은 파일에서 <strong>정렬 옵션 하나만 바꿔도</strong> RMSE가 7.79 m ↔ 1.30 m, 3.17 m ↔ 0.008 m로 바뀐다 — 오차는 궤적의 성질이 아니라 <em>평가 프로토콜의 출력</em>이라는 사실을 도구가 눈앞에 펼쳐 보인다.</li>
+                </ul>
+            </div>
+
+            <h2>핵심 내용</h2>
+            <p>이 블로그는 <a href="autonomous-2026-11-27.html">KISS-ICP(11-27)</a>·<a href="autonomous-2026-12-13.html">KISS-Matcher(12-13)</a>·<a href="autonomous-2026-12-06.html">TEASER++(12-06)</a>·<a href="autonomous-2026-11-17.html">LIO-SAM(11-17)</a> 같은 SLAM 글에서 "상대 위치 오차 0.6%" 같은 숫자를 인용해 왔다. 그 숫자를 만드는 계산이 이 도구다(또는 같은 정의를 손으로 구현한 스크립트다). evo는 2017년에 나와 아홉 해째 유지되는 평가 도구이고, 하는 일은 하나다 — <strong>추정 궤적과 정답 궤적을 받아 오차 통계를 내고, 그 통계를 저장·비교·플롯한다.</strong></p>
+            <p>입력은 텍스트 파일이다. TUM 포맷은 <code>timestamp tx ty tz qx qy qz qw</code> 한 줄, KITTI 포맷은 3×4 행렬 12개 숫자 한 줄(타임스탬프가 없다), EuRoC는 CSV, ROS bag은 토픽에서 자세를 읽는다. 포맷만 맞으면 나머지는 같다 — <code>evo_ape kitti gt.txt est.txt</code> 한 줄이면 통계가 나오고, <code>--save_results est.zip</code>으로 남기면 <code>evo_res results/*.zip</code>이 여러 방법을 나란히 비교하는 표와 상자그림을 만든다.</p>
+
+            <h3>반전 1 — APE와 RPE는 같은 것을 재는 척하지만 다른 질문에 답한다</h3>
+            <ul>
+                <li><strong>APE = 전역 일관성:</strong> <code>evo/core/metrics.py</code>의 클래스 주석은 APE를 "for investigating the <em>global consistency</em> of a SLAM trajectory"라고 정의한다. 각 시점의 자세를 정답과 직접 비교한다 — "끝까지 갔을 때 전체가 얼마나 어긋났나".</li>
+                <li><strong>RPE = 드리프트:</strong> RPE는 "for investigating the <em>odometry drift</em>"다. <code>delta</code>만큼 떨어진 두 자세의 <em>상대</em> 변환을 비교해 "1프레임당 몇 cm, 1 m당 몇 도"를 낸다. 기본값은 <code>--delta 1 --delta_unit f</code>(1프레임)이고 <code>m</code>(미터)·<code>d</code>(도)·<code>r</code>(라디안)로 바꿀 수 있다.</li>
+                <li><strong>기본값이 이미 답을 고른다:</strong> <code>--pose_relation</code>의 기본은 <code>trans_part</code>(병진 부분)다. <code>full</code>(6-DoF 전체 변환)·<code>rot_part</code>·<code>angle_deg</code>·<code>point_distance</code>를 고르지 않으면 회전 오차는 병진 통계에 섞이지 않고 따로 보고되지도 않는다. "ATE 1.2 cm"에는 보통 "<em>병진</em> RMSE 1.2 cm"라는 주석이 생략돼 있다.</li>
+                <li><strong>다른 프로토콜과 섞지 말 것:</strong> KITTI 리더보드의 sAMOTA·MOTA(<a href="autonomous-2026-09-11.html">KITTI, 09-11</a>)나 nuScenes의 NDS는 각 데이터셋 평가 코드가 만든 점수다. evo의 README는 이 점을 "What it's not"에서 먼저 밝힌다 — 재현 도구이지 리더보드 구현이 아니다.</li>
+            </ul>
+
+            <h3>반전 2 — 정렬 플래그가 숫자를 만든다: 7.79 m vs 1.30 m</h3>
+            <p>저장소 <code>test/data</code>에 들어 있는 KITTI 00의 정답과 ORB-SLAM 궤적(둘 다 4,541자세)을 이 글을 쓰면서 같은 머신에서 돌렸다(evo 1.38.3, 2026-12-16). 파일은 그대로 두고 옵션만 바꿨다.</p>
+            <table>
+                <thead>
+                    <tr><th>옵션 (evo_ape kitti)</th><th>RMSE (m)</th><th>mean (m)</th><th>max (m)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>없음 (not aligned)</td><td>7.790</td><td>7.012</td><td>13.459</td></tr>
+                    <tr><td><code>--align_origin</code> (첫 자세만 맞춤)</td><td>7.790</td><td>7.012</td><td>13.459</td></tr>
+                    <tr><td><code>--correct_scale</code> (스케일만)</td><td>7.380</td><td>6.634</td><td>13.109</td></tr>
+                    <tr><td><code>--align</code> (SE(3) Umeyama)</td><td class="hl">1.303</td><td>1.157</td><td>3.588</td></tr>
+                    <tr><td><code>--align --correct_scale</code> (Sim(3))</td><td class="hl">0.938</td><td>0.873</td><td>2.694</td></tr>
+                </tbody>
+            </table>
+            <p class="date">직접 실행 결과(evo 1.38.3, 2026-12-16). <code>--align</code>가 푼 변환은 약 1° 회전 + 3.3 m 이동이었다.</p>
+            <ul>
+                <li><strong>정렬 없음이 7.79 m인 이유:</strong> 두 궤적의 첫 자세는 이미 같다(원점·단위행렬). 그래서 <code>--align_origin</code>은 <span class="hl">아무것도 바꾸지 않았고</span>(7.790 m), 스케일만 보정해도 7.380 m로 거의 줄지 않았다. 가장 큰 오차가 <em>전체 좌표계의 회전·이동</em>에서 왔기 때문이다. Umeyama 한 번으로 7.79 → 1.30 m, 6배.</li>
+                <li><strong>Sim(3) 0.94 m의 함정:</strong> 미터 스케일이 있는 스테레오 궤적에 <code>--correct_scale</code>을 걸면 스케일 오차까지 흡수해 0.938 m가 된다. 눈으로 보기엔 더 좋은 숫자지만 <em>실제 스케일 드리프트를 지운</em> 값이다. 단안 SLAM이 아니면 <code>-s</code>를 쓰지 말아야 할 이유가 이 줄에 있다. 같은 머신에서 SPTAM 궤적은 정렬 없음 9.225 m → <code>--align</code> 3.738 m였다(도구 간 격차 2.9배는 정렬로도 사라지지 않는다).</li>
+                <li><strong>TUM fr2_desk는 391배다:</strong> 정답 20,957자세·ORB 2,893자세의 RGB-D 궤적에서 정렬 없이 <span class="hl">3.174 m</span>, <code>--align</code>을 걸면 <span class="hl">0.008119 m(8.1 mm)</span>. evo의 README가 싣는 TUM 공식 <code>evaluate_ate.py</code> 값 0.008144 m와 0.3% 차이다. 같은 파일에서 나온 두 숫자 중 어느 쪽이 "그 방법의 오차"인지는 정렬 옵션이 결정한다.</li>
+                <li><strong>정렬은 위치로만 맞춘다:</strong> <code>trajectory.py</code>의 <code>align()</code>은 <code>positions_xyz</code>만 넘겨 Umeyama를 푼다. 그래서 회전·이동은 <em>위치</em> 오차를 최소화하도록 정해지고, 그 변환이 6-DoF 전체에 적용돼 회전 오차가 보고된다. <code>full</code> 지표를 읽을 때 알아야 할 순서다. 회전만 따로 정렬하는 옵션은 없다(회전 관계를 재는 <code>rot_part</code>·<code>angle_deg</code>는 있다).</li>
+            </ul>
+            <blockquote>"What it's not: a 1-to-1 re-implementation of a particular evaluation protocol tailored to a specific dataset." — README. KITTI 공식 devkit이나 Argoverse·nuScenes 리더보드 점수를 재현하는 도구가 아니라는 선언이다.</blockquote>
+
+            <h3>반전 3 — 표본은 조용히 잘린다: 2,893 중 2,174</h3>
+            <ul>
+                <li><strong>기본 창이 10 ms다:</strong> 타임스탬프가 있는 포맷(TUM·EuRoC·bag)은 <code>--t_max_diff</code> <strong>0.01초</strong> 안에 있는 자세끼리만 짝짓는다. fr2_desk에서 기본값으로 2,893개 중 <span class="hl">2,174개(75%)</span>만 짝지어졌다 — 719자세가 통계에서 빠졌고, evo는 그 사실을 <code>-v</code>에서 한 줄로 알려준다("Found 2174 of max. 2893 possible matching timestamps").</li>
+            </ul>
+            <table>
+                <thead>
+                    <tr><th><code>--t_max_diff</code></th><th>짝지어진 쌍</th><th>RMSE (mm)</th><th>max (mm)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0.01 s (기본)</td><td>2,174</td><td>8.12</td><td>24.3</td></tr>
+                    <tr><td>0.02 s</td><td>2,225</td><td>8.15</td><td>24.3</td></tr>
+                    <tr><td>0.05 s</td><td>2,295</td><td>8.34</td><td>27.7</td></tr>
+                    <tr><td>0.1 s</td><td>2,347</td><td class="hl">8.72</td><td class="hl">36.3</td></tr>
+                </tbody>
+            </table>
+            <p class="date">TUM fr2_desk(정답 20,957자세 · ORB 2,893자세)에 <code>--align</code>을 걸고 창만 바꿔 직접 실행. 쌍이 173개 늘 때 RMSE는 +7%, max는 +49%가 됐다.</p>
+            <ul>
+                <li><strong>관대한 창 = 큰 오차:</strong> 느슨하게 맞춘 쌍은 시간차만큼 실제로 이동한 거리도 크므로 오차가 커진다. 그래서 "엄격한 창 = 적은 표본", "관대한 창 = 큰 오차"라는 맞바꿈이 생긴다. 어느 쪽이 옳은지는 데이터의 실제 지연 특성이 정한다 — 둘 다 정답이 될 수 있으니 <em>고른 값을 밝히는 것</em>이 유일한 해법이다.</li>
+                <li><strong>KITTI에는 타임스탬프가 없다:</strong> 12개 숫자만 있는 KITTI 포맷은 인덱스로 짝짓는다. 즉 "프레임 수가 같은가"가 전제이고, 프레임이 하나 밀면 표 전체가 거짓말이 된다. 같은 도구가 TUM은 시간으로, KITTI는 순서로 짝짓는다 — 포맷별 함정이다.</li>
+                <li><strong>그래서 실무 규칙:</strong> 표에 "<em>N쌍</em>"을 적고, 그 N이 raw 자세 수와 다르면 <code>--t_max_diff</code>·<code>--t_offset</code>(상수 시각 오프셋)을 먼저 의심하라. evo는 이 조정 옵션을 아예 CLI에 넣어 두었다 — 기본값이 데이터마다 틀릴 수 있다는 것을 저자가 안다는 뜻이다.</li>
+            </ul>
+
+            <h3>반전 4 — 16.75초 → 0.735초: 남의 스크립트를 대체한 경로</h3>
+            <p>TUM RGB-D 데이터셋의 공식 평가 스크립트 <code>evaluate_ate.py</code>가 사실상의 표준이던 시절, evo의 README는 같은 20,957자세 궤적에 두 도구를 나란히 돌린 표를 싣는다(<code>doc/performance.md</code>, 2026-12-16 확인).</p>
+            <table>
+                <thead>
+                    <tr><th>도구 (같은 입력·같은 설정)</th><th>APE RMSE (m)</th><th>실행 시간</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>TUM 공식 <code>evaluate_ate.py</code></td><td>0.008144</td><td>16.753 s</td></tr>
+                    <tr><td><code>evo_ape --align</code></td><td>0.008119</td><td class="hl">0.735 s</td></tr>
+                </tbody>
+            </table>
+            <p class="date">README <code>doc/performance.md</code> 표 그대로(저자 측정, 동일 머신). RMSE 차이 0.3%는 수치적 차이 범위이고, 이 표의 주장은 속도다.</p>
+            <ul>
+                <li><strong>병목은 수식이 아니라 타임스탬프 맞추기였다:</strong> README의 설명은 "evaluate_ate.py가 두 궤적의 타임스탬프 연관에 대부분의 시간을 쓰고, evo의 sync 모듈이 이를 더 효율적으로 구현한다"이다. 23배 차이는 수학이 아니라 <em>전처리</em>에서 나왔다.</li>
+                <li><strong>아홉 해에 128번:</strong> 2017-09-13 첫 배포 이후 2026-12-02까지 릴리스 128개. 최근 네 개는 1.38.0(10-12)·1.38.1(10-21)·1.38.2(11-27)·1.38.3(12-02)이고, 최근 커밋은 타입 별칭 정리와 의존성 잠금 파일 갱신이다 — 새 기능보다 정리·유지보수 국면이다.</li>
+                <li><strong>무게중심은 시각화로 갔다:</strong> README의 데모 이미지 네 장이 전부 궤적·오차 플롯이고, <code>evo_res</code>는 결과 zip 여러 개에서 표(<code>--save_table</code>)와 상자그림·바이올린 그림을 만든다. <code>evo_traj</code>는 OSM 지도 타일 위에 궤적을 겹친다. Rerun 뷰어로 스트리밍하는 <code>--rerun</code>이 선택 의존성으로 붙어 있다(개발자가 Rerun 소속).</li>
+            </ul>
+
+            <h2>왜 유명한가 / 활용 가치</h2>
+            <ul>
+                <li><strong>숫자의 규모:</strong> ⭐4,387 · 🍴810 · 기여자 24 · 열린 이슈 1 · PyPI 30일 220,151회. 2017년생 도구가 2026년 12월 첫 주에도 하루 7,368회 내려받힌다. GitHub 코드 검색에서 <code>evo_ape</code>가 나오는 파일이 3,896개, evo에 의존하는 저장소 358개·패키지 9개.</li>
+                <li><strong>논문 재현성의 부품:</strong> 궤적 평가는 "우리 방법이 0.5%p 더 낫다"를 주장하는 자리이고, 그 주장은 지표 정의·정렬·연관이라는 세 선택 위에 서 있다. evo는 이 셋을 CLI 플래그로 노출해 <em>리뷰어가 같은 명령을 다시 실행</em>할 수 있게 한다. 평가 코드가 부록에 없는 논문의 표를 검증할 때의 표준 대안이다.</li>
+                <li><strong>자율주행에서 바로 쓰는 자리:</strong> ① 라이다·카메라 오도메트리와 SLAM 논문 수치 재현 ② 자사 스택과 오픈소스 베이스라인을 같은 포맷으로 변환해 한 명령으로 비교 ③ ROS bag에서 바로 읽어 <code>nav_msgs/Odometry</code> 토픽 평가 ④ 논문용 표·그림 생성 ⑤ <code>evo_traj</code>로 다중 궤적 지도 위 시각화.</li>
+                <li><strong>한계 1 — 라이선스:</strong> <strong>GPL-3.0</strong>. 평가 도구는 CI 회귀 테스트처럼 상용 파이프라인 안으로 들어오기 쉬운 자리에 놓이므로, 링크·배포 범위를 먼저 검토해야 한다.</li>
+                <li><strong>한계 2 — 리더보드 점수가 아니다:</strong> README가 스스로 밝히듯 특정 데이터셋 프로토콜의 1:1 재구현이 아니다. KITTI devkit의 sAMOTA, nuScenes의 NDS, Argoverse의 minADE를 대신하지 못한다 — 그 점수는 각 데이터셋의 평가 코드가 만든다.</li>
+                <li><strong>한계 3 — 논문이 없다:</strong> 인용은 README의 <code>@misc{grupp2017evo, howpublished=github}</code> 형식뿐이라 피인용 수로 영향력을 잴 수 없다. 그 자리를 코드 검색 3,896파일·dependents 358저장소·월 22만 다운로드가 대신한다. 23배 속도 비교표도 저자 측정이며 독립 벤치마크가 아니다.</li>
+                <li><strong>한계 4 — 정답을 검증하지 않는다:</strong> evo는 두 궤적의 차이만 계산한다. 정답이 RTK-GNSS나 SLAM으로 만들어졌다면 그 오차가 0으로 가정되고, 비교하는 모든 방법이 같은 편향을 공유한다. "정답 대비 3 cm"는 "정답이 옳다면 3 cm"다 — <a href="autonomous-2026-12-04.html">RTKLIB(12-04)</a> 같은 측위 글이 GT의 품질을 다루는 이유다. 참고로 README는 ROS <code>/tf</code> 토픽 판독에만 ROS 설치가 필요하다고 적어 둔다(일반 bag은 <code>rosbags</code> 패키지로 ROS 없이 읽는다).</li>
+            </ul>
+
+            <h2>시사점 및 결론</h2>
+            <p>evo가 유명한 이유는 계산이 아니라 <strong>선택을 드러냈기 때문</strong>이다. 궤적 평가에는 세 개의 손잡이가 있다 — ① 어느 지표인가(<code>evo_ape</code> vs <code>evo_rpe</code>, <code>trans_part</code> vs <code>full</code>), ② 어느 정렬인가(<code>--align</code>·<code>--align_origin</code>·<code>--correct_scale</code>·<code>--n_to_align</code>), ③ 몇 쌍인가(<code>--t_max_diff</code>·<code>--delta</code>·<code>--all_pairs</code>). 이 셋을 적지 않은 숫자는 재현할 수 없고, 재현할 수 없는 숫자는 비교할 수 없다. 391배와 6배는 도구의 버그가 아니라 <em>손잡이를 돌린 결과</em>다.</p>
+            <p>설계 규칙으로 옮기면 넷이다. 첫째, <strong>표에는 옵션과 쌍 수를 적어라</strong> — "ATE RMSE 1.2 cm"보다 "SE(3) Umeyama 정렬, 2,174쌍, 병진 RMSE 1.2 cm"가 논문을 살린다. 둘째, <strong>정렬 없는 숫자와 있는 숫자를 한 표에 섞지 마라</strong> — 7.79 m와 1.30 m는 같은 파일에서 나왔지만 같은 것을 재지 않았다. 셋째, <strong>-s는 단안에만</strong> — 스테레오에 스케일 보정을 걸면 순위가 뒤집힌다. 넷째, <strong>평균이 아니라 max를 같이 봐라</strong> — 창을 넓혔을 때 mean은 5%, max는 49% 늘었다. <a href="autonomous-2026-12-12.html">GTSAM(12-12)</a>에서 "평균이 아니라 최악값"이라고 썼던 이유와 같은 이유다.</p>
+            <p>이 블로그가 <a href="autonomous-2026-12-13.html">KISS-Matcher(12-13)</a>에서 "성공률 100%가 기여이고 정밀도는 G-ICP가 마감한다"고, <a href="autonomous-2026-12-06.html">TEASER++(12-06)</a>에서 "안 되는 곳에서만 갈린다"고 썼을 때도, 그 표를 채운 계산은 결국 이 종류의 궤적 통계다. 도구는 계산을 한 줄로 줄였지만 손잡이는 여전히 사람이 돌린다. <strong>논문을 읽을 때 "어느 지표·어느 정렬·몇 쌍"을 묻는 습관</strong>이 이 도구 하나에서 바로 나온다.</p>
+
+            <p>원문: <a href="https://github.com/MichaelGrupp/evo" target="_blank">https://github.com/MichaelGrupp/evo</a></p>
+            <p>문서·홈페이지: <a href="https://michaelgrupp.github.io/evo/" target="_blank">https://michaelgrupp.github.io/evo/</a> · <a href="https://pypi.org/project/evo/" target="_blank">https://pypi.org/project/evo/</a></p>
+            <p>실측 데이터: <a href="https://github.com/MichaelGrupp/evo/tree/master/test/data" target="_blank">https://github.com/MichaelGrupp/evo/tree/master/test/data</a> (KITTI_00_gt·ORB·SPTAM, fr2_desk)</p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+        </div>
+    </div>
+</body>
+</html>
