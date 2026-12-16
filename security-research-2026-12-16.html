@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪙🕶️ [클래식] Blind Signatures for Untraceable Payments (Chaum, CRYPTO '82) — ‘은행은 서명하지만 내용은 모른다’: RSA 곱셈 하나로 서명자를 눈멀게 하고, 추적 불가능한 전자 동전을 발명하다 (OpenAlex 4,035회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪙🕶️ [클래식] 서명하는 자는 내용을 모른다 — 5쪽 논문이 ‘추적 불가능한 전자화폐’를 발명했다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-16 · 카테고리: Research (클래식 논문 · 암호학 · 전자화폐 · 프라이버시)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Blind Signatures for Untraceable Payments<br>
+        <strong>저자:</strong> David Chaum — 1982년 UC 버클리에서 박사학위를 받고 그해 IACR(국제암호학회)을 창립한 암호학자, 후에 DigiCash를 세움<br>
+        <strong>출처:</strong> Advances in Cryptology — Proceedings of CRYPTO '82 (1982년 8월, 미국 캘리포니아 산타바바라), Plenum Press, 1983, pp. 199–203 (5쪽)<br>
+        <strong>분야:</strong> 암호학 · 전자화폐(e-cash) · 블라인드 서명 · 프라이버시 향상 기술<br>
+        <strong>키워드:</strong> blind signature · untraceable payment · electronic cash · RSA blinding · double spending<br>
+        <strong>인용:</strong> OpenAlex 기준 4,035회 · Semantic Scholar 기준 3,739회 (2026-12-16 조회)<br>
+        <strong>원문:</strong> <a href="https://doi.org/10.1007/978-1-4757-0602-4_18" target="_blank" rel="noopener">Springer (DOI 10.1007/978-1-4757-0602-4_18)</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — 1982년에 이미 “결제 내역이 전부 기록되는 사회”를 걱정했다</h2>
+    <p>오늘날의 디지털 결제는 <strong>가맹점·은행·결제대행사에 완벽한 원장을 남깁니다</strong>. 누가, 언제, 어디서, 얼마를 썼는지가 전부 결합됩니다. 그런데 <strong>1982년</strong>, 현금이 지배하던 시절에 이미 데이비드 차움은 질문을 뒤집어 놓았습니다. “전자 결제에서 <em>현금처럼</em> 위조는 불가능하지만 <em>거래의 연결은 불가능한</em> 돈을 만들 수 있는가?”</p>
+    <p>이 질문에 대한 답이 <strong>블라인드 서명(blind signature)</strong>이고, 이 5쪽짜리 논문이 그 원논문입니다. 저자가 쓴 것은 프로토콜 하나와 그 증명이 전부입니다 — 그런데 이 안에 <strong>전자화폐, 익명 토큰, 프라이버시 패스(RFC 9474·RFC 9578)</strong>의 40년 계보가 들어 있습니다. OpenAlex 기준 <strong>4,035회</strong> 인용.</p>
+    <blockquote>“공개키 암호로 ‘서명’은 이미 가능했다. 차움의 추가 질문은 이랬다 — <strong>서명자는 서명할 내용을 보지 않아도 서명할 수 있는가?</strong>”</blockquote>
+
+    <h2><i class="fa-solid fa-scale-balanced"></i> 그때의 문제 — ‘위조 불가’와 ‘사생활’은 어디서 충돌하는가</h2>
+    <p>전자 결제의 기본 구조는 단순합니다. 은행이 돈에 대해 ‘이것은 내가 발행한 1달러’라고 서명하면, 가맹점은 그 서명을 검증합니다. 문제는 <strong>은행이 모든 거래를 볼 수 있다</strong>는 것입니다. 은행은 당신이 어제 무엇을 샀는지 알고, 그 기록은 다른 기록과 결합됩니다.</p>
+    <p>차움의 접근법은 ‘은행을 믿지 말자’가 아니라, <strong>은행이 할 수 있는 일과 하지 못하는 일을 암호학으로 분리하는 것</strong>입니다. 설계 목표는 세 가지입니다.</p>
+    <ul>
+        <li><strong>위조 불가</strong> — 동전을 만들 수 있는 건 은행뿐이다(은행의 개인키 없이는 서명을 만들 수 없다).</li>
+        <li><strong>연결 불가</strong> — 은행은 <em>자기가 발행한</em> 동전임을 확인할 수는 있지만, 그 동전이 <em>누가 인출한</em> 동전인지, 어느 가맹점에서 쓰였는지 연결할 수 없다.</li>
+        <li><strong>이중지불 방지</strong> — 같은 동전은 한 번만 쓸 수 있다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-eye-slash"></i> 블라인드 서명 — RSA의 곱셈 성질 하나로 ‘눈먼 서명자’를 만든다</h2>
+    <p>핵심 수식은 고작 한 줄입니다. 은행의 공개키를 <code>(e, n)</code>, 개인키를 <code>d</code>라 합시다. 은행의 정상적인 서명은 <code>s = m<sup>d</sup> mod n</code>이고, 누구나 <code>s<sup>e</sup> mod n == m</code>으로 검증합니다. 여기서 RSA의 곱셈 성질 <code>m<sup>d</sup> · r = (m · r<sup>e</sup>)<sup>d</sup> mod n</code>이 그대로 ‘눈가리개’가 됩니다.</p>
+    <ol>
+        <li><strong>지불자가 난수 r을 고른다.</strong> r은 은행도 모르는, n과 서로소인 무작위 값입니다.</li>
+        <li><strong>지불자가 내용을 가린다.</strong> 동전의 일련번호·액면을 나타내는 m에 <code>m' = m · r<sup>e</sup> mod n</code>을 곱해 은행에 보냅니다.</li>
+        <li><strong>은행이 서명한다.</strong> 은행은 <code>s' = (m')<sup>d</sup> mod n</code>을 계산해 돌려줍니다. 은행 입장에서 m'은 <strong>그저 난수</strong>입니다 — r이 균일하게 선택되므로 m'은 m과 무관하게 균일분포를 가집니다.</li>
+        <li><strong>지불자가 눈가리개를 벗긴다.</strong> <code>s = s' · r<sup>-1</sup> mod n = m<sup>d</sup> mod n</code>. 이제 지불자는 <strong>은행의 진짜 서명이 붙은 동전 (m, s)</strong>을 손에 넣습니다.</li>
+    </ol>
+    <p>가맹점은 <code>s<sup>e</sup> mod n == m</code>로 검증만 하면 됩니다. 은행이 나중에 그 동전을 만나면 “내 키로 서명된 것이 맞다”는 사실은 확인하지만, <strong>서명 장부에는 m'만 남아 있으므로 m과 연결할 수 없습니다.</strong> 서명자는 서명한 문서의 내용을 모르고, 나중에 그 문서를 다시 만나도 자기가 ‘그때 그것’에 서명했음을 알아볼 수 없습니다.</p>
+    <table>
+        <tr><th>은행이 아는 것</th><th>은행이 모르는 것</th></tr>
+        <tr><td>어느 계좌에서 동전 1개가 인출됐다 (액면 1달러)</td><td>그 동전의 일련번호·내용 (m)</td></tr>
+        <tr><td>나중에 제시된 동전이 자기 키로 서명됐다는 사실</td><td>그 동전이 어느 인출 건에서 나왔는지</td></tr>
+        <tr><td>제시된 동전이 아직 안 쓴 동전이라는 사실</td><td>누가·어디서 그 동전을 썼는지</td></tr>
+    </table>
+    <p>흔히 쓰는 비유는 <strong>탄소지가 깔린 봉투</strong>입니다. 투표용지를 그런 봉투에 넣고 봉투 바깥의 신분증만 관리자가 확인해 서명하면, 서명은 안쪽 용지에 배어들지만 관리자는 내용을 본 적이 없습니다. 블라인드 서명은 이 물리적 절차를 <strong>수식으로</strong> 재현한 것입니다.</p>
+
+    <h2><i class="fa-solid fa-coins"></i> 동전의 생애 — 인출 · 지불 · 예치</h2>
+    <ul>
+        <li><strong>① 인출:</strong> 지불자가 은행에서 계좌 잔액을 차감받고, 위 절차로 <em>가려진</em> 동전을 서명받습니다. 은행은 “1달러짜리 동전 하나를 팔았다”만 압니다. 지불자는 눈가리개를 벗겨 진짜 동전을 가집니다.</li>
+        <li><strong>② 지불:</strong> 지불자는 가맹점에 동전 <code>(m, s)</code>을 건넵니다. 가맹점은 은행의 공개키로 서명을 검증합니다 — 은행과 통신하지 않고도 위조 여부를 알 수 있습니다. 가맹점은 지불자의 신원을 얻지 못합니다.</li>
+        <li><strong>③ 예치:</strong> 가맹점은 동전을 은행에 제시하고 자기 계좌에 입금합니다. 은행은 서명 검증 + <strong>사용 목록(spent list)</strong> 대조를 합니다. 처음 보는 일련번호면 입금하고 목록에 기록합니다.</li>
+        <li><strong>④ 이중지불:</strong> 같은 동전을 두 번째로 제시하면 목록에 걸려 거부됩니다. 즉 이 설계는 동전 제시 시점에 은행이 확인하는 <strong>온라인 모델</strong>이며, 이중지불은 ‘발견’이 아니라 ‘차단’됩니다.</li>
+    </ul>
+    <p>여기서 주목할 지점은 <strong>익명성과 위조 불가가 서로를 방해하지 않는다</strong>는 것입니다. 가리는 값 r은 서명을 무효화하지 않고(④에서 정확히 상쇄됩니다), 은행은 여전히 검증 가능한 서명을 만들었습니다. ‘서명’이라는 기능에서 ‘열람’이라는 기능을 떼어낸 것이 이 논문의 발명입니다.</p>
+
+    <h2><i class="fa-solid fa-triangle-exclamation"></i> 남는 구멍 — 동전은 익명이어도, 회선은 말한다</h2>
+    <ul>
+        <li><strong>네트워크가 신원을 다시 붙인다:</strong> 집에서 접속해 인출하고 30분 뒤 다른 곳에서 결제하면, 은행은 접속 IP·시간으로 인출과 결제를 연결할 수 있습니다. 동전은 익명인데 <em>회선</em>이 실명입니다. 차움 자신이 1년 전에 이 문제를 위한 믹스 네트워크(<em>Untraceable Electronic Mail, Return Addresses, and Digital Pseudonyms</em>, CACM 1981)를 내놓았습니다 — 전자화폐의 익명성은 전송 계층의 익명성 위에서만 성립합니다.</li>
+        <li><strong>가맹점은 지불자를 안다:</strong> 가게 주인은 동전을 준 사람을 봤습니다. 익명성은 ‘은행으로부터의 익명성’이지, 대면 거래의 익명성이 아닙니다.</li>
+        <li><strong>은행의 사용 목록은 계속 자란다:</strong> 모든 동전의 일련번호를 영구 저장·조회해야 합니다. 확장성과 저장 비용은 후속 설계들의 단골 주제입니다.</li>
+        <li><strong>위조 불가는 RSA 가정에 의존:</strong> 서명의 안전성은 RSA 문제의 어려움에 기댑니다. 1982년에는 512비트도 충분해 보였지만, 2026년의 기준은 다릅니다 — 양자 컴퓨터가 쇼어 알고리즘을 돌리면 블라인드 RSA 서명은 원리적으로 뚫립니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> 이후 40년 — eCash에서 RFC 9474·Privacy Pass까지</h2>
+    <ul>
+        <li><strong>대중화 (1985):</strong> 차움은 CACM에 <em>Security without Identification: Transaction Systems to Make Big Brother Obsolete</em>를 발표해 “프라이버시는 범죄의 편이 아니다”라는 논지를 일반 독자에게 확장했습니다 (OpenAlex 2,024회).</li>
+        <li><strong>오프라인 이중지불 (1988):</strong> Chaum–Fiat–Naor의 <em>Untraceable Electronic Cash</em>(CRYPTO '88)는 동전에 ‘오프라인에서도 이중지불을 적발해 지불자를 추적할 수 있는’ 구조를 넣습니다 (OpenAlex 1,172회). 온라인 확인 없이도 발행량을 통제하려는 시도였습니다.</li>
+        <li><strong>DigiCash의 흥망 (1989~1998):</strong> 차움은 DigiCash를 세워 1994년 “사이버벅스 100만 달러” 배포 실험을 했고, 1995년 세인트루이스의 <strong>Mark Twain Bank</strong>가 처음으로 eCash를 받았습니다. Visa가 지분 $4,000만을 제안하고 Microsoft가 Windows 95 탑재를 논의했지만 성사되지 않았고, 1998년까지 사용자 5,000명·가맹점 300곳에 그친 뒤 회사는 파산합니다. 차움은 나중에 이렇게 말했습니다.</li>
+    </ul>
+    <blockquote>“웹이 커지면서 사용자들의 평균적인 (보안) 이해 수준은 떨어졌다. 그들에게 프라이버시의 중요성을 설명하기가 어려웠다.” — 1999년 인터뷰</blockquote>
+    <ul>
+        <li><strong>표준이 되다 (2023~2024):</strong> IETF/IRTF는 차움의 방식을 그대로 표준으로 문서화했습니다. <a href="https://www.rfc-editor.org/rfc/rfc9474" target="_blank" rel="noopener">RFC 9474 <em>RSA Blind Signatures</em></a>(2023-10, IRTF Informational — 저자: Fastly·Apple·Cloudflare)의 초록은 차움을 이렇게 인용합니다.</li>
+    </ul>
+    <blockquote>“RSA blind signatures were first introduced by Chaum for untraceable payments.” — RFC 9474 초록</blockquote>
+    <ul>
+        <li><strong>프라이버시 패스:</strong> <a href="https://www.rfc-editor.org/rfc/rfc9578" target="_blank" rel="noopener">RFC 9578 <em>Privacy Pass Issuance Protocols</em></a>(2024-06, Standards Track — 저자: Brave·NOVA·Google·Cloudflare)는 이 블라인드 서명 토큰으로 “사람/브라우저가 한 번 통과하면, 다음 요청들을 서로 연결할 수 없는 일회용 토큰을 발급”합니다. 캡차·봇 차단을 우회하면서 접속 기록을 쪼개는 데 지금 쓰이는 방식입니다.</li>
+        <li><strong>오늘의 ‘Chaumian e-cash’:</strong> 비트코인 생태계의 <strong>Cashu·Fedimint</strong> 같은 민트들이 차움식 블라인드 서명으로 ‘프라이버시가 있는 전자 동전’을 다시 구현하고 있습니다. 1982년의 5쪽이 2020년대의 설계 언어로 다시 쓰이고 있습니다.</li>
+        <li><strong>그리고 뜻밖의 재사용 — 공격의 원리가 방어의 원리로:</strong> 이 논문의 <code>m·r<sup>e</sup></code> 가리개는 RSA의 <strong>블라인딩</strong>이라는 표준 방어 기법 그대로입니다. <a href="https://mr-newbe.github.io/security-research-2026-08-31.html" target="_blank" rel="noopener">타이밍 공격</a>(Kocher 1996)을 무력화하고, <a href="https://mr-newbe.github.io/security-research-2026-12-14.html" target="_blank" rel="noopener">결함 주입(DFA)</a>이 키 비트를 노출하지 못하게 하는 것이 바로 이 난수 r입니다. 같은 수식이 1982년에는 서명을 <em>숨기려고</em>, 1996~2026년에는 키를 <em>지키려고</em> 쓰입니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-user-secret"></i> 한계와 반론 — 익명성이 ‘범죄의 자유’가 아닌 이유, 그리고 그 반대</h2>
+    <ul>
+        <li><strong>완전한 익명이 아니다:</strong> 이 설계의 익명성은 ‘은행이 인출과 지불을 연결하지 못함’에 한정됩니다. 전송 계층·대면 접촉·접속 시간 같은 나머지 지점이 그대로 남습니다. 논문 자체가 ‘지불자가 완전히 추적 불가능해진다’기보다 ‘은행이 연결하지 못하는 지불’을 주장합니다.</li>
+        <li><strong>사용 목록은 중앙 권력이 된다:</strong> 모든 동전 번호를 저장하는 은행은 여전히 강력한 감시 지점입니다. 익명의 동전을 ‘현금’으로 인정할지, 그리고 주인을 알 수 없는 동전을 누가 최종 책임질지는 40년째 같은 정치적 질문입니다.</li>
+        <li><strong>사업적 실패는 암호의 실패가 아니다:</strong> DigiCash가 무너진 이유는 프로토콜이 뚫려서가 아니라, 사용자들이 (이미 SSL과 신용카드가 있던 웹에서) 프라이버시를 살 만한 가치로 느끼지 않았기 때문입니다. 차움 본인의 진단이 그것을 요약합니다.</li>
+        <li><strong>양자 이후(post-quantum):</strong> RFC 9474는 RSA 기반이며, 쇼어 알고리즘은 RSA를 깨뜨립니다. 블라인드 서명 자체는 남을 수 있지만(격자·아이소제니 기반 후보가 연구되고 있음), ‘1982년의 수식’이 영원히 유효하다는 뜻은 아닙니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 교훈</h2>
+    <ul>
+        <li><strong>프라이버시는 정책이 아니라 프로토콜이 될 수 있다.</strong> “로그를 남기지 않겠습니다”라는 약속이 아니라, <em>서명자가 내용을 볼 수 없게 만드는 수식</em>으로 만든다. 이 발상이 40년 뒤 IETF 표준이 됐습니다.</li>
+        <li><strong>기능을 분리하라.</strong> ‘서명’과 ‘열람’은 디지털 문서에서 당연히 붙어 있던 기능이었습니다. 그것을 떼어낸 것이 전자화폐의 출발이었습니다.</li>
+        <li><strong>같은 원리가 공격과 방어에 동시에 쓰인다.</strong> 블라인딩은 서명을 숨기는 도구이자, 타이밍·결함 공격을 막는 도구입니다. 부채널의 30년 역사에 이 논문의 난수 r이 계속 등장하는 이유입니다.</li>
+        <li><strong>고전은 5쪽이다.</strong> 세상에 남는 발상은 분량이 아니라, 어떤 문제를 정확히 정의했는가에서 나옵니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://doi.org/10.1007/978-1-4757-0602-4_18" target="_blank" rel="noopener">Blind Signatures for Untraceable Payments</a> (David Chaum, CRYPTO '82, Advances in Cryptology, Plenum Press 1983, pp. 199–203)</li>
+        <li>표준: <a href="https://www.rfc-editor.org/rfc/rfc9474" target="_blank" rel="noopener">RFC 9474 — RSA Blind Signatures</a> (2023-10, IRTF Informational) · <a href="https://www.rfc-editor.org/rfc/rfc9578" target="_blank" rel="noopener">RFC 9578 — Privacy Pass Issuance Protocols</a> (2024-06, IETF Standards Track)</li>
+        <li>후속 논문: <em>Untraceable Electronic Cash</em> (Chaum·Fiat·Naor, CRYPTO '88) · <em>Security without Identification</em> (Chaum, CACM 1985, <a href="https://doi.org/10.1145/4372.4373" target="_blank" rel="noopener">DOI 10.1145/4372.4373</a>)</li>
+        <li>배경·기업사: <a href="https://en.wikipedia.org/wiki/DigiCash" target="_blank" rel="noopener">DigiCash</a> · <a href="https://en.wikipedia.org/wiki/David_Chaum" target="_blank" rel="noopener">David Chaum</a> · <a href="https://en.wikipedia.org/wiki/Blind_signature" target="_blank" rel="noopener">Blind signature</a> (Wikipedia) — 1981년 믹스 네트워크 논문·1999년 인터뷰·Mark Twain Bank 시험·Visa/Microsoft 협상 사실 확인</li>
+        <li>인용 수: <a href="https://api.openalex.org/works/doi:10.1007/978-1-4757-0602-4_18" target="_blank" rel="noopener">OpenAlex</a> 기준 4,035회 · Semantic Scholar 3,739회 (2026-12-16 조회)</li>
+        <li>이전 글: <a href="https://mr-newbe.github.io/security-research-2026-08-31.html" target="_blank" rel="noopener">Timing Attacks (1996)</a> · <a href="https://mr-newbe.github.io/security-research-2026-12-14.html" target="_blank" rel="noopener">Differential Fault Analysis (CRYPTO '97)</a> — 둘 모두의 방어에 이 논문의 블라인딩이 쓰입니다</li>
+    </ul>
+    <p>※ 논문의 페이지·서지 정보(CRYPTO '82, Plenum Press 1983, pp. 199–203)와 인용 수는 OpenAlex·Semantic Scholar 조회값입니다. RFC 초록 인용문과 저자 소속은 rfc-editor.org 원문에서, DigiCash 관련 수치(1995년 Mark Twain Bank, 이후 5,000 사용자·300 가맹점, 1998년 파산, Visa $40M·Windows 95 논의, 1999년 인터뷰)는 Wikipedia 항목에서 확인했습니다. 블라인드 서명 수식은 RSA의 곱셈 성질에서 직접 유도한 것으로, 논문의 프로토콜 단계(인출·지불·예치)를 그대로 옮겼습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
