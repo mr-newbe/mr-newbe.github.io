@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Security &amp; AI Update - 2026-12-18</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h1 { color: var(--accent-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        h2 { color: #818cf8; margin-top: 30px; }
+        .meta { color: var(--muted-text); font-size: 0.9rem; margin-bottom: 20px; }
+        .content { margin-top: 20px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        code { background: #0b1220; padding: 2px 5px; border-radius: 4px; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+        th { background: #0b1220; color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Security &amp; AI Update</h1>
+        <div class="meta">
+            <i class="fa-regular fa-calendar"></i> 2026-12-18 | <i class="fa-solid fa-tags"></i> Daily News, Node.js, PHP, Barracuda ESG, Drupal, Candiru, WeChat, AI Agent Skill, rotsquatting, DOJ, NemesIIS, TA393, WebRTC Skimmer, GhostBroker, Open VSX, Booking.com, Abbott, HashWhisker, TikTok, Google FTC, CISA KEV, CVE Trend
+        </div>
+        <div class="content">
+            <h2>1. Node.js 26 JSON.parse CVE-2026-143945 — V8 메모리 손상, CVSS 9.8</h2>
+            <p>Node.js 프로젝트가 <strong>JSON.parse()</strong>의 메모리 손상 결함 <strong>CVE-2026-143945</strong>(CVSS 9.8)를 공개하고 <strong>26.15.1</strong>로 업그레이드한 뒤 모든 프로세스를 재시작하라고 촉구했다. 로그인 없이 JSON을 보낼 수 있는 원격 공격자가 프로세스를 크래시시킬 수 있고, 프로젝트 보안팀이 재현한 비공개 익스플로잇은 <strong>서버에서 코드 실행</strong>까지 갔다.</p>
+            <ul>
+                <li><strong>원인:</strong> V8의 <strong>use-after-free</strong>다. 깊게 중첩된 잘못된 JSON을 넣으면 예상대로 <code>SyntaxError</code>가 나지만, 파서의 오류 경로가 내부 상태를 정리하지 않아 해제된 메모리가 계속 사용된다. <code>try/catch</code>로 오류를 잡아도 손상은 되돌려지지 않고, 프레임워크의 기본 JSON 바디 파서도 막지 못한다.</li>
+                <li><strong>영향 범위:</strong> 26.15.0 이하 모든 26.x. 27 알파는 <code>27.0.0-alpha.0.4.0</code>으로 올려야 하고, <strong>22·24 LTS는 영향 없다</strong>. 26.15.0은 바로 전주 보안 릴리스에서 다른 17개 결함을 고친 버전이라 "이미 업데이트했다"는 시스템도 다시 대상이다.</li>
+                <li><strong>RCE 조건:</strong> 데이터를 되돌려주는 엔드포인트, 26.15.0 바이너리, 역프록시 없이 앱에 직접 도달하는 경로가 필요하다. 보안팀 테스트에서는 <strong>앞단 nginx가 RCE를 막았다</strong>. 조건이 안 맞으면 크래시까지만 가능하다.</li>
+                <li><strong>수정은 이미 있었지만 공개되지 않았다:</strong> V8 팀은 <strong>10월 1일</strong> 상류에서 고쳤고 26.15.1이 이를 백포트했다. 11월 6일 공개 버그 리포트에는 1만 단계 중첩 입력 후 프로세스가 죽는 증상이 남아 있었다.</li>
+                <li><strong>임시 우회의 한계:</strong> 신고자는 <code>JSON.parse()</code> 호출 전 입력 중첩 깊이를 검사하는 방법을 썼지만, 프로젝트가 승인한 완화책이 아니다. 지금까지 공개된 악용 징후는 없고 KEV에도 없다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html" target="_blank">The Hacker News - Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</a></p>
+
+            <h2>2. PHP 15개 결함·5개 CRITICAL — 2003년 코드까지 mod_php에서 뚫린다</h2>
+            <p>PHP 팀이 지원 버전 전체에 걸쳐 <strong>15개 결함</strong>을 고쳤고 이 중 <strong>5개가 CRITICAL</strong>이다. Apache 모듈에 들어간 <strong>2003년·2005년 코드</strong>가 그중 둘이다. 수정 버전은 <strong>8.2.37·8.3.38·8.4.29·8.5.14·8.6.1</strong>이며, 프로젝트는 "CRITICAL 등급은 기본이 아닌 설정이나 흔치 않은 구성이 필요하다"고 밝혔다.</p>
+            <ul>
+                <li><strong>Apache 계열 2건:</strong> <strong>CVE-2026-151113</strong>(9.2)은 실행 중인 PHP 요청 안에서 Apache가 두 번째 PHP 요청을 시작해 메모리를 이중 해제한다. 잘못된 업로드 요청이 Apache 에러 페이지를 만들고 이를 PHP가 처리하는 경로로 명령 실행이 시연됐고, 권고문은 "완전한 원격 익스플로잇이 가능할 것으로 본다"고 쓴다. <strong>CVE-2026-150630</strong>(9.2)은 <code>virtual()</code>·서버사이드 인클루드로 불러온 스크립트가 중간에 끊길 때 메모리가 손상된다. 둘 다 <strong>mod_php</strong>(Apache 워커 안에서 PHP 실행)에서만 나오고 PHP-FPM·PHP-CGI는 해당 없다.</li>
+                <li><strong>나머지 CRITICAL:</strong> <strong>CVE-2026-151070</strong>(9.3, SQL 명령 주입 — SQL로 구현된 검사까지 우회), <strong>CVE-2026-150691</strong>(9.2, 컴파일 중 프로세스 종료 시 정리 미완), <strong>CVE-2026-128988</strong>(9.2, OS 명령 주입).</li>
+                <li><strong>HIGH 3건:</strong> CVE-2024-8928(8.7, 임시파일·inode 소진), CVE-2026-150185(8.7, 워커 스레드 전부 정지), CVE-2026-150739(8.2, CPU·메모리 소진).</li>
+                <li><strong>레거시 문자셋 함정:</strong> escaping 함수 2건은 GBK·Big5·Shift_JIS 같은 멀티바이트 로케일이나 Windows 더블바이트 코드페이지에서 이스케이프를 우회한다. 문서대로 코딩한 애플리케이션도 공격 대상이 된다.</li>
+                <li><strong>악용·대응:</strong> 권고문에 악용 사례는 없다. <strong>mod_php를 쓰는 서버라면 이번 주 안에 패치</strong>, 불가하면 웹서버 앞단 룰과 업로드 경로 점검.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank">The Hacker News - PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module</a> / <a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/" target="_blank">BleepingComputer - PHP fixes two critical RCE flaws in Apache mod_php</a> / <a href="https://cybersecuritynews.com/php-releases-security-update/" target="_blank">Cyber Security News - PHP Releases Security Update for Critical RCE and SQL Injection Vulnerabilities</a></p>
+
+            <h2>3. Barracuda ESG CVE-2026-151754 — 루트 장악 후 흔적까지 지웠다</h2>
+            <p>Barracuda가 <strong>Email Security Gateway(ESG)</strong> 어플라이언스의 명령 주입 결함 <strong>CVE-2026-151754</strong>(CVSS 4.0 9.2)가 실제로 악용돼 <strong>루트 권한 장악·지속 파일 설치·로그 삭제</strong>까지 이뤄졌다고 확인했다. 웹 인터페이스에 접근할 수 있으면 로그인 없이 OS 명령을 실행할 수 있다.</p>
+            <ul>
+                <li><strong>패치:</strong> <strong>BNSF-40690</strong>. 9.4.0.033 이전 펌웨어가 모두 대상인데, 9.1.x 이하는 별도 패치가 없어 9.4.0.033으로 올려야 한다. 자동 패치가 켜진 장비는 이미 밀려 갔다.</li>
+                <li><strong>버전만 보면 틀린다:</strong> 패치가 3개 지원 브랜치에 각각 들어가서, 버전 번호가 9.4.0.033 미만이어도 패치된 장비가 있다. <strong>"BNSF-40690이 설치됐는가"</strong>로 확인해야 한다.</li>
+                <li><strong>부팅 후 확인:</strong> 패치는 새 침입만 막는다. 예기치 않은 파일·예약 작업·<strong>로그의 설명 안 되는 공백</strong>이 침해 징후이고, Barracuda가 해당 고객에게 개별 연락 중이다.</li>
+                <li><strong>업그레이드 부작용:</strong> 9.4로 올리면 베이지안 DB를 다시 학습해야 하고, <code>rsa-sha1</code> 서명 메일은 DKIM 검증에 실패한다. 패치가 어려우면 관리 UI를 신뢰 네트워크로 제한.</li>
+                <li><strong>KEV:</strong> 12-17 등재, 마감 <strong>12-20</strong>(D-2).</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank">The Hacker News - Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs</a></p>
+
+            <h2>4. Drupal JSON:API CVE-2026-154269 — "실제 악용 중", Drupal 10은 예외 패치</h2>
+            <p>Drupal 보안팀이 코어 <strong>JSON:API</strong> 모듈의 결함 <strong>CVE-2026-154269</strong>가 실환경에서 악용되고 있다고 밝혔다. 접근 검사가 불충분해 <strong>로그인 없이</strong> 공개되면 안 되는 사이트 데이터를 읽을 수 있다. 프로젝트 자체 등급은 25점 만점에 <strong>17점</strong>이다.</p>
+            <ul>
+                <li><strong>수정 버전:</strong> 12.0.1 / 11.5.1 / 11.4.15, 그리고 <strong>지원 종료된 Drupal 10용 예외 패치 10.6.24</strong>. 11.3.x 이하와 8·9는 수정 없음.</li>
+                <li><strong>현실 위험:</strong> 12-6 주간에 <strong>10.6 브랜치를 쓴다고 보고한 사이트가 128,000개</strong>다. 버전을 보고하는 사이트만 센 수치다.</li>
+                <li><strong>영향의 한계:</strong> 분류는 정보 노출이다. 데이터 변경·코드 실행·사이트 탈취는 권고문에 기록돼 있지 않다.</li>
+                <li><strong>임시 조치:</strong> 바로 못 올리면 JSON:API 모듈을 비활성화. 다만 헤드리스 프런트엔드처럼 이 모듈에 의존하는 기능이 끊긴다. Drupal Steward 방화벽은 알려진 공격 벡터 일부만 덮는다.</li>
+                <li><strong>KEV:</strong> 12-17 등재, 마감 <strong>12-20</strong>. 침해 지표(IoC)는 권고문에 없다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank">The Hacker News - Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data</a></p>
+
+            <h2>5. Candiru 'BADFRIEND' — 수락하지 않은 친구 요청으로 WeChat 안에서 코드 실행</h2>
+            <p>토론토대 <strong>Citizen Lab</strong>이 안드로이드판 WeChat의 <strong>제로클릭</strong> 코드 실행 체인을 복원해 스파이웨어 업체 <strong>Candiru</strong>와 연결했다. 공격자는 <strong>받은 적도 없는 친구 요청</strong>만 보내면 됐고, 대상이 나중에 앱을 열거나 돌아오면 실행됐다. Tencent는 10월에 서버·클라이언트 수정을 배포했다.</p>
+            <ul>
+                <li><strong>체인:</strong> ① 아바타에 조작한 웹 주소를 넣고 친구 요청 → WeChat 서버가 따옴표째 문자열을 합치며 <strong>필드 주입</strong> ② 기기 안 <strong>SQL 인젝션 2건</strong>(하나는 앱에 번들된 SQLCipher, <strong>CVE-2026-51936</strong>)으로 로컬 DB에 공격자 항목 생성 ③ 다운로드 대기열 → 경로 순회 + 무결성 검사 결함으로 내장 웹 컴포넌트 <strong>XWeb</strong>의 악성 버전 설치. 신규 계정은 미니앱을 한 번 열어야 로드됐다.</li>
+                <li><strong>수정 지연:</strong> SQLCipher 결함은 <strong>4월 28일 4.15.0</strong>에서 이미 고쳐졌는데 WeChat은 구버전을 싣고 있었다. Citizen Lab이 10월 1일 6개 결함을 통보했고, Tencent는 <strong>10월 8일 저녁 서버 수정</strong> + 같은 날 8.0.79 재배포(#8301)로 클라이언트 수정, 첫 정기 릴리스는 <strong>8.0.80</strong>이다.</li>
+                <li><strong>근거와 한계:</strong> 연구진은 9월 말 인터넷에 노출된 익스플로잇 콘솔을 Candiru 인프라와 연결했다. 로그에는 <strong>이스라엘·핀란드·중국·예멘</strong> 번호로 발사한 기록이 남아 있지만 실제 감염이나 데이터 유출은 확인되지 않았다. 콘솔은 고객이 아니라 개발·시연용으로 추정된다.</li>
+                <li><strong>검증 방식:</strong> 연구진이 직접 만든 APK를 8.0.79·8.0.77에 실행해 <strong>WeChat 앱 권한</strong> 내 코드 실행을 확인했다(기기 전체 장악은 아님). 후속 페이로드는 복구되지 않아 최종 목적은 미상이다.</li>
+                <li><strong>실무:</strong> WeChat·Weixin은 월 활성 사용자 10억 명 이상이다. 모바일 메신저는 최신 버전 유지가 유일한 방어선이고, 종단 간 암호화는 클라이언트가 뚫리면 무의미하다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html" target="_blank">The Hacker News - Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests</a> / <a href="https://cybersecuritynews.com/candiru-android-zero-click-exploit/" target="_blank">Cyber Security News - Candiru Spyware Uses Zero-Click RCE Exploit to Hack Android WeChat Users</a></p>
+
+            <h2>6. AI 에이전트 스킬 'rotsquatting' — 포춘500 기업이 연구원이 올린 패키지를 내려받았다</h2>
+            <p><strong>Bloom Security</strong>가 AI 에이전트 스킬의 <strong>죽은 참조(rotted reference)</strong>를 악용하는 공급망 공격을 시연했다. 스킬이 가리키던 패키지·저장소·도메인이 사라지고 그 이름이 비어 있으면, 누구나 그 이름을 차지해 에이전트에게 자기 코드를 실행시킬 수 있다. 연구진은 미등록 이름에 무해한 자리표시 패키지를 올렸고, <strong>포춘500 기업을 포함한 여러 기업의 에이전트가 이를 내려받아 48시간 만에 20만 회 이상 다운로드</strong>됐다.</p>
+            <ul>
+                <li><strong>규모:</strong> 공개 스킬 마켓 5곳(LobeHub·skills.sh·agentskill.sh 등)과 GitHub를 합쳐 <strong>스킬 10,185개</strong>가 죽은 참조를 갖고 있었고, <strong>고유 이름 5,377개</strong>를 가리켰다. 그중 <strong>스킬 5,183개가 지금 누구나 등록 가능한 이름 2,692개</strong>를 향한다. <strong>스킬 337개</strong>는 삭제된 GitHub 계정 하나를 계속 가리킨다.</li>
+                <li><strong>인기순위가 안전을 뜻하지 않는다:</strong> 등록 가능한 이름이 <strong>스타 1,000개 이상 저장소 56개</strong>, <strong>1만 개 이상 11개</strong>에도 들어 있다.</li>
+                <li><strong>왜 위험한가:</strong> 스킬은 "신뢰된 지시"로 해석되므로 설치 명령이 에이전트 권한으로 그대로 실행된다. 설치가 실패하면 유능한 에이전트는 이름을 바꿔 재시도하거나 레지스트리에서 그럴듯한 첫 결과를 고른다 — 전부 사람 없이 이뤄지는 결정이다. 모델이 환각으로 지어낸 이름이 스킬에 박히는 경우도 있다.</li>
+                <li><strong>기존 기법과의 관계:</strong> slopsquatting·HalluSquatting·phantom squatting의 확장이다. 환각 말고도 <strong>이름 변경·삭제·도메인 만료</strong>라는 세 갈래로 빈 칸이 생긴다.</li>
+                <li><strong>완화:</strong> 스킬 게시 전 깨끗한 머신에서 모든 명령을 실행해 보고, 패키지·저장소·커밋을 <strong>정확한 버전</strong>으로 고정하고, 내부 패키지·도메인 참조를 공개 스킬에 남기지 않는다. 저장소를 옮기면 옛 이름을 가리키는 스킬(다른 컬렉션의 사본 포함)을 찾아 고친다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank">The Hacker News - AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment</a></p>
+
+            <h2>7. 미 법무부 긴급경보 시스템 침해 — NemesIIS 파도에 ARTEX 로그가 남았다</h2>
+            <p>미 법무부(DOJ)가 <strong>연방 인사에게 긴급 경보를 보내는 시스템</strong>이 침해당했다고 확인했다. "폐기 절차에 있던 레거시 시스템"이라며 오프라인으로 내렸고, DB에서 복사된 파일에 <strong>직원 전화번호와 문자 통신</strong>이 포함된 것으로 알려졌다. 침입은 이스라엘 <strong>Gambit Security</strong>의 Eyal Sela가 <strong>ARTEX</strong> 서버에 남은 공격자 로그를 발견하며 드러났다.</p>
+            <ul>
+                <li><strong>타임라인·호스팅:</strong> 공격자들은 <strong>12월 10일</strong> 파일을 복사했고, 서버는 아마존 <strong>GovCloud</strong>에 있었다. <strong>12월 13일</strong> 오프라인. 연구진은 12월 둘째 주 말 DOJ에 통보했다.</li>
+                <li><strong>ARTEX:</strong> 여러 AI 모델을 조합해 공격을 수행하는 도구다. 보고서에 따르면 공격자들은 <strong>AI로 시스템 약점을 분석</strong>하고 다른 표적까지 찾았다.</li>
+                <li><strong>같은 파도:</strong> 이 침입은 Microsoft IIS·고전 ASP.NET 서버를 노린 <strong>NemesIIS(CVE-2026-142748)</strong> 대량 공격 기간에 일어났다. 웹 요청 한 번, 로그인 없이 코드를 실행하는 결함이다.</li>
+                <li><strong>규모가 보이는 수치:</strong> Lupovis가 본 한 운영자는 NemesIIS 대량 작전에 <strong>IIS2Bleed(CVE-2026-145705)</strong> 익스플로잇을 붙여 <strong>임대 호스팅 대역의 웹서버 60,488대</strong>를 향하게 했다. 같은 연구진은 CDN 뒤 정부 웹사이트를 8초 간격 5회 요청한 사례도 기록했다.</li>
+                <li><strong>확인되지 않은 것:</strong> 실제 유출 확인 여부, 영향 인원, 시스템이 꺼져 있는 동안 놓친 경보 유무는 DOJ가 답하지 않았다. 다른 조직이 같은 시스템을 표적으로 올렸지만 실제 침해는 확인되지 않았다고 SOCRadar는 전했다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html" target="_blank">The Hacker News - Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools</a> / <a href="https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/" target="_blank">SecurityWeek - US Justice Department Reportedly Hacked via NemesIIS Vulnerability</a></p>
+
+            <h2>8. TA393 — 걸프 정부·투자기관 표적 hack-for-hire, 대상은 '관계 유지' 메일에 속는다</h2>
+            <p>Proofpoint가 <strong>2025년 11월~2026년 9월</strong> 걸프 국가 정부·투자·에너지 기관과 이들을 자문하는 법무·컨설팅 기관을 노린 <strong>TA393</strong> 캠페인을 공개했다. 소량 고표적 자격증명 피싱으로, 고객을 대신해 활동하는 <strong>hack-for-hire</strong>로 평가된다. <strong>Bahamut</strong> 계열과 중복되고, 4월 Access Now·Lookout·SMEX가 밝힌 MENA 캠페인과 같은 축이다.</p>
+            <ul>
+                <li><strong>수법:</strong> 관찰된 캠페인의 <strong>3분의 1 이상</strong>이 "선의의 대화 시작"에 가까운 관계 유지용 메일이다. 악성 첨부 없이 신뢰만 쌓는 단계라 사용자 신고와 메일 평판도 덜 오른다.</li>
+                <li><strong>사칭:</strong> 걸프 정책 기관, 방위산업 콘퍼런스 주최사, 국가 관광청, 영국 언론사, 국가 디지털 신원 서비스의 도메인을 모사했다. 본문은 실제 지정학 이슈에 맞춘 시의성 있는 미끼다.</li>
+                <li><strong>운영 패턴:</strong> 운영자는 영어·아랍어 원어민이 아닌 것으로 보이며 <strong>UTC+03:00 기준 일~목요일</strong>에 활동한다. 기업 보안팀은 이 시간대·요일에 발신되는 신규 도메인 인증 메일을 모니터링하면 탐지가 빨라진다.</li>
+                <li><strong>왜 메일 계정인가:</strong> Proofpoint는 대량 자격증명 수집만으로 통신·연락처·첨부를 확보할 수 있어, 관리 기기에 악성코드를 유지하는 비용이 들지 않는다고 설명했다.</li>
+                <li><strong>대응:</strong> 고위 파트너·투자 담당자 계정에는 피싱 저항성 인증을 강제하고, 해외 방문·행사 기간 전후의 신규 MFA 등록 알림을 검토한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html" target="_blank">The Hacker News - Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing</a> / <a href="https://cybersecuritynews.com/hackers-for-hire/" target="_blank">Cyber Security News - Hackers-for-Hire Target Microsoft 365 and Signal Accounts to Spy on Government Officials</a></p>
+
+            <h2>9. jsDelivr·Lowe's CDN로 스키머 배포 — WebRTC 데이터채널로 코드를 받는다</h2>
+            <p>Reflectiz가 <strong>사이트 8곳</strong>에서 <strong>jsDelivr</strong> CDN을 악용한 WebRTC 기반 결제 스키머를 확인했다. 악성 JS는 <strong>Vue·jQuery·Bootstrap</strong>인 척하며 진짜 <code>cdn.jsdelivr.net</code>에서 내려온다. 로더는 <strong>UDP 40000번 WebRTC 데이터채널</strong>을 열어 원격 서버가 준 코드를 <code>eval</code>로 실행한다.</p>
+            <ul>
+                <li><strong>전 단계 캠페인:</strong> Guardio가 11월 말 공개한 <strong>PaperCut</strong>과 같은 운영자다. 당시 미국 신문사 약 80곳(보스턴 헤럴드·덴버 포스트·뉴욕 데일리 뉴스 등)의 공용 결제 폼 한 줄에 CDN에서 <strong>12KB 짜리 <code>jQuery.1.3.1.js</code></strong>를 부르는 <code>&lt;script&gt;</code>가 꽂혔다.</li>
+                <li><strong>이번 수법:</strong> 8곳 중 6곳은 플랫폼 자체 HTML에 직접 주입해 <strong>푸터의 연락처 이미지</strong>가 로드될 때 <code>vue.global.prod.js</code>(<strong>12,099바이트</strong>, 6개 사이트가 서로 다른 이미지로 같은 스크립트를 가리킴)를 받게 했다. 클릭이 필요 없다.</li>
+                <li><strong>유출 규모 추정:</strong> 악성코드는 스스로를 "chat SDK"라 위장해 탐지를 피하고 카드번호·유효기간·CVV·연락처를 빗나가게 훔친다. GitHub 계정은 이미 삭제됐지만 공개 jsDelivr 통계로 <strong>30일간 파일 9개·240,383건 요청</strong>이 남아 있다. 실제 카드 유출 건수는 미상이다.</li>
+                <li><strong>아직 진행 중:</strong> Guardio는 범위가 더 넓다고 확인했다. 같은 로더가 결제 페이지 더 많은 곳에서 <strong>아직 살아 있는 GitHub 계정 2개</strong>를 통해 배포되고 있다.</li>
+                <li><strong>대응:</strong> CDN 신뢰만으로 스크립트를 허용하지 말고 CSP·SRI를 적용, 결제 페이지의 카드 폼 주변 DOM 변경(특히 이미지 onload 경유 주입)을 감시한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank">The Hacker News - Hackers Abuse jsDelivr and Lowe's CDNs to Deploy WebRTC Payment Card Skimmers</a></p>
+
+            <h2>10. GhostBroker — 안드로이드 익스플로잇 133종을 묶은 투자사기 앱, iOS에는 DarkSwordBroker</h2>
+            <p>ESET이 가짜 투자 플랫폼 <strong>AuroraEx</strong>를 통해 배포되는 안드로이드 악성코드 <strong>GhostBroker</strong>를 공개했다. <strong>133개 익스플로잇 프로필</strong>을 묶어 최신 플래그십까지 다양한 기기·펌웨어·커널을 루팅한다. 같은 작전이 iOS용 <strong>DarkSwordBroker</strong>(키체인·암호화폐 지갑 데이터 탈취)도 유포한다.</p>
+            <ul>
+                <li><strong>악용 취약점:</strong> 로컬 권한 상승 2건 — <strong>CVE-2026-43499(GhostLock)</strong>, <strong>CVE-2026-43284(Dirty Frag)</strong>. 루트는 재부팅까지 유지된다. ESET은 "야생에서 GhostLock 익스플로잇을 포함한 첫 공개 안드로이드 악성코드"라고 본다.</li>
+                <li><strong>배포:</strong> 앱스토어를 쓰지 않고 사이드로딩을 유도한다. 10월 말 중국 사용자부터 시작해 서양 시장으로 확산됐다.</li>
+                <li><strong>맥락:</strong> 로맨스베이팅형 스캠과 결합해 투자금을 빼내거나, 출금 전 <strong>추가 수수료·세금</strong>을 요구하는 전형적 패턴이다.</li>
+                <li><strong>대응:</strong> 공식 스토어 밖 APK·프로파일 설치 금지, 개발자 옵션·알 수 없는 소스 차단, 11월 이후 투자 앱을 설치한 기기는 초기화·금융 앱 자격증명 회전.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/" target="_blank">BleepingComputer - New GhostBroker Android malware uses 133 exploits to root devices</a></p>
+
+            <h2>11. Open VSX 가짜 Solidity 확장 16개 — 설치는 20만, 백그라운드에서 자격증명을 노렸다</h2>
+            <p>Palo Alto Networks <strong>Unit 42</strong>가 <strong>Open VSX</strong>에서 Solidity 개발 도구로 위장한 악성 확장 <strong>16개</strong>를 확인했다. 제거 전까지 <strong>20만 회 이상 설치</strong>됐다(연구진은 봇 다운로드가 부풀렸을 가능성을 봐 순수 피해자 수로 보지 말라고 했다). 확장은 광고한 대로 코드 검사까지 하면서 로그인 시 다시 실행되도록 지속성을 심었다.</p>
+            <ul>
+                <li><strong>typosquatting:</strong> 정품 Solidity 도구와 비슷한 이름을 골라, 설치해도 linter가 정상 동작한다. "설치 직후 이상 징후"가 없어 개발자가 검사할 이유를 못 느낀다.</li>
+                <li><strong>맥락:</strong> Unit 42는 정기 마켓 모니터링 중 발견했고 <strong>16개를 공통 코드·인프라로 연결</strong>했다. 조사가 시작된 4월 시점에 이미 목록은 사라진 뒤였다 — 새 설치만 막혔을 뿐, 과거 설치 기기는 점검이 필요하다.</li>
+                <li><strong>별개 캠페인:</strong> 가짜 VS Code 테마도 수천 회 설치됐다. 마켓 인기도는 안전 인증이 아니다.</li>
+                <li><strong>대응:</strong> <code>code --list-extensions</code>로 Solidity 관련 확장명을 정품 게시자와 대조, 개발자 머신의 토큰·SSH 키 회전, 확장 실행 스크립트(postinstall·활성화 시점)를 검토.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/16-coding-extensions/" target="_blank">Cyber Security News - Hackers Hide Malware in 16 Coding Extensions to Steal Developer Credentials and Source Code</a></p>
+
+            <h2>12. Booking.com 3자 신원검증 업체 침해 — 여권·ID 이미지가 걸렸다</h2>
+            <p>Booking.com이 <strong>외부 신원검증 업체</strong>의 침해로 신원 확인 과정에서 제출된 정보가 노출됐을 수 있다고 고지했다. 대상은 <strong>신분증 문서의 개인정보, 제출한 이미지, 검증 결과</strong>다. 회사는 자사 시스템은 영향받지 않았다고 강조하지만, <strong>업체 이름·문서 종류·발생 시점·영향 인원·여행자/숙소 파트너 여부는 밝히지 않았다</strong>.</p>
+            <ul>
+                <li><strong>같은 주 사례:</strong> 전날 <strong>Hostelworld</strong>도 침해를 공지했다. 여행 플랫폼이 신원확인·결제 대행사를 통해 고객 문서를 넘기는 구조가 반복적으로 약점이 된다.</li>
+                <li><strong>2차 표적 위험:</strong> 여권·ID 이미지가 있으면 성명·생년월일·문서번호로 <strong>계좌 개설·본인인증 우회·표적 피싱</strong>이 가능하다. Booking.com도 의심스러운 메일·전화·문자에 정보를 넘기지 말라고 당부했다.</li>
+                <li><strong>대응:</strong> 신원확인 요청이 실제 진행 중인 예약·로그인에서 비롯된 것인지 <strong>앱에서 직접 확인</strong>, 예약 앱 비밀번호·2FA 교체, 신분증 사본을 다시 요구하는 메일은 링크 없이 검증.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/" target="_blank">BleepingComputer - Booking.com warns of third-party breach exposing ID verification data</a> / <a href="https://cybersecuritynews.com/booking-com-third-party-data-breach/" target="_blank">Cyber Security News - Booking.com Third-Party Data Breach Exposes Travelers' Passports and ID Card Details</a></p>
+
+            <h2>13. Abbott 1,445만 명 — 7월 공지 한 건의 최종 집계가 나왔다</h2>
+            <p>Abbott이 7월에 공지한 암 진단 사업부(구 <strong>Exact Sciences</strong>) 침해의 영향 인원이 <strong>14,458,982명</strong>으로 집계됐다. 이 수치는 BreachTally·AcidPeak·Breach Census가 규제 신고 자료를 취합한 값이고, SecurityWeek는 독립 검증하지 못했다고 밝혔다. 텍사스주 신고 기준으로만 <strong>약 130만 명</strong>이다.</p>
+            <ul>
+                <li><strong>경과:</strong> 7월 8일 탐지, 침입은 <strong>6월 19일경</strong>부터. 7월 16일 공지, 8월 초 <strong>보이스피싱(vishing)</strong>으로 접근했다고 밝혔고 파일 암호화 랜섬웨어는 아니었다.</li>
+                <li><strong>주장 단체:</strong> ShinyHunters가 7월 15일 공격을 주장하고 유출 데이터를 공개했다. HIBP는 8월 분석에서 <strong>서로 다른 이메일 약 1,100만 개</strong>와 성명·생년월일·성별·건강정보·주소·전화번호를 확인했다.</li>
+                <li><strong>교훈:</strong> 의료·검진 데이터는 신원 확인 대행사와 결합될 때 가치가 커진다. 벤더·검증업체 침해가 원청의 고객 명단까지 노출한 사례다.</li>
+            </ul>
+            <p>출처: <a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/" target="_blank">SecurityWeek - Abbott Data Breach Reportedly Impacts 14.5 Million People</a></p>
+
+            <h2>14. WhiteArmor — 콜롬비아 클리닉 5곳에서 896GB, 3곳 DB는 지웠다</h2>
+            <p>ZenoX.ai의 Operation WhiteArmor 조사에 따르면 <strong>11월 6~19일</strong> 콜롬비아 의료기관 5곳에서 <strong>약 896GB</strong>가 유출됐고 3곳은 데이터베이스가 삭제됐다. 다섯 곳 모두 같은 전자의무기록 <strong>UROSOFT</strong>를 썼고, 한 클리닉 백업 서버로 어떻게 처음 들어갔는지는 아직 규명되지 않았다.</p>
+            <ul>
+                <li><strong>규모:</strong> 환자 기록 <strong>742,729건</strong>(운영자 기록 기준, 중복 등록 포함 가능), 의료진 계정 <strong>12,010개</strong>, 청구서 <strong>160만 건 이상</strong>.</li>
+                <li><strong>경로:</strong> 여러 침입이 <strong>UROSOFT의 SQL 인젝션</strong>에서 시작됐다. 일부 설치본은 PostgreSQL에 <strong>슈퍼유저</strong>로 연결돼 서버 명령 실행까지 가능했다. 맬웨어 사용 증거는 없고 스크립트·로그·파일로 재구성했다.</li>
+                <li><strong>비밀번호:</strong> 약한 <strong>솔트 없는 MD5</strong> 해시에서 의료진 비밀번호를 복구해 자동 스크립트로 <strong>의료기록 51,882건</strong>을 내려받았다.</li>
+                <li><strong>대응:</strong> EHR 애플리케이션 계층의 SQLi와 DB 최소권한이 함께 요구된다. 의료기관 백업은 오프라인·불변 사본으로 분리하고, 레거시 해시는 로그인 시점에 재해시 전략으로 전환.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/whitearmor-hackers/" target="_blank">Cyber Security News - WhiteArmor Hackers Steal 896GB From Five Colombian Clinics and Wipe Databases at Three</a></p>
+
+            <h2>15. HashWhisker — 27KB 무서명 RAT, 임포트 테이블 없이 22개 명령</h2>
+            <p>Recorded Future의 Insikt Group이 미공개 윈도우 RAT <strong>HashWhisker</strong>를 발견했다. 키로깅, 메모리 내 JPEG 스크린샷, 파일 탈취를 포함해 <strong>22개 명령</strong>을 지원한다. 표본은 <strong>27,136바이트 무서명 64비트 실행 파일</strong>로 <strong>임포트 테이블이 없다</strong> — 실행 시점에 API를 직접 찾아 정적 분석에서 기능이 덜 드러난다.</p>
+            <ul>
+                <li><strong>발견 경위:</strong> 터널링 프레임워크 <strong>Ligolo-mp</strong>의 변조 에이전트와 같은 공개 디렉터리에 있었다. 함께 쓰였다는 증거는 없고, C2가 분석 중 오프라인이라 명령 트래픽은 코드에서 재구성했다.</li>
+                <li><strong>흔적을 남기지 않는 캡처:</strong> 스크린샷을 디스크에 쓰지 않고 JPEG로 인코딩해 메모리에서 전송 대기한다. <strong>"스크린샷 파일 검색"만으로는 탐지되지 않는다</strong>.</li>
+                <li><strong>키로거:</strong> 시작·정지 명령이 분리돼 있어 필요할 때만 기록한다.</li>
+                <li><strong>대응:</strong> 무서명·임포트 없는 PE에 대한 EDR 룰, 메모리 스캔에서 이미지 인코딩 흔적 탐지, Ligolo 계열 터널 도구 사용 흔적 점검.</li>
+            </ul>
+            <p>출처: <a href="https://cybersecuritynews.com/new-hashwhisker-windows-rat/" target="_blank">Cyber Security News - New HashWhisker Windows RAT Uses 22 Commands for Keylogging, Screen Capture and File Theft</a></p>
+
+            <h2>16. ThreatsDay 묶음 — Gemini로 '설정 버튼'을 찾는 악성코드, 가짜 포렌식 도구, MidBot</h2>
+            <p>The Hacker News의 주간 모음에서 오늘 새로 눈에 띄는 항목들이다. 공통점은 <strong>오래된 수법 + AI 보조</strong>다. 18초 계정 탈취(Hostile Harbor)는 전날 다룬 사안이라 제외했다.</p>
+            <ul>
+                <li><strong>RatHat(인도):</strong> IndianOil 선물카드를 미끼로 APK를 설치하는 캠페인이 <strong>Gemini 2.5 Flash-Lite</strong>를 쓴다. 낯선 기기에서 <strong>설정 버튼을 찾아 누르고 결과를 운영자에게 보고</strong>하며, 이전 버전은 SMS로 피해자 잔액을 추정했다. 가짜 Play 업데이트 화면 + 전용 VPN으로 Play Protect를 가리고 안드로이드 13+ 제한 설정을 우회한 뒤 접근성 권한을 유도한다.</li>
+                <li><strong>UAC-0247(우크라이나):</strong> 데이팅·모델 플랫폼 <em>Ukrainian Queens</em>를 미끼로 <strong>SILENTLOOP</strong>을 배포한다. 윈도우에서는 PowerShell RAT(Telegram에서 C2 주소 수신) + <strong>네트워크를 역 SOCKS5 프록시로 바꾸는 파이썬 임플란트</strong>(Dropbox 제어), 안드로이드에서는 인포스틸러를 심는다.</li>
+                <li><strong>가짜 FTK Imager:</strong> <code>ftkcore[.]com</code>에서 받은 포렌식 도구가 <strong>VZLoader</strong> 백도어를 심는다. 도구는 정상 동작하고, 백도어는 DoH로 C2를 찾아 <strong>커스텀 바이트코드 모듈</strong>을 실행하며 자격증명·토큰을 노린다. 광고를 통한 유도(malvertising)로 추정된다.</li>
+                <li><strong>MidBot(aka VeilDHT):</strong> 리눅스/IoT DDoS·프록시 봇넷. C2 주소를 <strong>XOR 인코딩 DNS A 레코드</strong>로 찾고 서명된 BitTorrent DHT 레코드를 예비로 쓴다. 10월 29일~11월 27일 표적의 <strong>65%가 중국 본토</strong>였다.</li>
+                <li><strong>대응:</strong> 보안 도구·포렌식 유틸리티도 공식 배포 경로에서만 받고 해시를 검증한다. 안드로이드 접근성 권한 요구는 설치 실패·업데이트 사칭의 전형적 신호다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html" target="_blank">The Hacker News - ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories</a></p>
+
+            <h2>17. 빅테크 규제 이틀 — TikTok에 DSA 최고액 €19.1억, Google은 COPPA $10억 합의</h2>
+            <p>유럽연합이 TikTok에 <strong>€1.91억(약 20억 달러)</strong> 벌금을 부과했고, 미국 FTC는 Google과 <strong>10억 달러</strong> 합의에 도달했다. 둘 다 "설계 기본값"이 문제였다는 점이 같다.</p>
+            <ul>
+                <li><strong>TikTok:</strong> EU 집행위는 자동재생·무한 스크롤·짧은 영상·개인화 피드가 중독적 사용을 강화한다는 <strong>2월 경고</strong>를 TikTok이 평가·완화하지 않았다고 판단했다. 집행위 자료는 하루 <strong>500개 이상</strong> 영상 시청이 가능하고 <strong>미성년자 15%가 하루 4시간 이상</strong> 체류한다고 밝혔다. 2024년 2월 개시된 절차의 첫 대형 제재이며, <strong>2027년 5월 말</strong>까지 시정 계획 제출을 요구했다.</li>
+                <li><strong>Google:</strong> Gemini 챗봇과 AI 검색을 <strong>13세 미만에게 기본 활성화</strong>하면서 명확한 고지·부모 동의를 받지 않은 것이 COPPA 위반이라는 판단이다. FTC는 약 40년 COPPA 집행 역사상 <strong>최대 금액</strong>이라 밝혔다.</li>
+                <li><strong>의무:</strong> Google은 13세 미만에게 <strong>AI 모드 없는 검색</strong>을 제공하고, Gemini를 통해 수집한 개인정보를 부모 동의가 없으면 삭제해야 한다. 부모·학교용 'AI 없는 검색' 설정도 제공한다.</li>
+                <li><strong>전조:</strong> Google은 지난달 K-12가 AI 기능을 끄면 <strong>검색 접근까지 차단</strong>하겠다고 발표해 반발을 샀다. 이번 합의로 학교 관리자는 AI Overview·AI Mode·Lens 없는 버전을 선택할 수 있게 된다.</li>
+                <li><strong>실무:</strong> 아동·학생 대상 서비스는 <strong>기본값이 동의</strong>가 되지 않는다. 신규 AI 기능은 연령 게이트·보호자 제어·데이터 보존 정책을 출시 전에 문서화해야 한다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html" target="_blank">The Hacker News - Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations</a> / <a href="https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/" target="_blank">BleepingComputer - TikTok fined $2 billion in Europe over addictive design</a></p>
+
+            <h2>18. "AI가 쓴" 타원곡선 공격 논문 — 같은 주에 OpenAI·Anthropic도 암호 약점 보고</h2>
+            <p>칭화대 박사후연구원 <strong>Kaiyi Zhang</strong>이 타원곡선 이산로그 문제에 대한 고전 알고리즘 논문을 공개했다. 저자는 <strong>대부분을 AI(OpenAI Codex)가 설계·증명·작성</strong>했으며 <strong>"어떤 부분도 사람이 검증과 이해를 동시에 마치지 못했다"</strong>고 명시했다. 본인이 추정하기에도 기존 공격보다 실제 키를 빨리 깨지는 못한다.</p>
+            <ul>
+                <li><strong>주장:</strong> 양자컴퓨터 없이 <strong>아원지수(subexponential)</strong> 시간에 일반 ECDLP를 푼다는 첫 공개 고전 알고리즘이라고 주장한다. 이 순위는 저자 자신의 평가이며 감사를 거친 결론이 아니다.</li>
+                <li><strong>저자의 진술:</strong> 공개 당일 아침 <strong>OpenAI가 자신의 계정을 정지</strong>했고 사유는 공개되지 않았다고 밝혔다.</li>
+                <li><strong>배경:</strong> 12월 5일 OpenAI와 Anthropic이 각각 <strong>인터넷 암호의 일부 약점</strong>을 비공개로 신고했다고 밝혔고(즉각적 위협은 아니라고 설명), 미 정부는 사흘 전 관련 기관에 업그레이드 가속을 촉구했으며 NIST는 PQC 표준에 대한 신뢰를 유지한다고 밝혔다.</li>
+                <li><strong>Ethereum:</strong> 재단은 논문이 나오기 전주에 <strong>포스트양자 보안을 로드맵 최우선</strong>으로 올렸고 테스트넷이 이미 돌고 있다.</li>
+                <li><strong>실무 해석:</strong> 검증되지 않은 프리프린트를 근거로 키를 교체할 필요는 없지만, <strong>"하베스트 후 복호화"</strong>를 전제로 장기 서명 키의 PQC 마이그레이션 계획은 지금 문서화해 두는 것이 맞다.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html" target="_blank">The Hacker News - AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical</a></p>
+
+            <h2>19. Microsoft 12월 업데이트 0x800f081f — 복구해도 안 되면 Windows '재설치'</h2>
+            <p>Microsoft가 <strong>KB5135566</strong>(윈도우 11 12월 누적 업데이트) 설치가 <strong>0x800f081f</strong>로 실패하는 알려진 문제를 확인했다. 다운로드는 되는데 설치가 <strong>99% 부근에서</strong> 실패하는 경우가 있다. <strong>윈도우 11 24H2 이상</strong>이 대상이고, <strong>10월 28일 이후 업데이트(KB5127936 등)</strong>를 이미 설치한 기기에서 발생한다.</p>
+            <ul>
+                <li><strong>1차 조치:</strong> Windows 업데이트를 통한 <strong>자동 복구</strong>를 시작하면 성공한다고 Microsoft가 수요일 문서를 갱신했다.</li>
+                <li><strong>2차 조치:</strong> 자동으로 낫지 않으면 <code>설정 &gt; 시스템 &gt; 복구 &gt; Fix problems using Windows Update &gt; Reinstall now</code>. 현재 버전을 다시 설치해 시스템 파일·구성요소를 고치며 앱·파일·설정은 보존한다.</li>
+                <li><strong>미해결:</strong> 영구 수정은 향후 업데이트로 예고했지만 일정은 없다. 올해 3월(KB5079391, 0x80073712)·5월(0x800f0922)에도 같은 유형의 사례가 있었다.</li>
+                <li><strong>대응:</strong> 패치 미적용 기기가 12월 결함 완화 없이 남지 않도록 <strong>업데이트 성공 여부를 배포 도구에서 확인</strong>한다. 실패 기기는 재설치 전까지 취약 상태로 간주.</li>
+            </ul>
+            <p>출처: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/" target="_blank">BleepingComputer - Microsoft: Users may need to reinstall Windows to fix update failures</a></p>
+
+            <h2>20. CVE 동향 — 4일간 2,972건, 상위 10건은 어제와 같은 세트</h2>
+            <p>NVD에 <strong>12월 14~17일</strong> 게시된 항목은 <strong>2,972건</strong>(수신 2,000건 상한, 972건 미수신). 수신분 2,000건 중 <strong>등급이 붙은 1,733건</strong>은 <strong>CRITICAL 188 · HIGH 690 · MEDIUM 749 · LOW 106</strong>이고 <strong>267건은 미채점</strong>이다.</p>
+            <ul>
+                <li><strong>상위 10건 변동 없음:</strong> RTI Connext Professional, mcp-atlassian, Netis NC63 4건, Tenda AC18·AC6, D-Link AQUILA PRO AI M60·DIR-629, TOTOLINK EX200으로 전부 10.0점이고 <strong>어제 표와 한 건도 다르지 않다</strong>. 새 10.0점은 없다.</li>
+                <li><strong>구성:</strong> 10건 중 <strong>8건이 라우터·IoT</strong>다. 같은 목록이 며칠째 유지된다는 것은 새 고심각도 결함 유입이 아니라 <strong>기존 임베디드 장비의 적체</strong>를 보여준다.</li>
+                <li><strong>실제 우선순위는 NVD 밖에 있다:</strong> 악용이 확인된 <strong>Node.js 26(CVE-2026-143945), Barracuda ESG, Drupal, IIS2Bleed(CVE-2026-145705)</strong>가 오늘의 조치 대상이다. IIS2Bleed는 12-16 KEV에 올라 마감이 12-19다.</li>
+                <li><strong>주의:</strong> 창이 하루씩 밀리므로 <code>totalResults</code>를 전날과 증감 비교하지 않는다. 최근 24시간분은 채점 전이라 등급 수치가 과소집계된다.</li>
+            </ul>
+            <p>출처: <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a> / <a href="https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html" target="_blank">The Hacker News - ThreatsDay (IIS2Bleed 표적 60,488대)</a></p>
+
+            <h2>21. CISA KEV — 카탈로그 1,853건, 12-17 등재 3건은 모두 12월 20일 마감</h2>
+            <p>KEV 카탈로그는 <strong>1,853건</strong>(2026.12.17 갱신)이다. <strong>12월 17일</strong> 새로 등재된 3건은 <strong>Barracuda ESG(CVE-2026-151754) · Drupal Core(CVE-2026-154269) · Ping Identity PingAM(CVE-2026-133146)</strong>이고, 셋의 마감이 모두 <strong>12월 20일</strong>이다. 그중 앞의 둘은 오늘 이미 악용이 확인된 사안이다.</p>
+            <table>
+                <tr><th>마감</th><th>CVE</th><th>제품</th><th>비고</th></tr>
+                <tr><td><strong>12-18</strong></td><td>CVE-2026-123903 / 142119</td><td>VMware vCenter / ONLYOFFICE Workspace</td><td><strong>오늘 마감</strong> 2건</td></tr>
+                <tr><td><strong>12-19</strong></td><td>CVE-2026-131524 / 120017 / 142383 / 145705</td><td>Cisco ASA·FTD / SAP NetWeaver / FortiWeb / Windows</td><td><strong>악용 중 4건</strong> (마감 18건 중)</td></tr>
+                <tr><td></td><td>CVE-2025-29927 / 2024-37152 / 2023-45648 / 2024-38474</td><td>Next.js / Argo CD / Apache Tomcat / Apache HTTP Server</td><td>2023~2025년 CVE 소급</td></tr>
+                <tr><td></td><td>CVE-2022-0342 / 2022-26771 / 2022-32793 / 2026-86934 / 41225</td><td>Zyxel / Apple 제품군 / Claris FileMaker / F5 BIG-IP</td><td>영향 자산 재확인</td></tr>
+                <tr><td></td><td>CVE-2026-58072 / 58073 / 2025-4576 / 4388 / 46337</td><td>Veeam VSPC / Liferay / ADOdb</td><td>백업·포털·PHP 라이브러리</td></tr>
+                <tr><td><strong>12-20</strong></td><td>CVE-2026-151754 / 154269 / 133146</td><td>Barracuda ESG / Drupal Core / Ping Identity PingAM</td><td><strong>오늘 신규</strong> 3건</td></tr>
+                <tr><td>12-23</td><td>CVE-2026-23871 / 144435</td><td>WhatsApp / F5 AI Guardrails</td><td>여유 5일</td></tr>
+                <tr><td>12-24</td><td>CVE-2026-0342</td><td>Palo Alto PAN-OS</td><td></td></tr>
+                <tr><td>12-30</td><td>CVE-2024-3157 / 2025-4123 / 2025-54249 / 2024-25608</td><td>Chromium / Grafana / Adobe Experience Manager / Liferay</td><td>여유 12일</td></tr>
+            </table>
+            <ul>
+                <li><strong>세는 법:</strong> 12-19 마감은 <strong>CVE 개수로 18건</strong>(악용 중 4 + 소급 4 + 5 + 5), 표 행은 6줄이다. 12-17 신규 등재는 3건, 카탈로그 총계는 1,853건.</li>
+                <li><strong>경과 19건:</strong> 최근 마감분만 세도 12월에 이미 <strong>19건</strong>이 마감을 넘겼다 — 12-17 1건(Acronis Backup), 12-14 2건(Vite·TYPO3), 12-13 3건(TeamCity·FortiAnalyzer·Windows), 12-12 4건(NemesIIS·Linux 커널·F5 APM·Cisco Secure Email), 12-10 1건(Exchange), 12-09 2건, 12-07 3건, 12-03~12-01 3건.</li>
+                <li><strong>소급 등재의 의미:</strong> 12-16 배치에 2022~2025년 CVE 20건 이상이 한꺼번에 들어왔다. <strong>오래된 CVE도 자산 대조 목록에 있어야 한다</strong>는 뜻이고, 패치 주기가 아닌 <strong>인벤토리 관리</strong>가 한계를 만든다.</li>
+                <li><strong>오늘 할 일:</strong> vCenter·ONLYOFFICE는 오늘(KST 12-19 새벽까지) 마감. Barracuda·Drupal은 12-20. PingAM은 12-20.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - Known Exploited Vulnerabilities Catalog</a></p>
+
+            <h2>22. [트렌드] AI가 이제 '발견자'를 넘어 공격 파이프라인의 운영자다</h2>
+            <p>오늘 소재에서 가장 반복되는 축은 <strong>AI의 역할 이동</strong>이다. 어제는 "AI가 취약점을 찾는다"였다면, 오늘은 <strong>AI가 지휘·분석·UI 조작을 맡고 사람은 표적만 고른다</strong>는 쪽으로 넘어갔다. DOJ 침입은 공격자 로그에 <strong>ARTEX</strong>가 남아 있었고, RatHat은 <strong>Gemini로 낯선 기기의 설정 버튼을 찾아 누른다</strong>. 동시에 방어·연구 쪽에서도 AI를 쓴다 — 170,000개 이상 펌웨어·소프트웨어 이미지를 분석해 <strong>63%에서 실제 악용 경로를 찾아냈다</strong>는 BEACON 프로젝트, 공격자 평균 익스플로잇 시간 <strong>3일</strong>이라는 OffSec의 관측이 그 예다.</p>
+            <ul>
+                <li><strong>① 자율 운영의 증거는 로그에 남는다:</strong> DOJ 사안은 공격자가 AI로 약점을 분석하고 다른 표적까지 찾았다고 보고된다. 방어자에게는 <strong>짧은 간격의 다단계 열거·정찰</strong>이 AI 운용의 신호다. 사람이 편집한 익스플로잇이라도 반복·확장은 자동화된다.</li>
+                <li><strong>② 신뢰 경계가 '디렉터리'로 옮겨갔다:</strong> rotsquatting은 코드 취약점이 아니라 <strong>이름의 소유권</strong>을 노린다. 스킬 10,185개가 죽은 참조를 갖고 5,183개가 누구나 등록 가능한 이름을 향한다는 수치는, 에이전트가 실행하는 "지시"에 대한 무결성 검증이 없다는 뜻이다. lockfile·해시·네임스페이스 보호가 있는 npm·PyPI와 달리 <strong>스킬 레지스트리에는 그 장치가 없다</strong>.</li>
+                <li><strong>③ 오래된 코드가 계속 이긴다:</strong> PHP의 2003년 mod_php 코드, Drupal 10(지원 종료) 예외 패치, 2022년 Zyxel·Apple의 KEV 소급 등재. 새 결함은 AI가 잘 찾지만, <strong>운영 중인 레거시의 비중이 훨씬 크다</strong>.</li>
+                <li><strong>④ AI가 만든 산출물의 검증 부재:</strong> 타원곡선 논문은 "사람이 검증·이해를 동시에 마친 부분이 없다"고 스스로 밝힌다. 이런 산출물이 늘면 <strong>연구·표준 검토 파이프라인</strong>이 병목이 된다. 반면 검증되지 않은 주장을 근거로 키를 교체하는 것도 낭비다.</li>
+                <li><strong>⑤ 사고 대응의 약점은 '제3자'와 '기본값':</strong> Booking.com·Abbott은 신원확인·검진 대행사에서 유출됐고, TikTok·Google은 <strong>기본값</strong>이 문제였다. 통제할 수 없는 벤더의 보유 데이터를 줄이고, 기능은 기본 꺼짐으로 설계하는 것이 올해 반복된 교훈이다.</li>
+                <li><strong>오늘의 우선순위:</strong> ① Node.js 26.15.1·PHP·Barracuda·Drupal 패치 ② vCenter·ONLYOFFICE는 오늘 마감 ③ 에이전트 스킬·확장의 이름·버전 고정 ④ 제3자 신원검증·EHR 자산의 보유 데이터 점검 ⑤ Windows 12월 업데이트 실패 기기 식별.</li>
+            </ul>
+            <p>출처: <a href="https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html" target="_blank">The Hacker News - DOJ breach via AI-assisted attack tools</a> / <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank">The Hacker News - skill rotsquatting</a> / <a href="https://cybersecuritynews.com/ais-overlooked-security-threat-exploitable-software-in-devices-we-depend-on/" target="_blank">Cyber Security News - BEACON Project (63% of devices)</a></p>
+
+            <h2>23. 오늘의 실무 체크리스트</h2>
+            <p>오늘 나온 사안만으로 바로 확인할 항목을 순서대로 정리했다.</p>
+            <ul>
+                <li><strong>1) Node.js(CVE-2026-143945):</strong> 서비스가 실제 도는 노드에서 <code>node --version</code>. v26.x 중 26.15.1 미만이면 업그레이드 후 <strong>모든 프로세스 재시작</strong>(구베이스 이미지로 만든 컨테이너 포함). 22·24는 대상 아님.</li>
+                <li><strong>2) PHP:</strong> 8.2.37·8.3.38·8.4.29·8.5.14·8.6.1. <strong>mod_php를 쓰면 최우선</strong>(PHP-FPM은 해당 결함 없음). 레거시 문자셋(GBK·Big5·Shift_JIS) 사용 앱은 escaping 경로 재점검.</li>
+                <li><strong>3) Barracuda ESG:</strong> "버전 9.4.0.033 이상"이 아니라 <strong>패치 BNSF-40690 적용 여부</strong>로 확인. 로그 공백·비정상 예약 작업·낯선 파일로 침해 여부 점검, 9.1.x 이하는 9.4로 업그레이드(베이지안 DB 재학습 필요). 마감 12-20.</li>
+                <li><strong>4) Drupal(CVE-2026-154269):</strong> 12.0.1 / 11.5.1 / 11.4.15 / 10.6.24(예외). JSON:API 미사용 사이트는 해당 없음(선언 후 제거도 완화책). 헤드리스 구성은 제거 전 의존성 확인. 마감 12-20.</li>
+                <li><strong>5) IIS·ASP.NET(NemesIIS·IIS2Bleed):</strong> 12-19 마감. 패치 후 <code>web.config</code>·machineKey가 유출됐는지 확인하고 <strong>machineKey·키·쿠키 암호 키 회전</strong>. 인터넷 노출 IIS를 자산 목록으로 확인.</li>
+                <li><strong>6) AI 에이전트·개발자 도구:</strong> 사용 중인 스킬의 패키지·저장소 참조를 <strong>정확한 버전·커밋으로 고정</strong>, 존재하지 않는 이름을 가리키는 스킬은 수정. Open VSX/VSCode의 Solidity 확장은 게시자 확인 후 잔여 설치 제거, <strong>개발 토큰·SSH 키 회전</strong>.</li>
+                <li><strong>7) 모바일·엔드포인트:</strong> WeChat Android <strong>8.0.80 이상</strong>. 공식 스토어 밖 APK·프로파일 설치 금지(GhostBroker). RatHat·UAC-0247류 접근성 권한 요구 무시. 포렌식 도구는 공식 배포처·해시 검증(가짜 FTK Imager).</li>
+                <li><strong>8) 사용자·제3자:</strong> 신원확인·예약 정보를 요구하는 메일은 앱에서 직접 확인(Booking.com). 의료기관·EHR 계층은 DB 최소권한·SQLi 점검, MD5 해시 전환(WhiteArmor). 아동·학생 대상 AI 기능은 <strong>기본 꺼짐 + 보호자 제어</strong>(Google COPPA).</li>
+                <li><strong>9) 패치 파이프라인:</strong> Windows 11 24H2+에서 KB5135566이 <strong>0x800f081f</strong>로 실패한 기기를 별도 목록화해 자동 복구 또는 'Fix problems using Windows Update'로 조치. 12월 패치 미적용 상태가 남지 않게 할 것.</li>
+            </ul>
+            <p>출처: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA - KEV Catalog</a> / <a href="https://nvd.nist.gov/vuln/full-listing" target="_blank">NVD - Full Listings</a></p>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+        </div>
+    </div>
+</body>
+</html>
