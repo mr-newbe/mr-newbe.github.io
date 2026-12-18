@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏦🔓 [클래식] Why Cryptosystems Fail (Anderson, CCS '93) — '위협 모델이 완전히 틀렸다': 1992년 영국 ATM 사기 조사가 밝힌 구현·운영의 실패 (OpenAlex 630회)</title>
+<style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --secondary-color: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --muted-text: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h1 { color: var(--accent-color); font-size: 2rem; }
+        .date { color: var(--muted-text); font-size: 0.9rem; }
+        .content { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        h2 { border-left: 4px solid var(--accent-color); padding-left: 15px; margin-top: 30px; font-size: 1.5rem; }
+        .paper-info { background-color: var(--secondary-color); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 15px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back-link { display: inline-block; margin-top: 40px; color: var(--muted-text); }
+        blockquote { border-left: 3px solid var(--accent-color); margin: 15px 0; padding: 8px 16px; background: var(--secondary-color); color: var(--muted-text); font-style: italic; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 6px 10px; text-align: left; }
+        th { background: var(--secondary-color); color: var(--accent-color); }
+        code { background: var(--secondary-color); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦🔓 [클래식] '암호는 깨지지 않았다, 시스템이 무너졌다' — 1993년 이 논문이 보안의 질문을 바꿔 놓다</h1>
+            <div class="date"><i class="fa-regular fa-calendar"></i> 2026-12-18 · 카테고리: Research (클래식 논문 · 보안 공학 · 금융 보안 · 위협 모델링)</div>
+        </header>
+
+<div class="content">
+    <h2><i class="fa-solid fa-book"></i> 논문 정보</h2>
+    <div class="paper-info">
+        <strong>제목:</strong> Why Cryptosystems Fail<br>
+        <strong>저자:</strong> Ross Anderson — 케임브리지대 컴퓨터 연구소(University Computer Laboratory, Cambridge), 응용 암호 연구실 설립자<br>
+        <strong>출처:</strong> 1st ACM Conference on Computer and Communications Security (CCS '93), 1993-11, pp. 215–227 · 같은 내용의 확장판이 <em>Communications of the ACM</em> 37(11), 1994-11, pp. 32–40에 게재<br>
+        <strong>분야:</strong> 컴퓨터 보안 · 암호 공학 · 금융 보안(ATM) · 보안 공학(security engineering)<br>
+        <strong>키워드:</strong> threat model · ATM fraud · PIN · security module · implementation failure · certification<br>
+        <strong>인용:</strong> OpenAlex 기준 <strong>630회</strong> (CCS '93 270회 + CACM '94 360회, 2026-12-18 조회) · Semantic Scholar 미확인 (API 429)<br>
+        <strong>원문:</strong> <a href="https://www.cl.cam.ac.uk/~rja14/Papers/wcf.pdf" target="_blank" rel="noopener">Cambridge 저자 페이지 PDF</a> · <a href="https://doi.org/10.1145/168588.168615" target="_blank" rel="noopener">ACM DOI 10.1145/168588.168615 (CCS '93)</a> · <a href="https://doi.org/10.1145/188280.188291" target="_blank" rel="noopener">CACM 1994 DOI</a>
+    </div>
+
+    <h2><i class="fa-solid fa-question"></i> 왜 이 논문인가 — "위협 모델이 완전히 틀렸다"</h2>
+    <p>1993년의 컴퓨터 보안은 <strong>군사 암호학의 언어</strong>로 말했습니다. 적은 신호정보국(SIGINT)급의 기술을 가졌고, 공격은 암호 알고리즘을 수학으로 깨는 것이라는 전제입니다. 그래서 평가 기준(TCSEC·ITSEC)은 '이 부품이 알려진 기술적 구멍에서 안전한가'를 봤습니다.</p>
+    <p>로스 앤더슨은 이 전제를 <strong>현장의 데이터</strong>로 뒤집었습니다. 그가 들여다본 것은 이론이 아니라 <strong>1992년 영국 ATM 사기 소송 수백 건</strong>의 증언이었습니다. 결론은 초록에서 이미 폭탄처럼 던져집니다 — <em>"대부분의 사기는 암호분석이나 기타 기술적 공격이 아니라 구현 오류와 관리 실패로 일어났다."</em></p>
+    <blockquote>“In short, the threat model was completely wrong.” — 논문 4장</blockquote>
+    <p>이 문장 하나가 <strong>보안 공학(security engineering)</strong>이라는 분야의 출발점 중 하나가 됐습니다. 오늘날 모든 위협 모델링 문서·위험 평가 회의의 조상 격인 글이자, "암호는 옳았는데 시스템이 틀렸다"는 가장 고전적인 증거입니다. OpenAlex 기준 <strong>630회</strong> 인용.</p>
+
+    <h2><i class="fa-solid fa-plane-crash"></i> 왜 암호학자들은 실패를 배우지 못하는가 — 항공기 사고 조사와의 대비</h2>
+    <p>논문의 도입부는 이 분야의 스승에게 배워야 할 제도를 한 가지 대비시킵니다. 항공기가 추락하면 <strong>앞면 기사</strong>가 됩니다. 조사관, 보험사, 제조사, 조종사 노조, 항공당국이 현장에 달려들고, 조사 결과는 기내 대화에서 훈련 교재까지 흘러갑니다. 그래서 "인간이 모는, 시속 수백 마일의 기계"로도 사망 확률이 100만 분의 1 수준입니다.</p>
+    <p>암호학에는 그런 <strong>제도화된 학습 고리</strong>가 없습니다. 주 사용자가 정부 기관이고, 정부는 실수를 공개하지 않습니다. 앤더슨은 이 상황을 이렇게 비유합니다.</p>
+    <blockquote>“마치 피스톤 엔진 항공기의 사고 보고서만 공개되고, 제트기 추락 원인은 전부 국가 기밀인 것과 같다.”</blockquote>
+    <p>그는 카너의 역사 연구에서 예를 하나 듭니다. 1940년 노르웨이의 급격한 함락은 영국 해군 코드가 독일의 청취부(Beobachtungsdienst)에 풀린 탓이 컸는데, 그 기술은 <strong>1차 대전 때 영국 해군 'Room 40'이 독일에 썼던 것과 똑같은 기법</strong>이었습니다. 같은 실수가 20년 만에 반복됐습니다.</p>
+
+    <h2><i class="fa-solid fa-magnifying-glass"></i> 1992년의 현장 — 소송의 전문가 증인이 된 연구</h2>
+    <p>이 논문은 문헌 연구가 아니라 <strong>실사(forensic survey)</strong>입니다. 1992년 런던 고등법원에서 수백 명의 원고가 은행·건축조합을 상대로 낸 집단소송이 시작됐고, 앤더슨은 원고측 전문 조언자로 위촉됐습니다. 조사 방법은 논문에 명시돼 있습니다.</p>
+    <ul>
+        <li><strong>인터뷰:</strong> 전직 은행 직원, 전과자·사기범, 그리고 원고와 피해자들의 진술서 분석.</li>
+        <li><strong>문헌:</strong> 은행 내부 문서, 장비 매뉴얼, 감독기관 자료, 수십 년간의 사고 보고.</li>
+        <li><strong>당사자 경험:</strong> 1980년대 중반 금융권 암호 장비 설계와 해외 자문 경험.</li>
+        <li><strong>사례 확인:</strong> 플리머스의 한 노부인에 대한 절도 혐의는 은행 전산 보안이 <em>"개판(shambles)"</em>이라는 조사 결과로 기각됐고, 이스트앵글리아에서만 '유령 인출(phantom withdrawal)' 혐의로 재판을 기다리는 피고인 사건 2건을 자문했습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-list-check"></i> 실패의 목록 — "암호분석"이 아닌 것들</h2>
+    <p>논문 2~3장은 실제로 은행을 털어간 수법을 <strong>18종 남짓</strong> 나열합니다. 놀랍게도 거의 전부가 수학이 아니라 <strong>절차·코드·사람의 문제</strong>입니다.</p>
+    <ul>
+        <li><strong>내부자(PIN·카드):</strong> 한 은행은 창구 직원에게 <em>아무 고객 계좌나 출금할 수 있는 카드</em>를 줬습니다. 한 지점 직원은 고객 명의로 카드를 하나 더 만들어 <strong>£200씩 43회</strong>(약 £8,600)를 빼갔고, ATM 영수증에는 그 인출이 찍히지만 우편으로 가는 전체 명세서에는 빠지도록 조작했습니다.</li>
+        <li><strong>유지보수 기사:</strong> 스코틀랜드의 한 은행에서 한 기사가 <strong>휴대용 컴퓨터를 ATM에 연결</strong>해 고객 PIN과 카드 데이터를 수집한 뒤 위조 카드를 만들어 계좌를 털었습니다.</li>
+        <li><strong>ATM 영수증에 전체 계좌번호:</strong> 윈체스터 왕립법원에서는 두 남성이 줄을 서서 고객의 PIN을 훔쳐다 버려진 영수증의 <strong>전체 계좌번호</strong>를 빈 카드에 옮겨 예금을 인출한 사건으로 유죄를 받았습니다. 같은 수법은 몇 년 전 뉴욕에서도 통했습니다(ATM 정비사가 $80,000 이상을 빼돌림). 그런데도 한 영국 은행은 1992년 중반까지, 다른 은행은 1993년까지 계좌번호를 영수증에 그대로 인쇄했습니다.</li>
+        <li><strong>우편 가로채기:</strong> 영국 카드 손실의 <strong>약 30%</strong>가 우편에서 비롯됩니다. 그런데 1992년 2월 저자가 한도를 올려달라고 하자 은행은 카드와 PIN을 <em>한 장이 아니라 두 장</em>씩 우편으로 보냈습니다. 이 은행에는 등기 발송이나 지점 수령 시스템 자체가 없었습니다.</li>
+        <li><strong>가짜 단말기:</strong> 1988년 미국에서 담배 한 갑을 주는 가짜 자판기를 쇼핑몰에 놓고 모뎀으로 카드·PIN을 수집한 사례가 처음 보고됐고, 1992년 영국 하이위컴의 시장 좌판에서도 카드와 PIN을 입력받는 단말기가 등장했습니다.</li>
+        <li><strong>'잭팟팅(jackpotting)' 재전송:</strong> 대부분의 ATM망은 은행이 ATM으로 보내는 <em>인출 승인 응답</em>을 암호화·인증하지 않았습니다. 공격자는 '지급(pay)' 응답을 녹음해 <strong>ATM이 빌 때까지 재생</strong>하면 됩니다. 1987년에는 은행 운영 직원이 망 제어 장비로 accomplice가 기다리는 ATM을 잭팟팅한 사례도 있었습니다.</li>
+        <li><strong>테스트 거래:</strong> 어느 ATM 모델은 <strong>14자리 숫자열</strong>을 입력하면 지폐 10장을 내보내는 기능이 있었습니다. 한 은행이 이 숫자열을 지점 매뉴얼에 인쇄했고, <strong>3년 뒤</strong> 갑자기 손실이 쏟아졌습니다. 모든 은행이 소프트웨어 패치로 기능을 끄고 나서야 멈췄습니다.</li>
+        <li><strong>전화카드 버그:</strong> 어떤 ATM은 전화카드를 넣으면 <strong>직전 카드가 다시 들어온 것</strong>으로 착각했습니다. 줄 서 있던 절도범들이 옆 고객의 PIN을 보고 손을 내밀었습니다. 논문의 표현대로 "가장 사소한 프로그래밍 오류가 심각한 문제로 이어질 수 있다"는 예.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-hashtag"></i> PIN의 10,000가지 — 4자리 숫자가 무너지는 방법</h2>
+    <p>4자리 PIN의 근거는 단순합니다. 남의 카드를 들고 찍을 때 맞힐 확률이 <strong>1/10,000</strong>이고, 3회까지만 허용하면 <strong>1/3,000 미만</strong>이 된다는 것이었습니다. 그런데 논문은 여러 은행이 <strong>PIN의 다양성을 10,000에서 훨씬 아래로</strong> 떨어뜨렸다고 보고합니다.</p>
+    <table>
+        <tr><th>PIN 제도</th><th>유효한 PIN의 수</th><th>카드 도난 시 3회로 뚫릴 확률</th></tr>
+        <tr><td>정상 (모든 4자리 허용)</td><td>10,000</td><td>약 1/3,333</td></tr>
+        <tr><td>오프라인 검증용 <code>1+4 = 2+3</code> 제약</td><td>약 1,000 (10% — mod 10 기준)</td><td>약 1/333</td></tr>
+        <tr><td>신용카드 <code>1+4 = 2+3</code>, 직불카드 <code>1+3 = 2+4</code></td><td>각각 약 1,000</td><td>약 1/333</td></tr>
+        <tr><td>전 고객에게 <strong>같은 PIN</strong> 발급 (프로그래밍 오류)</td><td>1</td><td>1</td></tr>
+        <tr><td>어느 은행은 <strong>3가지 PIN</strong>만 발급 (설계 오류)</td><td>3</td><td>1</td></tr>
+    </table>
+    <p>논문이 든 두 번째 사례는 더 유명합니다. 어떤 은행은 카드 소지자에게 "PIN을 카드에 적지 말라"면서 <strong>네모 칸이 그려진 판지에 PIN을 숨겨 적는 방법</strong>을 안내했습니다. PIN이 <code>2256</code>이면 'blue'라는 4글자 단어를 골라 <strong>2·2·5·6번째 칸</strong>에 글자를 쓰고 나머지를 무작위 글자로 채우는 방식입니다. 앤더슨의 계산은 냉정합니다 — 주어진 무작위 격자에서 만들 수 있는 4글자 단어가 <strong>스무 개 남짓</strong>이므로, 도난 카드를 쓸 확률이 <strong>"1/3,333에서 1/8로"</strong> 뛴 것입니다.</p>
+
+    <h2><i class="fa-solid fa-calculator"></i> "자연 PIN"과 오프셋 — DES가 PIN을 만드는 과정</h2>
+    <p>논문 3.2.1절은 IBM식 ATM 키 관리(지금도 대부분의 ATM이 쓰는 모델)를 <strong>숫자로 끝까지</strong> 따라갑니다. PIN은 계좌번호에서 <strong>PIN 키</strong>로 DES를 돌려 만들고, 고객이 스스로 PIN을 고를 수 있게 <strong>오프셋</strong>을 더합니다. 오프셋은 암호학적 역할이 없습니다.</p>
+    <table>
+        <tr><th>단계</th><th>값</th></tr>
+        <tr><td>계좌번호</td><td><code>8807012345691715</code></td></tr>
+        <tr><td>PIN 키 (비밀)</td><td><code>FEFEFEFEFEFEFEFE</code></td></tr>
+        <tr><td>DES 결과</td><td><code>A2CE126C69AEC82D</code></td></tr>
+        <tr><td>10진화(decimalise)</td><td><code>0224126269042823</code></td></tr>
+        <tr><td>자연 PIN (natural PIN)</td><td><code>0224</code></td></tr>
+        <tr><td>오프셋</td><td><code>6565</code></td></tr>
+        <tr><td>고객 PIN</td><td><code>6789</code></td></tr>
+    </table>
+    <p>여기서 보안은 <strong>PIN 키가 절대 비밀이라는 것 하나</strong>에 걸려 있습니다. 그런데 논문은 "PIN 키를 아는 사람은 <em>아무 고객의</em> 카드를 위조할 수 있다"고 씁니다. 그래서 VISA는 <strong>계좌번호와 PIN을 결합한 뒤 암호화할 것</strong>을 권고했지만 모든 은행이 그렇게 하지는 않았습니다. 한 대형 영국 은행은 <em>암호화된 PIN을 카드 자기띠에 그대로</em> 저장했습니다. 범죄자들이 자기 카드의 자기띠에 있는 <strong>계좌번호만 표적의 것으로 바꾸고 자기 PIN을 입력</strong>해 남의 계좌를 털 수 있다는 사실을 알아내는 데 <strong>15년</strong>이 걸렸습니다.</p>
+
+    <h2><i class="fa-solid fa-microchip"></i> 보안 모듈조차 허술했다 — 56비트가 20비트가 되는 순간</h2>
+    <p>논문의 가장 아픈 대목은 "제대로 된" 하드웨어 보안 모듈(HSM의 조상)조차 현실에서는 무력했다는 것입니다.</p>
+    <ul>
+        <li><strong>아무도 안 샀다:</strong> 1990년 말 기준, 미국에서 자체 전산을 돌리는 은행은 1,000곳 이상인데 보안 모듈을 실제로 구매·설치한 곳은 <strong>약 300곳</strong>이었습니다. 나머지는 소프트웨어 PIN 암호화를 썼고, 프로그래머가 PIN 키를 쉽게 알아낼 수 있었습니다.</li>
+        <li><strong>20비트 워킹 키:</strong> 어떤 보안 모듈은 워킹 키를 <em>시각(time-of-day)</em>을 암호화해 생성했습니다. 기대한 56비트가 아니라 <strong>20비트의 다양성</strong>이 되었고, 생일 문제에 따라 <strong>약 1,000개</strong>를 만들면 두 키가 같아집니다. 앤더슨은 그 결과 "적이 통신을 조작해 한 단말기의 거래를 다른 단말기에서 온 것처럼" 보이게 할 수 있다고 지적합니다.</li>
+        <li><strong>키 포인터를 0으로:</strong> 한 은행의 프로그래머들은 마스터키를 만들 생각조차 하지 않고, 키 포인터를 <strong>항상 0인 저메모리 영역</strong>으로 돌렸습니다. 운영계와 시험계가 같은 키를 쓰게 됐고, 기술자들이 시험 장비로 고객 PIN을 계산해 현지 범죄 조직에 돈을 받고 팔았습니다. 은행 보안 담당자가 이 사실을 발견했을 때 그는 (<em>현지 경찰이 기록을 '편리하게' 잃어버린</em>) 교통사고로 사망했습니다.</li>
+        <li><strong>노트북 한 대가 존 키를 유출:</strong> IBM 터미널만 사들이는 은행이 VISA 보안 모듈(VT100 필요)을 쓰려다, 계약자가 <strong>노트북에 VT100 에뮬레이터</strong>를 빌려줬습니다. 그 에뮬레이션 소프트웨어가 모든 거래를 기록하도록 설정돼 있었고, 계약자는 <strong>평문 존 키</strong>를 받아채 나중에 PIN 키를 복호화할 수 있었습니다(그는 장난으로만 썼다고 주장).</li>
+        <li><strong>존 키 하나를 푸는 비용 £30,000:</strong> 캐나다 은행 연구자들은 존 키 하나에 대한 전수 공격이 <strong>전문 컴퓨터 £30,000 상당</strong>이면 가능하다고 추정했습니다. "조직 범죄의 자원으로 충분하고, 여유 있는 개인도 가능하다"고 논문은 씁니다.</li>
+        <li><strong>변조 방지와 물리적 봉쇄:</strong> 어떤 모델은 개봉 감지를 <em>전선</em>으로 했습니다 — 유지보수 기사가 자르면 그만이었고, 다음 방문 때 평문 키를 꺼낼 수 있었습니다. 또 오래된 ATM은 암호화를 캐비닛이 아니라 <strong>컨트롤러</strong>에 넣었는데, 한 영국 대학 캠퍼스의 ATM은 <strong>평문 PIN과 계좌 데이터를 전화선으로</strong> 몇 마일 떨어진 지점 컨트롤러에 보냈습니다.</li>
+        <li><strong>경고 코드를 아무도 읽지 않는다:</strong> 보안 모듈은 '키 패리티 오류' 같은 응답 코드로 누군가 운영 모듈을 만지고 있다고 알려줄 수 있었지만, 이를 받아 조치할 드라이버를 작성한 은행은 거의 없었습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-bullseye"></i> 왜 위협 모델이 틀렸는가 — 군사 모델의 무비판적 수입</h2>
+    <p>논문 4.1절은 "왜 다들 같은 착각을 했는가"를 분석합니다. 1970년대, ATM 개발자들은 암호 전문성을 <strong>정부 부문에서</strong> 수입했습니다. 그 모델은 <strong>비밀성</strong>을 최우선으로 두었고, 논문에 따르면 설계자들은 이렇게 됐습니다.</p>
+    <blockquote>"무엇이 <em>일어날 수 있는가</em>가 아니라 무엇이 <em>일어날 가능성이 큰가</em>에 집중했고, 범죄자들이 정부 신호정보국급의 전문성을 가졌다고 가정했다."</blockquote>
+    <p>두 번째 오류는 더 평범합니다. 장비를 사가는 조직이 <strong>전문성 없이도 시스템을 안전하게 만들 줄 안다</strong>고 가정한 것입니다. 현실의 조직은 이렇습니다 — 미국 정부기관의 정보보안 <strong>책임자 평균 재임 기간은 7개월</strong>이었고, 보안팀은 자주 '개편'되어 연속성을 잃으며, 보안 부서가 자리를 잡아도 좋은 엔지니어는 초기 개발이 끝나면 지루해한다고 논문은 적습니다. 컨설팅도 문제였습니다. 앤더슨은 지점의 접속함을 두고 "부랑자나 막아주면 통신 보안은 충분하다"고 보고서에 적은 저명 회계법인 사례를 들며, 암호학에서는 "전문가와 사기꾼을 구분하기가 사실상 불가능하다"고 씁니다.</p>
+    <p>그리고 조직 정치 — 기술자가 위험을 알아도 "힘 있는 동료의 체면" 때문에 입을 닫습니다. 이 모든 것이 합쳐져 <strong>위협 모델은 현실이 아니라 회의실의 합의</strong>가 됐습니다.</p>
+
+    <h2><i class="fa-solid fa-shield-halved"></i> 대안 — 항공기 안전 패러다임, 4개의 질문</h2>
+    <p>논문 5장은 "안전 필수(safety-critical) 시스템"에서 배우자고 제안합니다. 항공·철도에서 40년간 쓰인 방법론은 <strong>구성요소 인증</strong>이 아니라 <strong>시스템+사람</strong>을 인증합니다. 앤더슨이 인용한 네 가지 기본 요구사항은 오늘날의 보안 요구사항 문서와 놀랍도록 닮았습니다.</p>
+    <ul>
+        <li><strong>명세:</strong> 시스템의 <em>모든 가능한 실패 모드</em>를 나열할 것. 보고된 모든 사고·준사고를 포함할 것.</li>
+        <li><strong>전략:</strong> 각 실패 모드를 막기 위해 어떤 전략을 썼는지(또는 충분히 드물게 만들었는지) 명시할 것.</li>
+        <li><strong>상세 설명:</strong> 각 전략이 어떻게 구현됐는지, 단일 구성요소 고장의 결과까지 포함해 <em>독립 전문가</em>가 평가할 것 — 기술 설계뿐 아니라 <strong>훈련과 운영 절차</strong>까지.</li>
+        <li><strong>인증:</strong> 명세가 가정한 수준의 숙련도로 실제로 운용될 수 있는지 시험할 것. 그리고 모든 사고를 제조사와 인증기관에 보고하는 <strong>모니터링 프로그램</strong>을 포함할 것.</li>
+    </ul>
+    <p>그는 철도 신호(자동 정지, 시스템이 통제)와 항공(조종사가 최종 권위)이라는 두 모델을 비교합니다. 보잉 747의 자동조종장치가 <strong>22년간</strong> 산발적 고장을 겪었다는 사실이 뒤늦게 드러났을 때, 보잉의 답은 "자동조종은 조종사를 <strong>보조</strong>할 뿐이고 조종사가 최종 권위"라는 것이었습니다. TCSEC·ITSEC 같은 부품 인증으로는 이 수준의 보장이 불가능하다는 것이 논문의 결론이며, 인증은 설치·훈련·유지보수·문서까지 포함해야 한다고 주장합니다.</p>
+
+    <h2><i class="fa-solid fa-scale-balanced"></i> 반론과 한계</h2>
+    <ul>
+        <li><strong>은행의 반론:</strong> 영국 은행들은 "전산 문제라면 거래가 전국에 무작위로 분포할 텐데, 분쟁 건은 고객의 집·직장 근처에 몰려 있으므로 카드 소지자의 부주의"라고 주장했습니다. 논문은 오히려 <strong>내부자 범죄의 특징</strong>이 바로 그런 근거리 분포라며, 이 논리가 은행을 무사안일로 이끌었다고 반박합니다.</li>
+        <li><strong>숫자 자체가 정치적이었다:</strong> 1992년 6월 영국 재무성 차관은 "300만 건 중 최대 2건"이라 했고, 소송 압박이 커지자 1/250,000 → 1/100,000 → 1/34,000으로 수정됐습니다. 앤더슨의 추정은 <strong>1/10,000</strong> — 매주 한 번 50년간 ATM을 쓰면 <strong>네 명 중 한 명</strong>이 평생 한 번 문제를 겪는다는 계산입니다.</li>
+        <li><strong>"암호분석은 덜 잦은 위협일 뿐"이라는 단서:</strong> 앤더슨도 암호분석을 완전히 배제하지는 않습니다. 상수 하나를 더하는 것뿐인 자체 알고리즘을 <strong>5년간 40개 은행</strong>이 쓰도록 둔 사례도 보고합니다(그는 이를 "가장 아찔한 대목"처럼 다룹니다).</li>
+        <li><strong>한계:</strong> 이 논문은 ATM이라는 좁은 창으로 본 <strong>표본 조사</strong>이며, 형식 모델이나 통계적 일반화를 주지 않습니다. 또 "인증이 사람까지 포함해야 한다"는 제안은 당시로선 근본적이지만, 구현 방법(어떤 숙련도를, 어떤 시험으로)은 후속 연구로 남았습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-seedling"></i> 이후 30년 — 이 논문이 남긴 것</h2>
+    <ul>
+        <li><strong>한 권의 책이 됐다:</strong> 앤더슨은 이 문제의식을 <em>Security Engineering: A Guide to Building Dependable Distributed Systems</em>(2001, Wiley)으로 확장했습니다. 지금도 3판(2020)까지 쓰이는 보안 공학의 표준 교재이며, 1장이 "보안은 무엇이 잘못될 수 있는가의 문제가 아니라 <strong>무엇이 잘못될 것인가</strong>"라는 이 논문의 주제의식으로 시작합니다.</li>
+        <li><strong>위협 모델링의 표준 어휘:</strong> 위협 모델·신뢰 경계·위협 행위자·공격 표면 같은 용어가 모든 설계 문서에 들어간 것은 이 논문이 "위협 모델이 틀렸다"고 말한 뒤의 일입니다. STRIDE, PASTA, 위험 기반 인증은 모두 그 후속 문법입니다.</li>
+        <li><strong>보안 경제학:</strong> 앤더슨은 이후 '누가 왜 보안에 투자하는가'를 다루는 <em>보안 경제학</em>이라는 분야를 열었습니다. 이 논문의 "은행은 사고 보고를 공개하지 않아 학습이 없었다"는 지적이 그 출발점입니다.</li>
+        <li><strong>제도적 후속:</strong> 같은 저자가 참여한 'New Security Paradigms Workshop'(1993년 첫 개최)과 후속 논문들이, 이 논문의 주장("왜 실패했는지를 데이터로 봐야 한다")을 연구 의제로 만들었습니다. 2019년에는 <em>Why Cryptosystems Fail Revisited</em>(Køien)처럼 25년 뒤의 후속 연구도 나왔습니다(OpenAlex 6회).</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-lightbulb"></i> 오늘의 교훈</h2>
+    <ul>
+        <li><strong>위협 모델을 먼저 쓰라.</strong> 암호의 강도는 거의 언제나 병목이 아닙니다. 병목은 "무엇을 막으려는가"에 대한 가정과, 그것이 실제로 실행되는지입니다.</li>
+        <li><strong>제조사와 인증 제도는 사람·운영까지 봐야 한다.</strong> 부품 인증은 시스템이 안전하다는 뜻이 아닙니다. 오늘날의 공급망 인증·프로세스 인증(SOC 2, ISO 27001)이 같은 질문을 하고 있습니다.</li>
+        <li><strong>실패의 피드백 루프를 만들어라.</strong> 항공기 사고 조사처럼 사고를 기록·공개·전수하는 제도가 있는 분야만 배웁니다. CVE, 사고 보고서, 침해사고 공시 제도가 바로 그 피드백 루프이고, 이 논문이 그 문화의 초기 주춧돌 하나입니다.</li>
+        <li><strong>작은 구현 오류가 전체를 무너뜨린다.</strong> 전화카드 버그·14자리 숫자열·0인 키 포인터는 모두 '사소한' 코드입니다. 보안 검토는 예외 경로와 초기화·오류 처리에서 승부가 나는 경우가 많습니다.</li>
+        <li><strong>고전은 현장 조사에서 나온다.</strong> 이 논문의 강점은 수식이 아니라 1992년 소송 서류함과 전직 범죄자의 진술에서 나왔습니다.</li>
+    </ul>
+
+    <h2><i class="fa-solid fa-link"></i> 출처</h2>
+    <ul>
+        <li>원문: <a href="https://www.cl.cam.ac.uk/~rja14/Papers/wcf.pdf" target="_blank" rel="noopener">Why Cryptosystems Fail (PDF, Ross Anderson, Cambridge)</a> · <a href="https://doi.org/10.1145/168588.168615" target="_blank" rel="noopener">CCS '93, pp. 215–227</a> · <a href="https://doi.org/10.1145/188280.188291" target="_blank" rel="noopener">CACM 37(11), 1994, pp. 32–40</a></li>
+        <li>인용 수: <a href="https://api.openalex.org/works/doi:10.1145/168588.168615" target="_blank" rel="noopener">OpenAlex CCS '93 레코드 270회</a> · <a href="https://api.openalex.org/works/doi:10.1145/188280.188291" target="_blank" rel="noopener">CACM 레코드 360회</a> (2026-12-18 조회) · Semantic Scholar는 이번 조회에서 429 (API 제한)</li>
+        <li>후속: <a href="https://doi.org/10.1007/s11277-019-06265-6" target="_blank" rel="noopener">Why Cryptosystems Fail Revisited</a> (Køien, Wireless Personal Communications, 2019)</li>
+        <li>저자·배경: <a href="https://en.wikipedia.org/wiki/Ross_J._Anderson" target="_blank" rel="noopener">Ross J. Anderson</a> · <a href="https://www.cl.cam.ac.uk/~rja14/book.html" target="_blank" rel="noopener">Security Engineering (3rd ed., 2020)</a></li>
+        <li>관련 글: <a href="https://mr-newbe.github.io/security-research-2026-08-31.html" target="_blank" rel="noopener">Timing Attacks (1996)</a> · <a href="https://mr-newbe.github.io/security-research-2026-10-07.html" target="_blank" rel="noopener">Differential Power Analysis (1999)</a> · <a href="https://mr-newbe.github.io/security-research-2026-10-28.html" target="_blank" rel="noopener">A Note on the Confinement Problem (1973)</a> — 모두 "기술이 아니라 시스템이 뚫린다"는 같은 줄기</li>
+    </ul>
+    <p>※ 이 글의 수치(1992년 1일 300만 ATM 거래, 오류율 1/34,000→추정 1/10,000, 우편 손실 30%, 이탈리아 0.5%, 보안 모듈 300/1,000, 20비트 워킹 키·약 1,000개 충돌, 존 키 £30,000, 보안책임자 재임 7개월, £200×43회, 4자리 PIN 제약의 약 1,000개 등)와 인용문은 모두 저자 페이지의 논문 PDF 원문에서 확인했습니다. PIN 제약의 유효 개수(10,000→약 1,000)는 논문의 "1+4=2+3" 관계를 10의 나머지(mod 10) 연산으로 가정해 직접 셈한 값이며, 관계를 가정하지 않고 정수로만 세면 670개입니다. OpenAlex 인용 수는 CCS '93(270)과 CACM '94(360) 레코드의 합으로 표기했습니다.</p>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> 목록으로 돌아가기</a>
+
+    </div>
+</body>
+</html>
